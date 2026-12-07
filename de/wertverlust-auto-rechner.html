@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wertverlust-Auto-Rechner, Restwert &amp; Abschreibung berechnen | OmniConverter</title>
+  <meta name="description" content="Berechnen Sie den Wertverlust Ihres Autos mit dem degressiven Modell. Ermittelt aktuellen Wert, Restwert, Gesamtverlust, Prozentverlust und Jahresübersicht.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/wertverlust-auto-rechner">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/car-depreciation-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-depreciacion-auto">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/wertverlust-auto-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-depreciacao-veiculo">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/car-depreciation-calculator">
+  <meta property="og:title" content="Wertverlust-Auto-Rechner — Restwert &amp; Abschreibung berechnen | OmniConverter">
+  <meta property="og:description" content="Berechnen Sie den Wertverlust Ihres Autos mit dem degressiven Modell. Ermittelt aktuellen Wert, Restwert, Gesamtverlust, Prozentverlust und Jahresübersicht.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/de/wertverlust-auto-rechner">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wertverlust-Auto-Rechner — Restwert &amp; Abschreibung berechnen | OmniConverter">
+  <meta name="twitter:description" content="Berechnen Sie den Wertverlust Ihres Autos mit dem degressiven Modell. Ermittelt aktuellen Wert, Restwert, Gesamtverlust, Prozentverlust und Jahresübersicht.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.15rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.75rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-field input:disabled { background: #f1f5f9; color: #64748b; }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem; margin-bottom: 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.05rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.95rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.8rem; color: var(--oc-muted, #475569); margin-bottom: 0.3rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.26rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-table-wrap { width: 100%; overflow-x: auto; margin-top: 1.25rem; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; }
+    .oc-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 480px; }
+    .oc-table th, .oc-table td { padding: 0.6rem 0.7rem; text-align: left; border-bottom: 1px solid var(--oc-border, #e2e8f0); }
+    .oc-table th { background: var(--oc-surface-alt, #f1f5f9); font-weight: 600; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) {
+      .oc-calc-shell { padding: 1rem 0.75rem 2rem; }
+      .oc-tool-card { padding: 1rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Wertverlust-Auto-Rechner",
+  "url": "https://www.omniconverter.co.uk/de/wertverlust-auto-rechner",
+  "description": "Berechnen Sie den Wertverlust Ihres Autos mit dem degressiven Modell. Ermittelt aktuellen Wert, Restwert, Gesamtverlust, Prozentverlust und Jahresübersicht.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "de",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://www.omniconverter.co.uk/de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Auto- & Finanzrechner",
+      "item": "https://www.omniconverter.co.uk/de/autokreditrechner"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Wertverlust-Auto-Rechner",
+      "item": "https://www.omniconverter.co.uk/de/wertverlust-auto-rechner"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Welche Formel verwendet dieser Wertverlust-Auto-Rechner?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Er nutzt die degressive Formel Restwert = Ursprünglicher Wert × (1 − jährlicher Wertverlust)^Jahre samt detaillierter Jahrestabelle."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kennt der Rechner den exakten Marktpreis meines Fahrzeugs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Er liefert eine transparente mathematische Schätzung auf Basis Ihres gewählten Prozentsatzes. Reale Preise hängen von Marke, Modell, Laufleistung, Zustand und Markt ab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welcher jährliche Wertverlust ist typisch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Je nach Fahrzeugklasse und Markt testen viele Käufer Werte zwischen 10% und 20% pro Jahr, um konservative und stärkere Verläufe zu vergleichen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was passiert bei 0% oder 100% Wertverlust?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bei 0% bleibt der volle Ausgangswert erhalten. Bei 100% über eine positive Laufzeit sinkt der Restwert sauber auf 0."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie wirken Fahrzeugalter und künftige Haltedauer zusammen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Das aktuelle Alter bestimmt den heutigen Schätzwert ab Kaufpreis; Alter plus Haltedauer bestimmen den künftigen Restwert am Ende der Nutzung."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum verliert ein Auto im 1. Jahr mehr Geld als im 5. Jahr?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Beim degressiven Modell wirkt derselbe Prozentsatz jedes Jahr auf einen kleineren Restwert — 15% von 35.000 $ sind deutlich mehr als 15% des Restwerts im 5. Jahr."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Eignet sich das Ergebnis für die steuerliche Abschreibung (AfA)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Steuerliche Abschreibungen folgen gesetzlichen Vorschriften; ziehen Sie dafür bitte eine Steuerberatung hinzu."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ändert die Auswahl der Währung die Berechnung?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Alle Berechnungen sind währungsneutral; $, €, £ oder R$ steuern ausschließlich das angezeigte Symbol."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum wird die Laufleistung nicht über eine starre Formel eingerechnet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Der Einfluss der Kilometerleistung schwankt stark nach Segment und Region. Statt Scheingenauigkeit können Sie den jährlichen Prozentsatz direkt anpassen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie hilft der Rechner bei der Autofinanzierung?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Durch den Vergleich des geschätzten Restwerts der Jahre 1–3 mit der offenen Kreditsumme vermeiden Sie eine Unterdeckung bei vorzeitigem Verkauf."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter-Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/hypothekenrechner" class="oc-nav-item">Finanzen</a>
+        <a href="/de/bmi-rechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/prozentrechner" class="oc-nav-item">Mathematik</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bauwesen</a>
+        <a href="/de/temperature" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/wissenschaftlicher-rechner" class="oc-mobile-nav-link">Wissenschaftlicher Rechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Ratgeber & Blog</a>
+        <a href="/de/sitemap.html" class="oc-mobile-nav-link">Alle Werkzeuge</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/de/">Startseite</a>
+        <span>/</span>
+        <a href="/de/finanzrechner">Finanzrechner</a>
+        <span>/</span>
+        <span>Wertverlust-Auto-Rechner</span>
+      </nav>
+      <header class="oc-hero">
+        <h1>Wertverlust-Auto-Rechner</h1>
+        <p>Schätzen Sie den künftigen Fahrzeugwert, den gesamten Wertverlust, den Restwert in Prozent und die jährliche Entwicklung nach dem degressiven Modell.</p>
+      </header>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <section class="oc-tool-card" aria-label="Wertverlust-Auto-Rechner">
+      <div id="carError" class="oc-error-banner" role="alert"></div>
+      <form id="carForm" onsubmit="return false;">
+        <div class="oc-form-grid">
+          <div class="oc-field">
+            <label for="purchasePrice">Ursprünglicher Kaufpreis / Fahrzeugwert</label>
+            <input type="number" id="purchasePrice" value="35000" min="1" step="any">
+          </div>
+          <div class="oc-field">
+            <label for="currentAge">Aktuelles Fahrzeugalter (Jahre)</label>
+            <input type="number" id="currentAge" value="0" min="0" max="50" step="1">
+          </div>
+          <div class="oc-field">
+            <label for="horizonYears">Geplante Haltedauer (Jahre)</label>
+            <input type="number" id="horizonYears" value="5" min="0" max="50" step="1">
+          </div>
+          <div class="oc-field">
+            <label for="annualRate">Jährlicher Wertverlust (%)</label>
+            <input type="number" id="annualRate" value="15" min="0" max="100" step="0.1">
+          </div>
+          <div class="oc-field">
+            <label for="currency">Anzeigewährung</label>
+            <select id="currency">
+              <option value="$" selected>$ (USD)</option>
+              <option value="€">€ (EUR)</option>
+              <option value="£">£ (GBP)</option>
+              <option value="R$">R$ (BRL)</option>
+            </select>
+          </div>
+        </div>
+        <div class="oc-actions">
+          <button type="button" id="carCalcBtn" class="oc-btn-primary">Wertverlust berechnen</button>
+          <button type="button" id="carResetBtn" class="oc-btn-secondary">Zurücksetzen</button>
+        </div>
+      </form>
+
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box">
+          <div class="oc-result-label">Geschätzter aktueller Wert</div>
+          <div class="oc-result-value" id="cCurrentVal" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Geschätzter künftiger Wert</div>
+          <div class="oc-result-value" id="cFutureVal" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Gesamter Wertverlust</div>
+          <div class="oc-result-value" id="cTotalDep" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Wertverlust in Prozent</div>
+          <div class="oc-result-value" id="cPctLost" data-raw="0">0.00%</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Verbleibender Restwert (%)</div>
+          <div class="oc-result-value" id="cPctRem" data-raw="0">0.00%</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Durchschnittlicher Wertverlust/Jahr</div>
+          <div class="oc-result-value" id="cAvgAnnual" data-raw="0">$0.00</div>
+        </div>
+      </div>
+
+      <div class="oc-table-wrap">
+        <table class="oc-table" aria-label="Jährliche Wertverlust-Übersicht">
+          <thead>
+            <tr>
+              <th>Jahr</th>
+              <th>Anfangswert</th>
+              <th>Jährlicher Verlust</th>
+              <th>Endwert</th>
+              <th>Restwert %</th>
+            </tr>
+          </thead>
+          <tbody id="carTableBody"></tbody>
+        </table>
+      </div>
+      <p class="oc-disclaimer">Mathematische Schätzung nach konstantem degressivem Modell, keine offizielle Marktbewertung (z. B. Schwacke/DAT) und keine steuerliche Abschreibung (AfA). Tatsächliche Verkaufspreise hängen von Marke, Modell, Laufleistung, Zustand und Marktnachfrage ab.</p>
+    </section>
+
+    <script>
+      (function () {
+        const M = {"errPrice":"Der ursprüngliche Kaufpreis muss eine positive endliche Zahl sein.","errYears":"Fahrzeugalter und Haltedauer müssen null oder positiv sein (gesamt max. 50 Jahre).","errRate":"Der jährliche Wertverlust muss zwischen 0% und 100% liegen."};
+        function fmtMoney(sym, n) {
+          return sym + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function calcCar() {
+          const errEl = document.getElementById('carError');
+          errEl.classList.remove('visible');
+          errEl.textContent = '';
+
+          const rawP = document.getElementById('purchasePrice').value.trim();
+          const rawA = document.getElementById('currentAge').value.trim();
+          const rawH = document.getElementById('horizonYears').value.trim();
+          const rawR = document.getElementById('annualRate').value.trim();
+          const price = Number(rawP), age = Number(rawA), horizon = Number(rawH), ratePct = Number(rawR);
+          const sym = document.getElementById('currency').value;
+
+          if (rawP === '' || !Number.isFinite(price) || price <= 0) {
+            errEl.textContent = M.errPrice; errEl.classList.add('visible'); return;
+          }
+          if (rawA === '' || rawH === '' || !Number.isFinite(age) || !Number.isFinite(horizon) || age < 0 || horizon < 0 || (age + horizon) > 50) {
+            errEl.textContent = M.errYears; errEl.classList.add('visible'); return;
+          }
+          if (rawR === '' || !Number.isFinite(ratePct) || ratePct < 0 || ratePct > 100) {
+            errEl.textContent = M.errRate; errEl.classList.add('visible'); return;
+          }
+
+          const r = ratePct / 100;
+          const totalYears = age + horizon;
+          const currentVal = price * Math.pow(1 - r, age);
+          const futureVal = price * Math.pow(1 - r, totalYears);
+          const totalDep = price - futureVal;
+          const pctLost = (totalDep / price) * 100;
+          const pctRem = (futureVal / price) * 100;
+          const avgAnnual = totalYears > 0 ? (totalDep / totalYears) : 0;
+
+          const setVal = (id, text, raw) => {
+            const el = document.getElementById(id);
+            el.textContent = text;
+            el.setAttribute('data-raw', Number(raw).toFixed(2));
+          };
+          setVal('cCurrentVal', fmtMoney(sym, currentVal), currentVal);
+          setVal('cFutureVal', fmtMoney(sym, futureVal), futureVal);
+          setVal('cTotalDep', fmtMoney(sym, totalDep), totalDep);
+          setVal('cPctLost', pctLost.toFixed(2) + '%', pctLost);
+          setVal('cPctRem', pctRem.toFixed(2) + '%', pctRem);
+          setVal('cAvgAnnual', fmtMoney(sym, avgAnnual), avgAnnual);
+
+          const rows = [];
+          let prev = price;
+          const intYears = Math.floor(totalYears);
+          for (let y = 1; y <= intYears; y++) {
+            const end = price * Math.pow(1 - r, y);
+            const dep = prev - end;
+            rows.push('<tr><td>' + y + '</td><td>' + fmtMoney(sym, prev) + '</td><td>' + fmtMoney(sym, dep) + '</td><td><strong>' + fmtMoney(sym, end) + '</strong></td><td>' + ((end / price) * 100).toFixed(2) + '%</td></tr>');
+            prev = end;
+          }
+          document.getElementById('carTableBody').innerHTML = rows.join('');
+        }
+        document.getElementById('carCalcBtn').addEventListener('click', calcCar);
+        document.getElementById('carResetBtn').addEventListener('click', function () {
+          document.getElementById('purchasePrice').value = '35000';
+          document.getElementById('currentAge').value = '0';
+          document.getElementById('horizonYears').value = '5';
+          document.getElementById('annualRate').value = '15';
+          document.getElementById('currency').value = '$';
+          calcCar();
+        });
+        ['purchasePrice', 'currentAge', 'horizonYears', 'annualRate', 'currency'].forEach(id => {
+          document.getElementById(id).addEventListener('change', calcCar);
+        });
+        calcCar();
+      })();
+    </script>
+      <article class="oc-main-editorial oc2-card">
+
+      <section class="oc-content-section">
+        <h2>Wie der Wertverlust-Auto-Rechner funktioniert</h2>
+        <p>Der Wertverlust, also der schrittweise Rückgang des Wiederverkaufswerts eines Fahrzeugs über die Zeit, ist fast immer der größte Einzelposten der gesamten Autokosten und übersteigt häufig Kraftstoff, Versicherung und Wartung zusammen. Ob Sie einen Neuwagen mit einem dreijährigen Gebrauchtwagen vergleichen, die Gesamtkosten (Total Cost of Ownership) kalkulieren oder den optimalen Verkaufszeitpunkt planen möchten: Ein klares Verständnis des jährlichen Wertverlusts schützt vor kostspieligen Fehleinschätzungen.</p>
+        <p>Dieser global nutzbare Wertverlust-Auto-Rechner arbeitet mit dem transparenten <strong>degressiven (exponentiellen) Abschreibungsmodell</strong>. Sie geben den ursprünglichen Kaufpreis, das aktuelle Fahrzeugalter (0 bei Neukauf), die geplante künftige Haltedauer in Jahren und den geschätzten jährlichen Wertverlust in Prozent ein. Der Rechner ermittelt sofort den geschätzten aktuellen Wert, den künftigen Restwert, den gesamten Wertverlust, den prozentualen Verlust, den verbleibenden Restwert in Prozent, den durchschnittlichen Jahresverlust sowie eine übersichtliche Jahrestabelle.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Die degressive Formel zur Wertverlustberechnung</h2>
+        <p>Anders als die lineare Abschreibung, die jedes Jahr denselben absoluten Betrag abzieht, verlieren reale Fahrzeuge in den ersten Jahren deutlich mehr Euro bzw. Dollar als in späteren Jahren. Das degressive Modell bildet diesen Verlauf realistisch ab:</p>
+        <p><code>Restwert = Ursprünglicher Wert × (1 − r)<sup>t</sup></code></p>
+        <ul>
+          <li><strong>Ursprünglicher Wert:</strong> Kaufpreis oder Ausgangswert im Jahr 0.</li>
+          <li><strong>r (Jährlicher Wertverlust):</strong> Prozentualer Satz als Dezimalzahl (z. B. 15% = <code>0,15</code>).</li>
+          <li><strong>t (Gesamtjahre):</strong> Summe aus aktuellem Alter und geplanter Haltedauer.</li>
+          <li><strong>Aktueller Schätzwert:</strong> <code>Ursprünglicher Wert × (1 − r)<sup>Alter</sup></code>.</li>
+          <li><strong>Gesamter Wertverlust:</strong> <code>Ursprünglicher Wert − Restwert</code>.</li>
+          <li><strong>Verlust % und Restwert %:</strong> <code>(Gesamtverlust / Ursprünglicher Wert) × 100</code> sowie <code>(Restwert / Ursprünglicher Wert) × 100</code>.</li>
+          <li><strong>Durchschnittlicher Jahresverlust:</strong> <code>Gesamtverlust / Gesamtjahre</code> (bzw. <code>0</code> bei 0 Jahren).</li>
+        </ul>
+        <p>Auch Grenzfälle werden sauber berechnet: Bei <code>0%</code> Wertverlust bleibt der volle Ausgangswert erhalten; bei <code>100%</code> sinkt der Restwert nach positiver Laufzeit exakt auf <code>0</code> ohne Rechenfehler oder <code>NaN</code>.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Rechenbeispiele: 10% versus 20% jährlicher Wertverlust</h2>
+        <p>Der Vergleich zweier Fahrzeuge mit identischem Kaufpreis von <code>35.000 $</code> verdeutlicht den Hebel der jährlichen Verlustrate:</p>
+        <ul>
+          <li><strong>Szenario A, 10% pro Jahr über 3 Jahre:</strong> <code>35.000 × (1 − 0,10)<sup>3</sup> = 25.515,00 $</code>. Der Gesamtverlust liegt bei <code>9.485,00 $</code> (<code>27,10%</code> Verlust, <code>72,90%</code> Restwert) oder durchschnittlich <code>3.161,67 $</code> pro Jahr.</li>
+          <li><strong>Szenario B, 20% pro Jahr über 5 Jahre:</strong> <code>35.000 × (1 − 0,20)<sup>5</sup> = 11.468,80 $</code>. Der Gesamtverlust beträgt <code>23.531,20 $</code> (<code>67,23%</code> Verlust, <code>32,77%</code> Restwert) bzw. <code>4.706,24 $</code> jährlich. Allein im 1. Jahr fallen <code>7.000,00 $</code> Verlust an, im 5. Jahr nur noch <code>2.867,20 $</code>.</li>
+        </ul>
+        <p>Genau deshalb senkt der Kauf eines gepflegten zwei- bis vierjährigen Gebrauchtwagens die reinen Wertverlustkosten oft erheblich gegenüber einem Neuwagen.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Geschätzter Wertverlust vs. Marktbewertung und steuerliche AfA</h2>
+        <p>In der Praxis sollten vier unterschiedliche Begriffe klar getrennt werden:</p>
+        <ul>
+          <li><strong>Mathematischer Schätzwert (dieser Rechner):</strong> Transparente degressive Projektion für Budgetplanung und Szenariovergleiche.</li>
+          <li><strong>Tatsächlicher Verkaufspreis:</strong> Der konkret erzielte Marktpreis bei Privatverkauf oder Inzahlungnahme.</li>
+          <li><strong>Marktbewertungsdatenbanken:</strong> Regionale Bewertungsdienste auf Basis realer Händler- und Auktionstransaktionen für exakte Modellvarianten.</li>
+          <li><strong>Steuerliche Abschreibung (AfA):</strong> Gesetzliche Abschreibungsregeln für Betriebsvermögen; wenden Sie sich dafür stets an eine Steuerberatung.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Wichtige Einflussfaktoren auf den realen Wiederverkaufswert</h2>
+        <p>Da kein allgemeines Modell den Tagesmarktpreis eines einzelnen Fahrzeugs kennt, sollten Sie den Prozentsatz anhand realer Merkmale realistisch wählen:</p>
+        <ul>
+          <li><strong>Marke, Modell und Zuverlässigkeit:</strong> Gefragte, wartungsarme Modelle verlieren langsamer an Wert als teure Oberklassefahrzeuge mit hohen Reparaturkosten.</li>
+          <li><strong>Laufleistung und Einsatzprofil:</strong> Überdurchschnittlich viele Jahreskilometer erhöhen den realen Wertverlust spürbar.</li>
+          <li><strong>Pflegezustand und Scheckheft:</strong> Lückenlose Wartungsnachweise und Unfallfreiheit sichern deutlich bessere Verkaufspreise.</li>
+          <li><strong>Technologiewandel und Antriebsart:</strong> Entwicklungen bei Batteriekapazität, Abgasnormen und Energiepreisen beeinflussen die Gebrauchtwagennachfrage.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Praktische Strategien zur Begrenzung des Wertverlusts</h2>
+        <p>Vier bewährte Strategien halten den Wertverlust überschaubar: Vergleichen Sie Neuwagen mit dreijährigen Jahres- oder Gebrauchtwagen; fahren Sie zuverlässige Autos länger, da der absolute Jahresverlust mit zunehmendem Alter sinkt; verzichten Sie auf teure Sonderausstattungen mit geringem Wiederverkaufswert; und pflegen Sie ein vollständiges Wartungsheft. Achten Sie bei Finanzierungen mit geringer Anzahlung zudem darauf, dass der erwartete Restwert in den ersten Jahren nicht unter die Restschuld fällt.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Häufige Fehler bei der Wertverlust-Kalkulation vermeiden</h2>
+        <p>Vermeiden Sie typische Denkfehler: lineare statt degressiver Berechnung, das Ausblenden einmaliger Kaufnebenkosten, das Verwenden eines einzigen pauschalen Prozentsatzes ohne Sensitivitätsprüfung (etwa 10%, 15% und 20%) sowie die Verwechslung einer Modellrechnung mit einem verbindlichen Ankaufangebot. Durch den Vergleich mehrerer Szenarien erhalten Sie eine realistische Bandbreite für Ihre Fahrzeug- und Finanzierungsplanung.</p>
+        <p>Besonders bei der Entscheidung zwischen Kauf, Kreditfinanzierung und Leasing lohnt sich dieser Blick auf den geschätzten Restwert: Erst wenn Sie den erwarteten Wertverlust über drei bis fünf Jahre neben Zinsen, Versicherung und laufende Wartung stellen, erkennen Sie transparent die wahren Gesamtkosten pro Monat und können Angebote sachlich miteinander vergleichen.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Neuwagen vs. Gebrauchtwagen mithilfe der Jahrestabelle vergleichen</h2>
+        <p>Die Jahrestabelle oben ist besonders hilfreich bei der Entscheidung zwischen einem Neuwagen und einem dreijährigen Gebrauchtwagen. Nehmen wir einen Neuwagen für <code>40.000 $</code> bei einem jährlichen Wertverlust von <code>15%</code>. Nach drei Jahren liegt der geschätzte Restwert bei <code>24.565,00 $</code>, der Erstkäufer trägt also <code>15.435,00 $</code> Wertverlust in nur drei Jahren (durchschnittlich <code>5.145,00 $</code> pro Jahr). Übernimmt ein Zweitkäufer dasselbe Fahrzeug nach drei Jahren für <code>24.565,00 $</code> und fährt es weitere drei Jahre (Jahre 4 bis 6) bei unverändert 15% Verlustrate, beträgt der geschätzte Restwert nach Jahr 6 noch <code>15.085,98 $</code>. Der Wertverlust sinkt damit auf <code>9.479,02 $</code> (<code>3.159,67 $</code> pro Jahr), eine Ersparnis von fast <code>6.000 $</code> allein beim Wertverlust.</p>
+        <p>Selbstverständlich bildet der Wertverlust nur einen Teil der Gesamtkosten (Total Cost of Ownership). Ältere Fahrzeuge benötigen nach Ablauf der Herstellergarantie häufiger Verschleißreparaturen wie Bremsen, Reifen oder Batterie, und Kreditzinsen für Gebrauchtwagen können gelegentlich höher ausfallen als Aktionszinsen für Neuwagen. Wer die rechnerische Wertverlust-Ersparnis sauber gegen erwartete Wartungs- und Finanzierungskosten abwägt, trifft eine fundierte und sachliche Kaufentscheidung.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Inzahlungnahme vs. Privatverkauf und optimaler Verkaufszeitpunkt</h2>
+        <p>Auch der gewählte Verkaufskanal beeinflusst maßgeblich, wie nah der tatsächlich erzielte Erlös an einem rechnerischen Schätzwert liegt. Die Inzahlungnahme beim Händler spart Zeit und Aufwand, orientiert sich jedoch meist am Händlereinkaufspreis, da Aufbereitung, Gewährleistung und Marge einkalkuliert werden. Ein Privatverkauf erfordert mehr Vorbereitung, gründliche Reinigung, aussagekräftige Fotos, Inserate und Probefahrten, erzielt aber häufig einen deutlich höheren Anteil des Marktwerts.</p>
+        <p>Darüber hinaus spielen Saisonalität und Modellwechsel eine spürbare Rolle: Cabrios und Sportwagen erzielen im Frühjahr meist bessere Preise, während Allradfahrzeuge und Kombis vor dem Winter stärker gefragt sind. Führt ein Hersteller zudem ein großes Facelift oder Preissenkungen bei Neufahrzeugen ein, geraten ältere Baureihen kurzfristig stärker unter Preisdruck. Nutzen Sie diesen Rechner als transparente mathematische Orientierung und vergleichen Sie zusätzlich aktuelle Inserate mit ähnlicher Laufleistung und Ausstattung.</p>
+        <p>Ein lückenloses Scheckheft, sauber dokumentierte Hauptuntersuchungen, gepflegte Innenräume und nachvollziehbare Rechnungen für Verschleißteile schaffen beim Käufer Vertrauen und helfen dabei, den realen Wiederverkaufswert über Jahre hinweg spürbar zu stabilisieren. So verbinden Sie eine realistische Modellrechnung mit praktischer Werterhaltung im Alltag.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Wertverlust in Prozent und Restwert über lange Haltedauern richtig deuten</h2>
+        <p>Bei einer geplanten Haltedauer von sieben bis zehn Jahren liefert der gemeinsame Blick auf <strong>Wertverlust in Prozent</strong> und <strong>verbleibenden Restwert</strong> eine besonders klare Entscheidungshilfe zwischen Weiterfahren und Fahrzeugwechsel. Bei einem degressiven Satz von 15% pro Jahr behält ein Auto nach fünf Jahren rund 44,37% seines ursprünglichen Werts, nach sieben Jahren 32,06% und nach zehn Jahren noch 19,69%. Auch wenn der gesamte prozentuale Verlust nach zehn Jahren hoch wirkt, fällt der zusätzliche Jahresverlust im zehnten Jahr nur noch einen Bruchteil so hoch aus wie im ersten Jahr eines Neuwagens.</p>
+        <p>Solange die jährlichen außerplanmäßigen Reparaturkosten deutlich unter dem Erstjahres-Wertverlust eines Ersatzfahrzeugs liegen, ist das Weiterfahren eines sicheren, zuverlässigen Gebrauchtwagens wirtschaftlich fast immer günstiger. Gleichzeitig hilft Ihnen die Jahresübersicht dabei, rechtzeitig Rücklagen für den nächsten Fahrzeugwechsel zu bilden: Wenn Sie den durchschnittlichen jährlichen Wertverlust monatlich auf ein separates Sparkonto legen, finanzieren Sie den künftigen Ersatz ganz oder überwiegend aus eigenen Mitteln statt über teure Kredite.</p>
+        <p>Prüfen Sie bei jeder Kauf- oder Verkaufsentscheidung zudem mindestens zwei realistische Prozentsätze, etwa 12% für besonders wertstabile Modelle und 18% für schneller alternde Fahrzeugklassen. Diese einfache Bandbreite schützt vor zu optimistischen Restwertannahmen und macht Ihre gesamte Mobilitätsplanung transparent, robust und langfristig kalkulierbar.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Wie Sie die Wertverlust-Prognose in Ihr Monatsbudget integrieren</h2>
+        <p>Viele Autofahrer kalkulieren monatlich nur Kraftstoff, Versicherung, Steuer und Werkstattbesuche und vergessen dabei, dass der stille Wertverlust jeden Monat stillschweigend mitläuft. Teilen Sie den hier berechneten <strong>durchschnittlichen jährlichen Wertverlust</strong> einfach durch zwölf, um die monatliche Wertminderung sichtbar zu machen. Bei 4.706 $ jährlichem Wertverlust entspricht das rund 392 $ pro Monat, oft mehr als Kraftstoff und Versicherung zusammen. Wer diese reale Zahl kennt, vergleicht Kleinwagen, Kompaktklasse, SUV, E-Auto oder Gebrauchtwagen deutlich realistischer und vermeidet unangenehme Überraschungen beim späteren Verkauf.</p>
+        <p>Selbst wenn Sie ein Fahrzeug bar bezahlt haben, bleiben diese Opportunitätskosten wirtschaftlich relevant. Die klare Darstellung von Anfangswert, jährlichem Verlust, Endwert und prozentualem Restwert in der Jahrestabelle liefert Ihnen jederzeit eine objektive Entscheidungsgrundlage für Kauf, Haltedauer, Leasingvergleich und rechtzeitige Rücklagenbildung. Besonders bei der Entscheidung zwischen einem Neuwagen mit hoher Anfangsabschreibung und einem gepflegten Gebrauchtwagen mit deutlich flacherer Verlustkurve zeigt der direkte Vergleich mehrerer Laufzeiten und Prozentsätze innerhalb weniger Sekunden, welche Lösung langfristig besser zu Ihrem persönlichen Mobilitätsbudget passt und wie viel Kapital Sie über fünf oder acht Jahre realistisch einsparen können. Damit vermeiden Sie teure Fehlkalkulationen und behalten sämtliche Fahrzeugkosten transparent im Blick. Wiederholen Sie die Berechnung gerne vor jedem Fahrzeugwechsel, um Kaufpreis, Haltedauer und jährliche Wertminderung optimal aufeinander abzustimmen und langfristig Geld zu sparen.</p>
+      </section>
+    
+      </article>
+    
+
+
+    <section class="oc-faq-section" id="faq">
+      <h2>Häufig gestellte Fragen zum Wertverlust-Auto-Rechner</h2>
+      <div class="oc-faq-list">
+        <details class="oc-faq-item">
+          <summary>Welche Formel verwendet dieser Wertverlust-Auto-Rechner?</summary>
+          <p>Er nutzt die degressive Formel Restwert = Ursprünglicher Wert × (1 − jährlicher Wertverlust)^Jahre samt detaillierter Jahrestabelle.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Kennt der Rechner den exakten Marktpreis meines Fahrzeugs?</summary>
+          <p>Nein. Er liefert eine transparente mathematische Schätzung auf Basis Ihres gewählten Prozentsatzes. Reale Preise hängen von Marke, Modell, Laufleistung, Zustand und Markt ab.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Welcher jährliche Wertverlust ist typisch?</summary>
+          <p>Je nach Fahrzeugklasse und Markt testen viele Käufer Werte zwischen 10% und 20% pro Jahr, um konservative und stärkere Verläufe zu vergleichen.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Was passiert bei 0% oder 100% Wertverlust?</summary>
+          <p>Bei 0% bleibt der volle Ausgangswert erhalten. Bei 100% über eine positive Laufzeit sinkt der Restwert sauber auf 0.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Wie wirken Fahrzeugalter und künftige Haltedauer zusammen?</summary>
+          <p>Das aktuelle Alter bestimmt den heutigen Schätzwert ab Kaufpreis; Alter plus Haltedauer bestimmen den künftigen Restwert am Ende der Nutzung.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Warum verliert ein Auto im 1. Jahr mehr Geld als im 5. Jahr?</summary>
+          <p>Beim degressiven Modell wirkt derselbe Prozentsatz jedes Jahr auf einen kleineren Restwert, 15% von 35.000 $ sind deutlich mehr als 15% des Restwerts im 5. Jahr.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Eignet sich das Ergebnis für die steuerliche Abschreibung (AfA)?</summary>
+          <p>Nein. Steuerliche Abschreibungen folgen gesetzlichen Vorschriften; ziehen Sie dafür bitte eine Steuerberatung hinzu.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Ändert die Auswahl der Währung die Berechnung?</summary>
+          <p>Nein. Alle Berechnungen sind währungsneutral; $, €, £ oder R$ steuern ausschließlich das angezeigte Symbol.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Warum wird die Laufleistung nicht über eine starre Formel eingerechnet?</summary>
+          <p>Der Einfluss der Kilometerleistung schwankt stark nach Segment und Region. Statt Scheingenauigkeit können Sie den jährlichen Prozentsatz direkt anpassen.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Wie hilft der Rechner bei der Autofinanzierung?</summary>
+          <p>Durch den Vergleich des geschätzten Restwerts der Jahre 1–3 mit der offenen Kreditsumme vermeiden Sie eine Unterdeckung bei vorzeitigem Verkauf.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="oc-related-section">
+      <h2>Verwandte Auto- &amp; Finanzrechner</h2>
+      <div class="oc-related-grid">
+        <a class="oc-related-card" href="/de/autokreditrechner">
+          <h3>Autokreditrechner</h3>
+          <p>Berechnen Sie monatliche Kreditraten und Gesamtzinsen fürs Auto.</p>
+        </a>
+        <a class="oc-related-card" href="/de/prozentrechner">
+          <h3>Prozentrechner</h3>
+          <p>Berechnen Sie prozentuale Preisnachlässe und Wertänderungen.</p>
+        </a>
+        <a class="oc-related-card" href="/de/kreditrechner">
+          <h3>Kreditrechner</h3>
+          <p>Vergleichen Sie Laufzeiten und Tilgungspläne für Finanzierungen.</p>
+        </a>
+        <a class="oc-related-card" href="/de/energieumrechner">
+          <h3>Kraftstoffverbrauch-Umrechner</h3>
+          <p>Rechnen Sie L/100 km, MPG und km/L für Betriebskosten um.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter-Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Jede Formel ist mathematisch geprüft und datenschutzfreundlich.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/tilgungsrechner">Tilgungsrechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Gewinnspannen-Rechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Einheitenumrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+            <li><a href="/de/volume-capacity">Volumen &amp; Kapazität</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Info &amp; Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über OmniConverter</a></li>
+            <li><a href="/de/contact">Kontakt &amp; Support</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Alle Rechte vorbehalten. Berechnungen dienen Informationszwecken.</span>
+        <span>Unabhängige Plattform für präzise digitale Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Navigationsmenü öffnen";
+    const closeLbl = "Navigationsmenü schließen";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

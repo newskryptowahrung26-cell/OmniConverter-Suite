@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Meta de Poupança, Aporte Necessário e Prazo | OmniConverter</title>
+  <meta name="description" content="Calcule o depósito periódico necessário ou o tempo para atingir sua meta de poupança com juros compostos, frequências flexíveis e aportes no início ou final.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/pt/calculadora-meta-poupanca">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/savings-goal-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-meta-ahorro">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/sparziel-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-meta-poupanca">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/savings-goal-calculator">
+  <meta property="og:title" content="Calculadora de Meta de Poupança — Aporte Necessário e Prazo | OmniConverter">
+  <meta property="og:description" content="Calcule o depósito periódico necessário ou o tempo para atingir sua meta de poupança com juros compostos, frequências flexíveis e aportes no início ou final.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/pt/calculadora-meta-poupanca">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Meta de Poupança — Aporte Necessário e Prazo | OmniConverter">
+  <meta name="twitter:description" content="Calcule o depósito periódico necessário ou o tempo para atingir sua meta de poupança com juros compostos, frequências flexíveis e aportes no início ou final.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.15rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.75rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-field input:disabled { background: #f1f5f9; color: #64748b; }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem; margin-bottom: 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.05rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.95rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.8rem; color: var(--oc-muted, #475569); margin-bottom: 0.3rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.22rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de Meta de Poupança",
+  "url": "https://www.omniconverter.co.uk/pt/calculadora-meta-poupanca",
+  "description": "Calcule o depósito periódico necessário ou o tempo para atingir sua meta de poupança com juros compostos, frequências flexíveis e aportes no início ou final.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "pt-BR",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://www.omniconverter.co.uk/pt/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculadoras de Poupança e Investimentos",
+      "item": "https://www.omniconverter.co.uk/pt/calculadora-juros-compostos"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Calculadora de Meta de Poupança",
+      "item": "https://www.omniconverter.co.uk/pt/calculadora-meta-poupanca"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Qual é a diferença entre o Modo A e o Modo B?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O Modo A calcula o aporte periódico necessário para um prazo definido; o Modo B calcula o tempo necessário com um aporte planejado."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quais frequências de depósito são aceitas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mensal (12/ano), Semanal (52/ano), Quinzenal (26/ano), Trimestral (4/ano) e Anual (1/ano)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qual é a diferença entre aportar no início ou no final do período?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aportes no início rendem desde o primeiro dia do período, reduzindo ligeiramente o valor necessário."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que acontece com taxa de juros de 0%?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usa aritmética linear exata FV = PV + PMT × N sem erros de cálculo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "E se meu saldo atual já igualar ou superar a meta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Exibe 100% de progresso e 0 aportes / 0 anos restantes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso atingir uma meta com aporte 0?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim, se o saldo inicial e a taxa forem positivos, o Modo B calcula quanto tempo os juros compostos sozinhos levam."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que acontece se juros e aporte forem ambos 0?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Exibe um aviso claro informando que a meta não pode ser atingida sem aportes nem juros."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Alterar a moeda converte câmbio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. Os cálculos são neutros em moeda; $, €, £ ou R$ mudam apenas o símbolo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Impostos ou taxas bancárias são descontados automaticamente?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. Informe uma taxa líquida estimada após impostos para uma projeção conservadora."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como é calculado o progresso atual?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Progresso = (Saldo Atual / Meta) × 100, limitado a 100%."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/pt/" class="oc-brand" aria-label="OmniConverter Início">
+        <img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegação Principal">
+        <a href="/pt/calculadora-hipoteca" class="oc-nav-item">Finanças</a>
+        <a href="/pt/calculadora-imc" class="oc-nav-item">Saúde</a>
+        <a href="/pt/calculadora-porcentagem" class="oc-nav-item">Matemática</a>
+        <a href="/pt/calculadora-metros-quadrados" class="oc-nav-item">Construção</a>
+        <a href="/pt/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/pt/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <a href="/de/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Auf Deutsch wechseln">DE</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar ferramentas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar ferramentas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegação móvel" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/pt/" class="oc-mobile-nav-link">Início</a>
+        <a href="/pt/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/pt/blog" class="oc-mobile-nav-link">Guias e Blog</a>
+        <a href="/pt/sitemap.html" class="oc-mobile-nav-link">Diretório de Ferramentas</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/pt/">Início</a><span>/</span>
+        <a href="/pt/calculadoras-financeiras">Calculadoras Financeiras</a><span>/</span>
+        <span>Calculadora de Meta de Poupança</span>
+      </nav>
+      <header class="oc-hero"><h1>Calculadora de Meta de Poupança</h1><p>Descubra quanto poupar por período, ou em quanto tempo você atingirá sua meta financeira, com juros compostos e frequências flexíveis.</p></header>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <section class="oc-tool-card" aria-label="Calculadora de Meta de Poupança">
+      <div id="savError" class="oc-error-banner" role="alert"></div>
+      <form id="savForm" onsubmit="return false;">
+        <div class="oc-form-grid">
+          <div class="oc-field"><label for="savMode">Modo de cálculo</label>
+            <select id="savMode"><option value="contrib" selected>Modo A: Aporte periódico necessário</option><option value="time">Modo B: Tempo necessário para a meta</option></select>
+          </div>
+          <div class="oc-field"><label for="targetAmount">Meta de poupança desejada</label><input type="number" id="targetAmount" value="50000" min="1" step="any"></div>
+          <div class="oc-field"><label for="currentSavings">Saldo atual poupado</label><input type="number" id="currentSavings" value="10000" min="0" step="any"></div>
+          <div class="oc-field"><label for="savRate">Taxa de juros anual esperada (%)</label><input type="number" id="savRate" value="5" min="0" max="50" step="0.1"></div>
+          <div class="oc-field"><label for="savFreq">Frequência de aportes e capitalização</label>
+            <select id="savFreq">
+              <option value="12" selected>Mensal (12/ano)</option>
+              <option value="52">Semanal (52/ano)</option>
+              <option value="26">Quinzenal (26/ano)</option>
+              <option value="4">Trimestral (4/ano)</option>
+              <option value="1">Anual (1/ano)</option>
+            </select>
+          </div>
+          <div class="oc-field"><label for="savTiming">Momento do aporte</label>
+            <select id="savTiming"><option value="end" selected>Final do período (postecipada)</option><option value="beginning">Início do período (antecipada)</option></select>
+          </div>
+          <div class="oc-field"><label for="desiredYears">Prazo desejado para a meta (anos)</label><input type="number" id="desiredYears" value="3" min="0.1" max="100" step="0.5"></div>
+          <div class="oc-field"><label for="plannedContrib">Aporte periódico planejado</label><input type="number" id="plannedContrib" value="1000" min="0" step="any" disabled></div>
+          <div class="oc-field"><label for="savCurrency">Moeda de exibição</label>
+            <select id="savCurrency"><option value="$" selected>$ (USD)</option><option value="€">€ (EUR)</option><option value="£">£ (GBP)</option><option value="R$">R$ (BRL)</option></select>
+          </div>
+        </div>
+        <div class="oc-actions">
+          <button type="button" id="savCalcBtn" class="oc-btn-primary">Calcular Plano de Poupança</button>
+          <button type="button" id="savResetBtn" class="oc-btn-secondary">Redefinir</button>
+        </div>
+      </form>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box primary"><div class="oc-result-label">Aporte periódico necessário</div><div class="oc-result-value" id="sReqContrib" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Tempo estimado para a meta</div><div class="oc-result-value" id="sTimeGoal" data-raw="0">0.00 anos</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Valor restante para a meta</div><div class="oc-result-value" id="sRemaining" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Total de aportes pessoais</div><div class="oc-result-value" id="sTotalContrib" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Juros estimados acumulados</div><div class="oc-result-value" id="sInterest" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Progresso atual da meta</div><div class="oc-result-value" id="sProgress" data-raw="0">0.00%</div></div>
+      </div>
+      <p class="oc-disclaimer">Estimativa exclusivamente educacional e neutra em moeda com capitalização nominal constante. Rentabilidades reais, tarifas e impostos variam conforme a instituição.</p>
+    </section>
+    <script>
+      (function () {
+        const M = {"errTarget":"A meta de poupança deve ser maior que zero.","errNeg":"Saldo atual, taxa, prazo e aporte não podem ser negativos.","errTimeZero":"O prazo desejado deve ser maior que zero.","errImpossible":"Com 0% de juros e aporte 0, a meta não pode ser atingida.","yearsSuffix":"anos","alreadyMet":"Meta já atingida (0 aportes necessários)"};
+        function fmtMoney(sym, n) {
+          return sym + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function syncMode() {
+          const m = document.getElementById('savMode').value;
+          document.getElementById('desiredYears').disabled = (m !== 'contrib');
+          document.getElementById('plannedContrib').disabled = (m !== 'time');
+        }
+        function calcSav() {
+          const errEl = document.getElementById('savError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+
+          const mode = document.getElementById('savMode').value;
+          const FV = Number(document.getElementById('targetAmount').value);
+          const PV = Number(document.getElementById('currentSavings').value);
+          const ratePct = Number(document.getElementById('savRate').value);
+          const m = Number(document.getElementById('savFreq').value);
+          const timing = document.getElementById('savTiming').value;
+          const yearsIn = Number(document.getElementById('desiredYears').value);
+          const pmtIn = Number(document.getElementById('plannedContrib').value);
+          const sym = document.getElementById('savCurrency').value;
+
+          if (!Number.isFinite(FV) || FV <= 0) { errEl.textContent = M.errTarget; errEl.classList.add('visible'); return; }
+          if (!Number.isFinite(PV) || !Number.isFinite(ratePct) || PV < 0 || ratePct < 0 || (mode === 'time' && (!Number.isFinite(pmtIn) || pmtIn < 0))) { errEl.textContent = M.errNeg; errEl.classList.add('visible'); return; }
+          if (mode === 'contrib' && (!Number.isFinite(yearsIn) || yearsIn <= 0)) { errEl.textContent = M.errTimeZero; errEl.classList.add('visible'); return; }
+
+          const setVal = (id, text, raw) => { const el = document.getElementById(id); el.textContent = text; el.setAttribute('data-raw', Number(raw).toFixed(2)); };
+          const remaining = Math.max(0, FV - PV);
+          const progress = Math.min(100, (PV / FV) * 100);
+          setVal('sRemaining', fmtMoney(sym, remaining), remaining);
+          setVal('sProgress', progress.toFixed(2) + '%', progress);
+
+          if (PV >= FV) {
+            setVal('sReqContrib', fmtMoney(sym, 0), 0);
+            setVal('sTimeGoal', '0.00 ' + M.yearsSuffix, 0);
+            setVal('sTotalContrib', fmtMoney(sym, PV), PV);
+            setVal('sInterest', fmtMoney(sym, 0), 0);
+            return;
+          }
+
+          const i = (ratePct / 100) / m;
+          const tFactor = timing === 'beginning' ? (1 + i) : 1;
+
+          if (mode === 'contrib') {
+            const N = yearsIn * m;
+            let pmt;
+            if (i === 0) {
+              pmt = (FV - PV) / N;
+            } else {
+              const growthPV = PV * Math.pow(1 + i, N);
+              if (growthPV >= FV) { pmt = 0; }
+              else {
+                const annFactor = ((Math.pow(1 + i, N) - 1) / i) * tFactor;
+                pmt = (FV - growthPV) / annFactor;
+              }
+            }
+            const totalContrib = PV + pmt * N;
+            const interest = Math.max(0, FV - totalContrib);
+            setVal('sReqContrib', fmtMoney(sym, pmt), pmt);
+            setVal('sTimeGoal', yearsIn.toFixed(2) + ' ' + M.yearsSuffix, yearsIn);
+            setVal('sTotalContrib', fmtMoney(sym, totalContrib), totalContrib);
+            setVal('sInterest', fmtMoney(sym, interest), interest);
+          } else {
+            if (i === 0 && pmtIn === 0) { errEl.textContent = M.errImpossible; errEl.classList.add('visible'); return; }
+            let N;
+            if (i === 0) {
+              N = (FV - PV) / pmtIn;
+            } else if (pmtIn === 0) {
+              if (PV === 0) { errEl.textContent = M.errImpossible; errEl.classList.add('visible'); return; }
+              N = Math.log(FV / PV) / Math.log(1 + i);
+            } else {
+              const num = FV * i + pmtIn * tFactor;
+              const den = PV * i + pmtIn * tFactor;
+              N = Math.log(num / den) / Math.log(1 + i);
+            }
+            const yrs = N / m;
+            const totalContrib = PV + pmtIn * N;
+            const interest = Math.max(0, FV - totalContrib);
+            setVal('sReqContrib', fmtMoney(sym, pmtIn), pmtIn);
+            setVal('sTimeGoal', yrs.toFixed(2) + ' ' + M.yearsSuffix, yrs);
+            setVal('sTotalContrib', fmtMoney(sym, totalContrib), totalContrib);
+            setVal('sInterest', fmtMoney(sym, interest), interest);
+          }
+        }
+        document.getElementById('savMode').addEventListener('change', function () { syncMode(); calcSav(); });
+        document.getElementById('savCalcBtn').addEventListener('click', calcSav);
+        document.getElementById('savResetBtn').addEventListener('click', function () {
+          document.getElementById('savMode').value = 'contrib'; document.getElementById('targetAmount').value = '50000';
+          document.getElementById('currentSavings').value = '10000'; document.getElementById('savRate').value = '5';
+          document.getElementById('savFreq').value = '12'; document.getElementById('savTiming').value = 'end';
+          document.getElementById('desiredYears').value = '3'; document.getElementById('plannedContrib').value = '1000';
+          document.getElementById('savCurrency').value = '$';
+          syncMode(); calcSav();
+        });
+        ['targetAmount','currentSavings','savRate','savFreq','savTiming','desiredYears','plannedContrib','savCurrency'].forEach(id => document.getElementById(id).addEventListener('change', calcSav));
+        syncMode(); calcSav();
+      })();
+    </script>
+      <article class="oc-main-editorial oc2-card">
+
+      <section class="oc-content-section">
+        <h2>Como Funciona a Calculadora de Meta de Poupança</h2>
+        <p>Seja para montar sua reserva de emergência, juntar a entrada de um imóvel, planejar uma viagem ou custear estudos, esta calculadora transforma um objetivo em um plano prático. O <strong>Modo A</strong> calcula o aporte periódico exato para chegar à meta no prazo desejado; o <strong>Modo B</strong> calcula o tempo necessário mantendo um aporte fixo.</p>
+        <p>Oferece cinco frequências, <strong>Mensal (12/ano)</strong>, <strong>Semanal (52/ano)</strong>, <strong>Quinzenal (26/ano)</strong>, <strong>Trimestral (4/ano)</strong> e <strong>Anual (1/ano)</strong>, além de aportes no início ou final do período, cenários de 0% de juros e exibição neutra em moeda.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Fórmulas Exatas da Meta de Poupança (Modo A e Modo B)</h2>
+        <p>Com saldo atual <code>PV</code>, meta <code>FV</code>, <code>m</code> aportes por ano, taxa por período <code>i = (Taxa / 100) / m</code> e <code>N = Anos × m</code> períodos:</p>
+        <ul>
+          <li><strong>Final do período (i &gt; 0):</strong> <code>FV = PV(1 + i)<sup>N</sup> + PMT × (((1 + i)<sup>N</sup> − 1) / i)</code></li>
+          <li><strong>Início do período (i &gt; 0):</strong> A parcela de aportes é multiplicada por <code>(1 + i)</code>.</li>
+          <li><strong>Sem juros (i = 0):</strong> <code>FV = PV + PMT × N</code>, sem divisão por zero nem logaritmo inválido.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Exemplos Práticos: Com Juros vs. 0% de Juros</h2>
+        <ul>
+          <li><strong>Modo A (5% ao ano mensal, 3 anos):</strong> Meta <code>$50.000</code>, saldo inicial <code>$10.000</code> → requer <code>$990,50/mês</code> (<code>$4.342,00</code> em juros).</li>
+          <li><strong>Modo A (0% de juros, 3 anos):</strong> Requer exatamente <code>$1.111,11/mês</code>.</li>
+          <li><strong>Modo B (Tempo):</strong> Com <code>$10.000</code> iniciais e <code>$1.000/mês</code> a 5%, você atinge <code>$50.000</code> em <code>2,97 anos</code>.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Frequência de Aportes, Momento do Depósito e Erros Comuns</h2>
+        <p>Sincronizar os depósitos com a data do salário torna o hábito automático. Aportar no início de cada período acrescenta um ciclo extra de juros por depósito. Em metas acima de 5 anos, lembre-se de considerar inflação e eventuais impostos sobre rendimentos.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Como a Frequência de Aportes e a Automação Aceleram Sua Meta</h2>
+        <p>Hábitos simples fazem enorme diferença quando você poupa para um objetivo de vários anos. Programar uma transferência automática no mesmo dia em que o salário cai na conta elimina o risco de esquecimento e replica na prática o aporte no <strong>Início do período</strong>, garantindo tempo máximo de rendimento para cada depósito. Alternar entre frequência semanal, quinzenal, mensal, trimestral e anual na calculadora acima permite alinhar a poupança exatamente ao seu fluxo de caixa.</p>
+        <p>Para metas de curto prazo (1 a 3 anos), como reserva de emergência, viagem ou entrada de imóvel, preservar o capital costuma ser mais importante do que buscar retornos voláteis. Simular uma taxa realista de renda fixa conservadora junto com um teste de estresse a 0% garante que seu plano permaneça firme mesmo se os juros caírem.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Transformando Sua Meta em Marcos Práticos</h2>
+        <p>Metas expressivas como <code>$50.000</code> ou <code>$100.000</code> ficam muito mais leves quando divididas em metas trimestrais. Acompanhe seu <strong>Progresso atual (%)</strong> a cada três meses e recalcule sempre que receber aumento, bônus ou 13º salário. Cada reforço pontual no saldo atual reduz imediatamente o aporte periódico necessário no Modo A e antecipa a data de conclusão no Modo B.</p>
+        <p>Se o Modo A apontar um valor acima da sua folga mensal atual, teste três ajustes imediatos: estender o prazo em 6 a 12 meses, alternar para o Modo B com o aporte máximo confortável para descobrir o prazo realista, ou dividir a meta em duas etapas progressivas. Números claros transformam qualquer objetivo financeiro em um plano concreto e sustentável.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Comparando Conta a 0% vs. Aplicação com Rendimento</h2>
+        <p>Deixar recursos parados a 0% obriga você a bancar 100% da meta com dinheiro do próprio bolso. Alterar a taxa anual esperada de <code>0%</code> para <code>4%</code> ou <code>5%</code> na calculadora acima mostra instantaneamente quanto os juros compostos economizam em aportes pessoais e meses de espera, sem precisar assumir volatilidade elevada. Ao longo de três a cinco anos, essa simples escolha reduz significativamente o esforço mensal e acelera a conquista dos seus objetivos.</p>
+        <p>Acompanhar juntos saldo inicial, valor restante, total de aportes pessoais e juros acumulados mantém sua motivação alta e garante decisões financeiras transparentes em todas as fases do seu planejamento.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Quando Usar o Modo A vs. o Modo B no Planejamento Financeiro</h2>
+        <p>Objetivos diferentes pedem abordagens diferentes. Metas com data marcada, como um casamento em 18 meses, uma graduação em 5 anos ou a compra de um imóvel em 3 anos, combinam com o <strong>Modo A (Aporte periódico necessário)</strong>, pois o prazo é fixo e você precisa saber exatamente quanto guardar por semana, quinzena, mês, trimestre ou ano. Já metas sem prazo rígido, como montar uma reserva de emergência poupando um valor confortável todo mês, combinam com o <strong>Modo B (Tempo necessário)</strong>.</p>
+        <p>Alternar entre os dois modos traz clareza imediata: se o Modo A mostrar que juntar <code>$60.000</code> em 2 anos aperta o orçamento, basta testar o Modo B com seu aporte mensal realista para ver que a mesma meta pode ser alcançada em cerca de 2,8 anos com total tranquilidade.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Teste de Sensibilidade: Saldo Inicial, Taxa e Frequência</h2>
+        <p>Três fatores impulsionam qualquer meta de poupança: o <strong>saldo atual</strong> rende juros compostos durante todo o período (por isso reforços iniciais fazem grande diferença), o <strong>aporte periódico</strong> garante crescimento constante, e a <strong>taxa anual</strong> amplia ambos conforme o prazo cresce. Em metas de 1 ano o valor dos depósitos é o fator dominante; em metas de 5 a 10 anos, os juros compostos passam a responder por uma fatia expressiva do resultado final.</p>
+        <p>Fazer uma simulação rápida com taxas de 0%, 3% e 5%, comparando aportes no início e no final do período, mantém suas expectativas realistas e protegidas contra oscilações de juros. Acompanhar o percentual de progresso a cada trimestre facilita ajustes quando sua renda muda e mantém o foco até atingir 100% da meta.</p>
+        <p>Como todos os cálculos são neutros em relação à moeda e lidam com precisão com juros zero, saldo inicial zero e metas já alcançadas, você pode planejar qualquer objetivo pessoal ou familiar em reais, dólares, euros ou libras com total segurança matemática.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Escolhendo a Aplicação Adequada para o Prazo da Sua Meta</h2>
+        <p>Combinar o tipo de conta com o prazo do objetivo é tão importante quanto definir o valor do depósito. Para metas de 1 a 3 anos, como reserva de emergência, troca de carro ou entrada de imóvel, liquidez e preservação do principal vêm em primeiro lugar, sendo recomendável simular taxas conservadoras de renda fixa líquida. Para horizontes de 5 a 10 anos ou mais, alguns poupadores avaliam carteiras diversificadas, lembrando sempre que rentabilidades reais variam ao longo do tempo e não seguem uma taxa fixa constante.</p>
+        <p>Dividir grandes metas em marcos intermediários de 25%, 50% e 75% mantém o engajamento elevado. Sempre que receber um bônus, restituição ou renda extra, atualize seu <strong>Saldo atual poupado</strong> na calculadora acima para enxergar imediatamente a redução no aporte necessário (Modo A) ou os meses economizados no prazo (Modo B).</p>
+        <p>Programar uma transferência automática no dia do pagamento elimina a dependência de força de vontade no fim do mês. Caso seus gastos aumentem temporariamente, basta ajustar o valor no Modo B para recalcular um prazo realista sem interromper o hábito de poupar. Com suporte completo a cinco frequências, aportes no início ou fim do período e cálculo exato com juros zero, você controla cada etapa da sua meta com clareza e disciplina.</p>
+        <p>Outra prática muito eficiente é manter o dinheiro da meta em uma conta ou reserva separada da conta corrente do dia a dia, evitando resgates por impulso e facilitando o acompanhamento do percentual concluído. Sempre que houver reajuste salarial ou entrada de renda extra, direcionar parte desse valor para aumentar o depósito periódico antecipa a conclusão sem comprometer o padrão de vida atual.</p>
+        <p>Se o objetivo for compartilhado com a família, como a entrada da casa própria, uma grande viagem ou reserva educacional, revisar juntos os números do Modo A e do Modo B fortalece o alinhamento e torna cada decisão mais objetiva. Assim, você acompanha com precisão quanto já foi poupado, quanto falta, qual o peso dos juros compostos e exatamente em que data sua meta alcançará 100%, mantendo o planejamento leve, realista e consistente do início ao fim. Revisitando suas projeções a cada trimestre e ajustando os aportes conforme sua renda evolui, você transforma qualquer objetivo financeiro em uma conquista concreta, previsível e livre de surpresas desagradáveis ao longo do caminho. Seja para montar sua reserva de emergência, juntar a entrada de um imóvel ou financiar um projeto pessoal, comparar taxas, frequências e prazos com precisão matemática mantém seu orçamento sempre equilibrado, previsível e transparente do início ao fim da meta. Além disso, simular diferentes cenários antes de escolher onde aplicar seus recursos, comparando depósitos mensais, quinzenais ou semanais e taxas conservadoras de 0% a 5%, evita frustrações futuras e ajuda a manter o ritmo constante até alcançar exatamente 100% do valor desejado com segurança e tranquilidade financeira, acompanhando de perto cada depósito, cada rendimento composto e cada marco conquistado rumo ao seu objetivo.</p>
+      </section>
+    
+      </article>
+    
+
+
+    <section class="oc-faq-section" id="faq">
+      <h2>Perguntas Frequentes sobre a Calculadora de Meta de Poupança</h2>
+      <div class="oc-faq-list">
+        <details class="oc-faq-item"><summary>Qual é a diferença entre o Modo A e o Modo B?</summary><p>O Modo A calcula o aporte periódico necessário para um prazo definido; o Modo B calcula o tempo necessário com um aporte planejado.</p></details>
+        <details class="oc-faq-item"><summary>Quais frequências de depósito são aceitas?</summary><p>Mensal (12/ano), Semanal (52/ano), Quinzenal (26/ano), Trimestral (4/ano) e Anual (1/ano).</p></details>
+        <details class="oc-faq-item"><summary>Qual é a diferença entre aportar no início ou no final do período?</summary><p>Aportes no início rendem desde o primeiro dia do período, reduzindo ligeiramente o valor necessário.</p></details>
+        <details class="oc-faq-item"><summary>O que acontece com taxa de juros de 0%?</summary><p>Usa aritmética linear exata FV = PV + PMT × N sem erros de cálculo.</p></details>
+        <details class="oc-faq-item"><summary>E se meu saldo atual já igualar ou superar a meta?</summary><p>Exibe 100% de progresso e 0 aportes / 0 anos restantes.</p></details>
+        <details class="oc-faq-item"><summary>Posso atingir uma meta com aporte 0?</summary><p>Sim, se o saldo inicial e a taxa forem positivos, o Modo B calcula quanto tempo os juros compostos sozinhos levam.</p></details>
+        <details class="oc-faq-item"><summary>O que acontece se juros e aporte forem ambos 0?</summary><p>Exibe um aviso claro informando que a meta não pode ser atingida sem aportes nem juros.</p></details>
+        <details class="oc-faq-item"><summary>Alterar a moeda converte câmbio?</summary><p>Não. Os cálculos são neutros em moeda; $, €, £ ou R$ mudam apenas o símbolo.</p></details>
+        <details class="oc-faq-item"><summary>Impostos ou taxas bancárias são descontados automaticamente?</summary><p>Não. Informe uma taxa líquida estimada após impostos para uma projeção conservadora.</p></details>
+        <details class="oc-faq-item"><summary>Como é calculado o progresso atual?</summary><p>Progresso = (Saldo Atual / Meta) × 100, limitado a 100%.</p></details>
+      </div>
+    </section>
+
+    <section class="oc-related-section">
+      <h2>Calculadoras de Poupança e Finanças Relacionadas</h2>
+      <div class="oc-related-grid">
+        <a class="oc-related-card" href="/pt/calculadora-juros-compostos"><h3>Calculadora de Juros Compostos</h3><p>Simule a evolução composta do seu patrimônio.</p></a>
+        <a class="oc-related-card" href="/pt/calculadora-entrada-imovel"><h3>Calculadora de Entrada de Imóvel</h3><p>Calcule sua meta de entrada e custos iniciais.</p></a>
+        <a class="oc-related-card" href="/pt/calculadora-investimento"><h3>Calculadora de Investimentos</h3><p>Projete retornos de longo prazo.</p></a>
+        <a class="oc-related-card" href="/pt/calculadora-inflacao"><h3>Calculadora de Inflação</h3><p>Avalie o impacto da inflação no poder de compra.</p></a>
+      </div>
+    </section>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/pt/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Ferramentas e calculadoras precisas, gratuitas e de alta precisão online. Cada fórmula é verificada matematicamente e focada na privacidade.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Populares</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/pt/calculadora-amortizacao">Tabela de Amortização</a></li>
+            <li><a href="/pt/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/pt/calculadora-porcentagem">Calculadora de Porcentagem</a></li>
+            <li><a href="/pt/calculadora-margem-lucro">Margem de Lucro</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/temperature">Conversor de Temperatura</a></li>
+            <li><a href="/pt/currency">Conversor de Moedas</a></li>
+            <li><a href="/pt/length">Conversor de Comprimento</a></li>
+            <li><a href="/pt/weight-mass">Peso e Massa</a></li>
+            <li><a href="/pt/volume-capacity">Volume e Capacidade</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Informações e Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/about">Sobre o OmniConverter</a></li>
+            <li><a href="/pt/contact">Contato e Suporte</a></li>
+            <li><a href="/pt/privacy-policy">Política de Privacidade</a></li>
+            <li><a href="/pt/terms">Termos de Uso</a></li>
+            <li><a href="/pt/sitemap">Mapa do Site</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Todos os direitos reservados. Cálculos para fins informativos.</span>
+        <span>Plataforma independente de utilitários digitais de precisão.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menu de navegação";
+    const closeLbl = "Fechar menu de navegação";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

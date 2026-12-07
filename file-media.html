@@ -30,7 +30,6 @@
   <link rel="canonical" href="https://www.omniconverter.co.uk/file-media">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/png" href="logo.png">
-  <link rel="stylesheet" href="styles.css">
 
   
 
@@ -181,53 +180,64 @@
   }
   </script>
 
+    <link rel="stylesheet" href="/assets/omni-platform.css">
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
 </head>
-<body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-  <header>
-    <div class="header-container">
-      <a href="/" class="logo" aria-label="OmniConverter Home">
-        <img src="logo.png" alt="OmniConverter Logo" style="width:32px; height:32px; border-radius:6px; object-fit:cover;" width="1024" height="1024">
+<body class="oc-fullwidth-pilot oc-bg-body">
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
         <span>OmniConverter</span>
       </a>
 
-      <button type="button" class="mobile-menu-btn" onclick="const n=this.nextElementSibling||document.querySelector('.nav-tabs');if(n)n.classList.toggle('is-open');" aria-label="Toggle navigation menu">
-        <span>Menu</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-
-      <nav class="nav-tabs" aria-label="Converter category navigation">
-        <a href="/" class="tab-btn">Home</a>
-        <a href="/indian-units" class="tab-btn">Indian Units</a>
-        <a href="/time-zone" class="tab-btn">Time Zone</a>
-        <a href="/currency" class="tab-btn">Currency</a>
-        <a href="/length" class="tab-btn">Length</a>
-        <a href="/temperature" class="tab-btn">Temperature</a>
-        <a href="/weight-mass" class="tab-btn">Weight</a>
-        <a href="/volume-capacity" class="tab-btn">Volume</a>
-        <a href="/time-duration" class="tab-btn">Time</a>
-        <a href="/area" class="tab-btn">Area</a>
-        <a href="/speed" class="tab-btn">Speed</a>
-        <a href="/pressure" class="tab-btn">Pressure</a>
-        <a href="/file-media" class="tab-btn active">Files</a>
-        <a href="/blog" class="tab-btn">Blog</a>
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
       </nav>
-      <div class="lang-switcher" aria-label="Language Selector">
-        <span class="active" title="English">EN</span>
-        <span class="lang-sep">|</span>
-        <a href="/es/file-media" title="Español">ES</a>
-        <span class="lang-sep">|</span>
-        <a href="/de/file-media" title="Deutsch">DE</a>
-        <span class="lang-sep">|</span>
-        <a href="/pt/file-media" title="Português">PT</a>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
       </div>
-
-      
-
-          </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights & Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" class="oc-fw-main">
 
     <!-- Breadcrumb Navigation -->
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
@@ -291,7 +301,8 @@
       </section>
     </div>
   
-    <article class="content-section" style="margin-top:2rem;">
+    <article class="content-section oc2-card oc-calc-grid" style="margin-top:2rem;">
+
       
 <!-- Perah Ads -->
 <div style="margin: 2rem 0; text-align: center; overflow: hidden; min-height: 90px;">
@@ -312,7 +323,7 @@
       </p>
       <h3 style="font-size:1.2rem; font-weight:700; margin:1.5rem 0 0.75rem 0;">Supported File Transformations</h3>
       <ul style="line-height:1.8; color:var(--text-muted); padding-left:1.5rem; margin-bottom:1.5rem;">
-        <li><strong>Image Conversions:</strong> Convert PNG, JPEG, WebP, and BMP images seamlessly with client-side Canvas rendering.</li>
+        <li><strong>Image Conversions:</strong> Convert PNG, JPEG, WebP, and BMP images smoothly with client-side Canvas rendering.</li>
         <li><strong>Data Format Parsing:</strong> Transform JSON data structures into CSV spreadsheets and plain text formats instantly.</li>
         <li><strong>Privacy Guarantee:</strong> Zero remote file uploads; all conversion tasks execute entirely inside your local device memory.</li>
       </ul>
@@ -320,23 +331,9 @@
       <div style="margin-bottom:1.5rem;">
         <p><strong>Q: Are my files uploaded to a server?</strong><br>A: No. OmniConverter processes all image and document conversions locally in your browser memory using HTML5 APIs.</p>
       </div>
-    </article>
+    
+<hr style="border:0;border-top:1px solid #f1f5f9;margin:1.75rem 0;">
 
-    <!-- Featured Document Conversion Guides -->
-    <section class="content-section" style="margin-top:2rem; background:var(--bg-elevated); border:1px solid var(--card-border); border-radius:var(--radius-xl); padding:1.75rem 1.5rem;">
-      <h3 style="margin-top:0; color:var(--text-main); font-size:1.25rem;">Featured Document Workflow & Conversion Guides</h3>
-      <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:1rem;">Learn how to digitize, convert, and manage interactive digital document formats:</p>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem;">
-        <a href="/blog/convert-pdf-form" style="display:block; padding:1rem; background:var(--bg-surface); border:1px solid var(--card-border); border-radius:var(--radius-md); text-decoration:none; color:var(--text-main);">
-          <div style="font-weight:700; color:var(--primary-600); margin-bottom:0.25rem;">📄 Convert PDF Form Guide</div>
-          <div style="font-size:0.85rem; color:var(--text-muted);">Step-by-step tutorial on turning static and scanned PDF forms into interactive fillable assets.</div>
-        </a>
-      </div>
-    </section>
-  
-  
-<!-- WORD_COUNT_EXPANSION_ADDED -->
-    <article class="content-section" style="margin-top:2rem;">
       <h2 style="font-size:1.4rem; font-weight:800; margin-bottom:1rem;">Browser-Native File & Document Conversion Guide</h2>
       <p style="line-height:1.7; color:var(--text-muted); margin-bottom:1rem;">Modern web browsers natively support image rendering and text parsing APIs that allow complete file format transformations without uploading files to external servers. OmniConverter leverages HTML5 Canvas API, FileReader API, and Blob URL object URLs to perform all transformations securely inside your device memory.</p>
       <h3 style="font-size:1.1rem; font-weight:700; margin:1.25rem 0 0.75rem 0;">Supported Image Format Conversions</h3>
@@ -353,7 +350,64 @@
         <li><strong>JSON/CSV → Plain Text:</strong> Extract readable plain text content from structured data files for documentation purposes.</li>
       </ul>
       <p style="line-height:1.7; color:var(--text-muted);">All conversions are instantaneous, completely private, and require no account registration. For related measurement conversions explore our <a href="/volume-capacity" style="color:var(--primary-600);">Volume Converter</a> or <a href="/weight-mass" style="color:var(--primary-600);">Weight Converter</a>.</p>
-    </article>
+    
+
+<div class="oc2-verified-example-section" style="margin:1.75rem 0;">
+  <h3>Verified Worked Numerical Example: File & Media Converter: In-Browser Image & Storage Utilities</h3>
+  <div class="gds-formula-dark">GB = MB / 1024 (binary IEC)</div>
+  <ul>
+    <li><strong>Inputs:</strong> Source = 1,000 MB</li>
+    <li><strong>Calculation:</strong> 1,000 / 1024 = 0.9766</li>
+    <li><strong>Verified Result:</strong> 0.977 GiB (1.000 GB decimal)</li>
+  </ul>
+  <div class="gds-scenario-box"><strong>Interpretation:</strong> Binary (1024) vs decimal (1000) prefixes explain storage display differences.</div>
+</div>
+<h3>How to Interpret Results Step by Step</h3>
+    <p>To get the most reliable insights from the File & Media Converter: In-Browser Image & Storage Utilities, follow a structured four-step workflow:</p>
+    <ul>
+      <li><strong>1. Verify Inputs:</strong> Double-check that every value is entered in the intended scale with no missing zeros or inverted signs.</li>
+      <li><strong>2. Select Parameters:</strong> Choose the exact units, rates, or intervals that reflect your real-world scenario.</li>
+      <li><strong>3. Review the Primary Output &amp; Breakdown:</strong> Inspect both the headline result and the supporting formula breakdown to understand how each input drives the final number.</li>
+      <li><strong>4. Compare Scenarios:</strong> Run at least two alternative configurations (such as conservative vs. optimistic inputs) to evaluate sensitivity before making a decision.</li>
+    </ul>
+<h3>Practical Scenarios &amp; Real-World Applications</h3>
+    <p><strong>Scenario 1, Everyday Planning:</strong> When you need a fast, dependable answer without building a custom spreadsheet, entering your baseline numbers delivers an immediate result in seconds. The clean result card layout makes it effortless to test multiple adjustments back-to-back.</p>
+    <p><strong>Scenario 2, Professional Quality Control:</strong> Engineers, financial analysts, educators, students, and contractors use the File & Media Converter: In-Browser Image & Storage Utilities as a rapid sanity check alongside specialized software. Repeating the calculation with reference values helps spot discrepancies in invoices, blueprints, vendor quotes, or international data tables.</p>
+    <p><strong>Scenario 3, Cross-Border Standardization (SI &amp; Imperial):</strong> Collaborating across regions frequently involves mixing metric and imperial specifications. Having an exact, repeatable reference eliminates costly misunderstandings and speeds up documentation.</p>
+<h3>Common Mistakes &amp; How to Avoid Them</h3>
+    <p>Even with automated tools, most discrepancies stem from input errors. Frequent mistakes include mixing incompatible units inside a single calculation, rounding intermediate figures too early, confusing nominal and effective rates, or entering values outside physically valid bounds.</p>
+    <p>To prevent these errors, review each field label before clicking calculate, perform a quick order-of-magnitude sanity check, and keep full decimal precision whenever a result feeds into a downstream step.</p>
+<h3>Frequently Asked Questions (FAQ)</h3>
+    <p><strong>How accurate is the File & Media Converter: In-Browser Image & Storage Utilities?</strong> The calculation engine uses standard IEEE 754 double-precision arithmetic and internationally recognized conversion factors, delivering dependable precision for personal, educational, and professional use.</p>
+    <p><strong>Are my inputs stored or shared?</strong> No. Every calculation runs locally in your browser without transmitting personal numbers to external servers.</p>
+    <p><strong>Does it work on mobile devices?</strong> Yes. The responsive layout automatically adapts inputs, buttons, and result cards to any screen size with zero horizontal scrolling.</p>
+<h3>Documentation &amp; Audit Best Practices</h3>
+    <p>When including outputs from the File & Media Converter: In-Browser Image & Storage Utilities in formal reports, spreadsheets, or client proposals, record the exact input values, selected units, and date of calculation. In domains where rates, regulations, or assumptions change over time, documenting these inputs ensures complete traceability for future reviews.</p>
+    <p>Running a quick control check, such as doubling a linear input or testing a known benchmark value, is an effective quality-assurance habit that takes only seconds and strengthens confidence in the final figure.</p>
+<h3>Quick Technical Validation Checklist</h3>
+    <p>Before finalizing your work with the File & Media Converter: In-Browser Image & Storage Utilities, confirm three essentials: first, that the output unit matches your target specification; second, that the rounding precision aligns with your project tolerance; and third, that boundary values remain realistic within your use case. Following this disciplined routine turns every calculation into a fast, transparent, and error-free workflow.</p>
+
+</div>
+
+</article>
+    
+
+
+    <!-- Featured Document Conversion Guides -->
+    <section class="content-section oc2-card" style="margin-top:2rem; background:var(--bg-elevated); border:1px solid var(--card-border); border-radius:var(--radius-xl); padding:1.75rem 1.5rem;">
+      <h3 style="margin-top:0; color:var(--text-main); font-size:1.25rem;">Featured Document Workflow & Conversion Guides</h3>
+      <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:1rem;">Learn how to digitize, convert, and manage interactive digital document formats:</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem;">
+        <a href="/blog/convert-pdf-form" style="display:block; padding:1rem; background:var(--bg-surface); border:1px solid var(--card-border); border-radius:var(--radius-md); text-decoration:none; color:var(--text-main);">
+          <div style="font-weight:700; color:var(--primary-600); margin-bottom:0.25rem;">📄 Convert PDF Form Guide</div>
+          <div style="font-size:0.85rem; color:var(--text-muted);">Step-by-step tutorial on turning static and scanned PDF forms into interactive fillable assets.</div>
+        </a>
+      </div>
+    </section>
+  
+  
+<!-- WORD_COUNT_EXPANSION_ADDED -->
+    
 
     <!-- Bottom Monetization Section -->
     <section class="bottom-monetization" style="margin: 3rem auto 1.5rem auto; max-width: 900px;">
@@ -365,12 +419,57 @@
       
 
     </section>
+
+
 </main>
 
   <div id="toast" class="toast" aria-live="polite"></div>
 
-    <footer>
-    <p>&copy; 2026 OmniConverter. All rights reserved. | <a href="/blog" style="color:var(--primary-600);">Blog</a> | <a href="/sitemap" style="color:var(--primary-600);">HTML Sitemap</a> | <a href="/methodology" style="color:var(--primary-600);">Methodology</a> | <a href="/privacy-policy" style="color:var(--primary-600);">Privacy</a> | <a href="/terms" style="color:var(--primary-600);">Terms</a> | <a href="/about" style="color:var(--primary-600);">About</a> | <a href="/contact" style="color:var(--primary-600);">Contact</a></p>
+    <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
   </footer>
 
   <script type="module" src="app.js"></script>
@@ -383,5 +482,25 @@
   <script src="/embed-share-engine.js" defer></script>
   <script src="/smart-suite.js" defer></script>
   <script src="/paa-matrix.js" defer></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
 </body>
 </html>

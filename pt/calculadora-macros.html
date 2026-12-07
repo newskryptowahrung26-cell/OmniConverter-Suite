@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Macros, Calorias Diárias, Proteínas, Carboidratos e Gorduras | OmniConverter</title>
+  <meta name="description" content="Calcule sua meta diária de calorias (TMB e GET via Mifflin-St Jeor) e metas personalizadas em gramas de proteínas, carboidratos e gorduras em unidades métricas ou imperiais.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/pt/calculadora-macros">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/macro-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-macros">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/makrorechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-macros">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/macro-calculator">
+  <meta property="og:title" content="Calculadora de Macros — Calorias Diárias, Proteínas, Carboidratos e Gorduras | OmniConverter">
+  <meta property="og:description" content="Calcule sua meta diária de calorias (TMB e GET via Mifflin-St Jeor) e metas personalizadas em gramas de proteínas, carboidratos e gorduras em unidades métricas ou imperiais.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/pt/calculadora-macros">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Macros — Calorias Diárias, Proteínas, Carboidratos e Gorduras | OmniConverter">
+  <meta name="twitter:description" content="Calcule sua meta diária de calorias (TMB e GET via Mifflin-St Jeor) e metas personalizadas em gramas de proteínas, carboidratos e gorduras em unidades métricas ou imperiais.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 1rem; margin-bottom: 1.15rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.75rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem; margin-bottom: 1rem; align-items: center; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.55rem 0.95rem; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.95rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.8rem; color: var(--oc-muted, #475569); margin-bottom: 0.3rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.26rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-steps-box { margin-top: 1.15rem; background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; }
+    .oc-steps-box h3 { margin: 0 0 0.6rem; font-size: 1rem; }
+    .oc-steps-box ol { margin: 0 0 0 1.25rem; padding: 0; line-height: 1.65; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88rem; overflow-wrap: anywhere; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    .oc-hidden { display: none !important; }
+    @media (max-width: 640px) {
+      .oc-calc-shell { padding: 1rem 0.75rem 2rem; }
+      .oc-tool-card { padding: 1rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de Macros",
+  "url": "https://www.omniconverter.co.uk/pt/calculadora-macros",
+  "description": "Calcule sua meta diária de calorias (TMB e GET via Mifflin-St Jeor) e metas personalizadas em gramas de proteínas, carboidratos e gorduras em unidades métricas ou imperiais.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "pt-BR",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://www.omniconverter.co.uk/pt/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculadoras de Saúde e Nutrição",
+      "item": "https://www.omniconverter.co.uk/pt/calculadora-calorias"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Calculadora de Macros",
+      "item": "https://www.omniconverter.co.uk/pt/calculadora-macros"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Qual fórmula esta calculadora de macros utiliza?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Utiliza a equação de Mifflin-St Jeor para estimar a TMB, multiplica pelo fator de atividade (GET/TDEE), aplica o ajuste do objetivo e converte em gramas usando 4 kcal/g para proteínas e carboidratos e 9 kcal/g para gorduras."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Unidades métricas e imperiais geram o mesmo resultado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. Entradas imperiais (lb, pés, polegadas) são convertidas internamente para quilogramas e centímetros exatos antes do cálculo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Por que a soma calórica dos macros pode variar 1–5 kcal da meta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Como proteínas, carboidratos e gorduras são arredondados para gramas inteiros, a soma 4×P + 4×C + 9×G pode apresentar pequena diferença de arredondamento."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso personalizar meus próprios percentuais de macros?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. Escolha \"Personalizada\" ou edite diretamente os percentuais de Proteínas, Carboidratos e Gorduras desde que somem exatamente 100%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Existe uma divisão de macros universalmente correta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. A melhor divisão depende do tipo de treino, preferências alimentares, saciedade e objetivos. Os perfis prontos servem como ponto de partida."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qual é a diferença entre TMB e GET (TDEE)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A TMB é o gasto calórico em repouso absoluto. O GET multiplica a TMB pelo nível de atividade física para estimar o gasto total diário."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como escolher meu nível de atividade corretamente?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Considere sua rotina semanal média somando treinos e movimentação no trabalho. Quem trabalha sentado e treina 3–4 dias geralmente fica em Levemente ou Moderadamente ativo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Por que a calculadora pergunta o sexo biológico?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A fórmula de Mifflin-St Jeor usa constantes diferentes (+5 para masculino, -161 para feminino) com base em médias populacionais de massa magra."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Seguir esses macros garante perda de peso ou ganho de massa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. As fórmulas fornecem estimativas iniciais; metabolismo individual, constância, sono e treino influenciam os resultados reais."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Esta calculadora substitui orientação médica ou nutricional?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. É uma ferramenta educacional. Em caso de condições médicas, gestação ou necessidades clínicas, consulte um médico ou nutricionista."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/pt/" class="oc-brand" aria-label="OmniConverter Início">
+        <img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegação Principal">
+        <a href="/pt/calculadora-hipoteca" class="oc-nav-item">Finanças</a>
+        <a href="/pt/calculadora-imc" class="oc-nav-item">Saúde</a>
+        <a href="/pt/calculadora-porcentagem" class="oc-nav-item">Matemática</a>
+        <a href="/pt/calculadora-metros-quadrados" class="oc-nav-item">Construção</a>
+        <a href="/pt/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/pt/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <a href="/de/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Auf Deutsch wechseln">DE</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar ferramentas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar ferramentas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegação móvel" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/pt/" class="oc-mobile-nav-link">Início</a>
+        <a href="/pt/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/pt/blog" class="oc-mobile-nav-link">Guias e Blog</a>
+        <a href="/pt/sitemap.html" class="oc-mobile-nav-link">Diretório de Ferramentas</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/pt/">Início</a>
+        <span>/</span>
+        <a href="/pt/calculadoras-saude">Calculadoras de Saúde</a>
+        <span>/</span>
+        <span>Calculadora de Macros</span>
+      </nav>
+      <header class="oc-hero">
+        <h1>Calculadora de Macros</h1>
+        <p>Estime sua TMB, gasto energético diário (GET), meta de calorias e metas personalizáveis em gramas de proteínas, carboidratos e gorduras pela fórmula Mifflin-St Jeor.</p>
+      </header>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <section class="oc-tool-card" aria-label="Calculadora de Macros">
+      <div id="macroError" class="oc-error-banner" role="alert"></div>
+      <form id="macroForm" onsubmit="return false;">
+        <div class="oc-form-grid">
+          <div class="oc-field">
+            <label for="unitSystem">Sistema de unidades</label>
+            <select id="unitSystem">
+              <option value="metric" selected>Métrico (kg, cm)</option>
+              <option value="imperial">Imperial (lb, pés/pol)</option>
+            </select>
+          </div>
+          <div class="oc-field">
+            <label for="sex">Sexo biológico (fórmula TMB)</label>
+            <select id="sex">
+              <option value="male" selected>Masculino</option>
+              <option value="female">Feminino</option>
+            </select>
+          </div>
+          <div class="oc-field">
+            <label for="age">Idade (anos)</label>
+            <input type="number" id="age" value="30" min="15" max="100" step="1">
+          </div>
+          <div class="oc-field metric-only">
+            <label for="weightKg">Peso (kg)</label>
+            <input type="number" id="weightKg" value="75" min="20" max="350" step="0.1">
+          </div>
+          <div class="oc-field metric-only">
+            <label for="heightCm">Altura (cm)</label>
+            <input type="number" id="heightCm" value="175" min="100" max="250" step="0.5">
+          </div>
+          <div class="oc-field imperial-only oc-hidden">
+            <label for="weightLb">Peso (lb)</label>
+            <input type="number" id="weightLb" value="165.35" min="44" max="770" step="0.1">
+          </div>
+          <div class="oc-field imperial-only oc-hidden">
+            <label for="heightFt">Altura (pés)</label>
+            <input type="number" id="heightFt" value="5" min="3" max="8" step="1">
+          </div>
+          <div class="oc-field imperial-only oc-hidden">
+            <label for="heightIn">Altura (pol)</label>
+            <input type="number" id="heightIn" value="8.9" min="0" max="11.99" step="0.1">
+          </div>
+          <div class="oc-field">
+            <label for="activity">Nível de atividade</label>
+            <select id="activity">
+              <option value="1.2">Sedentário (pouco ou nenhum exercício, 1.2x)</option>
+              <option value="1.375">Levemente ativo (1–3 dias/semana, 1.375x)</option>
+              <option value="1.55" selected>Moderadamente ativo (3–5 dias/semana, 1.55x)</option>
+              <option value="1.725">Muito ativo (6–7 dias/semana, 1.725x)</option>
+              <option value="1.9">Extremamente ativo (trabalho físico / 2x treino, 1.9x)</option>
+            </select>
+          </div>
+          <div class="oc-field">
+            <label for="goal">Objetivo principal</label>
+            <select id="goal">
+              <option value="0" selected>Manter peso (0 kcal)</option>
+              <option value="-250">Déficit leve (-250 kcal/dia)</option>
+              <option value="-500">Déficit moderado (-500 kcal/dia)</option>
+              <option value="250">Superávit leve (+250 kcal/dia)</option>
+              <option value="500">Superávit moderado (+500 kcal/dia)</option>
+            </select>
+          </div>
+          <div class="oc-field">
+            <label for="macroPreset">Divisão de macros</label>
+            <select id="macroPreset">
+              <option value="balanced" selected>Equilibrada (30% P / 40% C / 30% G)</option>
+              <option value="high_protein">Rica em proteína (35% P / 40% C / 25% G)</option>
+              <option value="low_carb">Menor carboidrato (35% P / 25% C / 40% G)</option>
+              <option value="endurance">Resistência / Alto carbo (20% P / 55% C / 25% G)</option>
+              <option value="custom">Personalizada (deve somar 100%)</option>
+            </select>
+          </div>
+          <div class="oc-field">
+            <label for="pctP">Proteínas (%)</label>
+            <input type="number" id="pctP" value="30" min="0" max="100" step="1">
+          </div>
+          <div class="oc-field">
+            <label for="pctC">Carboidratos (%)</label>
+            <input type="number" id="pctC" value="40" min="0" max="100" step="1">
+          </div>
+          <div class="oc-field">
+            <label for="pctF">Gorduras (%)</label>
+            <input type="number" id="pctF" value="30" min="0" max="100" step="1">
+          </div>
+        </div>
+        <div class="oc-actions">
+          <button type="button" id="macroCalcBtn" class="oc-btn-primary">Calcular Macros</button>
+          <button type="button" id="macroResetBtn" class="oc-btn-secondary">Redefinir</button>
+        </div>
+      </form>
+
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box">
+          <div class="oc-result-label">TMB estimada</div>
+          <div class="oc-result-value" id="mBmr" data-raw="0">0</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">GET estimado (TDEE)</div>
+          <div class="oc-result-value" id="mTdee" data-raw="0">0</div>
+        </div>
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Meta diária de calorias</div>
+          <div class="oc-result-value" id="mTarget" data-raw="0">0</div>
+        </div>
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Meta de proteínas</div>
+          <div class="oc-result-value" id="mProtein" data-raw="0">0 g</div>
+        </div>
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Meta de carboidratos</div>
+          <div class="oc-result-value" id="mCarbs" data-raw="0">0 g</div>
+        </div>
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Meta de gorduras</div>
+          <div class="oc-result-value" id="mFat" data-raw="0">0 g</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Reconciliação calórica dos macros</div>
+          <div class="oc-result-value" id="mReconcile" data-raw="0" style="font-size:1rem;">0 kcal</div>
+        </div>
+      </div>
+      <p class="oc-disclaimer">Estimativa nutricional exclusivamente educacional, não constitui orientação médica. As necessidades reais variam conforme composição corporal, genética e condições de saúde. Os resultados não garantem perda de peso ou ganho muscular; consulte um nutricionista ou médico.</p>
+    </section>
+
+    <script>
+      (function () {
+        const M = {"errAge":"A idade deve estar entre 15 e 100 anos.","errBody":"Peso e altura devem ser valores positivos e realistas (peso 20–350 kg; altura 100–250 cm).","errSplit":"Os percentuais de Proteínas, Carboidratos e Gorduras devem estar entre 0 e 100 e somar exatamente 100%.","kcalDay":"kcal/dia"};
+        const PRESETS = {
+          balanced: [30, 40, 30],
+          high_protein: [35, 40, 25],
+          low_carb: [35, 25, 40],
+          endurance: [20, 55, 25]
+        };
+
+        function toggleUnits() {
+          const sys = document.getElementById('unitSystem').value;
+          document.querySelectorAll('.metric-only').forEach(el => el.classList.toggle('oc-hidden', sys !== 'metric'));
+          document.querySelectorAll('.imperial-only').forEach(el => el.classList.toggle('oc-hidden', sys !== 'imperial'));
+        }
+
+        function applyPreset() {
+          const p = document.getElementById('macroPreset').value;
+          if (PRESETS[p]) {
+            document.getElementById('pctP').value = PRESETS[p][0];
+            document.getElementById('pctC').value = PRESETS[p][1];
+            document.getElementById('pctF').value = PRESETS[p][2];
+          }
+        }
+
+        function calcMacros() {
+          const errEl = document.getElementById('macroError');
+          errEl.classList.remove('visible');
+          errEl.textContent = '';
+
+          const sys = document.getElementById('unitSystem').value;
+          const sex = document.getElementById('sex').value;
+          const age = parseFloat(document.getElementById('age').value);
+          const act = parseFloat(document.getElementById('activity').value);
+          const goalAdj = parseFloat(document.getElementById('goal').value);
+          const pctP = parseFloat(document.getElementById('pctP').value);
+          const pctC = parseFloat(document.getElementById('pctC').value);
+          const pctF = parseFloat(document.getElementById('pctF').value);
+
+          let weightKg, heightCm;
+          if (sys === 'metric') {
+            weightKg = parseFloat(document.getElementById('weightKg').value);
+            heightCm = parseFloat(document.getElementById('heightCm').value);
+          } else {
+            const lb = parseFloat(document.getElementById('weightLb').value);
+            const ft = parseFloat(document.getElementById('heightFt').value);
+            const inch = parseFloat(document.getElementById('heightIn').value);
+            weightKg = lb * 0.45359237;
+            heightCm = (ft * 12 + inch) * 2.54;
+          }
+
+          if (!Number.isFinite(age) || age < 15 || age > 100) {
+            errEl.textContent = M.errAge;
+            errEl.classList.add('visible');
+            return;
+          }
+          if (!Number.isFinite(weightKg) || !Number.isFinite(heightCm) || weightKg < 20 || weightKg > 350 || heightCm < 100 || heightCm > 250) {
+            errEl.textContent = M.errBody;
+            errEl.classList.add('visible');
+            return;
+          }
+          if (!Number.isFinite(pctP) || !Number.isFinite(pctC) || !Number.isFinite(pctF) || pctP < 0 || pctC < 0 || pctF < 0 || Math.abs((pctP + pctC + pctF) - 100) > 0.01) {
+            errEl.textContent = M.errSplit;
+            errEl.classList.add('visible');
+            return;
+          }
+
+          const bmr = 10 * weightKg + 6.25 * heightCm - 5 * age + (sex === 'male' ? 5 : -161);
+          const tdee = bmr * act;
+          const target = Math.max(1200, Math.round(tdee + goalAdj));
+
+          const pGrams = Math.round((target * (pctP / 100)) / 4);
+          const cGrams = Math.round((target * (pctC / 100)) / 4);
+          const fGrams = Math.round((target * (pctF / 100)) / 9);
+          const reconciled = pGrams * 4 + cGrams * 4 + fGrams * 9;
+
+          const setVal = (id, text, raw) => {
+            const el = document.getElementById(id);
+            el.textContent = text;
+            el.setAttribute('data-raw', String(raw));
+          };
+          setVal('mBmr', Math.round(bmr).toLocaleString('en-US') + ' ' + M.kcalDay, Math.round(bmr));
+          setVal('mTdee', Math.round(tdee).toLocaleString('en-US') + ' ' + M.kcalDay, Math.round(tdee));
+          setVal('mTarget', target.toLocaleString('en-US') + ' ' + M.kcalDay, target);
+          setVal('mProtein', pGrams + ' g (' + (pGrams * 4) + ' kcal / ' + pctP + '%)', pGrams);
+          setVal('mCarbs', cGrams + ' g (' + (cGrams * 4) + ' kcal / ' + pctC + '%)', cGrams);
+          setVal('mFat', fGrams + ' g (' + (fGrams * 9) + ' kcal / ' + pctF + '%)', fGrams);
+          setVal('mReconcile', reconciled.toLocaleString('en-US') + ' kcal', reconciled);
+        }
+
+        document.getElementById('unitSystem').addEventListener('change', function () { toggleUnits(); calcMacros(); });
+        document.getElementById('macroPreset').addEventListener('change', function () { applyPreset(); calcMacros(); });
+        ['pctP', 'pctC', 'pctF'].forEach(id => {
+          document.getElementById(id).addEventListener('change', function () {
+            document.getElementById('macroPreset').value = 'custom';
+            calcMacros();
+          });
+        });
+        ['sex', 'age', 'weightKg', 'heightCm', 'weightLb', 'heightFt', 'heightIn', 'activity', 'goal'].forEach(id => {
+          document.getElementById(id).addEventListener('change', calcMacros);
+        });
+        document.getElementById('macroCalcBtn').addEventListener('click', calcMacros);
+        document.getElementById('macroResetBtn').addEventListener('click', function () {
+          document.getElementById('unitSystem').value = 'metric';
+          document.getElementById('sex').value = 'male';
+          document.getElementById('age').value = '30';
+          document.getElementById('weightKg').value = '75';
+          document.getElementById('heightCm').value = '175';
+          document.getElementById('weightLb').value = '165.35';
+          document.getElementById('heightFt').value = '5';
+          document.getElementById('heightIn').value = '8.9';
+          document.getElementById('activity').value = '1.55';
+          document.getElementById('goal').value = '0';
+          document.getElementById('macroPreset').value = 'balanced';
+          applyPreset();
+          toggleUnits();
+          calcMacros();
+        });
+        toggleUnits();
+        calcMacros();
+      })();
+    </script>
+      <article class="oc-main-editorial oc2-card">
+
+      <section class="oc-content-section">
+        <h2>Como Funciona a Calculadora de Macros</h2>
+        <p>Os macronutrientes, proteínas, carboidratos e gorduras, são os três nutrientes que fornecem energia ao corpo humano. Enquanto o total de calorias diárias define o balanço energético geral, a distribuição entre proteínas, carboidratos e gorduras influencia diretamente a saciedade, a preservação da massa muscular, a recuperação nos treinos e a sustentabilidade da alimentação. Esta calculadora de macros estima seu gasto energético diário pela amplamente validada <strong>equação de Mifflin-St Jeor</strong>, aplica seu fator de atividade e objetivo calórico, e converte a meta em gramas diários exatos.</p>
+        <p>O sistema métrico (quilogramas e centímetros) e o imperial (libras, pés e polegadas) funcionam de maneira integrada. Como não existe uma divisão única ideal para todas as pessoas, você pode escolher perfis transparentes, Equilibrada (30/40/30), Rica em proteína (35/40/25), Menor carboidrato (35/25/40) ou Resistência (20/55/25), ou configurar percentuais personalizados somando 100%.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>A Equação de Mifflin-St Jeor e o Gasto Energético Total (GET)</h2>
+        <p>Primeiro, a ferramenta calcula sua <strong>Taxa Metabólica Basal (TMB)</strong>, a energia gasta pelo corpo em repouso absoluto para manter funções vitais:</p>
+        <ul>
+          <li><strong>TMB Masculino:</strong> <code>10 × peso(kg) + 6,25 × altura(cm) - 5 × idade(anos) + 5</code></li>
+          <li><strong>TMB Feminino:</strong> <code>10 × peso(kg) + 6,25 × altura(cm) - 5 × idade(anos) - 161</code></li>
+        </ul>
+        <p>Quando você utiliza unidades imperiais, o cálculo converte internamente libras para quilogramas (<code>1 lb = 0,45359237 kg</code>) e pés/polegadas para centímetros (<code>1 pol = 2,54 cm</code>), garantindo resultados idênticos entre ambos os sistemas.</p>
+        <p>Em seguida, a TMB é multiplicada pelo fator de atividade para obter o <strong>Gasto Energético Total Diário (GET / TDEE)</strong>: <code>1,2</code> (Sedentário), <code>1,375</code> (Levemente ativo), <code>1,55</code> (Moderadamente ativo), <code>1,725</code> (Muito ativo) ou <code>1,9</code> (Extremamente ativo). Por fim, aplica-se o ajuste do objetivo escolhido (<code>0</code>, <code>-250</code>, <code>-500</code>, <code>+250</code> ou <code>+500 kcal/dia</code>).</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Conversão de Calorias em Gramas de Macros (Regra 4-4-9)</h2>
+        <p>Cada macronutriente fornece um valor calórico padrão:</p>
+        <ul>
+          <li><strong>Proteínas:</strong> <code>4 kcal por grama</code>, fundamentais para reparo muscular, síntese enzimática e saciedade.</li>
+          <li><strong>Carboidratos:</strong> <code>4 kcal por grama</code>, principal fonte rápida de energia para o cérebro e exercícios moderados a intensos.</li>
+          <li><strong>Gorduras:</strong> <code>9 kcal por grama</code>, essenciais para produção hormonal, membranas celulares e absorção de vitaminas lipossolúveis (A, D, E e K).</li>
+        </ul>
+        <p>Para uma meta diária <code>C</code> e percentuais <code>p%</code>, <code>c%</code> e <code>g%</code>, os gramas são calculados por <code>Proteínas (g) = (C × p / 100) / 4</code>, <code>Carboidratos (g) = (C × c / 100) / 4</code> e <code>Gorduras (g) = (C × g / 100) / 9</code>. Como os gramas são arredondados para números inteiros para facilitar o dia a dia, a soma reconciliada (<code>4×P + 4×C + 9×G</code>) acompanha a meta calórica com diferença mínima de arredondamento.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Exemplo Prático: Consistência entre Métrico e Imperial</h2>
+        <p>Considere um homem de 30 anos, <code>75 kg</code> (<code>165,35 lb</code>), <code>175 cm</code> (<code>5 pés 8,9 pol</code>), atividade moderada (<code>1,55x</code>), manutenção (<code>0 kcal</code>) e divisão equilibrada (30/40/30):</p>
+        <ul>
+          <li><strong>TMB:</strong> <code>10(75) + 6,25(175) - 5(30) + 5 = 1.699 kcal/dia</code>.</li>
+          <li><strong>GET e meta diária:</strong> <code>1.698,75 × 1,55 = 2.633 kcal/dia</code>.</li>
+          <li><strong>Proteínas (30%):</strong> <code>197 g/dia</code> (788 kcal).</li>
+          <li><strong>Carboidratos (40%):</strong> <code>263 g/dia</code> (1.052 kcal).</li>
+          <li><strong>Gorduras (30%):</strong> <code>88 g/dia</code> (792 kcal).</li>
+        </ul>
+        <p>A soma reconciliada é <code>788 + 1.052 + 792 = 2.632 kcal</code>, praticamente idêntica à meta de <code>2.633 kcal</code>.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Como Escolher uma Divisão de Macros Adequada</h2>
+        <p>Nenhuma proporção única serve para todos. A adesão contínua, ingestão adequada de proteínas, gorduras essenciais e alimentos minimamente processados pesam muito mais do que perseguir números rígidos:</p>
+        <ul>
+          <li><strong>Equilibrada (30/40/30):</strong> Ponto de partida versátil para saúde geral e refeições flexíveis.</li>
+          <li><strong>Rica em proteína (35/40/25):</strong> Comum em déficits moderados ou treino de força para preservar massa magra.</li>
+          <li><strong>Menor carboidrato (35/25/40):</strong> Preferida por quem sente maior saciedade com gorduras saudáveis.</li>
+          <li><strong>Resistência (20/55/25):</strong> Indicada para esportes aeróbicos de alto volume que exigem reposição constante de glicogênio.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Limitações, Premissas e Dicas Práticas</h2>
+        <p>Toda equação preditiva fornece uma estimativa inicial populacional, não uma medição metabólica em laboratório. Duas pessoas com mesma idade, peso e altura podem variar de 10% a 15% no gasto real devido à massa muscular, atividade diária não programada (NEAT) e sono. Use os valores como linha de base por 2 a 4 semanas, acompanhe tendências reais e ajuste gradualmente 100 a 150 kcal se necessário.</p>
+        <p>Além dos macros, priorize fibras, vitaminas e minerais provenientes de alimentos in natura e minimamente processados, carnes magras, peixes, ovos, leguminosas, laticínios ou tofu, grãos integrais, frutas, legumes, oleaginosas e azeite de oliva. Para quem treina regularmente, distribuir a proteína em três ou quatro refeições ao longo do dia costuma facilitar tanto a saciedade quanto a recuperação muscular.</p>
+        <p>Por fim, avalie sua média semanal em vez de se preocupar com pequenas variações diárias: oscilações leves de alguns gramas em carboidratos ou gorduras se equilibram naturalmente ao longo da semana quando a consistência geral é mantida.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Guia Prático para Acompanhar seus Macros sem Exageros</h2>
+        <p>Transformar metas em gramas em refeições reais fica muito mais fácil quando você prioriza consistência em vez de perfeição absoluta. Comece concentrando atenção em dois pilares principais: sua <strong>meta diária de calorias</strong> e sua <strong>meta de proteínas</strong>, que respondem pela maior parte dos resultados em composição corporal, saciedade e recuperação. Permita que carboidratos e gorduras variem naturalmente em ±10 a 15 gramas por dia, mantendo a média semanal próxima do planejado. Pesar alimentos mais calóricos, como azeite, castanhas, pastas de amendoim, queijos e grãos, nas primeiras duas semanas desenvolve excelente noção visual de porções.</p>
+        <p>A organização das refeições também ajuda sem exigir regras rígidas. Distribuir a proteína em três ou quatro refeições equilibradas (cerca de 25 a 45 g por refeição para a maioria dos adultos) favorece a síntese proteica muscular ao longo do dia, enquanto concentrar parte dos carboidratos perto dos treinos sustenta a intensidade e repõe glicogênio. Combine sempre suas metas com hidratação adequada, boa ingestão de fibras (25 a 38 g/dia) e 7 a 9 horas de sono de qualidade.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Como Ajustar seus Macros ao Longo do Tempo</h2>
+        <p>Suas necessidades energéticas mudam conforme variam o peso corporal, o volume de treinos e o nível de atividade diária. Uma estratégia eficiente é pesar-se em condições semelhantes três ou quatro manhãs por semana, acompanhar a mediana semanal em vez de oscilações isoladas de um único dia e revisar a tendência a cada duas a quatro semanas. Se o objetivo for manutenção e a tendência estiver subindo ou descendo continuamente, ajuste 100 a 150 kcal por dia e recalcule os gramas. Para déficit ou superávit, prefira ritmos graduais que preservem energia, desempenho e adesão.</p>
+        <p>Encare a divisão personalizada como uma ferramenta adaptável: em fases de maior volume aeróbico ou treino intenso, deslocar 5% a 10% das gorduras para carboidratos costuma melhorar o rendimento, enquanto em fases de déficit moderado elevar levemente a proteína auxilia na saciedade e na preservação da massa magra. Como esta calculadora reconcilia cada divisão de forma transparente com sua meta diária, você testa diferentes cenários em segundos.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Boas Fontes Alimentares para Cada Macronutriente</h2>
+        <p>Transformar metas em gramas em refeições saborosas fica muito mais prático quando você prioriza alimentos nutritivos e fáceis de encontrar no dia a dia:</p>
+        <ul>
+          <li><strong>Fontes de proteína de qualidade:</strong> Peito de frango, peru, cortes magros de carne bovina, peixes brancos, salmão, ovos, iogurte grego, queijo cottage, tofu, tempeh, edamame, feijão, lentilha e grão-de-bico. Combinar leguminosas e cereais integrais ao longo do dia fornece todos os aminoácidos essenciais.</li>
+          <li><strong>Fontes de carboidratos complexos:</strong> Aveia, arroz integral ou branco, quinoa, pão e macarrão integrais, batata, batata-doce, mandioca, frutas frescas como banana, maçã e frutas vermelhas, além de legumes e verduras variados. Carboidratos ricos em fibras ajudam a manter a saciedade e a energia estável.</li>
+          <li><strong>Fontes de gorduras saudáveis:</strong> Azeite de oliva extravirgem, abacate, castanhas, nozes, amêndoas, sementes de chia, linhaça, abóbora, pasta de amendoim integral e peixes ricos em ômega-3 (salmão, sardinha e cavalinha).</li>
+        </ul>
+        <p>Ao ler rótulos nutricionais, lembre-se de que muitos alimentos combinam mais de um macronutriente: o salmão oferece proteínas e ômega-3, a lentilha entrega proteínas e carboidratos complexos, e o ovo inteiro reúne proteína de alto valor biológico, gorduras e micronutrientes importantes. Olhar para o equilíbrio diário traz liberdade e sustentabilidade para sua rotina alimentar.</p>
+        <p>Para facilitar a rotina semanal, vale montar um cardápio base com duas ou três opções práticas de café da manhã, almoço e jantar que se aproximem das suas metas em gramas. Essa organização reduz o improviso nos dias corridos, ajuda a manter a ingestão adequada de proteínas e fibras e permite ajustar quantidades com tranquilidade sempre que seu peso, seu volume de treinos ou seus objetivos mudarem ao longo dos meses. Em viagens ou refeições fora de casa, estime a porção de proteína e retome o plano normalmente na refeição seguinte, preservando o equilíbrio e o prazer ao comer. Recalcular seus macros a cada mudança relevante de peso ou treino mantém suas metas sempre alinhadas à sua realidade, garantindo praticidade, equilíbrio nutricional, energia diária e resultados sustentáveis ao longo de todo o ano.</p>
+      </section>
+    
+      </article>
+    
+
+
+    <section class="oc-faq-section" id="faq">
+      <h2>Perguntas Frequentes sobre a Calculadora de Macros</h2>
+      <div class="oc-faq-list">
+        <details class="oc-faq-item">
+          <summary>Qual fórmula esta calculadora de macros utiliza?</summary>
+          <p>Utiliza a equação de Mifflin-St Jeor para estimar a TMB, multiplica pelo fator de atividade (GET/TDEE), aplica o ajuste do objetivo e converte em gramas usando 4 kcal/g para proteínas e carboidratos e 9 kcal/g para gorduras.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Unidades métricas e imperiais geram o mesmo resultado?</summary>
+          <p>Sim. Entradas imperiais (lb, pés, polegadas) são convertidas internamente para quilogramas e centímetros exatos antes do cálculo.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Por que a soma calórica dos macros pode variar 1–5 kcal da meta?</summary>
+          <p>Como proteínas, carboidratos e gorduras são arredondados para gramas inteiros, a soma 4×P + 4×C + 9×G pode apresentar pequena diferença de arredondamento.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Posso personalizar meus próprios percentuais de macros?</summary>
+          <p>Sim. Escolha &quot;Personalizada&quot; ou edite diretamente os percentuais de Proteínas, Carboidratos e Gorduras desde que somem exatamente 100%.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Existe uma divisão de macros universalmente correta?</summary>
+          <p>Não. A melhor divisão depende do tipo de treino, preferências alimentares, saciedade e objetivos. Os perfis prontos servem como ponto de partida.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Qual é a diferença entre TMB e GET (TDEE)?</summary>
+          <p>A TMB é o gasto calórico em repouso absoluto. O GET multiplica a TMB pelo nível de atividade física para estimar o gasto total diário.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Como escolher meu nível de atividade corretamente?</summary>
+          <p>Considere sua rotina semanal média somando treinos e movimentação no trabalho. Quem trabalha sentado e treina 3–4 dias geralmente fica em Levemente ou Moderadamente ativo.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Por que a calculadora pergunta o sexo biológico?</summary>
+          <p>A fórmula de Mifflin-St Jeor usa constantes diferentes (+5 para masculino, -161 para feminino) com base em médias populacionais de massa magra.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Seguir esses macros garante perda de peso ou ganho de massa?</summary>
+          <p>Não. As fórmulas fornecem estimativas iniciais; metabolismo individual, constância, sono e treino influenciam os resultados reais.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Esta calculadora substitui orientação médica ou nutricional?</summary>
+          <p>Não. É uma ferramenta educacional. Em caso de condições médicas, gestação ou necessidades clínicas, consulte um médico ou nutricionista.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="oc-related-section">
+      <h2>Calculadoras de Saúde e Nutrição Relacionadas</h2>
+      <div class="oc-related-grid">
+        <a class="oc-related-card" href="/pt/calculadora-tdee">
+          <h3>Calculadora de Calorias</h3>
+          <p>Estime calorias diárias para manutenção, déficit ou superávit.</p>
+        </a>
+        <a class="oc-related-card" href="/pt/calculadora-bmr">
+          <h3>Calculadora de TMB</h3>
+          <p>Calcule sua Taxa Metabólica Basal em repouso com precisão.</p>
+        </a>
+        <a class="oc-related-card" href="/pt/calculadora-imc">
+          <h3>Calculadora de IMC</h3>
+          <p>Verifique seu Índice de Massa Corporal em unidades métricas ou imperiais.</p>
+        </a>
+        <a class="oc-related-card" href="/pt/calculadora-porcentagem-gordura-corporal">
+          <h3>Calculadora de Gordura Corporal</h3>
+          <p>Estime o percentual de gordura corporal por medidas.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/pt/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Ferramentas e calculadoras precisas, gratuitas e de alta precisão online. Cada fórmula é verificada matematicamente e focada na privacidade.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Populares</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/pt/calculadora-amortizacao">Tabela de Amortização</a></li>
+            <li><a href="/pt/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/pt/calculadora-porcentagem">Calculadora de Porcentagem</a></li>
+            <li><a href="/pt/calculadora-margem-lucro">Margem de Lucro</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/temperature">Conversor de Temperatura</a></li>
+            <li><a href="/pt/currency">Conversor de Moedas</a></li>
+            <li><a href="/pt/length">Conversor de Comprimento</a></li>
+            <li><a href="/pt/weight-mass">Peso e Massa</a></li>
+            <li><a href="/pt/volume-capacity">Volume e Capacidade</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Informações e Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/about">Sobre o OmniConverter</a></li>
+            <li><a href="/pt/contact">Contato e Suporte</a></li>
+            <li><a href="/pt/privacy-policy">Política de Privacidade</a></li>
+            <li><a href="/pt/terms">Termos de Uso</a></li>
+            <li><a href="/pt/sitemap">Mapa do Site</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Todos os direitos reservados. Cálculos para fins informativos.</span>
+        <span>Plataforma independente de utilitários digitais de precisão.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menu de navegação";
+    const closeLbl = "Fechar menu de navegação";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

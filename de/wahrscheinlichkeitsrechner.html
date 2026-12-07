@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wahrscheinlichkeitsrechner, Grund-, Bedingte, Unabhängige &amp; Binomial | OmniConverter</title>
+  <meta name="description" content="Kostenloser Online-Wahrscheinlichkeitsrechner. Berechnen Sie Grund-, Gegen-, unabhängige, bedingte und Binomialwahrscheinlichkeiten mit exakten Brüchen und Rechenweg.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/wahrscheinlichkeitsrechner">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/probability-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-probabilidad">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/wahrscheinlichkeitsrechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-probabilidade">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/probability-calculator">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Wahrscheinlichkeitsrechner",
+  "url": "https://www.omniconverter.co.uk/de/wahrscheinlichkeitsrechner",
+  "description": "Kostenloser Online-Wahrscheinlichkeitsrechner. Berechnen Sie Grund-, Gegen-, unabhängige, bedingte und Binomialwahrscheinlichkeiten mit exakten Brüchen und Rechenweg.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "de",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://www.omniconverter.co.uk/de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Mathe-Rechner",
+      "item": "https://www.omniconverter.co.uk/de/wissenschaftlicher-rechner"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Wahrscheinlichkeitsrechner",
+      "item": "https://www.omniconverter.co.uk/de/wahrscheinlichkeitsrechner"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Was bedeutet eine Wahrscheinlichkeit zwischen 0 und 1?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "0 bedeutet ein unmögliches Ereignis im Modell, 1 (100 %) bedeutet Sicherheit. Ein Wert von 0,25 entspricht 25 % Chance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie berechnet man die Grundwahrscheinlichkeit (Laplace)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Teilen Sie die Anzahl günstiger Ergebnisse durch die Gesamtanzahl gleichwahrscheinlicher Ergebnisse: P(A) = f / N."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was ist die Gegenwahrscheinlichkeit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Die Wahrscheinlichkeit, dass Ereignis A nicht eintritt: P(nicht A) = 1 − P(A). Beide Werte addieren sich immer zu 1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wann darf man P(A) × P(B) multiplizieren?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nur bei statistisch unabhängigen Ereignissen. Bei abhängigen Ereignissen gilt P(A und B) = P(A | B) × P(B)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie funktioniert die bedingte Wahrscheinlichkeit P(A | B)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Man teilt die gemeinsame Wahrscheinlichkeit P(A und B) durch P(B), sofern P(B) > 0 und P(A und B) ≤ P(B)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie lautet die Binomialformel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "P(X = k) = C(n, k) × p^k × (1 − p)^(n − k) für n unabhängige Bernoulli-Versuche mit konstanter Trefferwahrscheinlichkeit p."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie verarbeitet der Rechner große Versuchsanzahlen n?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Statt direkter Fakultäten n! nutzt der Rechner eine numerisch stabile Log-Gamma-Kombination ohne Überlauf."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum kann P(A und B) nie größer als P(B) sein?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Weil jedes Ergebnis, bei dem A und B gemeinsam eintreten, automatisch auch Teil von Ereignis B ist."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Garantiert eine Wahrscheinlichkeit von 90 % den Eintritt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Wahrscheinlichkeit beschreibt die langfristige relative Häufigkeit, nicht den Ausgang eines einzelnen Versuchs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was unterscheidet P(X ≤ k) von P(X ≥ k)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "P(X ≤ k) summiert 0 bis k Treffer (höchstens k), während P(X ≥ k) k bis n Treffer (mindestens k) summiert."
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .oc-calc-shell { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .oc-breadcrumb { font-size: 0.88rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero-h1 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); margin: 0 0 0.6rem; line-height: 1.2; color: var(--oc-text, #0f172a); }
+    .oc-hero-intro { font-size: 1.03rem; color: var(--oc-muted, #334155); margin: 0 0 1.4rem; max-width: 78ch; line-height: 1.6; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.4rem; box-shadow: 0 8px 24px rgba(15,23,42,0.06); margin-bottom: 1.5rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.86rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.78rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-input-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1rem 0; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.68rem 1.35rem; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+    .oc-btn-secondary { background: transparent; color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.1rem; font-weight: 600; font-size: 0.92rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.9rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.79rem; color: var(--oc-muted, #475569); margin-bottom: 0.28rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.15rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-steps-box { margin-top: 1rem; background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; font-size: 0.92rem; line-height: 1.6; }
+    .oc-steps-box h3 { margin: 0 0 0.5rem; font-size: 0.98rem; }
+    .oc-steps-box pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section h3 { font-size: 1.1rem; margin: 1.1rem 0 0.45rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul, .oc-content-section ol { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter-Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/hypothekenrechner" class="oc-nav-item">Finanzen</a>
+        <a href="/de/bmi-rechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/prozentrechner" class="oc-nav-item">Mathematik</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bauwesen</a>
+        <a href="/de/temperature" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/wissenschaftlicher-rechner" class="oc-mobile-nav-link">Wissenschaftlicher Rechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Ratgeber & Blog</a>
+        <a href="/de/sitemap.html" class="oc-mobile-nav-link">Alle Werkzeuge</a>
+      </div>
+    </nav>
+  </header>
+  <main class="oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/de/">Startseite</a><span>/</span>
+        <a href="/de/mathematikrechner">Mathematikrechner</a><span>/</span>
+        <span aria-current="page">Wahrscheinlichkeitsrechner</span>
+      </nav>
+      <h1 class="oc-hero-h1">Wahrscheinlichkeitsrechner</h1>
+      <p class="oc-hero-intro">Berechnen Sie Wahrscheinlichkeiten in fünf klaren statistischen Modellen: Grundwahrscheinlichkeit, Gegenwahrscheinlichkeit, unabhängige Ereignisse, bedingte Wahrscheinlichkeit und Binomialverteilung mit numerisch stabilen Log-Kombinationen.</p>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <section class="oc-tool-card" aria-label="Wahrscheinlichkeitsrechner">
+      <div id="probError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field"><label for="probMode">Wahrscheinlichkeitsmodell</label>
+          <select id="probMode">
+            <option value="basic" selected>Grundwahrscheinlichkeit — P(A) = f / N</option>
+            <option value="complement">Gegenwahrscheinlichkeit — P(nicht A) = 1 − P(A)</option>
+            <option value="independent">Unabhängige Ereignisse — P(A und B), P(A oder B)</option>
+            <option value="conditional">Bedingte Wahrscheinlichkeit — P(A | B) = P(A und B) / P(B)</option>
+            <option value="binomial">Binomialverteilung — P(X = k), ≤ k, ≥ k, [k₁, k₂]</option>
+          </select>
+        </div>
+      </div>
+      <div id="grpBasic" class="oc-form-grid">
+        <div class="oc-field"><label for="pFav">Günstige Ergebnisse (f)</label><input type="number" id="pFav" value="1" min="0" step="1"></div>
+        <div class="oc-field"><label for="pTot">Alle gleichwahrscheinlichen Ergebnisse (N)</label><input type="number" id="pTot" value="6" min="1" step="1"></div>
+      </div>
+      <div id="grpComp" class="oc-form-grid" style="display:none;">
+        <div class="oc-field"><label for="pCompA">Wahrscheinlichkeit P(A) (0 bis 1)</label><input type="number" id="pCompA" value="0.35" min="0" max="1" step="0.01"></div>
+      </div>
+      <div id="grpIndep" class="oc-form-grid" style="display:none;">
+        <div class="oc-field"><label for="pIndA">Wahrscheinlichkeit P(A) (0 bis 1)</label><input type="number" id="pIndA" value="0.5" min="0" max="1" step="0.01"></div>
+        <div class="oc-field"><label for="pIndB">Wahrscheinlichkeit P(B) (0 bis 1)</label><input type="number" id="pIndB" value="0.4" min="0" max="1" step="0.01"></div>
+      </div>
+      <div id="grpCond" class="oc-form-grid" style="display:none;">
+        <div class="oc-field"><label for="pCondAB">Gemeinsame Wahrscheinlichkeit P(A und B) (0 bis 1)</label><input type="number" id="pCondAB" value="0.18" min="0" max="1" step="0.01"></div>
+        <div class="oc-field"><label for="pCondB">Wahrscheinlichkeit P(B) (0 bis 1)</label><input type="number" id="pCondB" value="0.45" min="0" max="1" step="0.01"></div>
+      </div>
+      <div id="grpBinom" class="oc-form-grid" style="display:none;">
+        <div class="oc-field"><label for="binN">Anzahl Versuche (n)</label><input type="number" id="binN" value="10" min="0" step="1"></div>
+        <div class="oc-field"><label for="binK">Treffer (k)</label><input type="number" id="binK" value="3" min="0" step="1"></div>
+        <div class="oc-field" id="binK2Wrap" style="display:none;"><label for="binK2">Obere Trefferzahl (k₂)</label><input type="number" id="binK2" value="6" min="0" step="1"></div>
+        <div class="oc-field"><label for="binP">Trefferwahrscheinlichkeit (p)</label><input type="number" id="binP" value="0.5" min="0" max="1" step="0.01"></div>
+        <div class="oc-field"><label for="binType">Binomial-Bedingung</label>
+          <select id="binType">
+            <option value="exact" selected>Genau: P(X = k)</option>
+            <option value="atMost">Höchstens: P(X ≤ k)</option>
+            <option value="atLeast">Mindestens: P(X ≥ k)</option>
+            <option value="between">Zwischen: P(k₁ ≤ X ≤ k₂)</option>
+          </select>
+        </div>
+      </div>
+      <div class="oc-actions">
+        <button type="button" id="probCalcBtn" class="oc-btn-primary">Wahrscheinlichkeit berechnen</button>
+        <button type="button" id="probResetBtn" class="oc-btn-secondary">Zurücksetzen</button>
+      </div>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box primary"><div class="oc-result-label">Hauptwahrscheinlichkeit</div><div class="oc-result-value" id="pResMain" data-raw="0">0</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Prozentwert</div><div class="oc-result-value" id="pResPct" data-raw="0">0%</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Exakter Bruch</div><div class="oc-result-value" id="pResFrac">—</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Gegenwahrscheinlichkeit</div><div class="oc-result-value" id="pResComp" data-raw="0">1</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">P(A oder B) / Sekundär</div><div class="oc-result-value" id="pResSec" data-raw="0">—</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Annahme &amp; Interpretation</div><div class="oc-result-value" id="pResNote" style="font-size:0.9rem;">—</div></div>
+      </div>
+      <div class="oc-steps-box">
+        <h3>Formel &amp; Schritt-für-Schritt-Lösung</h3>
+        <pre id="probSteps"></pre>
+      </div>
+      <p class="oc-disclaimer">Eine berechnete Wahrscheinlichkeit beschreibt die langfristige Häufigkeit unter den Modellannahmen, sie garantiert kein bestimmtes Einzelergebnis.</p>
+    </section>
+    <script>
+      (function () {
+        const MSG = {"errBasic":"Günstige Ergebnisse müssen zwischen 0 und den Gesamtergebnissen liegen, und N muss > 0 sein.","errProb01":"Wahrscheinlichkeiten müssen gültige Zahlen zwischen 0 und 1 inklusive sein.","errCond":"Für bedingte Wahrscheinlichkeit gilt P(B) > 0 und P(A und B) ≤ P(B), beide in [0, 1].","errBinom":"Für Binomialverteilung muss n eine nicht-negative Ganzzahl sein, k (und k₂) Ganzzahlen in [0, n] mit k ≤ k₂, und p in [0, 1]."};
+        function gcd(a, b) { a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b)); while (b) { const t = b; b = a % b; a = t; } return a || 1; }
+        function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+        function fmtP(x) { if (x === 0) return '0'; if (x === 1) return '1'; return Number(x.toFixed(8)).toString(); }
+        function lgamma(z) {
+          const g = 7;
+          const p = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+          if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgamma(1 - z);
+          z -= 1;
+          let x = p[0];
+          for (let i = 1; i < g + 2; i++) x += p[i] / (z + i);
+          const t = z + g + 0.5;
+          return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+        }
+        function binomPMF(n, k, p) {
+          if (k < 0 || k > n) return 0;
+          if (p === 0) return k === 0 ? 1 : 0;
+          if (p === 1) return k === n ? 1 : 0;
+          const logC = lgamma(n + 1) - lgamma(k + 1) - lgamma(n - k + 1);
+          return Math.exp(logC + k * Math.log(p) + (n - k) * Math.log(1 - p));
+        }
+        function updateVisibility() {
+          const m = document.getElementById('probMode').value;
+          document.getElementById('grpBasic').style.display = m === 'basic' ? 'grid' : 'none';
+          document.getElementById('grpComp').style.display = m === 'complement' ? 'grid' : 'none';
+          document.getElementById('grpIndep').style.display = m === 'independent' ? 'grid' : 'none';
+          document.getElementById('grpCond').style.display = m === 'conditional' ? 'grid' : 'none';
+          document.getElementById('grpBinom').style.display = m === 'binomial' ? 'grid' : 'none';
+          document.getElementById('binK2Wrap').style.display = document.getElementById('binType').value === 'between' ? 'flex' : 'none';
+        }
+        function setOut(main, frac, sec, note, steps) {
+          const m = clamp01(main);
+          const c = clamp01(1 - m);
+          const elM = document.getElementById('pResMain'); elM.textContent = fmtP(m); elM.dataset.raw = String(m);
+          const elP = document.getElementById('pResPct'); elP.textContent = (m * 100).toFixed(4).replace(/\.?0+$/, '') + '%'; elP.dataset.raw = String(m * 100);
+          document.getElementById('pResFrac').textContent = frac || '—';
+          const elC = document.getElementById('pResComp'); elC.textContent = fmtP(c); elC.dataset.raw = String(c);
+          const elS = document.getElementById('pResSec');
+          if (sec !== null && sec !== undefined) { elS.textContent = fmtP(clamp01(sec)); elS.dataset.raw = String(clamp01(sec)); }
+          else { elS.textContent = '—'; elS.dataset.raw = '0'; }
+          document.getElementById('pResNote').textContent = note;
+          document.getElementById('probSteps').textContent = steps;
+        }
+        function calc() {
+          const errEl = document.getElementById('probError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const mode = document.getElementById('probMode').value;
+          if (mode === 'basic') {
+            const f = Number(document.getElementById('pFav').value);
+            const N = Number(document.getElementById('pTot').value);
+            if (!Number.isFinite(f) || !Number.isFinite(N) || N <= 0 || f < 0 || f > N) {
+              errEl.textContent = MSG.errBasic; errEl.classList.add('visible'); return;
+            }
+            const p = f / N;
+            let frac = '—';
+            if (Number.isInteger(f) && Number.isInteger(N)) {
+              const g = gcd(f, N);
+              frac = (f / g) + ' / ' + (N / g);
+            }
+            setOut(p, frac, null, 'Equally likely outcomes assumed', 'P(A) = f / N = ' + f + ' / ' + N + ' = ' + fmtP(p) + '\nP(not A) = 1 − ' + fmtP(p) + ' = ' + fmtP(1 - p));
+          } else if (mode === 'complement') {
+            const pa = Number(document.getElementById('pCompA').value);
+            if (!Number.isFinite(pa) || pa < 0 || pa > 1) { errEl.textContent = MSG.errProb01; errEl.classList.add('visible'); return; }
+            const comp = 1 - pa;
+            setOut(comp, '—', pa, 'P(A) + P(not A) = 1', 'P(not A) = 1 − P(A) = 1 − ' + fmtP(pa) + ' = ' + fmtP(comp));
+          } else if (mode === 'independent') {
+            const pa = Number(document.getElementById('pIndA').value);
+            const pb = Number(document.getElementById('pIndB').value);
+            if (!Number.isFinite(pa) || !Number.isFinite(pb) || pa < 0 || pa > 1 || pb < 0 || pb > 1) { errEl.textContent = MSG.errProb01; errEl.classList.add('visible'); return; }
+            const pAnd = pa * pb;
+            const pOr = pa + pb - pAnd;
+            setOut(pAnd, '—', pOr, 'Assumes A & B are independent', 'P(A and B) = ' + fmtP(pa) + ' × ' + fmtP(pb) + ' = ' + fmtP(pAnd) + '\nP(A or B) = ' + fmtP(pa) + ' + ' + fmtP(pb) + ' − ' + fmtP(pAnd) + ' = ' + fmtP(pOr));
+          } else if (mode === 'conditional') {
+            const pab = Number(document.getElementById('pCondAB').value);
+            const pb = Number(document.getElementById('pCondB').value);
+            if (!Number.isFinite(pab) || !Number.isFinite(pb) || pab < 0 || pab > 1 || pb <= 0 || pb > 1 || pab > pb + 1e-12) {
+              errEl.textContent = MSG.errCond; errEl.classList.add('visible'); return;
+            }
+            const pCond = clamp01(pab / pb);
+            setOut(pCond, '—', null, 'No independence assumed', 'P(A | B) = P(A and B) / P(B) = ' + fmtP(pab) + ' / ' + fmtP(pb) + ' = ' + fmtP(pCond));
+          } else {
+            const n = Number(document.getElementById('binN').value);
+            const k = Number(document.getElementById('binK').value);
+            const k2 = Number(document.getElementById('binK2').value);
+            const p = Number(document.getElementById('binP').value);
+            const bType = document.getElementById('binType').value;
+            if (!Number.isInteger(n) || n < 0 || !Number.isInteger(k) || k < 0 || k > n || !Number.isFinite(p) || p < 0 || p > 1) {
+              errEl.textContent = MSG.errBinom; errEl.classList.add('visible'); return;
+            }
+            if (bType === 'between' && (!Number.isInteger(k2) || k2 < k || k2 > n)) {
+              errEl.textContent = MSG.errBinom; errEl.classList.add('visible'); return;
+            }
+            let prob = 0;
+            let label = '';
+            if (bType === 'exact') { prob = binomPMF(n, k, p); label = 'P(X = ' + k + ')'; }
+            else if (bType === 'atMost') { for (let i = 0; i <= k; i++) prob += binomPMF(n, i, p); label = 'P(X ≤ ' + k + ')'; }
+            else if (bType === 'atLeast') { for (let i = k; i <= n; i++) prob += binomPMF(n, i, p); label = 'P(X ≥ ' + k + ')'; }
+            else { for (let i = k; i <= k2; i++) prob += binomPMF(n, i, p); label = 'P(' + k + ' ≤ X ≤ ' + k2 + ')'; }
+            prob = clamp01(prob);
+            setOut(prob, '—', null, 'Independent Bernoulli trials (n=' + n + ', p=' + p + ')', label + ' = ' + fmtP(prob) + ' (log-gamma exact sum)');
+          }
+        }
+        document.getElementById('probMode').addEventListener('change', () => { updateVisibility(); calc(); });
+        document.getElementById('binType').addEventListener('change', () => { updateVisibility(); calc(); });
+        document.getElementById('probCalcBtn').addEventListener('click', calc);
+        document.getElementById('probResetBtn').addEventListener('click', () => {
+          document.getElementById('probMode').value = 'basic';
+          document.getElementById('pFav').value = '1'; document.getElementById('pTot').value = '6';
+          updateVisibility(); calc();
+        });
+        updateVisibility(); calc();
+      })();
+    </script>
+      <article class="oc2-card">
+
+<section class="oc-content-section">
+  <h2>Wahrscheinlichkeit verstehen: Von 0 (unmöglich) bis 1 (sicher)</h2>
+  <p>Die Wahrscheinlichkeitsrechnung quantifiziert Unsicherheit auf einer einheitlichen Skala von 0 bis 1 (0 % bis 100 %). Ein Wert von 0 steht für ein unmögliches Ereignis, 1 für mathematische Sicherheit. Eine Wahrscheinlichkeit garantiert niemals ein einzelnes Versuchsergebnis, sondern beschreibt die erwartete langfristige Häufigkeit bei vielen identischen Wiederholungen.</p>
+  <p>Unser Wahrscheinlichkeitsrechner trennt bewusst fünf klar definierte Modelle: Grundwahrscheinlichkeit, Gegenwahrscheinlichkeit, unabhängige Ereignisse, bedingte Wahrscheinlichkeit und Binomialverteilung.</p>
+</section>
+<section class="oc-content-section">
+  <h2>Die fünf Wahrscheinlichkeitsmodelle mit Rechenbeispielen</h2>
+  <h3>1. Grundwahrscheinlichkeit: P(A) = f / N</h3>
+  <p>Bei N gleichwahrscheinlichen Ergebnissen und f günstigen Fällen gilt P(A) = f / N. Bei einem Standard-Kartenspiel (52 Karten) beträgt die Wahrscheinlichkeit für Herz 13 / 52 = 1 / 4 = 0,25 (25 %).</p>
+  <h3>2. Gegenwahrscheinlichkeit: P(nicht A) = 1 − P(A)</h3>
+  <p>Liegt die Regenwahrscheinlichkeit bei 0,35, beträgt die Wahrscheinlichkeit für trockenes Wetter 1 − 0,35 = 0,65 (65 %).</p>
+  <h3>3. Unabhängige Ereignisse: P(A und B) &amp; P(A oder B)</h3>
+  <p>Unter statistischer Unabhängigkeit gilt <strong>P(A und B) = P(A) × P(B)</strong> sowie <strong>P(A oder B) = P(A) + P(B) − P(A) × P(B)</strong>.</p>
+  <h3>4. Bedingte Wahrscheinlichkeit: P(A | B) = P(A und B) / P(B)</h3>
+  <p>Misst die Wahrscheinlichkeit von A unter der Bedingung, dass B eingetreten ist, ohne Unabhängigkeit vorauszusetzen.</p>
+  <h3>5. Binomialverteilung: P(X = k) = C(n, k) p^k (1 − p)^(n − k)</h3>
+  <p>Modelliert genau k, höchstens k, mindestens k oder zwischen k₁ und k₂ Treffer in n unabhängigen Versuchen mittels stabiler Log-Gamma-Berechnung.</p>
+</section>
+<section class="oc-content-section">
+  <h2>Typische Fehler, Annahmen und Grenzen</h2>
+  <ul>
+    <li><strong>Ungeprüfte Unabhängigkeit:</strong> Das Multiplizieren korrelierter Ereignisse führt zu falschen Ergebnissen.</li>
+    <li><strong>Verwechslung von P(A | B) und P(B | A):</strong> Grundlage des bekannten Basisraten-Fehlschlusses.</li>
+    <li><strong>Doppelzählung bei ODER-Ereignissen:</strong> Ohne Abzug von P(A und B) entstehen unmögliche Werte über 1.</li>
+    <li><strong>Spielerfehlschluss:</strong> Unabhängige Zufallsversuche besitzen kein Gedächtnis.</li>
+  </ul>
+  <p>Prüfen Sie stets, ob Ihr Anwendungsfall die Annahmen des gewählten Modells erfüllt.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Unabhängige vs. abhängige Ereignisse: Das richtige Modell wählen</h2>
+  <p>Vor jeder Wahrscheinlichkeitsberechnung muss geprüft werden, ob zwei Ereignisse unabhängig oder abhängig sind. Zwei Ereignisse A und B sind genau dann statistisch unabhängig, wenn P(A und B) = P(A) × P(B) gilt (gleichbedeutend mit P(A | B) = P(A)). Ziehen <em>mit Zurücklegen</em> (Würfel, Münzen) erzeugt unabhängige Versuche. Ziehen <em>ohne Zurücklegen</em> (Kartenspiele oder Stichproben aus endlichen Chargen) erzeugt abhängige Ereignisse, da sich die verbleibende Grundgesamtheit nach jedem Zug ändert.</p>
+  <p>Bei abhängigen Ereignissen darf der Modus für unabhängige Ereignisse nicht verwendet werden. Nutzen Sie stattdessen die bedingte Wahrscheinlichkeit P(A | B) = P(A und B) / P(B), die keinerlei Unabhängigkeitsannahme voraussetzt und für jede gültige gemeinsame Wahrscheinlichkeit mit 0 ≤ P(A und B) ≤ P(B) ≤ 1 funktioniert.</p>
+  <h3>Vertiefung zur Binomialverteilung und kumulierten Bereichen</h3>
+  <p>Die Binomialverteilung gilt bei vier Voraussetzungen: <strong>binäre</strong> Ausgänge (Treffer/Niete), <strong>unabhängige</strong> Versuche, feste Versuchsanzahl <strong>n</strong> und konstante Trefferwahrscheinlichkeit <strong>p</strong>. Typische Anwendungen sind Qualitätskontrollen, A/B-Tests, medizinische Studien und Multiple-Choice-Analysen.</p>
+  <ul>
+    <li><strong>Genau k Treffer P(X = k):</strong> Beispielsweise genau 3-mal Kopf bei 5 fairen Münzwürfen: C(5, 3) × 0,5⁵ = 10 / 32 = 0,3125 (31,25 %).</li>
+    <li><strong>Höchstens k Treffer P(X ≤ k):</strong> Summiert alle Wahrscheinlichkeiten von 0 bis k, ideal für maximale Fehlergrenzen.</li>
+    <li><strong>Mindestens k Treffer P(X ≥ k):</strong> Summiert von k bis n, nützlich für Mindestziele und Erfolgsquoten.</li>
+    <li><strong>Zwischen k₁ und k₂ Treffern P(k₁ ≤ X ≤ k₂):</strong> Summiert alle ganzzahligen Trefferzahlen im geschlossenen Intervall [k₁, k₂].</li>
+  </ul>
+  <h3>Warum Log-Gamma-Kombinationen Fakultäts-Überläufe verhindern</h3>
+  <p>In regulärer 64-Bit-Arithmetik überschreitet bereits 171! die maximal darstellbare Zahl und führt zu Infinity oder NaN. Unser Wahrscheinlichkeitsrechner berechnet ln C(n, k) über die präzise Lanczos-Log-Gamma-Approximation im Logarithmusraum und wandelt erst im letzten Schritt zurück. Dadurch bleiben selbst tausende Versuche numerisch stabil innerhalb von [0, 1].</p>
+  <h3>Wahrscheinlichkeit versus Sicherheit</h3>
+  <p>Selbst eine Wahrscheinlichkeit von 99 % bedeutet, dass das Ereignis im Schnitt in 1 von 100 vergleichbaren Fällen ausbleibt. Wahrscheinlichkeiten sind kalibrierte Risikomaße, keine Garantien für einzelne Ereignisse.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Rechenbeispiele zu allen fünf Wahrscheinlichkeitsmodellen</h2>
+  <p>Anhand konkreter Zahlenbeispiele lässt sich schnell erkennen, welches Modell für Schule, Studium, Datenanalyse oder Risikoabschätzung passt:</p>
+  <ul>
+    <li><strong>Grundwahrscheinlichkeit:</strong> Eine Urne enthält 8 blaue und 12 rote Kugeln (20 gesamt). Es gilt P(Blau) = 8 / 20 = 2 / 5 = 0,40 (40 %) und P(nicht Blau) = 0,60 (60 %).</li>
+    <li><strong>Gegenwahrscheinlichkeit:</strong> Bei einer Ausfallwahrscheinlichkeit von 0,02 (2 %) beträgt die Verfügbarkeit 1 − 0,02 = 0,98 (98 %).</li>
+    <li><strong>Unabhängige Ereignisse:</strong> Zwei unabhängige Notstromaggregate arbeiten jeweils mit Zuverlässigkeit 0,95. Beide laufen gleichzeitig mit 0,95 × 0,95 = 0,9025 (90,25 %), mindestens eines mit 0,95 + 0,95 − 0,9025 = 0,9975 (99,75 %).</li>
+    <li><strong>Bedingte Wahrscheinlichkeit:</strong> Wenn 18 % der Nutzer klicken und kaufen (P(A und B) = 0,18) und 45 % klicken (P(B) = 0,45), gilt P(A | B) = 0,18 / 0,45 = 0,40 (40 %).</li>
+    <li><strong>Binomialverteilung:</strong> Bei p = 0,70 und n = 10 unabhängigen Würfen beträgt P(X ≥ 8) ≈ 0,3828 (38,28 %) und P(6 ≤ X ≤ 8) ≈ 0,7004 (70,04 %).</li>
+  </ul>
+  <h3>Strikte Prüfung der Wahrscheinlichkeitsaxiome</h3>
+  <p>Jede gültige Wahrscheinlichkeit erfüllt die Kolmogorow-Axiome: 0 ≤ P(E) ≤ 1 und P(E) + P(nicht E) = 1. Unser Rechner prüft alle Eingaben auf Ganzzahligkeit, positive Nenner, gültige Intervalle und korrekte Bereichsgrenzen, sodass niemals unmögliche Werte wie NaN oder Infinity erscheinen.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Das passende Wahrscheinlichkeitsmodell für reale Aufgaben auswählen</h2>
+  <p>Die häufigsten Fehler in der Stochastik entstehen nicht durch Rechenfehler, sondern durch die Wahl eines ungeeigneten Modells. Bevor Sie Zahlen eingeben, sollten Sie drei einfache Leitfragen prüfen: Sind alle möglichen Elementarereignisse gleich wahrscheinlich? Beeinflusst das Eintreten eines Ereignisses die Wahrscheinlichkeit eines anderen Ereignisses? Oder zählen Sie die Anzahl der Treffer in einer festen Serie unabhängiger Wiederholungen mit konstanter Trefferwahrscheinlichkeit?</p>
+  <p>Bei einem klassischen Laplace-Experiment, etwa einem fairen Würfel, einem symmetrischen Glücksrad oder dem zufälligen Ziehen einer Karte aus einem vollständigen Deck, liefert die <strong>Grundwahrscheinlichkeit</strong> sofort den exakt gekürzten Bruch, den Dezimalwert, den Prozentwert sowie die zugehörige Gegenwahrscheinlichkeit. Ist die Wahrscheinlichkeit eines Ereignisses bereits bekannt und nur die Wahrscheinlichkeit des Nichteintretens gesucht, berechnet die <strong>Gegenwahrscheinlichkeit</strong> direkt P(nicht A) = 1 − P(A).</p>
+  <h3>Praktische Abgrenzung zwischen Unabhängigkeit und bedingter Wahrscheinlichkeit</h3>
+  <p>Bei zwei Ereignissen A und B darf die Produktregel P(A und B) = P(A) × P(B) ausschließlich dann angewendet werden, wenn echte statistische Unabhängigkeit vorliegt, das Wissen über B also keinerlei Information über A liefert. Sobald Abhängigkeiten bestehen, wie etwa beim Ziehen ohne Zurücklegen, bei medizinischen Schnelltests oder bei miteinander verknüpften Risiken im Finanz- und Versicherungsbereich, muss zwingend mit der <strong>bedingten Wahrscheinlichkeit</strong> P(A | B) = P(A und B) / P(B) gearbeitet werden. Unser Rechner prüft dabei strikt, dass P(B) größer als 0 ist und P(A und B) niemals größer als P(B) sein kann.</p>
+  <h3>Anwendung der Binomialverteilung bei kleinen und großen Stichproben</h3>
+  <p>Die Binomialverteilung ist eines der wichtigsten Werkzeuge der angewandten Statistik. Sie beschreibt die Anzahl der Treffer k bei n unabhängigen Versuchen mit jeweils identischer Erfolgswahrscheinlichkeit p, beispielsweise defekte Bauteile in einer Produktionskontrolle, erfolgreiche Abschlüsse im Vertrieb, positive Rückmeldungen in Umfragen oder Treffer beim Raten in einem Multiple-Choice-Test. Neben der exakten Wahrscheinlichkeit P(X = k) sind in der Praxis besonders die kumulierten Varianten entscheidend: „höchstens k Treffer“ P(X ≤ k), „mindestens k Treffer“ P(X ≥ k) und der geschlossene Bereich „zwischen k₁ und k₂ Treffern“ P(k₁ ≤ X ≤ k₂).</p>
+  <h3>Stabilität bei großen Versuchsanzahlen und sichere Ergebnisinterpretation</h3>
+  <p>Viele einfache Online-Rechner berechnen Binomialkoeffizienten direkt über Fakultäten n! und scheitern bereits ab n = 171 an numerischem Überlauf (Infinity oder NaN). Durch die interne Berechnung im Logarithmusraum mittels hochpräziser Log-Gamma-Approximation verarbeitet dieser Wahrscheinlichkeitsrechner auch große Versuchsanzahlen zuverlässig und hält alle Ausgaben strikt im mathematisch gültigen Intervall von 0 bis 1.</p>
+  <p>Denken Sie bei jeder Auswertung an den Unterschied zwischen Wahrscheinlichkeit und Sicherheit: Eine Wahrscheinlichkeit von 0,75 bedeutet, dass ein Ereignis bei sehr vielen identischen Wiederholungen im langfristigen Mittel in drei von vier Fällen eintritt, sie ist jedoch keine Garantie für den Ausgang eines einzelnen konkreten Versuchs. Genau diese klare Trennung zwischen Modellannahme, exakter Berechnung und realistischer Interpretation macht fundierte statistische Entscheidungen aus.</p>
+  <h3>Praxis-Checkliste zur Überprüfung Ihrer Wahrscheinlichkeitsergebnisse</h3>
+  <ul>
+    <li><strong>Plausibilitätsgrenzen prüfen:</strong> Jede gültige Wahrscheinlichkeit liegt zwingend zwischen 0 und 1 (bzw. 0 % und 100 %). Bei komplementären Ereignissen muss die Summe aus Ereignis und Gegenereignis stets exakt 1 ergeben.</li>
+    <li><strong>Stichprobenraum vollständig erfassen:</strong> Vergewissern Sie sich bei Grundwahrscheinlichkeiten, dass alle möglichen Ausgänge gezählt wurden und tatsächlich die gleiche Eintrittswahrscheinlichkeit besitzen.</li>
+    <li><strong>Bedingung und Schnittmenge sauber trennen:</strong> Prüfen Sie bei bedingten Wahrscheinlichkeiten immer, welches Ereignis als bereits eingetreten vorausgesetzt wird, damit P(A | B) und P(B | A) nicht verwechselt werden.</li>
+    <li><strong>Ganzzahlige Treffer- und Versuchsanzahlen nutzen:</strong> In der Binomialverteilung müssen n, k und eine eventuelle Obergrenze k₂ stets ganze Zahlen innerhalb des gültigen Bereichs sein.</li>
+    <li><strong>Langfristige Erwartung statt Einzelfall-Garantie:</strong> Nutzen Sie berechnete Wahrscheinlichkeiten als objektive Entscheidungshilfe für Risikobewertungen, Qualitätskontrollen, Prognosen und wissenschaftliche Analysen, ohne aus hohen Prozentwerten eine hundertprozentige Sicherheit für ein einzelnes Ereignis abzuleiten.</li>
+  </ul>
+  <p>Durch die Kombination aus klar getrennten Rechenmodi, automatischer Eingabeprüfung, exakten gekürzten Brüchen und transparenter Schritt-für-Schritt-Darstellung eignet sich dieser Wahrscheinlichkeitsrechner gleichermaßen für Schule, Universität, Statistik-Prüfungen, Qualitätsmanagement, Datenanalyse und fundierte Alltagsentscheidungen. So erkennen Sie auf einen Blick nicht nur das exakte numerische Ergebnis, sondern auch die zugrunde liegende Formel, die mathematische Annahme und die passende Gegenwahrscheinlichkeit für jedes Szenario. Gleichzeitig stellen präzise Gleitkommaberechnungen sicher, dass selbst extreme Randfälle wie p = 0, p = 1 oder große Versuchsreihen stets konsistent und fehlerfrei ausgewertet werden.</p>
+</section>
+      </article>
+    
+
+<section class="oc-faq-section" id="faq"><h2>Häufig gestellte Fragen</h2><div class="oc-faq-list"><details class="oc-faq-item"><summary>Was bedeutet eine Wahrscheinlichkeit zwischen 0 und 1?</summary><p>0 bedeutet ein unmögliches Ereignis im Modell, 1 (100 %) bedeutet Sicherheit. Ein Wert von 0,25 entspricht 25 % Chance.</p></details>
+<details class="oc-faq-item"><summary>Wie berechnet man die Grundwahrscheinlichkeit (Laplace)?</summary><p>Teilen Sie die Anzahl günstiger Ergebnisse durch die Gesamtanzahl gleichwahrscheinlicher Ergebnisse: P(A) = f / N.</p></details>
+<details class="oc-faq-item"><summary>Was ist die Gegenwahrscheinlichkeit?</summary><p>Die Wahrscheinlichkeit, dass Ereignis A nicht eintritt: P(nicht A) = 1 − P(A). Beide Werte addieren sich immer zu 1.</p></details>
+<details class="oc-faq-item"><summary>Wann darf man P(A) × P(B) multiplizieren?</summary><p>Nur bei statistisch unabhängigen Ereignissen. Bei abhängigen Ereignissen gilt P(A und B) = P(A | B) × P(B).</p></details>
+<details class="oc-faq-item"><summary>Wie funktioniert die bedingte Wahrscheinlichkeit P(A | B)?</summary><p>Man teilt die gemeinsame Wahrscheinlichkeit P(A und B) durch P(B), sofern P(B) &gt; 0 und P(A und B) ≤ P(B).</p></details>
+<details class="oc-faq-item"><summary>Wie lautet die Binomialformel?</summary><p>P(X = k) = C(n, k) × p^k × (1 − p)^(n − k) für n unabhängige Bernoulli-Versuche mit konstanter Trefferwahrscheinlichkeit p.</p></details>
+<details class="oc-faq-item"><summary>Wie verarbeitet der Rechner große Versuchsanzahlen n?</summary><p>Statt direkter Fakultäten n! nutzt der Rechner eine numerisch stabile Log-Gamma-Kombination ohne Überlauf.</p></details>
+<details class="oc-faq-item"><summary>Warum kann P(A und B) nie größer als P(B) sein?</summary><p>Weil jedes Ergebnis, bei dem A und B gemeinsam eintreten, automatisch auch Teil von Ereignis B ist.</p></details>
+<details class="oc-faq-item"><summary>Garantiert eine Wahrscheinlichkeit von 90 % den Eintritt?</summary><p>Nein. Wahrscheinlichkeit beschreibt die langfristige relative Häufigkeit, nicht den Ausgang eines einzelnen Versuchs.</p></details>
+<details class="oc-faq-item"><summary>Was unterscheidet P(X ≤ k) von P(X ≥ k)?</summary><p>P(X ≤ k) summiert 0 bis k Treffer (höchstens k), während P(X ≥ k) k bis n Treffer (mindestens k) summiert.</p></details></div></section>
+<section class="oc-related-section"><h2>Verwandte Statistik- &amp; Mathe-Rechner</h2><div class="oc-related-grid"><a class="oc-related-card" href="/de/standardabweichung-rechner"><h3>Standardabweichung Rechner</h3><p>Mittelwert, Varianz sowie Grundgesamtheits- und Stichproben-Standardabweichung.</p></a>
+<a class="oc-related-card" href="/de/kreisrechner"><h3>Kreisrechner</h3><p>Radius, Durchmesser, Umfang und Fläche mit Einheitenumrechnung berechnen.</p></a>
+<a class="oc-related-card" href="/de/bruchrechner"><h3>Bruchrechner</h3><p>Exakte Brüche kürzen und berechnen.</p></a>
+<a class="oc-related-card" href="/de/wissenschaftlicher-rechner"><h3>Wissenschaftlicher Rechner</h3><p>Erweiterte wissenschaftliche und kombinatorische Berechnungen.</p></a></div></section>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter-Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Jede Formel ist mathematisch geprüft und datenschutzfreundlich.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/tilgungsrechner">Tilgungsrechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Gewinnspannen-Rechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Einheitenumrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+            <li><a href="/de/volume-capacity">Volumen &amp; Kapazität</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Info &amp; Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über OmniConverter</a></li>
+            <li><a href="/de/contact">Kontakt &amp; Support</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Alle Rechte vorbehalten. Berechnungen dienen Informationszwecken.</span>
+        <span>Unabhängige Plattform für präzise digitale Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Navigationsmenü öffnen";
+    const closeLbl = "Navigationsmenü schließen";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

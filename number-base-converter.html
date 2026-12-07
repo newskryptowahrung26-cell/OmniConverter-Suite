@@ -1,0 +1,537 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Base Converter, Binary, Octal, Decimal, Hex &amp; Base 2–36 | OmniConverter</title>
+  <meta name="description" content="Free exact BigInt Number Base Converter. Convert integers between Binary (2), Octal (8), Decimal (10), Hexadecimal (16), and any custom base 2–36 with zero precision loss.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/number-base-converter">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/number-base-converter">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/convertidor-base-numerica">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/zahlensystem-umrechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/conversor-base-numerica">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/number-base-converter">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Number Base Converter",
+  "url": "https://www.omniconverter.co.uk/number-base-converter",
+  "description": "Free exact BigInt Number Base Converter. Convert integers between Binary (2), Octal (8), Decimal (10), Hexadecimal (16), and any custom base 2–36 with zero precision loss.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.omniconverter.co.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Math Converters",
+      "item": "https://www.omniconverter.co.uk/scientific-calculator"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Number Base Converter",
+      "item": "https://www.omniconverter.co.uk/number-base-converter"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a number base (radix)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A number base (radix) is the count of unique digits—including zero—used in a positional numeral system. Decimal uses base 10 (0–9), binary uses base 2 (0–1), octal uses base 8 (0–7), and hexadecimal uses base 16 (0–9, A–F)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does this converter use BigInt instead of regular JavaScript numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Standard 64-bit floating-point numbers lose integer precision above 9,007,199,254,740,991 (2^53 − 1). BigInt performs exact integer arithmetic on arbitrarily large integers with zero rounding loss."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What digits are valid in Base 36?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Base 36 uses 0–9 for values 0 through 9 and A–Z (case-insensitive) for values 10 through 35."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are negative integers handled?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A single leading minus sign (−) is preserved across all bases (for example, −255 in decimal converts to −FF in hexadecimal and −11111111 in binary). Negative zero (−0) normalizes cleanly to 0."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is digit 2 rejected in Binary or 8 rejected in Octal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In any base b, valid digits range strictly from 0 to b − 1. Binary only allows 0 and 1; octal only allows 0 through 7."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the converter accept lowercase hexadecimal or base-36 letters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Lowercase and mixed-case alphabetic digits such as \"ff\" or \"z9a\" are accepted case-insensitively and formatted cleanly in uppercase."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does round-trip base conversion work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Converting any valid integer from base A to base B and back to base A restores the exact original numeric value because BigInt introduces zero floating-point rounding."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I enter leading zeros?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Leading zeros (such as 001010 in binary) are validated as legal digits and converted to their exact integer value (10 in decimal) without altering your input box."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is there a 256-character input length limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Capping input length at 256 characters protects browser responsiveness while still supporting integers far larger than 256-bit and 512-bit cryptographic values."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this converter support fractional radix numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This converter is dedicated to exact integer BigInt conversion and rejects decimal points so you never receive misleading floating-point truncation."
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .oc-calc-shell { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .oc-breadcrumb { font-size: 0.88rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero-h1 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); margin: 0 0 0.6rem; line-height: 1.2; color: var(--oc-text, #0f172a); }
+    .oc-hero-intro { font-size: 1.03rem; color: var(--oc-muted, #334155); margin: 0 0 1.4rem; max-width: 78ch; line-height: 1.6; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.4rem; box-shadow: 0 8px 24px rgba(15,23,42,0.06); margin-bottom: 1.5rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.86rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.78rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-input-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1rem 0; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.68rem 1.35rem; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+    .oc-btn-secondary { background: transparent; color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.1rem; font-weight: 600; font-size: 0.92rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.9rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.79rem; color: var(--oc-muted, #475569); margin-bottom: 0.28rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.12rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-all; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section h3 { font-size: 1.1rem; margin: 1.1rem 0 0.45rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul, .oc-content-section ol { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden="">
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights &amp; Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-container oc-fw-main">
+<nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span>
+        <a href="/math-calculators">Math Calculators</a><span>/</span>
+        <span aria-current="page">Number Base Converter</span>
+      </nav>
+<div class="oc-calc-header">
+  <h1 class="oc-hero-h1">Number Base Converter</h1>
+      <p class="oc-hero-intro">Convert exact positive, zero, and negative integers between Binary (base 2), Octal (base 8), Decimal (base 10), Hexadecimal (base 16), and any custom positional base from 2 through 36 using arbitrary-precision BigInt arithmetic.</p>
+</div>
+<div class="oc-calc-grid">
+  <div class="oc-panel-inputs">
+<div class="oc-calc-shell">
+      
+      
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1080px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:undefinedpx;height:undefinedpx;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-4766868021895107&amp;output=html&amp;adk=1812271804&amp;adf=3025194257&amp;abgtt=6&amp;lmt=1796373205&amp;plat=3%3A16%2C4%3A16%2C9%3A32%2C16%3A8388608%2C17%3A32%2C24%3A32%2C25%3A32%2C30%3A1081344%2C32%3A32%2C41%3A32%2C42%3A32%2C43%3A32%2C44%3A32&amp;format=0x0&amp;url=about%3Ablank&amp;pra=5&amp;aiof=14&amp;asro=0&amp;itsi=-1&amp;aimartd=4&amp;aieuf=1&amp;aicrs=1&amp;dt=1796373204597&amp;bpp=23&amp;bdt=841&amp;idt=784&amp;shv=r20261203&amp;mjsv=m202612020101&amp;ptt=9&amp;saldr=aa&amp;abxe=1&amp;nras=1&amp;correlator=6698174728426&amp;frm=20&amp;pv=2&amp;u_tz=300&amp;u_his=1&amp;u_h=720&amp;u_w=1280&amp;u_ah=720&amp;u_aw=1280&amp;u_cd=24&amp;u_sd=1&amp;adx=100&amp;ady=336&amp;biw=1280&amp;bih=720&amp;scr_x=0&amp;scr_y=0&amp;eid=95404669%2C95409688%2C95409938%2C122881369%2C122882387&amp;oid=2&amp;pvsid=2550689236516655&amp;tmod=1182836495&amp;uas=3&amp;nvt=7&amp;fsapi=1&amp;fc=1920&amp;brdim=0%2C0%2C0%2C0%2C1280%2C0%2C1280%2C720%2C1280%2C720&amp;vis=1&amp;rsz=%7C%7Cs%7C&amp;abl=NS&amp;fu=0&amp;bc=23&amp;bz=1&amp;ifi=1&amp;uci=a!1&amp;fsb=1&amp;dtd=878" data-google-container-id="a!1" tabindex="0" title="Advertisement" aria-label="Advertisement"></iframe></div></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <section class="oc-tool-card" aria-label="Number Base Converter">
+      <div id="baseError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field"><label for="baseInput">Input Number (Integers, up to 256 chars)</label><input type="text" id="baseInput" value="255" autocomplete="off"></div>
+        <div class="oc-field"><label for="fromBase">Source Base (2–36)</label><select id="fromBase"><option value="2">2 (Binary)</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8 (Octal)</option><option value="9">9</option><option value="10" selected="">10 (Decimal)</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16 (Hexadecimal)</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36 (Base 36)</option></select></div>
+        <div class="oc-field"><label for="toBase">Target Base (2–36)</label><select id="toBase"><option value="2">2 (Binary)</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8 (Octal)</option><option value="9">9</option><option value="10">10 (Decimal)</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16" selected="">16 (Hexadecimal)</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36 (Base 36)</option></select></div>
+      </div>
+      <div class="oc-actions">
+        <button type="button" id="baseCalcBtn" class="oc-btn-primary">Convert Base</button>
+        <button type="button" id="baseSwapBtn" class="oc-btn-secondary">Swap Bases</button>
+        <button type="button" id="baseCopyBtn" class="oc-btn-secondary">Copy Result</button>
+        <button type="button" id="baseResetBtn" class="oc-btn-secondary">Reset</button>
+      </div>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-value" id="bResTarget">FF</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Digit Validation</div><div class="oc-result-value" id="bResStatus" style="font-size:0.9rem;">Valid Exact BigInt Conversion</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Binary (Base 2)</div><div class="oc-result-value" id="bResBin">11111111</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Octal (Base 8)</div><div class="oc-result-value" id="bResOct">377</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Decimal (Base 10)</div><div class="oc-result-value" id="bResDec">255</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Hexadecimal (Base 16)</div><div class="oc-result-value" id="bResHex">FF</div></div>
+      </section></div>
+      <p class="oc-disclaimer">Integer conversions use exact JavaScript BigInt arithmetic, preserving 100% precision even for very large integers beyond 2^53 − 1. Fractional radix conversion is not performed in integer BigInt mode.</p>
+    
+    <script>
+      (function () {
+        const DIGITS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const MSG = {"errEmpty":"Please enter a valid integer (digits 0–9 and A–Z for the selected source base, optional leading minus sign).","errBase":"Source and target bases must be whole integers between 2 and 36.","errLen":"Input exceeds the maximum supported length of 256 characters.","errDigit":"Invalid digit for the selected source base. Only valid integer digits for that base (no fractions or invalid symbols) are allowed.","statusValid":"Valid Exact BigInt Conversion"};
+        function parseBigIntBase(str, base) {
+          let s = str.trim().toUpperCase();
+          if (!s) return { err: MSG.errEmpty };
+          if (s.length > 256) return { err: MSG.errLen };
+          let neg = false;
+          if (s[0] === '-') { neg = true; s = s.slice(1); }
+          else if (s[0] === '+') { s = s.slice(1); }
+          if (!s) return { err: MSG.errEmpty };
+          const b = BigInt(base);
+          let val = 0n;
+          for (let i = 0; i < s.length; i++) {
+            const idx = DIGITS.indexOf(s[i]);
+            if (idx < 0 || idx >= base) return { err: MSG.errDigit };
+            val = val * b + BigInt(idx);
+          }
+          if (val === 0n) neg = false;
+          return { val: neg ? -val : val };
+        }
+        function formatBigIntBase(val, base) {
+          if (val === 0n) return '0';
+          const neg = val < 0n;
+          let cur = neg ? -val : val;
+          const b = BigInt(base);
+          let out = '';
+          while (cur > 0n) {
+            out = DIGITS[Number(cur % b)] + out;
+            cur = cur / b;
+          }
+          return neg ? '-' + out : out;
+        }
+        function calc() {
+          const errEl = document.getElementById('baseError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const raw = document.getElementById('baseInput').value;
+          const fromB = Number(document.getElementById('fromBase').value);
+          const toB = Number(document.getElementById('toBase').value);
+          if (!Number.isInteger(fromB) || fromB < 2 || fromB > 36 || !Number.isInteger(toB) || toB < 2 || toB > 36) {
+            errEl.textContent = MSG.errBase; errEl.classList.add('visible'); return;
+          }
+          const parsed = parseBigIntBase(raw, fromB);
+          if (parsed.err) { errEl.textContent = parsed.err; errEl.classList.add('visible'); return; }
+          const v = parsed.val;
+          document.getElementById('bResTarget').textContent = formatBigIntBase(v, toB);
+          document.getElementById('bResStatus').textContent = MSG.statusValid;
+          document.getElementById('bResBin').textContent = formatBigIntBase(v, 2);
+          document.getElementById('bResOct').textContent = formatBigIntBase(v, 8);
+          document.getElementById('bResDec').textContent = formatBigIntBase(v, 10);
+          document.getElementById('bResHex').textContent = formatBigIntBase(v, 16);
+        }
+        document.getElementById('baseCalcBtn').addEventListener('click', calc);
+        document.getElementById('baseSwapBtn').addEventListener('click', () => {
+          const f = document.getElementById('fromBase'), t = document.getElementById('toBase');
+          const tmp = f.value; f.value = t.value; t.value = tmp;
+          const curRes = document.getElementById('bResTarget').textContent;
+          if (curRes && curRes !== '—') document.getElementById('baseInput').value = curRes;
+          calc();
+        });
+        document.getElementById('baseCopyBtn').addEventListener('click', () => {
+          const txt = document.getElementById('bResTarget').textContent;
+          if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        });
+        document.getElementById('baseResetBtn').addEventListener('click', () => {
+          document.getElementById('baseInput').value = '255';
+          document.getElementById('fromBase').value = '10';
+          document.getElementById('toBase').value = '16';
+          calc();
+        });
+        ['fromBase', 'toBase'].forEach(id => document.getElementById(id).addEventListener('change', calc));
+        calc();
+      })();
+    </script>
+      <article class="oc2-card">
+
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Exact BigInt Precision vs. Floating-Point Rounding</h2>
+  <p>Many web converters parse inputs with JavaScript's standard <code>parseInt()</code> and <code>Number.toString()</code>, which silently lose accuracy for any integer larger than <code>9,007,199,254,740,991</code> (2⁵³ − 1). This Number Base Converter parses every digit directly into arbitrary-precision <strong>BigInt</strong> and divides repeatedly using exact BigInt remainders, guaranteeing 100% exact round-trip accuracy for 64-bit, 128-bit, 256-bit, and even larger integers.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>How Integer Base Conversion Works: Place Value &amp; Repeated Division</h2>
+  <p>Converting any integer between two positional bases follows two classic, exact mathematical algorithms that our converter executes using arbitrary-precision <strong>BigInt</strong> arithmetic:</p>
+  <ol>
+    <li><strong>Source Base → Decimal (Positional Expansion):</strong> Multiply each digit value (0–9 for '0'–'9', 10–35 for 'A'–'Z') by the source base raised to its column position from right to left. For example, hexadecimal <code>FF₁₆</code> equals <code>15 × 16¹ + 15 × 16⁰ = 240 + 15 = 255₁₀</code>, and binary <code>1010₂</code> equals <code>1×8 + 0×4 + 1×2 + 0×1 = 10₁₀</code>.</li>
+    <li><strong>Decimal → Target Base (Repeated Remainder Division):</strong> Repeatedly divide the BigInt value by the target base, recording each remainder as a digit from least significant to most significant, and read the digits in reverse order. For example, converting <code>64₁₀</code> to octal (base 8): <code>64 ÷ 8 = 8 R 0</code>, <code>8 ÷ 8 = 1 R 0</code>, <code>1 ÷ 8 = 0 R 1</code> → <code>100₈</code>.</li>
+  </ol>
+  <h3>Worked Examples Across Common and Custom Bases</h3>
+  <ul>
+    <li><strong>Binary to Decimal:</strong> <code>1010₂ = 10₁₀</code> (also <code>12₈</code>, <code>A₁₆</code>).</li>
+    <li><strong>Decimal to Hexadecimal:</strong> <code>255₁₀ = FF₁₆</code> (also <code>11111111₂</code>, <code>377₈</code>).</li>
+    <li><strong>Octal to Decimal:</strong> <code>100₈ = 64₁₀</code> (also <code>1000000₂</code>, <code>40₁₆</code>).</li>
+    <li><strong>Base 36 Conversion:</strong> <code>ZZ₃₆ = 35 × 36 + 35 = 1,295₁₀</code>; <code>1000000₁₀ = LFLS₃₆</code>.</li>
+    <li><strong>Negative Integers:</strong> <code>−255₁₀ = −FF₁₆ = −11111111₂</code>; <code>−0</code> normalizes cleanly to <code>0</code>.</li>
+    <li><strong>Large BigInt Precision:</strong> <code>9007199254740993₁₀</code> (2⁵³ + 1, which standard JavaScript floating-point corrupts to <code>9007199254740992</code>) converts with 100% exactness to hexadecimal <code>20000000000001₁₆</code> and back to <code>9007199254740993₁₀</code>!</li>
+  </ul>
+  <h3>Common Mistakes, Strict Digit Validation, and Limitations</h3>
+  <p>The most frequent error when converting bases manually is using a digit that does not exist in the source base, such as entering <code>2</code> in binary, <code>8</code> or <code>9</code> in octal, or letters in decimal. Our converter checks every single character against the exact legal alphabet for the selected source base (0 through base − 1) and rejects invalid digits, empty inputs, malformed minus signs, decimal points, and inputs exceeding 256 characters. Note that this tool is intentionally built for <strong>exact integer BigInt conversion</strong> and does not perform approximate floating-point fractional radix conversion, ensuring you always get mathematically exact round-trip results.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Why Binary, Octal, Hexadecimal, and Base 36 Matter in Computing</h2>
+  <p>Every modern computer stores instructions, text, colors, and numbers as sequences of binary bits (0 and 1). Because long binary strings are tedious for humans to read, engineers rely heavily on bases that are exact powers of 2. Each <strong>octal (base 8)</strong> digit represents exactly 3 binary bits (useful in Unix file permissions such as <code>755</code> or <code>644</code>), while each <strong>hexadecimal (base 16)</strong> digit represents exactly 4 binary bits, making hex the universal standard for memory addresses, MAC addresses, IPv6 blocks, cryptographic hashes, and web RGB colors (such as <code>#FF8800</code>).</p>
+  <p><strong>Base 36</strong> uses all 10 decimal digits (0–9) plus all 26 Latin letters (A–Z) to pack large numeric identifiers into short, URL-friendly alphanumeric strings. By supporting every integer base from 2 through 36 simultaneously, alongside instant Binary, Octal, Decimal, and Hexadecimal readouts, this Number Base Converter serves students, software developers, embedded engineers, and data analysts alike.</p>
+  <h3>Verifying Round-Trip Exactness and Negative Zero Normalization</h3>
+  <ul>
+    <li><strong>Lossless BigInt Round-Trip:</strong> Convert any supported integer from source base A to target base B, click <strong>Swap Bases</strong>, and convert back to base A, the resulting integer matches the original value bit for bit, even for 128-bit or 256-bit integers far beyond JavaScript's 53-bit floating-point limit.</li>
+    <li><strong>Negative Numbers and −0:</strong> Leading minus signs are handled cleanly across all bases (2–36), and entering <code>-0</code> normalizes cleanly to <code>0</code> so no base ever outputs a confusing negative zero.</li>
+    <li><strong>Case-Insensitive Alphabetic Digits:</strong> Lowercase, uppercase, and mixed-case inputs (such as <code>deadbeef</code> or <code>Zz10</code>) are accepted smoothly and normalized to uppercase output.</li>
+    <li><strong>Safe Input Boundaries:</strong> Inputs up to 256 characters are supported with instant response; excessively long strings, illegal base digits, malformed signs, and fractional decimal points are rejected with clear validation messages.</li>
+  </ul>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Bit-Grouping Shortcuts Between Binary, Octal, and Hexadecimal</h2>
+  <p>One of the most practical tricks in computer science is converting directly between binary (base 2), octal (base 8), and hexadecimal (base 16) without passing through decimal at all. Because 8 = 2³ and 16 = 2⁴, every single octal digit maps to a fixed group of <strong>3 binary bits</strong> (<code>000</code> through <code>111</code>), and every single hexadecimal digit maps to a fixed group of <strong>4 binary bits</strong> (<code>0000</code> through <code>1111</code>, often called a nibble).</p>
+  <ul>
+    <li><strong>Binary → Hexadecimal:</strong> Group binary bits in fours from right to left. For example, <code>11111111₂</code> splits into <code>1111</code> (F) and <code>1111</code> (F) → <code>FF₁₆</code>.</li>
+    <li><strong>Hexadecimal → Binary:</strong> Replace each hex digit with its 4-bit pattern. For example, <code>2A₁₆</code> becomes <code>0010</code> + <code>1010</code> = <code>101010₂</code> (42₁₀).</li>
+    <li><strong>Binary → Octal:</strong> Group binary bits in threes from right to left. For example, <code>1000000₂</code> splits into <code>1</code>, <code>000</code>, <code>000</code> → <code>100₈</code> (64₁₀).</li>
+  </ul>
+  <h3>Complete Base-36 Digit Value Reference</h3>
+  <p>In custom bases above 10, alphabetic characters extend the standard 0–9 digits: <strong>A = 10, B = 11, C = 12, D = 13, E = 14, F = 15</strong> (hexadecimal), continuing all the way through <strong>G = 16, H = 17, …, Y = 34, Z = 35</strong> (base 36). Whenever you select a custom source base such as base 12 (duodecimal), base 20 (vigesimal), or base 36, our converter enforces that every single character in your input has a numeric value strictly less than the chosen source base.</p>
+  <h3>Why BigInt Matters for Modern 64-Bit, 128-Bit, and 256-Bit Engineering</h3>
+  <p>Modern software frequently manipulates 64-bit unsigned integers (up to <code>18,446,744,073,709,551,615</code>, or <code>FFFFFFFFFFFFFFFF₁₆</code>), 128-bit UUIDs, and 256-bit cryptographic keys or SHA-256 digests. Standard floating-point JavaScript <code>Number</code> only has 53 bits of integer mantissa precision, silently corrupting the lower digits of any 64-bit integer. Because this Number Base Converter parses, converts, and formats every integer natively with <strong>BigInt</strong>, all 64-bit, 128-bit, and 256-bit conversions remain 100% bit-exact in both directions, making it a dependable everyday utility for developers, students, and systems engineers.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Practical Developer &amp; Student Checklist for Base Conversions</h2>
+  <p>Whether you are debugging a low-level bitmask, inspecting an IPv6 hexadecimal segment, converting Unix octal file modes, or encoding a compact Base-36 identifier, keeping a few foundational rules in mind prevents subtle bugs:</p>
+  <ul>
+    <li><strong>Always check the legal digit range (0 to base − 1):</strong> Binary permits only 0–1, octal permits 0–7, decimal permits 0–9, hexadecimal permits 0–9 and A–F, and base 36 permits 0–9 and A–Z.</li>
+    <li><strong>Verify large integers with BigInt:</strong> Never trust floating-point converters for 64-bit timestamps, cryptographic keys, or blockchain hashes, use exact BigInt arithmetic so the lowest bits are never rounded off.</li>
+    <li><strong>Test round-trip identity:</strong> Use the Swap Bases button to convert back to the original base and confirm bit-for-bit equality.</li>
+    <li><strong>Understand integer-only scope:</strong> Because fractional conversions in non-power-of-two bases can produce infinite repeating expansions (for instance, 0.1₁₀ is infinite in binary), this converter focuses strictly on exact integer BigInt conversions with clear validation.</li>
+  </ul>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Quick Summary of Supported Bases and Exact Integer Guarantees</h2>
+  <p>From everyday decimal and low-level binary to Unix octal permissions, hexadecimal memory dumps, and compact Base-36 identifiers, this Number Base Converter delivers exact, arbitrary-precision BigInt conversions across every base from 2 through 36. Every digit is validated against the selected source base, leading zeros and negative integers are handled cleanly, negative zero normalizes to zero, and one-click base swapping lets you verify bit-exact round-trip accuracy instantly on desktop or mobile. Simultaneous Binary, Octal, Decimal, and Hexadecimal readouts keep all common engineering formats visible side by side without extra clicks or rounding drift.</p>
+</section>
+      </article>
+
+<section class="oc-related-section"><h2>Related Math &amp; Number Converters</h2><div class="oc-related-grid"><a class="oc-related-card" href="/roman-numeral-converter"><h3>Roman Numeral Converter</h3><p>Convert integers (1–3999) to Roman numerals with canonical validation.</p></a>
+<a class="oc-related-card" href="/scientific-calculator"><h3>Scientific Calculator</h3><p>Evaluate powers, logarithms, and algebraic expressions.</p></a>
+<a class="oc-related-card" href="/fraction-calculator"><h3>Fraction Calculator</h3><p>Simplify and compute exact fractions.</p></a>
+<a class="oc-related-card" href="/probability-calculator"><h3>Probability Calculator</h3><p>Calculate basic, conditional, independent, and binomial probabilities.</p></a></div></section>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_1_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1200px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"></div></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </div>
+  <div class="oc-panel-result"></div></div>
+  <div class="oc-panel-result">
+<div class="oc-result-box primary"><div class="oc-result-label">Converted Result</div>
+  </div>
+</div>
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>What Is a Number Base and How Does Positional Notation Work?</h2>
+  <p>A <strong>number base</strong> (or <strong>radix</strong>) defines how many distinct digit symbols a positional numeral system uses before carrying over to the next place value. In everyday decimal (base 10), each column represents a power of 10 (1, 10, 100, 1,000). In computing and digital electronics, binary (base 2), octal (base 8), and hexadecimal (base 16) are foundational because hardware stores data in two-state bits, and powers of 2 map directly to compact groups of bits.</p>
+  <h3>Common Number Bases Supported</h3>
+  <ul>
+    <li><strong>Binary (Base 2):</strong> Digits 0–1. Every bit position represents a power of 2 (1, 2, 4, 8, 16…). Example: <code>1010₂ = 10₁₀</code>.</li>
+    <li><strong>Octal (Base 8):</strong> Digits 0–7. Each octal digit encodes exactly 3 binary bits. Example: <code>100₈ = 64₁₀</code>.</li>
+    <li><strong>Decimal (Base 10):</strong> Digits 0–9. The universal everyday counting system.</li>
+    <li><strong>Hexadecimal (Base 16):</strong> Digits 0–9 and A–F (10–15). Each hex digit encodes exactly 4 binary bits. Example: <code>FF₁₆ = 255₁₀</code>.</li>
+    <li><strong>Custom Bases (2–36):</strong> Supports any integer base from 2 up to Base 36 (using 0–9 and A–Z where A = 10 through Z = 35).</li>
+  </ul>
+</section>
+<section class="oc-faq-section oc-panel2-faq-section" id="faq"><h2>Frequently Asked Questions</h2><div class="oc-faq-list"><details class="oc-faq-item"><summary>What is a number base (radix)?</summary><p>A number base (radix) is the count of unique digits, including zero, used in a positional numeral system. Decimal uses base 10 (0–9), binary uses base 2 (0–1), octal uses base 8 (0–7), and hexadecimal uses base 16 (0–9, A–F).</p></details>
+<details class="oc-faq-item"><summary>Why does this converter use BigInt instead of regular JavaScript numbers?</summary><p>Standard 64-bit floating-point numbers lose integer precision above 9,007,199,254,740,991 (2^53 − 1). BigInt performs exact integer arithmetic on arbitrarily large integers with zero rounding loss.</p></details>
+<details class="oc-faq-item"><summary>What digits are valid in Base 36?</summary><p>Base 36 uses 0–9 for values 0 through 9 and A–Z (case-insensitive) for values 10 through 35.</p></details>
+<details class="oc-faq-item"><summary>How are negative integers handled?</summary><p>A single leading minus sign (−) is preserved across all bases (for example, −255 in decimal converts to −FF in hexadecimal and −11111111 in binary). Negative zero (−0) normalizes cleanly to 0.</p></details>
+<details class="oc-faq-item"><summary>Why is digit 2 rejected in Binary or 8 rejected in Octal?</summary><p>In any base b, valid digits range strictly from 0 to b − 1. Binary only allows 0 and 1; octal only allows 0 through 7.</p></details>
+<details class="oc-faq-item"><summary>Does the converter accept lowercase hexadecimal or base-36 letters?</summary><p>Yes. Lowercase and mixed-case alphabetic digits such as "ff" or "z9a" are accepted case-insensitively and formatted cleanly in uppercase.</p></details>
+<details class="oc-faq-item"><summary>How does round-trip base conversion work?</summary><p>Converting any valid integer from base A to base B and back to base A restores the exact original numeric value because BigInt introduces zero floating-point rounding.</p></details>
+<details class="oc-faq-item"><summary>What happens if I enter leading zeros?</summary><p>Leading zeros (such as 001010 in binary) are validated as legal digits and converted to their exact integer value (10 in decimal) without altering your input box.</p></details>
+<details class="oc-faq-item"><summary>Why is there a 256-character input length limit?</summary><p>Capping input length at 256 characters protects browser responsiveness while still supporting integers far larger than 256-bit and 512-bit cryptographic values.</p></details>
+<details class="oc-faq-item"><summary>Does this converter support fractional radix numbers?</summary><p>This converter is dedicated to exact integer BigInt conversion and rejects decimal points so you never receive misleading floating-point truncation.</p></details></div></section>
+<nav class="oc-related-links" aria-label="Related:">
+  <span><strong>Related:</strong></span> <a href="/bmi-calculator">BMI Calculator</a> <a href="/length">Length Converter</a> <a href="/weight-mass">Weight Converter</a> <a href="/temperature">Temperature Converter</a>
+</nav>
+</main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight &amp; Mass</a></li>
+            <li><a href="/volume-capacity">Volume &amp; Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust &amp; Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About &amp; Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap &amp; Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>© 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer=""></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+
+
+</body><iframe id="google_esf" name="google_esf" src="https://googleads.g.doubleclick.net/pagead/html/r20261203/r20190131/zrt_lookup.html" style="display: none;"></iframe></html>

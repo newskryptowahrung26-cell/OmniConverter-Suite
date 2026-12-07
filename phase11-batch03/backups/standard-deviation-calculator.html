@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Standard Deviation Calculator: Sample & Population Steps</title>
+  <meta name="description" content="Calculate sample and population standard deviation, variance, mean, and step-by-step deviations with Bessel's n - 1 correction.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/standard-deviation-calculator.html">
+  
+  <meta property="og:title" content="Standard Deviation Calculator: Sample & Population Steps">
+  <meta property="og:description" content="Calculate sample and population standard deviation, variance, mean, and step-by-step deviations with Bessel's n - 1 correction.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/standard-deviation-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OmniConverter">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/assets/calculators-style.css">
+
+  <!-- Global Site Tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <!-- Google AdSense Protection -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <!-- Schema.org SoftwareApplication (Strictly omitting FAQPage to avoid GSC warnings) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Standard Deviation Calculator",
+  "url": "https://www.omniconverter.co.uk/standard-deviation-calculator.html",
+  "description": "Calculate sample and population standard deviation, variance, mean, and step-by-step deviations with Bessel's correction.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript. Requires HTML5."
+}
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2">
+          <img src="/logo.png" alt="OmniConverter" class="h-8 w-8 object-contain">
+          <span class="font-bold text-lg text-slate-800">OmniConverter</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-4">
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+          <a href="/" class="hover:text-blue-600 transition-colors">Calculators</a>
+          <a href="/about.html" class="hover:text-blue-600 transition-colors">About</a>
+          <a href="/contact.html" class="hover:text-blue-600 transition-colors">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-grow max-w-4xl mx-auto px-4 py-8 w-full">
+    
+    <!-- Hero / Headline -->
+    <div class="text-center mb-8">
+      <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full uppercase tracking-wider mb-2">Statistics & Math</span>
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Standard Deviation Calculator</h1>
+      <p class="mt-2 text-base text-slate-600 max-w-2xl mx-auto">Calculate sample and population standard deviation, variance, mean, and step-by-step deviations with Bessel's correction.</p>
+    </div>
+
+    <!-- Ad Slot 1: Top (8769430001) -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Interactive Calculator Card -->
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sm:p-8 mb-10">
+      
+  <div class="space-y-4">
+    <div>
+      <label for="sd-input-data" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Enter Numbers (separated by commas or spaces)</label>
+      <textarea id="sd-input-data" rows="3" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 font-mono text-sm" placeholder="e.g. 10, 12, 23, 23, 16, 23, 21, 16"></textarea>
+    </div>
+    <div class="flex flex-wrap items-center gap-6">
+      <div class="flex items-center space-x-2">
+        <input type="radio" id="sd-type-sample" name="sd-type" value="sample" checked class="w-4 h-4 text-blue-600 border-slate-300 focus:ring-blue-500">
+        <label for="sd-type-sample" class="text-sm font-medium text-slate-700 dark:text-slate-300">Sample (s, Bessel's n-1)</label>
+      </div>
+      <div class="flex items-center space-x-2">
+        <input type="radio" id="sd-type-population" name="sd-type" value="population" class="w-4 h-4 text-blue-600 border-slate-300 focus:ring-blue-500">
+        <label for="sd-type-population" class="text-sm font-medium text-slate-700 dark:text-slate-300">Population (&sigma;, N)</label>
+      </div>
+    </div>
+    <div class="pt-2">
+      <button id="sd-calc-btn" class="w-full md:w-auto px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors shadow">Calculate Standard Deviation</button>
+    </div>
+  </div>
+  <div id="sd-output-card" class="mt-6 p-4 rounded-xl bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 hidden">
+    <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Statistical Summary</h3>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+      <div class="p-3 bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 text-center">
+        <span class="block text-xs text-slate-500 dark:text-slate-400">Standard Deviation</span>
+        <span id="sd-out-sd" class="text-xl font-bold text-blue-600 dark:text-blue-400">-</span>
+      </div>
+      <div class="p-3 bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 text-center">
+        <span class="block text-xs text-slate-500 dark:text-slate-400">Variance</span>
+        <span id="sd-out-variance" class="text-xl font-bold text-emerald-600 dark:text-emerald-400">-</span>
+      </div>
+      <div class="p-3 bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 text-center">
+        <span class="block text-xs text-slate-500 dark:text-slate-400">Mean (&mu; or x̄)</span>
+        <span id="sd-out-mean" class="text-xl font-bold text-indigo-600 dark:text-indigo-400">-</span>
+      </div>
+      <div class="p-3 bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 text-center">
+        <span class="block text-xs text-slate-500 dark:text-slate-400">Count (n)</span>
+        <span id="sd-out-count" class="text-xl font-bold text-slate-700 dark:text-slate-200">-</span>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-800 p-3 rounded-lg border border-slate-100 dark:border-slate-700 mb-4">
+      <div>Sum (&Sigma;x): <strong id="sd-out-sum" class="text-slate-900 dark:text-white">-</strong></div>
+      <div>Sum of Squares (&Sigma;x²): <strong id="sd-out-sum-sq" class="text-slate-900 dark:text-white">-</strong></div>
+      <div>Margin of Error: <strong id="sd-out-stderr" class="text-slate-900 dark:text-white">-</strong></div>
+      <div>Type: <strong id="sd-out-method" class="text-slate-900 dark:text-white">-</strong></div>
+    </div>
+    <div id="sd-steps-container" class="mt-4">
+      <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-2">Step-by-Step Deviation Breakdown</h4>
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-xs text-left divide-y divide-slate-200 dark:divide-slate-700">
+          <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+            <tr>
+              <th class="px-3 py-2">Index (i)</th>
+              <th class="px-3 py-2">Value (xᵢ)</th>
+              <th class="px-3 py-2">Deviation (xᵢ - Mean)</th>
+              <th class="px-3 py-2">Squared Deviation (xᵢ - Mean)²</th>
+            </tr>
+          </thead>
+          <tbody id="sd-steps-body" class="divide-y divide-slate-100 dark:divide-slate-700/50 text-slate-600 dark:text-slate-300">
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+    </div>
+
+    <!-- Ad Slot 2: Mid Content (1078642244) -->
+    <div class="my-8 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Main Explanatory Prose (800-1200 words) -->
+    <article class="prose prose-slate max-w-none mb-12 space-y-6 text-slate-700 leading-relaxed text-base">
+      
+  <h2>Understanding Standard Deviation and Statistical Dispersion</h2>
+  <p>In statistics, empirical research, finance, and quality engineering, standard deviation is the premier metric used to quantify the amount of variation or dispersion within a set of data values. While the central tendency (such as the arithmetic mean, median, or mode) describes where the center of a distribution lies, it provides zero insight into how tightly clustered or widely scattered individual observations are around that center. Two completely different datasets can possess the exact same arithmetic mean of 50, yet one dataset may cluster tightly between 48 and 52 while the other swings wildly from 0 to 100. Standard deviation illuminates this critical distinction.</p>
+  <p>A low standard deviation indicates that data points tend to be close to the expected value (mean) of the dataset, reflecting consistency, predictability, and low experimental or process noise. Conversely, a high standard deviation demonstrates that data points are spread out over a wider range of values, indicating higher volatility in financial portfolios, wider variability in biological populations, or greater inconsistency in industrial manufacturing tolerances.</p>
+
+  <h3>Sample Standard Deviation ($s$) vs. Population Standard Deviation ($sigma$)</h3>
+  <p>One of the most frequent sources of confusion in statistical computation is knowing when to divide by $n - 1$ versus $N$. This mathematical distinction stems from sampling theory and Bessel's correction:</p>
+  <ul>
+    <li><strong>Population Standard Deviation ($sigma$):</strong> Used when your dataset encompasses every single entity within the entire universe under examination (for example, the exact exam scores of all 32 students enrolled in a single closed classroom, or the census parameters of an entire sovereign nation). The formula divides the sum of squared deviations by the total population count $N$:
+      $$sigma = sqrt{rac{sum_{i=1}^{N}(x_i - mu)^2}{N}}$$
+    </li>
+    <li><strong>Sample Standard Deviation ($s$ with Bessel's Correction):</strong> Used when your dataset is a representative subset or random sample drawn from a larger, unobservable population (for example, testing 100 randomly selected batteries off an assembly line that produces millions, or sampling 500 patients in a clinical pharmaceutical trial). Because the sample mean $ar{x}$ is calculated from the sample itself rather than the true unknown population mean $mu$, the deviations $(x_i - ar{x})^2$ systematically underestimate the true variability. Dividing by the degrees of freedom $n - 1$ rather than $n$ mathematically corrects this downward bias, producing an unbiased estimator of population variance:
+      $$s = sqrt{rac{sum_{i=1}^{n}(x_i - ar{x})^2}{n - 1}}$$
+    </li>
+  </ul>
+
+  <h3>Step-by-Step Calculation Procedure</h3>
+  <p>Our online standard deviation calculator automates the entire analytical workflow and renders an interactive step-by-step breakdown table. To calculate sample standard deviation manually, the procedure follows five rigorous mathematical stages:</p>
+  <ol>
+    <li><strong>Calculate the Arithmetic Mean:</strong> Sum all numerical observations in the set ($sum x_i$) and divide by the sample size $n$.</li>
+    <li><strong>Compute Individual Deviations:</strong> Subtract the calculated mean from each individual data point $(x_i - ar{x})$. Note that the sum of raw deviations will always equal zero.</li>
+    <li><strong>Square Each Deviation:</strong> Multiply each deviation by itself $(x_i - ar{x})^2$. Squaring achieves two vital goals: it eliminates negative signs (ensuring all distances contribute positively) and penalizes extreme outliers proportionally.</li>
+    <li><strong>Sum the Squared Deviations:</strong> Add all squared differences together to obtain the Sum of Squares ($SS = sum (x_i - ar{x})^2$).</li>
+    <li><strong>Divide by Degrees of Freedom and Extract the Square Root:</strong> Divide the sum of squares by $n - 1$ to obtain the sample variance ($s^2$). Finally, take the non-negative principal square root to return the metric back to the original unit of measurement ($s = sqrt{s^2}$).</li>
+  </ol>
+
+  <h3>Practical Applications Across Industries</h3>
+  <p>Standard deviation serves as a cornerstone analytical tool across numerous professional domains:</p>
+  <ul>
+    <li><strong>Financial Risk and Volatility:</strong> In modern portfolio theory and wealth management, standard deviation represents the historical volatility of an asset or equity fund. Higher standard deviation translates directly to higher market risk and wider anticipated price swings. The celebrated Sharpe Ratio divides excess return by standard deviation to assess risk-adjusted performance.</li>
+    <li><strong>Six Sigma and Industrial Quality Control:</strong> Manufacturing processes monitor standard deviation to maintain tight tolerances. Under Six Sigma methodologies, processes strive to keep defect rates below 3.4 parts per million by maintaining six standard deviations between the mean process performance and the nearest customer specification limit.</li>
+    <li><strong>Academic Grading and Standardized Testing:</strong> Standardized test administrations (such as SAT, ACT, GRE, and GCSEs) utilize standard deviation to construct normalized bell curves and derive percentile rankings, standard scores ($z$-scores), and scaled grading boundaries.</li>
+  </ul>
+
+  <h3>The Empirical Rule for Normal Distributions (68–95–99.7 Rule)</h3>
+  <p>When data follows a Gaussian or bell-shaped normal distribution, standard deviation provides immediate probabilistic predictability regarding where data values will fall:</p>
+  <ul>
+    <li>Approximately <strong>68.27%</strong> of all data points reside within $pm 1$ standard deviation of the mean ($mu pm 1sigma$).</li>
+    <li>Approximately <strong>95.45%</strong> of all data points reside within $pm 2$ standard deviations of the mean ($mu pm 2sigma$).</li>
+    <li>Approximately <strong>99.73%</strong> of all data points reside within $pm 3$ standard deviations of the mean ($mu pm 3sigma$). Any observation falling beyond three standard deviations is commonly classified as a statistical outlier.</li>
+  </ul>
+
+    </article>
+
+    <!-- Exactly Four Visible FAQs (Accordion) -->
+    <section class="mt-12 border-t border-slate-200 pt-10">
+      <h2 class="text-2xl font-bold text-slate-900 mb-6 text-center">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        
+        <div class="border border-slate-200 rounded-lg bg-white overflow-hidden">
+          <button type="button" class="oc-panel2-faq-question w-full px-5 py-4 text-left font-semibold text-slate-800 flex justify-between items-center hover:bg-slate-50 transition-colors focus:outline-none" aria-expanded="false" aria-controls="faq-ans-1">
+            <span>What is the difference between sample and population standard deviation?</span>
+            <span class="faq-icon transform transition-transform duration-200 text-slate-400 font-bold text-lg">+</span>
+          </button>
+          <div id="faq-ans-1" class="oc-panel2-faq-answer px-5 pb-5 pt-1 text-slate-600 border-t border-slate-100 hidden">
+            <p>Population standard deviation (σ) divides the sum of squared deviations by N and is used when you have measured the entire population. Sample standard deviation (s) divides by n - 1 (Bessel's correction) to eliminate downward bias when estimating population variability from a random sample.</p>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-lg bg-white overflow-hidden">
+          <button type="button" class="oc-panel2-faq-question w-full px-5 py-4 text-left font-semibold text-slate-800 flex justify-between items-center hover:bg-slate-50 transition-colors focus:outline-none" aria-expanded="false" aria-controls="faq-ans-2">
+            <span>Why do we divide by n - 1 instead of n in sample standard deviation?</span>
+            <span class="faq-icon transform transition-transform duration-200 text-slate-400 font-bold text-lg">+</span>
+          </button>
+          <div id="faq-ans-2" class="oc-panel2-faq-answer px-5 pb-5 pt-1 text-slate-600 border-t border-slate-100 hidden">
+            <p>Dividing by n - 1 compensates for the fact that sample observations are naturally closer to their own sample mean than to the true, unknown population mean. Bessel's correction mathematically guarantees that the calculated sample variance is an unbiased estimator.</p>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-lg bg-white overflow-hidden">
+          <button type="button" class="oc-panel2-faq-question w-full px-5 py-4 text-left font-semibold text-slate-800 flex justify-between items-center hover:bg-slate-50 transition-colors focus:outline-none" aria-expanded="false" aria-controls="faq-ans-3">
+            <span>What does a standard deviation of 0 mean?</span>
+            <span class="faq-icon transform transition-transform duration-200 text-slate-400 font-bold text-lg">+</span>
+          </button>
+          <div id="faq-ans-3" class="oc-panel2-faq-answer px-5 pb-5 pt-1 text-slate-600 border-t border-slate-100 hidden">
+            <p>A standard deviation of 0 indicates zero variation or dispersion, meaning every single observation in the dataset has the exact same identical numerical value.</p>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-lg bg-white overflow-hidden">
+          <button type="button" class="oc-panel2-faq-question w-full px-5 py-4 text-left font-semibold text-slate-800 flex justify-between items-center hover:bg-slate-50 transition-colors focus:outline-none" aria-expanded="false" aria-controls="faq-ans-4">
+            <span>What are the allowed delimiters for entering data numbers?</span>
+            <span class="faq-icon transform transition-transform duration-200 text-slate-400 font-bold text-lg">+</span>
+          </button>
+          <div id="faq-ans-4" class="oc-panel2-faq-answer px-5 pb-5 pt-1 text-slate-600 border-t border-slate-100 hidden">
+            <p>You can enter raw numbers separated by commas, spaces, tabs, or line breaks (e.g., '10, 15, 20' or '10 15 20'). The engine automatically parses decimals and negative numbers while stripping extraneous whitespace.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4">
+      <p>&copy; 2026 OmniConverter. Accurate, free, high-precision tools and calculations online.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    // FAQ Accordion Toggle Interaction
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.oc-panel2-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          const answer = btn.nextElementSibling;
+          const icon = btn.querySelector('.faq-icon');
+          
+          btn.setAttribute('aria-expanded', !expanded);
+          if (answer) {
+            answer.classList.toggle('hidden');
+          }
+          if (icon) {
+            icon.textContent = expanded ? '+' : '−';
+            icon.style.transform = expanded ? 'rotate(0deg)' : 'rotate(180deg)';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

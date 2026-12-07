@@ -30,7 +30,6 @@
   <link rel="canonical" href="https://www.omniconverter.co.uk/currency">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" href="/logo.png">
-  <link rel="stylesheet" href="/styles.css">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Currency Converter: Live Foreign Exchange | Quick Guide">
@@ -180,53 +179,64 @@
   }
   </script>
 
+    <link rel="stylesheet" href="/assets/omni-platform.css">
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
 </head>
-<body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-  <header>
-    <div class="header-container">
-      <a href="/" class="logo" aria-label="OmniConverter Home">
-        <img src="/logo.png" alt="OmniConverter Logo" style="width:32px; height:32px; border-radius:6px; object-fit:cover;" width="1024" height="1024">
+<body class="oc-fullwidth-pilot oc-bg-body">
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
         <span>OmniConverter</span>
       </a>
 
-      <button type="button" class="mobile-menu-btn" onclick="const n=this.nextElementSibling||document.querySelector('.nav-tabs');if(n)n.classList.toggle('is-open');" aria-label="Toggle navigation menu">
-        <span>Menu</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-
-      <nav class="nav-tabs" aria-label="Converter category navigation">
-        <a href="/" class="tab-btn">Home</a>
-        <a href="/indian-units" class="tab-btn">Indian Units</a>
-        <a href="/time-zone" class="tab-btn">Time Zone</a>
-        <a href="/currency" class="tab-btn active">Currency</a>
-        <a href="/length" class="tab-btn">Length</a>
-        <a href="/temperature" class="tab-btn">Temperature</a>
-        <a href="/weight-mass" class="tab-btn">Weight</a>
-        <a href="/volume-capacity" class="tab-btn">Volume</a>
-        <a href="/time-duration" class="tab-btn">Time</a>
-        <a href="/area" class="tab-btn">Area</a>
-        <a href="/speed" class="tab-btn">Speed</a>
-        <a href="/pressure" class="tab-btn">Pressure</a>
-        <a href="/file-media" class="tab-btn">Files</a>
-        <a href="/blog" class="tab-btn">Blog</a>
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
       </nav>
-      <div class="lang-switcher" aria-label="Language Selector">
-        <span class="active" title="English">EN</span>
-        <span class="lang-sep">|</span>
-        <a href="/es/currency" title="Español">ES</a>
-        <span class="lang-sep">|</span>
-        <a href="/de/currency" title="Deutsch">DE</a>
-        <span class="lang-sep">|</span>
-        <a href="/pt/currency" title="Português">PT</a>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
       </div>
-
-
-
-          </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights & Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
   </header>
 
-  <main id="main-content" style="max-width: 1150px; width: 100%;">
+  <main id="main-content" style="max-width: 1150px; width: 100%;" class="oc-fw-main">
     <!-- Breadcrumb Navigation -->
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
       <a href="/">Home</a>
@@ -268,7 +278,7 @@
           </div>
         </div>
 
-        <div class="converter-grid">
+        <div class="converter-grid oc-calc-grid">
           <div class="input-group">
             <label for="currencyInput">Amount to Convert</label>
             <input type="number" id="currencyInput" class="input-field" placeholder="Enter amount..." step="any" value="5" min="0">
@@ -402,7 +412,7 @@
       </section>
 
       <!-- Trending In-Depth Currency Guides (High-Impact Internal Links) -->
-      <section class="content-section" style="margin-top:2rem; background:linear-gradient(135deg, rgba(99, 102, 241, 0.04), rgba(16, 185, 129, 0.04)); border:1px solid var(--card-border); border-left:4px solid var(--primary-600); border-radius:var(--radius-xl); padding:1.5rem;">
+      <section class="content-section oc2-card" style="margin-top:2rem; background:linear-gradient(135deg, rgba(99, 102, 241, 0.04), rgba(16, 185, 129, 0.04)); border:1px solid var(--card-border); border-left:4px solid var(--primary-600); border-radius:var(--radius-xl); padding:1.5rem;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
 
 <!-- Perah Ads -->
@@ -453,7 +463,7 @@
       </section>
 
       <!-- Popular Quick Conversion Presets -->
-      <section class="content-section" style="margin-top:2rem;">
+      <section class="content-section oc2-card" style="margin-top:2rem;">
         <h2 style="font-size:1.25rem; font-weight:700; margin-bottom:1rem;">Popular FX Pairs & Quick Currency Shortcuts</h2>
         <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:0.75rem;">
           <a href="/blog/5-usd-to-aud" class="quick-card" onclick="setQuickConvert(5, 'USD', 'AUD'); return false;">
@@ -508,7 +518,7 @@
       </section>
 
       <!-- Dynamic Live Matrix Table -->
-      <section class="content-section" style="margin-top:2rem;">
+      <section class="content-section oc2-card" style="margin-top:2rem;">
         <h2 id="matrixHeading" style="font-size:1.35rem; font-weight:800; margin-bottom:0.75rem;">Conversion Matrix: USD &harr; AUD</h2>
         <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:1.25rem;">Quick reference matrix calculated using the currently active indicative rates (or undated fallback estimates when offline) for standard international transfer tiers:</p>
         <div style="overflow-x:auto;">
@@ -539,7 +549,7 @@
     </div>
 
     <!-- ================= COMPREHENSIVE COMPETITOR-BEATING EDITORIAL GUIDE ================= -->
-    <article class="content-section" style="margin-top:2rem;">
+    <article class="content-section oc2-card" style="margin-top:2rem;">
       <h2 style="font-size:1.75rem; font-weight:800; margin-bottom:1rem;">Complete Foreign Exchange, Interbank Rates & Card Fee Guide</h2>
 
       <p style="line-height:1.75; color:var(--text-muted); margin-bottom:1.25rem;">
@@ -743,7 +753,7 @@
         A: Yes. The foreign exchange market operates continuously 24 hours a day from Sunday evening (Sydney open) through Friday evening (New York close). OmniConverter syncs with real-time wholesale feeds to keep you up to date.</p>
 
         <p><strong>Q: Can I use OmniConverter offline?</strong><br>
-        A: Yes. In the event of network disruption, OmniConverter automatically utilizes its high-precision built-in baseline rates, ensuring seamless calculations anywhere in the world.</p>
+        A: Yes. In the event of network disruption, OmniConverter automatically utilizes its high-precision built-in baseline rates, ensuring smoothly calculations anywhere in the world.</p>
       </div>
 
       <!-- Related Blog Links -->
@@ -763,6 +773,8 @@
         </p>
       </div>
     </article>
+    
+
 
     <!-- Bottom Monetization Section -->
     <section class="bottom-monetization" style="margin: 3rem auto 1.5rem auto; max-width: 900px;">
@@ -778,8 +790,51 @@
 
   <div id="toast" class="toast" aria-live="polite"></div>
 
-  <footer>
-    <p>&copy; 2026 OmniConverter. All rights reserved. | <a href="/blog" style="color:var(--primary-600);">Blog</a> | <a href="/sitemap" style="color:var(--primary-600);">HTML Sitemap</a> | <a href="/methodology" style="color:var(--primary-600);">Methodology</a> | <a href="/privacy-policy" style="color:var(--primary-600);">Privacy</a> | <a href="/terms" style="color:var(--primary-600);">Terms</a> | <a href="/about" style="color:var(--primary-600);">About</a> | <a href="/contact" style="color:var(--primary-600);">Contact</a></p>
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
   </footer>
 
   <!-- Currency Interactive Script Module -->
@@ -1020,5 +1075,25 @@
   <script src="/embed-share-engine.js" defer></script>
   <script src="/smart-suite.js" defer></script>
   <script src="/paa-matrix.js" defer></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
 </body>
 </html>

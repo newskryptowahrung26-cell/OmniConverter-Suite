@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marge- &amp; Aufschlag-Rechner, Bruttogewinn, Gewinnmarge &amp; Verkaufspreis | OmniConverter</title>
+  <meta name="description" content="Kostenloser Marge- &amp; Aufschlag-Rechner (Markup). Berechnen Sie Bruttogewinn, Bruttomarge %, Handelsaufschlag %, Verkaufspreis und Zielkosten.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/marge-aufschlag-rechner">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/margin-markup-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-margen-margen-comercial">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/marge-aufschlag-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-margem-markup">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/margin-markup-calculator">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Marge- & Aufschlag-Rechner",
+  "url": "https://www.omniconverter.co.uk/de/marge-aufschlag-rechner",
+  "description": "Kostenloser Marge- & Aufschlag-Rechner (Markup). Berechnen Sie Bruttogewinn, Bruttomarge %, Handelsaufschlag %, Verkaufspreis und Zielkosten.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "de",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://www.omniconverter.co.uk/de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Finanzrechner",
+      "item": "https://www.omniconverter.co.uk/de/prozentrechner"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Marge- & Aufschlag-Rechner",
+      "item": "https://www.omniconverter.co.uk/de/marge-aufschlag-rechner"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Was ist der Unterschied zwischen Bruttomarge und Aufschlag (Markup)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Die Bruttomarge bezieht den Gewinn auf den Verkaufspreis, der Aufschlag auf den Einkaufspreis. Bei Kosten 80 und Verkaufspreis 100 beträgt der Gewinn 20, die Marge 20 % und der Aufschlag 25 %."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum kann die Bruttomarge bei positiven Kosten nie 100 % erreichen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Weil Verkaufspreis = Kosten / (1 − Marge/100) bei 100 % durch null teilen würde."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie rechnet man Aufschlag in Bruttomarge um?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Marge % = (Aufschlag % / (100 + Aufschlag %)) × 100. 100 % Aufschlag entsprechen 50 % Marge."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie berechnet man den Verkaufspreis aus Kosten und Zielmarge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kosten / (1 − Zielmarge/100). Beispiel: 80 / 0,80 = 100."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie ermittelt man die maximalen Kosten aus Verkaufspreis und Zielmarge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Verkaufspreis × (1 − Zielmarge/100). Beispiel: 100 × 0,70 = 70."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was passiert bei einem Verkaufspreis unter den Kosten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es entsteht ein negativer Bruttogewinn (Verlust) mit negativer Marge und negativem Aufschlag."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was unterscheidet Bruttogewinn von Nettogewinn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Der Bruttogewinn zieht nur die direkten Wareneinsatzkosten ab; der Nettogewinn berücksichtigt zusätzlich Betriebskosten und Steuern."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was gilt bei Einkaufspreis gleich Verkaufspreis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bruttogewinn 0, Marge 0 % und Aufschlag 0 %."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann der Aufschlag über 100 % liegen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, ein Verdoppeln von 50 auf 100 entspricht 100 % Aufschlag (50 % Marge), 50 auf 150 entspricht 200 % Aufschlag."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum führt das Verwechseln von Marge und Aufschlag zu Verlusten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wer 20 % Aufschlag statt 20 % Marge anwendet, kalkuliert 96 statt 100 bei Kosten von 80."
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .oc-calc-shell { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .oc-breadcrumb { font-size: 0.88rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero-h1 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); margin: 0 0 0.6rem; line-height: 1.2; color: var(--oc-text, #0f172a); }
+    .oc-hero-intro { font-size: 1.03rem; color: var(--oc-muted, #334155); margin: 0 0 1.4rem; max-width: 78ch; line-height: 1.6; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.4rem; box-shadow: 0 8px 24px rgba(15,23,42,0.06); margin-bottom: 1.5rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.86rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.78rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-input-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1rem 0; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.68rem 1.35rem; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+    .oc-btn-secondary { background: transparent; color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.1rem; font-weight: 600; font-size: 0.92rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.9rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.79rem; color: var(--oc-muted, #475569); margin-bottom: 0.28rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.12rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section h3 { font-size: 1.1rem; margin: 1.1rem 0 0.45rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul, .oc-content-section ol { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter-Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/hypothekenrechner" class="oc-nav-item">Finanzen</a>
+        <a href="/de/bmi-rechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/prozentrechner" class="oc-nav-item">Mathematik</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bauwesen</a>
+        <a href="/de/temperature" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/wissenschaftlicher-rechner" class="oc-mobile-nav-link">Wissenschaftlicher Rechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Ratgeber & Blog</a>
+        <a href="/de/sitemap.html" class="oc-mobile-nav-link">Alle Werkzeuge</a>
+      </div>
+    </nav>
+  </header>
+  <main class="oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/de/">Startseite</a><span>/</span>
+        <a href="/de/finanzrechner">Finanzrechner</a><span>/</span>
+        <span aria-current="page">Marge- &amp; Aufschlag-Rechner</span>
+      </nav>
+      <h1 class="oc-hero-h1">Marge- &amp; Aufschlag-Rechner</h1>
+      <p class="oc-hero-intro">Berechnen Sie Bruttogewinn, Bruttomarge %, Handelsaufschlag (Markup) %, Verkaufspreis und Einkaufspreis in fünf Kalkulationsmodi, mit klarer Trennung zwischen Marge und Aufschlag.</p>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <section class="oc-tool-card" aria-label="Marge- &amp; Aufschlag-Rechner">
+      <div id="margError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field"><label for="margMode">Kalkulationsmodus</label>
+          <select id="margMode">
+            <option value="costSell" selected>Einkaufspreis + Verkaufspreis → Gewinn, Marge &amp; Aufschlag</option>
+            <option value="costMargin">Einkaufspreis + Ziel-Bruttomarge % → Verkaufspreis</option>
+            <option value="costMarkup">Einkaufspreis + Aufschlag (Markup) % → Verkaufspreis</option>
+            <option value="sellMargin">Verkaufspreis + Ziel-Bruttomarge % → Maximale Kosten</option>
+            <option value="costProfit">Einkaufspreis + Ziel-Bruttogewinn → Verkaufspreis</option>
+          </select>
+        </div>
+        <div class="oc-field" id="mCostWrap"><label for="mCost">Einkaufspreis (Kosten)</label><input type="text" inputmode="decimal" id="mCost" value="80"></div>
+        <div class="oc-field" id="mSellWrap"><label for="mSell">Verkaufspreis</label><input type="text" inputmode="decimal" id="mSell" value="100"></div>
+        <div class="oc-field" id="mMarginWrap" style="display:none;"><label for="mMargin">Ziel-Bruttomarge % (&lt; 100 %)</label><input type="text" inputmode="decimal" id="mMargin" value="20"></div>
+        <div class="oc-field" id="mMarkupWrap" style="display:none;"><label for="mMarkup">Aufschlag / Markup (%)</label><input type="text" inputmode="decimal" id="mMarkup" value="25"></div>
+        <div class="oc-field" id="mProfitWrap" style="display:none;"><label for="mProfit">Ziel-Bruttogewinn</label><input type="text" inputmode="decimal" id="mProfit" value="20"></div>
+        <div class="oc-field"><label for="mCurr">Währung</label>
+          <select id="mCurr"><option value="$" selected>$ (USD)</option><option value="€">€ (EUR)</option><option value="£">£ (GBP)</option><option value="R$">R$ (BRL)</option></select>
+        </div>
+      </div>
+      <div class="oc-actions">
+        <button type="button" id="margCalcBtn" class="oc-btn-primary">Marge &amp; Aufschlag berechnen</button>
+        <button type="button" id="margResetBtn" class="oc-btn-secondary">Zurücksetzen</button>
+      </div>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box"><div class="oc-result-label">Einkaufspreis</div><div class="oc-result-value" id="mResCost" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Verkaufspreis</div><div class="oc-result-value" id="mResSell" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Bruttogewinn (oder Verlust)</div><div class="oc-result-value" id="mResProfit" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Bruttomarge %</div><div class="oc-result-value" id="mResMargin" data-raw="0">0%</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Aufschlag (Markup) %</div><div class="oc-result-value" id="mResMarkup" data-raw="0">0%</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Formel &amp; Rechenweg</div><div class="oc-result-value" id="mResForm" style="font-size:0.86rem;">—</div></div>
+      </div>
+      <p class="oc-disclaimer">Berechnet ausschließlich Bruttogewinn, Bruttomarge und Aufschlag, ohne Betriebskosten, Miete, Personal, Finanzierung oder Steuern (Nettogewinn).</p>
+    </section>
+    <script>
+      (function () {
+        const MSG = {"errInvalid":"Bitte gültige Zahlen eingeben. Kosten/Verkaufspreis ≥ 0 (> 0 bei Division), Zielmarge strikt unter 100 %, Aufschlag nicht negativ."};
+        function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+        function fmtMoney(sym, n) { const r = round2(n); return (r < 0 ? '-' : '') + sym + Math.abs(r).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function updateVis() {
+          const m = document.getElementById('margMode').value;
+          document.getElementById('mCostWrap').style.display = m !== 'sellMargin' ? 'flex' : 'none';
+          document.getElementById('mSellWrap').style.display = (m === 'costSell' || m === 'sellMargin') ? 'flex' : 'none';
+          document.getElementById('mMarginWrap').style.display = (m === 'costMargin' || m === 'sellMargin') ? 'flex' : 'none';
+          document.getElementById('mMarkupWrap').style.display = m === 'costMarkup' ? 'flex' : 'none';
+          document.getElementById('mProfitWrap').style.display = m === 'costProfit' ? 'flex' : 'none';
+        }
+        function setVal(id, txt, raw) { const el = document.getElementById(id); el.textContent = txt; if (raw !== undefined) el.dataset.raw = String(raw); }
+        function calc() {
+          const errEl = document.getElementById('margError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const mode = document.getElementById('margMode').value;
+          const sym = document.getElementById('mCurr').value;
+          let cost = 0, sell = 0, profit = 0, margin = 0, markup = 0, formula = '';
+          if (mode === 'costSell') {
+            const rc = document.getElementById('mCost').value.trim(), rs = document.getElementById('mSell').value.trim();
+            cost = Number(rc); sell = Number(rs);
+            if (rc === '' || rs === '' || !Number.isFinite(cost) || !Number.isFinite(sell) || cost <= 0 || sell <= 0) {
+              errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return;
+            }
+            profit = sell - cost;
+            margin = (profit / sell) * 100;
+            markup = (profit / cost) * 100;
+            formula = 'Margin = ' + round2(profit) + '/' + sell + '; Markup = ' + round2(profit) + '/' + cost;
+          } else if (mode === 'costMargin') {
+            const rc = document.getElementById('mCost').value.trim(), rm = document.getElementById('mMargin').value.trim();
+            cost = Number(rc); margin = Number(rm);
+            if (rc === '' || rm === '' || !Number.isFinite(cost) || cost <= 0 || !Number.isFinite(margin) || margin >= 100 || margin < -1000) {
+              errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return;
+            }
+            sell = cost / (1 - margin / 100);
+            profit = sell - cost;
+            markup = (profit / cost) * 100;
+            formula = 'Sell = ' + cost + ' / (1 − ' + margin + '/100) = ' + round2(sell).toFixed(2);
+          } else if (mode === 'costMarkup') {
+            const rc = document.getElementById('mCost').value.trim(), rmk = document.getElementById('mMarkup').value.trim();
+            cost = Number(rc); markup = Number(rmk);
+            if (rc === '' || rmk === '' || !Number.isFinite(cost) || cost <= 0 || !Number.isFinite(markup) || markup < 0) {
+              errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return;
+            }
+            profit = cost * (markup / 100);
+            sell = cost + profit;
+            margin = (markup / (100 + markup)) * 100;
+            formula = 'Sell = ' + cost + ' × (1 + ' + markup + '/100) = ' + round2(sell).toFixed(2);
+          } else if (mode === 'sellMargin') {
+            const rs = document.getElementById('mSell').value.trim(), rm = document.getElementById('mMargin').value.trim();
+            sell = Number(rs); margin = Number(rm);
+            if (rs === '' || rm === '' || !Number.isFinite(sell) || sell <= 0 || !Number.isFinite(margin) || margin >= 100 || margin < -1000) {
+              errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return;
+            }
+            cost = sell * (1 - margin / 100);
+            profit = sell - cost;
+            markup = cost > 0 ? (profit / cost) * 100 : 0;
+            formula = 'Cost = ' + sell + ' × (1 − ' + margin + '/100) = ' + round2(cost).toFixed(2);
+          } else {
+            const rc = document.getElementById('mCost').value.trim(), rp = document.getElementById('mProfit').value.trim();
+            cost = Number(rc); profit = Number(rp);
+            if (rc === '' || rp === '' || !Number.isFinite(cost) || cost <= 0 || !Number.isFinite(profit) || cost + profit <= 0) {
+              errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return;
+            }
+            sell = cost + profit;
+            margin = (profit / sell) * 100;
+            markup = (profit / cost) * 100;
+            formula = 'Sell = ' + cost + ' + ' + profit + ' = ' + round2(sell).toFixed(2);
+          }
+          setVal('mResCost', fmtMoney(sym, cost), round2(cost));
+          setVal('mResSell', fmtMoney(sym, sell), round2(sell));
+          setVal('mResProfit', fmtMoney(sym, profit), round2(profit));
+          setVal('mResMargin', round2(margin).toFixed(2).replace(/\.?0+$/, '') + '%', round2(margin));
+          setVal('mResMarkup', round2(markup).toFixed(2).replace(/\.?0+$/, '') + '%', round2(markup));
+          setVal('mResForm', formula);
+        }
+        document.getElementById('margMode').addEventListener('change', () => { updateVis(); calc(); });
+        document.getElementById('mCurr').addEventListener('change', calc);
+        document.getElementById('margCalcBtn').addEventListener('click', calc);
+        document.getElementById('margResetBtn').addEventListener('click', () => {
+          document.getElementById('margMode').value = 'costSell';
+          document.getElementById('mCost').value = '80';
+          document.getElementById('mSell').value = '100';
+          document.getElementById('mMargin').value = '20';
+          document.getElementById('mMarkup').value = '25';
+          document.getElementById('mProfit').value = '20';
+          updateVis(); calc();
+        });
+        updateVis(); calc();
+      })();
+    </script>
+      <article class="oc2-card">
+
+<section class="oc-content-section">
+  <h2>Bruttomarge vs. Aufschlag (Markup): Der entscheidende Unterschied</h2>
+  <p>Die <strong>Bruttomarge</strong> misst den Bruttogewinn am Verkaufspreis (<code>Gewinn / Verkaufspreis × 100</code>), der <strong>Aufschlag (Markup)</strong> dagegen am Einkaufspreis (<code>Gewinn / Kosten × 100</code>). Bei 80 Kosten und 100 Verkaufspreis beträgt der Gewinn 20, die Marge 20 % und der Aufschlag 25 %.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Alle Formeln für Bruttomarge &amp; Aufschlag (Markup) mit Rechenbeispielen</h2>
+  <p>Mit den fünf Kalkulationsmodi lassen sich Einkaufspreise, Verkaufspreise, Bruttogewinn, Marge und Aufschlag sicher ineinander umrechnen:</p>
+  <ul>
+    <li><strong>Modus A (Kosten + Verkaufspreis):</strong> Kosten 80, Verkauf 100 → Gewinn 20, Marge <strong>20 %</strong>, Aufschlag <strong>25 %</strong>. Kosten 50, Verkauf 100 → Marge 50 %, Aufschlag 100 %. Kosten 90, Verkauf 100 → Marge 10 %, Aufschlag 11,11 %.</li>
+    <li><strong>Modus B (Kosten + Zielmarge):</strong> <code>Verkaufspreis = Kosten / (1 − Marge/100)</code>. Kosten 80 bei 20 % Zielmarge → 100. Die Zielmarge muss strikt unter 100 % liegen.</li>
+    <li><strong>Modus C (Kosten + Aufschlag):</strong> <code>Verkaufspreis = Kosten × (1 + Aufschlag/100)</code>. Kosten 80 bei 25 % Aufschlag → 100 (20 % Marge).</li>
+    <li><strong>Modus D (Verkaufspreis + Zielmarge):</strong> <code>Maximale Kosten = Verkaufspreis × (1 − Marge/100)</code>. Verkauf 100 bei 30 % Marge → Kosten 70.</li>
+    <li><strong>Modus E (Kosten + Zielgewinn):</strong> <code>Verkaufspreis = Kosten + Zielgewinn</code>.</li>
+  </ul>
+  <h3>Bruttogewinn vs. Nettogewinn und typische Kalkulationsfehler</h3>
+  <p>Dieser Rechner ermittelt ausschließlich den <strong>Bruttogewinn</strong> (Erlös minus direkte Warenkosten) und berücksichtigt keine Gemeinkosten, Mieten, Löhne, Versand, Finanzierung oder Steuern (Nettogewinn). Liegt der Verkaufspreis unter den Kosten, wird der Verlust transparent als negativer Bruttogewinn ausgewiesen.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Wie Handel, E-Commerce und Dienstleister Marge &amp; Aufschlag nutzen</h2>
+  <p>Eine präzise Preiskalkulation entscheidet unmittelbar über die Wirtschaftlichkeit eines Unternehmens. Im Einzelhandel und E-Commerce gehen Händler häufig vom Einkaufspreis aus und streben eine feste <strong>Ziel-Bruttomarge</strong> (z. B. 40 % oder 50 %) an, damit genügend Deckungsbeitrag für Marktplatzgebühren, Versand, Marketing, Miete und Personal bleibt. Über <strong>Modus B (Kosten + Zielmarge)</strong> berechnet das Tool exakt <code>Verkaufspreis = Kosten / (1 − Marge/100)</code>: Bei 60 Einkaufspreis und 40 % Zielmarge liegt der Verkaufspreis bei <code>60 / 0,60 = 100,00</code> (entspricht 66,67 % Aufschlag).</p>
+  <p>Umgekehrt hilft <strong>Modus D (Verkaufspreis + Zielmarge)</strong> im Einkauf dabei, bei festem Marktpreis die maximal tragbaren Beschaffungskosten zu bestimmen: Bei 100 Verkaufspreis und 30 % Zielmarge dürfen die direkten Kosten höchstens <code>100 × 0,70 = 70,00</code> betragen.</p>
+  <h3>Schnellübersicht: Bruttomarge im Vergleich zum Aufschlag (Markup)</h3>
+  <ul>
+    <li><strong>10 % Bruttomarge</strong> entspricht <strong>11,11 % Aufschlag</strong> (Kosten 90 → Verkauf 100).</li>
+    <li><strong>20 % Bruttomarge</strong> entspricht <strong>25,00 % Aufschlag</strong> (Kosten 80 → Verkauf 100).</li>
+    <li><strong>25 % Bruttomarge</strong> entspricht <strong>33,33 % Aufschlag</strong> (Kosten 75 → Verkauf 100).</li>
+    <li><strong>33,33 % Bruttomarge</strong> entspricht <strong>50,00 % Aufschlag</strong> (Kosten 66,67 → Verkauf 100).</li>
+    <li><strong>50 % Bruttomarge</strong> entspricht <strong>100,00 % Aufschlag</strong> (Kosten 50 → Verkauf 100).</li>
+  </ul>
+  <h3>Gewinnschwelle, negativer Bruttogewinn (Verlust) und mathematische Grenzen</h3>
+  <p>Stimmen Einkaufs- und Verkaufspreis überein, betragen Bruttogewinn, Marge und Aufschlag jeweils exakt 0. Liegt der Verkaufspreis unter den Kosten (z. B. Kosten 80, Verkauf 60), weist der Rechner transparent einen <strong>Bruttoverlust von −20,00</strong> (−33,33 % Marge, −25,00 % Aufschlag) aus. Da bei positiven Kosten eine Bruttomarge von 100 % mathematisch unmöglich ist (Division durch null), werden Zielmargen ab 100 % strikt abgewiesen.</p>
+  <p>Denken Sie stets an den Unterschied zwischen <strong>Bruttogewinn</strong> (Erlös minus direkte Warenkosten) und <strong>Nettogewinn</strong>, der zusätzlich Betriebskosten, Zinsen und Unternehmenssteuern abzieht.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Margenkalkulation vs. Aufschlagskalkulation richtig einsetzen</h2>
+  <p>Sowohl die Margenkalkulation als auch die Aufschlagskalkulation führen zu exakt demselben Verkaufspreis, vorausgesetzt, beide Formeln werden niemals verwechselt. Controlling, Buchhaltung und E-Commerce-Teams arbeiten meist mit der <strong>Bruttomarge</strong>, weil in der Gewinn- und Verlustrechnung der Umsatz als 100 %-Basis dient. Im klassischen Handel und Handwerk ist dagegen der <strong>Aufschlag (Markup)</strong> beliebt, da sich der Einkaufspreis schnell mit einem festen Faktor multiplizieren lässt (z. B. ×1,25 für 25 % Aufschlag oder ×2,00 für 100 % Aufschlag).</p>
+  <h3>Typische Kalkulationsszenarien aus Handel und E-Commerce</h3>
+  <ul>
+    <li><strong>Verdopplung / Keystone-Pricing (100 % Aufschlag = 50 % Marge):</strong> Ein Einkaufspreis von 50 und ein Verkaufspreis von 100 ergeben 50 Bruttogewinn, exakt 50 % Bruttomarge und 100 % Aufschlag.</li>
+    <li><strong>Volumenstarke Branchen (10 %–20 % Marge):</strong> 90 Kosten zu 100 Verkauf ergeben 10 % Marge (11,11 % Aufschlag); 80 Kosten zu 100 Verkauf ergeben 20 % Marge (25 % Aufschlag).</li>
+    <li><strong>Zielgewinn pro Stück (Modus E):</strong> Bei 42,50 direkten Kosten und 17,50 benötigtem Bruttogewinn pro Bestellung ergibt sich ein Verkaufspreis von 60,00 (29,17 % Marge, 41,18 % Aufschlag).</li>
+  </ul>
+  <h3>Checkliste für eine nachhaltige Preisgestaltung</h3>
+  <p>Stellen Sie vor jeder Preisfestlegung sicher, dass im Einkaufspreis sämtliche direkten Stückkosten (Ware, Verpackung, Bezugskosten) erfasst sind, trennen Sie den <strong>Bruttogewinn</strong> konsequent vom <strong>Nettogewinn</strong> (nach Miete, Personal, Marketing, Versand, Finanzierung und Steuern) und prüfen Sie vor Rabattaktionen stets die verbleibende Restmarge. Durch strikte Eingabeprüfung gegen Zielmargen ab 100 %, negative Kosten und Null-Nenner sowie eine klare Ausweisung negativer Bruttoverluste unterstützt dieser Rechner eine sichere, nachvollziehbare Kalkulation im gesamten Geschäftsalltag.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Wie Kostensteigerungen, Rabatte und Gemeinkosten Ihre Marge beeinflussen</h2>
+  <p>Eine nachhaltige Preispolitik erfordert den gleichzeitigen Blick auf Einkaufskosten und Verkaufspreise. Erhöht ein Lieferant den Einkaufspreis um 10 % (etwa von 80 auf 88) und bleibt der Verkaufspreis unverändert bei 100, sinkt der Bruttogewinn von 20 auf 12, die Bruttomarge fällt von 20 % auf 12 % und der Aufschlag von 25 % auf 13,64 %. Um die ursprüngliche Bruttomarge von 20 % bei Kosten von 88 zu halten, zeigt Modus B sofort den erforderlichen neuen Verkaufspreis von <code>88 / 0,80 = 110,00</code>.</p>
+  <h3>Alle fünf Kalkulationsmodi auf einen Blick</h3>
+  <ul>
+    <li><strong>Modus A (Kosten + Verkaufspreis):</strong> Berechnet Bruttogewinn, Bruttomarge % und Aufschlag %, inklusive klarer Ausweisung negativer Bruttoverluste.</li>
+    <li><strong>Modus B (Kosten + Zielmarge):</strong> Liefert den exakten Ziel-Verkaufspreis für jede gültige Bruttomarge strikt unter 100 %.</li>
+    <li><strong>Modus C (Kosten + Aufschlag):</strong> Rechnet jeden nicht-negativen Aufschlag direkt in Verkaufspreis und Bruttomarge um.</li>
+    <li><strong>Modus D (Verkaufspreis + Zielmarge):</strong> Bestimmt den maximal zulässigen Einkaufspreis für Lieferantenverhandlungen.</li>
+    <li><strong>Modus E (Kosten + Zielgewinn):</strong> Ermittelt den Verkaufspreis für einen festen Bruttogewinn pro Einheit.</li>
+  </ul>
+  <h3>Wichtige Abgrenzung zum Nettogewinn</h3>
+  <p>Beachten Sie bei jeder Kalkulation, dass dieser Rechner ausschließlich den <strong>Bruttogewinn</strong> auf Produktebene berechnet. Betriebskosten wie Miete, Personal, Lagerhaltung, Versand, Zahlungsgebühren, Werbung, Finanzierung und Steuern müssen aus diesem Bruttogewinn gedeckt werden, bevor ein positiver <strong>Nettogewinn</strong> entsteht. Durch die klare Trennung von Marge und Aufschlag, konsistente Rundung auf zwei Nachkommastellen und strikte Eingabevalidierung bietet dieser Marge- &amp; Aufschlag-Rechner eine verlässliche Grundlage für Handel, E-Commerce, Handwerk und Betriebswirtschaft.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Praxisleitfaden für sichere Margen- und Aufschlagskalkulation</h2>
+  <p>Vor der Veröffentlichung neuer Verkaufspreise im Einzelhandel, Großhandel oder E-Commerce lohnt sich eine kurze Vier-Punkte-Prüfung: Erstens sollten im Einkaufspreis sämtliche direkten Stückkosten wie Wareneinsatz, Verpackung und Bezugskosten enthalten sein. Zweitens muss eindeutig feststehen, ob das interne Ziel als <strong>Bruttomarge</strong> (bezogen auf den Verkaufspreis) oder als <strong>Aufschlag / Markup</strong> (bezogen auf den Einkaufspreis) definiert ist, denn 20 % Marge entsprechen 25 % Aufschlag, nicht 20 %.</p>
+  <p>Drittens bleibt die Bruttomarge bei positiven Kosten mathematisch stets unter 100 %, während der Aufschlag beliebig hoch liegen kann (zum Beispiel 100 % Aufschlag bei Verdopplung des Einkaufspreises = 50 % Marge). Viertens deckt der Bruttogewinn zunächst alle laufenden Gemeinkosten wie Miete, Personal, Versand, Zahlungsgebühren, Werbung, Finanzierung und Steuern ab, bevor ein nachhaltiger <strong>Nettogewinn</strong> entsteht.</p>
+  <h3>Verlässliche Prüfung von Verlustfällen und Sonderfällen</h3>
+  <p>Wenn ein Artikel im Abverkauf unter dem Einkaufspreis abgegeben wird, weist dieser Marge- &amp; Aufschlag-Rechner den entstehenden Bruttoverlust transparent mit negativem Vorzeichen aus, statt ihn fälschlich als Gewinn darzustellen. Ebenso werden ungültige Zielmargen ab 100 %, negative Kosten und Divisionen durch null sofort abgefangen. Mit fünf vollständigen Kalkulationsmodi, konsistenter Rundung auf zwei Nachkommastellen und identischer Rechenlogik in allen vier Sprachversionen steht Ihnen ein präzises Werkzeug für Kalkulation, Einkauf, Vertrieb und Studium zur Verfügung.</p>
+  <h3>Schnelle Kontrolle bei Preisänderungen und Lieferantenverhandlungen</h3>
+  <p>Gerade bei schwankenden Einkaufspreisen, steigenden Frachtkosten oder geplanten Rabattaktionen hilft die gleichzeitige Anzeige von Einkaufspreis, Verkaufspreis, Bruttogewinn, Bruttomarge % und Aufschlag %, sofort fundierte Entscheidungen zu treffen. Wenn Sie etwa wissen möchten, welcher maximale Einkaufspreis bei einem festen Marktpreis von 100 und 30 % Zielmarge tragbar ist, liefert Modus D unmittelbar 70,00. Möchten Sie umgekehrt prüfen, wie sich ein fester Zielgewinn von 20 auf Marge und Aufschlag auswirkt, zeigt Modus E sofort alle Kennzahlen im Zusammenhang. So behalten Unternehmen, Online-Händler, Selbstständige und Studierende die wirtschaftliche Tragfähigkeit jedes Produkts jederzeit transparent, nachvollziehbar und fehlerfrei im Blick, ohne Marge und Aufschlag je wieder zu verwechseln. Regelmäßige Nachkalkulationen bei neuen Lieferantenpreisen, geänderten Versandtarifen oder saisonalen Rabattaktionen sichern langfristig stabile Deckungsbeiträge, verhindern unbemerkte Verlustverkäufe und schaffen eine verlässliche kaufmännische Grundlage für nachhaltiges Wachstum in jedem Vertriebskanal und jeder Unternehmensgröße. Alle Ergebnisse stehen Ihnen sofort in vier Währungen, mit klarer Formelanzeige und ohne versteckte Zwischenrundungen direkt im Browser zur Verfügung, damit jede Kalkulation jederzeit überprüfbar bleibt.</p>
+  <p>Ein weiterer praktischer Vorteil liegt in der schnellen Simulation von Preisuntergrenzen vor Rabattkampagnen: Wenn Sie beispielsweise wissen, dass ein Produkt im Einkauf 80 kostet und regulär für 100 verkauft wird (20 % Bruttomarge, 25 % Aufschlag), erkennen Sie sofort, dass bereits ein 10-%-Rabatt auf 90 den Bruttogewinn halbiert (von 20 auf 10) und die Bruttomarge auf 11,11 % drückt. Wer diese Zusammenhänge vorab mit dem Marge- &amp; Aufschlag-Rechner prüft, vermeidet unrentable Aktionen, kalkuliert Angebote souverän und schützt die langfristige Ertragskraft des gesamten Sortiments in Euro, US-Dollar, Pfund oder Real zuverlässig im Tagesgeschäft. Alle fünf Kalkulationsmodi bleiben dabei jederzeit direkt vergleichbar, kaufmännisch konsistent und sofort ohne Installation im Browser einsatzbereit.</p>
+</section>
+      </article>
+    
+
+<section class="oc-faq-section" id="faq"><h2>Häufig gestellte Fragen</h2><div class="oc-faq-list"><details class="oc-faq-item"><summary>Was ist der Unterschied zwischen Bruttomarge und Aufschlag (Markup)?</summary><p>Die Bruttomarge bezieht den Gewinn auf den Verkaufspreis, der Aufschlag auf den Einkaufspreis. Bei Kosten 80 und Verkaufspreis 100 beträgt der Gewinn 20, die Marge 20 % und der Aufschlag 25 %.</p></details>
+<details class="oc-faq-item"><summary>Warum kann die Bruttomarge bei positiven Kosten nie 100 % erreichen?</summary><p>Weil Verkaufspreis = Kosten / (1 − Marge/100) bei 100 % durch null teilen würde.</p></details>
+<details class="oc-faq-item"><summary>Wie rechnet man Aufschlag in Bruttomarge um?</summary><p>Marge % = (Aufschlag % / (100 + Aufschlag %)) × 100. 100 % Aufschlag entsprechen 50 % Marge.</p></details>
+<details class="oc-faq-item"><summary>Wie berechnet man den Verkaufspreis aus Kosten und Zielmarge?</summary><p>Kosten / (1 − Zielmarge/100). Beispiel: 80 / 0,80 = 100.</p></details>
+<details class="oc-faq-item"><summary>Wie ermittelt man die maximalen Kosten aus Verkaufspreis und Zielmarge?</summary><p>Verkaufspreis × (1 − Zielmarge/100). Beispiel: 100 × 0,70 = 70.</p></details>
+<details class="oc-faq-item"><summary>Was passiert bei einem Verkaufspreis unter den Kosten?</summary><p>Es entsteht ein negativer Bruttogewinn (Verlust) mit negativer Marge und negativem Aufschlag.</p></details>
+<details class="oc-faq-item"><summary>Was unterscheidet Bruttogewinn von Nettogewinn?</summary><p>Der Bruttogewinn zieht nur die direkten Wareneinsatzkosten ab; der Nettogewinn berücksichtigt zusätzlich Betriebskosten und Steuern.</p></details>
+<details class="oc-faq-item"><summary>Was gilt bei Einkaufspreis gleich Verkaufspreis?</summary><p>Bruttogewinn 0, Marge 0 % und Aufschlag 0 %.</p></details>
+<details class="oc-faq-item"><summary>Kann der Aufschlag über 100 % liegen?</summary><p>Ja, ein Verdoppeln von 50 auf 100 entspricht 100 % Aufschlag (50 % Marge), 50 auf 150 entspricht 200 % Aufschlag.</p></details>
+<details class="oc-faq-item"><summary>Warum führt das Verwechseln von Marge und Aufschlag zu Verlusten?</summary><p>Wer 20 % Aufschlag statt 20 % Marge anwendet, kalkuliert 96 statt 100 bei Kosten von 80.</p></details></div></section>
+<section class="oc-related-section"><h2>Verwandte Finanz- &amp; Preisrechner</h2><div class="oc-related-grid"><a class="oc-related-card" href="/de/rabatt-rechner"><h3>Rabatt-Rechner</h3><p>Prozentrabatte, Staffelrabatte und optionale Steuer berechnen.</p></a>
+<a class="oc-related-card" href="/de/prozentrechner"><h3>Prozentrechner</h3><p>Prozentwerte und prozentuale Veränderungen berechnen.</p></a>
+<a class="oc-related-card" href="/de/nettovermoegen-rechner"><h3>Nettovermögen-Rechner</h3><p>Vermögen, Verbindlichkeiten und Nettovermögen berechnen.</p></a>
+<a class="oc-related-card" href="/de/wissenschaftlicher-rechner"><h3>Wissenschaftlicher Rechner</h3><p>Wissenschaftliche und kaufmännische Berechnungen.</p></a></div></section>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter-Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Jede Formel ist mathematisch geprüft und datenschutzfreundlich.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/tilgungsrechner">Tilgungsrechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Gewinnspannen-Rechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Einheitenumrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+            <li><a href="/de/volume-capacity">Volumen &amp; Kapazität</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Info &amp; Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über OmniConverter</a></li>
+            <li><a href="/de/contact">Kontakt &amp; Support</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Alle Rechte vorbehalten. Berechnungen dienen Informationszwecken.</span>
+        <span>Unabhängige Plattform für präzise digitale Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Navigationsmenü öffnen";
+    const closeLbl = "Navigationsmenü schließen";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

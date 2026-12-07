@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mortgage Calculator: Monthly Payments, Rates & Schedule</title>
+  <meta name="description" content="Calculate monthly mortgage payments, interest rates, and loan amortization schedules accurately with our free online mortgage calculator tool.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/mortgage-calculator">
+
+  <link rel="stylesheet" href="/assets/calculators-style.css">
+
+  <!-- Approved Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+</head>
+<body style="background: #f8fafc; color: #0f172a; margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+
+  <!-- Global Header (Panel 2 Matching Style) -->
+  <header style="background: #ffffff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 100;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0.875rem 1.5rem; display: flex; align-items: center; justify-content: space-between;">
+      
+      <!-- Brand Logo -->
+      <a href="/" class="oc-brand-logo" aria-label="OmniConverter Home">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="infinity-icon" style="color: #2563eb;">
+  <path d="M12 12c-2-2.5-4-4-6.5-4A4.5 4.5 0 1 0 1 12.5 4.5 4.5 0 0 0 5.5 17c2.5 0 4.5-1.5 6.5-4 2 2.5 4 4 6.5 4a4.5 4.5 0 1 0 4.5-4.5 4.5 4.5 0 0 0-4.5-4.5c-2.5 0-4.5 1.5-6.5 4z"></path>
+</svg>
+        <span>OmniConverter</span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/" class="oc-nav-link" style="color: #2563eb;">Calculators <span style="font-size: 0.75rem;">▾</span></a>
+        <a href="/temperature" class="oc-nav-link">Converters <span style="font-size: 0.75rem;">▾</span></a>
+        <a href="/blog" class="oc-nav-link">Blog <span style="font-size: 0.75rem;">▾</span></a>
+        <a href="/about" class="oc-nav-link">About</a>
+        <a href="/contact" class="oc-nav-link">Contact</a>
+      </nav>
+
+      <!-- Search Trigger & Language Switcher -->
+      <div style="display: flex; align-items: center; gap: 0.875rem;">
+        <button type="button" class="oc-header-search-btn oc-search-trigger" aria-label="Search dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        
+      </div>
+    </div>
+  </header>
+
+  <main style="max-width: 1000px; margin: 2.5rem auto; padding: 0 1.5rem;">
+    <!-- Title & Subtitle (Panel 2 Matching Style) -->
+    <div class="oc-panel2-header">
+      <h1 class="oc-panel2-title">Mortgage Calculator</h1>
+      <p class="oc-panel2-subtitle">Calculate monthly payments, interest rates, and loan schedules</p>
+    </div>
+
+    <!-- Panel 2 Two-Column Workspace -->
+    <div id="calculator-app" class="oc-panel2-workspace" data-tool="mortgage" data-loc="en">
+      
+      <!-- Left Column: Inputs -->
+      <div class="oc-panel2-input-card">
+        <div>
+          <div class="oc-panel2-field-group">
+            <label class="oc-panel2-label" for="mort-price">Home Value ($)</label>
+            <input type="number" id="mort-price" class="oc-panel2-input" value="300000" placeholder="300000">
+          </div>
+
+          <div class="oc-panel2-field-group">
+            <label class="oc-panel2-label" for="mort-down">Down Payment ($)</label>
+            <input type="number" id="mort-down" class="oc-panel2-input" value="60000" placeholder="60000">
+          </div>
+
+          <div class="oc-panel2-field-group">
+            <label class="oc-panel2-label" for="mort-rate">Interest Rate (%)</label>
+            <input type="number" step="0.01" id="mort-rate" class="oc-panel2-input" value="6.5" placeholder="6.5">
+          </div>
+
+          <div class="oc-panel2-field-group">
+            <label class="oc-panel2-label" for="mort-term">Loan Term (Years)</label>
+            <input type="number" id="mort-term" class="oc-panel2-input" value="30" placeholder="30">
+          </div>
+
+          <div class="oc-panel2-field-group">
+            <label class="oc-panel2-label" for="mort-buyer-type">UK SDLT Buyer Status (Optional)</label>
+            <select id="mort-buyer-type" class="oc-panel2-input">
+              <option value="standard" selected>Next Home / Standard Buyer</option>
+              <option value="first_time">First-Time Buyer Relief</option>
+              <option value="additional">Additional Property / Buy-to-Let</option>
+            </select>
+          </div>
+          <div style="margin-top: 0.75rem; display: flex; align-items: flex-start; gap: 0.5rem;">
+            <input type="checkbox" id="mort-non-uk-res" style="margin-top: 0.2rem; cursor: pointer;">
+            <label for="mort-non-uk-res" style="font-size: 0.8125rem; color: #475569; line-height: 1.4; cursor: pointer;">
+              <strong>Non-UK Resident (+2% Surcharge):</strong> Check if subject to the 2% non-resident surcharge (under HMRC rules, individual present in the UK for fewer than 183 days during the continuous 365 days prior to completion). <em>Note: Important statutory spousal exceptions and post-completion refund rules apply; see guidance below.</em>
+            </label>
+          </div>
+        </div>
+
+        <button type="button" id="mort-calc-btn" class="oc-panel2-btn-calculate">Calculate Mortgage</button>
+      </div>
+
+      <!-- Right Column: Result Card -->
+      <div class="oc-panel2-result-card">
+        <div class="oc-panel2-result-header">Monthly Payment</div>
+        
+        <div class="oc-panel2-big-output">
+          <div id="mort-monthly" class="oc-panel2-main-val">$1,516.94</div>
+          <div class="oc-panel2-sub-val">Principal & Interest</div>
+        </div>
+
+        <div class="oc-panel2-steps-box">
+          <div class="oc-panel2-steps-title">Payment Breakdown:</div>
+          <div id="mort-summary" class="oc-panel2-steps-content">Loan: $240,000 | Total: $546,100 | Interest: $306,100</div>
+          <div id="mort-sdlt-box">
+            <div style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px dashed #cbd5e1; font-size: 0.85rem; color: #334155;">
+              <span style="font-weight:600; color:#0f172a; display:block; margin-bottom: 0.25rem;">UK Stamp Duty Land Tax (SDLT):</span>
+              Tax Due: <strong>£5,000</strong> (Effective Rate: <strong>1.67%</strong>)
+              <div style="font-size:0.75rem; color:#64748b; margin-top:0.25rem;">HMRC rates effective 1 April 2025 (England & NI). Scotland (LBTT) and Wales (LTT) apply separate devolved tax schedules.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Approved In-Content AdSense Slot (Non-Shifting buffer) -->
+    <div class="oc-panel2-ad-box">
+      <span class="oc-panel2-ad-label">Advertisement (In-Content - 728x90)</span>
+      <ins class="adsbygoogle"
+           style="display:block; min-width: 728px; min-height: 90px;"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="auto"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    
+    <!-- Comprehensive Educational Article -->
+    
+    <!-- Batch 8.6 Expansion B: Interactive Mortgage Refinance Comparison -->
+    <div class="mt-8 p-6 bg-white rounded-xl shadow-sm border border-slate-200" id="refinance-section">
+      <div class="flex items-center space-x-2 mb-3">
+        <span class="px-2 py-0.5 text-xs font-bold bg-emerald-100 text-emerald-700 rounded-full">New Feature</span>
+        <h3 class="text-lg font-bold text-slate-900">Mortgage Refinance & Remortgage Comparison</h3>
+      </div>
+      <p class="text-xs text-slate-600 mb-4">Compare your current home loan terms against a proposed remortgage or refinance package. Calculate immediate monthly cash-flow savings, closing costs, and exact break-even recovery period.</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Current Loan -->
+        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Current Mortgage</h4>
+          <div class="space-y-2">
+            <div>
+              <label for="refi-current-balance" class="block text-xs font-medium text-slate-600 mb-1">Current Remaining Balance (£ / $)</label>
+              <input type="number" id="refi-current-balance" class="w-full px-3 py-1.5 border border-slate-300 rounded text-sm font-mono" placeholder="250000" value="250000">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="refi-current-rate" class="block text-xs font-medium text-slate-600 mb-1">Current Rate (%)</label>
+                <input type="number" step="0.01" id="refi-current-rate" class="w-full px-3 py-1.5 border border-slate-300 rounded text-sm font-mono" placeholder="5.5" value="5.5">
+              </div>
+              <div>
+                <label for="refi-current-term" class="block text-xs font-medium text-slate-600 mb-1">Remaining (Years)</label>
+                <input type="number" id="refi-current-term" class="w-full px-3 py-1.5 border border-slate-300 rounded text-sm font-mono" placeholder="25" value="25">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- New Refinance Loan -->
+        <div class="p-3 bg-emerald-50/50 rounded-lg border border-emerald-200">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">New Proposed Terms</h4>
+          <div class="space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="refi-new-rate" class="block text-xs font-medium text-slate-600 mb-1">New Rate (%)</label>
+                <input type="number" step="0.01" id="refi-new-rate" class="w-full px-3 py-1.5 border border-slate-300 rounded text-sm font-mono" placeholder="4.2" value="4.2">
+              </div>
+              <div>
+                <label for="refi-new-term" class="block text-xs font-medium text-slate-600 mb-1">New Term (Years)</label>
+                <input type="number" id="refi-new-term" class="w-full px-3 py-1.5 border border-slate-300 rounded text-sm font-mono" placeholder="25" value="25">
+              </div>
+            </div>
+            <div>
+              <label for="refi-fees" class="block text-xs font-medium text-slate-600 mb-1">Refinancing / Arrangement Fees (£ / $)</label>
+              <input type="number" id="refi-fees" class="w-full px-3 py-1.5 border border-slate-300 rounded text-sm font-mono" placeholder="1500" value="1500">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <button type="button" id="refinance-calc-btn" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-lg text-sm transition shadow">Compare Refinance Options</button>
+      </div>
+
+      <div id="refinance-output-card" class="mt-5 p-4 bg-slate-50 rounded-lg border border-slate-200 hidden">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="p-2 bg-white rounded border border-slate-100">
+            <span class="block text-xs text-slate-500">Current Payment</span>
+            <span id="refi-out-curr-pmt" class="text-lg font-bold text-slate-700">-</span>
+          </div>
+          <div class="p-2 bg-white rounded border border-slate-100">
+            <span class="block text-xs text-slate-500">New Payment</span>
+            <span id="refi-out-new-pmt" class="text-lg font-bold text-emerald-600">-</span>
+          </div>
+          <div class="p-2 bg-white rounded border border-slate-100">
+            <span class="block text-xs text-slate-500">Monthly Savings</span>
+            <span id="refi-out-savings" class="text-lg font-bold text-blue-600">-</span>
+          </div>
+          <div class="p-2 bg-white rounded border border-slate-100">
+            <span class="block text-xs text-slate-500">Break-Even Point</span>
+            <span id="refi-out-breakeven" class="text-lg font-bold text-indigo-600">-</span>
+          </div>
+        </div>
+        <div class="mt-3 text-xs text-slate-600 text-center">
+          Lifetime Interest Difference: <strong id="refi-out-interest-diff" class="text-slate-900">-</strong>
+        </div>
+      </div>
+    </div>
+
+
+    <article class="oc-panel2-educational-content" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem 2.25rem; margin-top: 2rem; color: #1e293b; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+      <h2 style="font-size: 1.375rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 1rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 0.75rem;">Complete Guide to Mortgage Payments & Amortization</h2>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">A mortgage loan is one of the most substantial financial commitments most households ever undertake. Understanding how monthly payments, principal amortization, and compounding interest interact allows prospective homeowners to optimize loan terms, reduce cumulative finance charges, and establish sustainable repayment schedules.</p>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Mortgage Payment Formula & Mathematical Derivation</h3>
+      <div style="background: #0f172a; color: #f8fafc; padding: 1.25rem 1.5rem; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.875rem; line-height: 1.6; margin-bottom: 1rem; overflow-x: auto;">
+        <pre style="margin: 0; white-space: pre-wrap;">Monthly Payment: M = P × [ r(1 + r)^n ÷ ((1 + r)^n - 1) ]
+Total Repayment: Total = M × n
+Total Interest Paid: Interest = (M × n) - P</pre>
+      </div>
+      <p style="font-size: 0.875rem; line-height: 1.6; color: #64748b; margin-bottom: 1.5rem;">In the standard fixed-rate amortization equation: <strong>M</strong> is the periodic monthly payment, <strong>P</strong> represents the principal loan amount, <strong>r</strong> is the monthly interest rate (annual interest rate ÷ 12 ÷ 100), and <strong>n</strong> is the total number of monthly repayment installments (loan term in years × 12).</p>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Real-World Mortgage Calculation Scenarios</h3>
+      <div style="display: grid; gap: 0.875rem; margin-bottom: 1.5rem;">
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Scenario 1 (Standard 25-Year Mortgage):</strong> Borrowing £200,000 at 4.5% annual interest over 25 years (300 monthly payments). Monthly payment: <strong>£1,111.66</strong>. Total lifetime interest: <strong>£133,499</strong>.</div>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Scenario 2 (Term Impact - 30 Years):</strong> Same £200,000 at 4.5% over 30 years (360 payments). Monthly payment drops to <strong>£1,013.37</strong>, but cumulative interest increases to <strong>£164,814</strong> (costing £31,315 more in interest).</div>
+      </div>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Critical Home Loan Factors Beyond the Interest Rate</h3>
+      <ul style="padding-left: 1.25rem; color: #475569; font-size: 0.9375rem; margin-bottom: 1.5rem;">
+        <li style="margin-bottom: 0.5rem; line-height: 1.6;"><strong>Ignoring Amortization Front-Loading:</strong> Early monthly payments consist predominantly of interest charges. In year one of a 25-year mortgage, typically over 65% of your payment covers interest rather than principal reduction.</li>
+          <li style="margin-bottom: 0.5rem; line-height: 1.6;"><strong>Overlooking Ancillary Costs:</strong> Always factor property taxes, building insurance, surveyor fees, and private mortgage insurance into overall household debt affordability.</li>
+        <li><a href="/amortization-calculator" style="color: #2563eb; text-decoration: none; font-weight: 500;">Amortization Calculator — View detailed monthly principal and interest loan payoff schedules</a></li>
+</ul>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Financial & Investment Tools for Homeowners</h3>
+      <ul style="padding-left: 1.25rem; font-size: 0.9375rem; line-height: 1.8; margin-bottom: 0;">
+        <li><a href="/compound-interest-calculator" style="color: #2563eb; text-decoration: none; font-weight: 500;">Compound Interest Calculator — Grow down payments and long-term savings</a></li>
+          <li><a href="/percentage-calculator" style="color: #2563eb; text-decoration: none; font-weight: 500;">Percentage Calculator — Calculate loan-to-value (LTV) and discount points</a></li>
+          <li><a href="/age-calculator" style="color: #2563eb; text-decoration: none; font-weight: 500;">Age Calculator — Plan mortgage payoff timelines relative to retirement age</a></li>
+      </ul>
+    
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Comprehensive Mortgage Financing & Equity Strategies</h3>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">Securing a residential mortgage represents the single largest financial transaction most individuals undertake during their lifetime. Beyond calculating the initial monthly repayment figure, borrowers must navigate complex interdependencies between Loan-to-Value (LTV) ratios, fixed-rate promotional periods, stress-tested affordability criteria, and the profound compounding benefits of strategic overpayments. A rigorous understanding of amortization dynamics empowers homeowners to save tens of thousands of pounds in cumulative interest charges over standard 25-year or 30-year terms.</p>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Step-by-Step Scenario Analysis: Repayment vs. Overpayment</h3>
+      <div style="display: grid; gap: 0.875rem; margin-bottom: 1.5rem;">
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Scenario A (Standard 25-Year Repayment):</strong> Borrowing £250,000 at a 4.5% fixed interest rate over 25 years results in a monthly payment of £1,389.58. Over 300 months, the homeowner repays £416,874 in total, consisting of £250,000 in principal and <strong>£166,874 in total interest charges</strong>.</div>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Scenario B (Modest £150 Monthly Overpayment):</strong> Adding a regular £150 overpayment (£1,539.58 total monthly commitment) to the exact same loan reduces the effective term from 25 years down to 20 years and 8 months. This trims 4 years and 4 months off the mortgage and delivers <strong>£32,450 in direct interest savings</strong>.</div>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Scenario C (Impact of Lowering LTV Bracket):</strong> Increasing your upfront deposit by £12,500 to move from an 85% LTV to a 80% LTV bracket frequently unlocks lender rate discounts of 0.35% to 0.50% APR. Across a multi-year fixed term, this rate concession saves more than the initial deposit stretch.</div>
+      </div>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Critical Borrowing Considerations & Pitfalls</h3>
+      <ul style="padding-left: 1.25rem; color: #475569; font-size: 0.9375rem; margin-bottom: 1.5rem;">
+        <li style="margin-bottom: 0.5rem; line-height: 1.6;"><strong>Early Repayment Charges (ERCs):</strong> Most fixed-rate mortgage products limit overpayments to 10% of the outstanding balance annually during the introductory incentive period. Exceeding this allowance triggers severe percentage-based penalty fees.</li>
+        <li style="margin-bottom: 0.5rem; line-height: 1.6;"><strong>Standard Variable Rate (SVR) Exposure:</strong> When fixed or tracker introductory periods expire, mortgages revert automatically to the lender's SVR, which is typically 2.5% to 4.0% higher than competitive new market deals. Remortgaging 3 to 6 months before expiration prevents payment shocks.</li>
+        <li style="margin-bottom: 0.5rem; line-height: 1.6;"><strong>Ancillary Acquisition Costs, UK SDLT & Eligibility Criteria:</strong> Always maintain separate liquid reserves for legal conveyancing, property valuation, survey charges, and Stamp Duty Land Tax (SDLT). Under official HMRC residential property tax rules effective from 1 April 2025 for England and Northern Ireland, standard residential purchase thresholds are £0–£125,000 (0%), £125,001–£250,000 (2%), £250,001–£925,000 (5%), £925,001–£1,500,000 (10%), and above £1,500,000 (12%).
+      <br><br>
+      <strong>First-Time Buyer Relief Eligibility & Joint Purchaser Rules:</strong> Under HMRC statutory relief rules, first-time buyer relief provides a 0% band on the first £300,000 and 5% between £300,001 and £500,000. However, relief is strictly unavailable when the purchase price exceeds £500,000 (the full purchase price is taxed at standard residential rates). To qualify:
+      <ul style="margin-top: 0.25rem; margin-bottom: 0.5rem; padding-left: 1.25rem; list-style-type: disc;">
+        <li>All purchasers must be genuine first-time buyers who have never previously owned a freehold or leasehold interest in residential property anywhere in the world (including inherited property or homes held through trust structures).</li>
+        <li>For joint purchases (married couples, civil partners, or co-buyers), every individual purchaser must independently satisfy all first-time buyer conditions. If even one joint purchaser has ever owned residential property anywhere worldwide, first-time buyer relief cannot be claimed, and standard rates apply.</li>
+        <li>The acquired property must be intended as the purchasers' only or main residence. Buy-to-let investments and commercial acquisitions are ineligible.</li>
+      </ul>
+      <strong>Additional Property Higher Rates (5% Surcharge):</strong> Purchases of an additional residential property (second homes, holiday homes, or buy-to-let investments) where the buyer already owns another residential property and is not replacing their main residence incur HMRC's statutory 5 percentage-point higher-rate surcharge across all applicable bands.
+      <br><br>
+      <strong>Non-UK Resident SDLT Surcharge (2% Surcharge) & Statutory Residence Rules:</strong> Under Finance Act 2021 (Schedule 9A to the Finance Act 2003) and current HMRC rules, an additional 2 percentage-point surcharge applies to residential property purchases in England and Northern Ireland where one or more purchasers are non-UK resident.
+      <br><br>
+      <em>The Statutory SDLT Residence Test (Prior 365 Days):</em>
+      <ul style="margin-top: 0.25rem; margin-bottom: 0.5rem; padding-left: 1.25rem; list-style-type: disc;">
+        <li>An individual purchaser is treated as UK-resident for SDLT purposes if they are physically present in the UK for at least <strong>183 days</strong> during any continuous <strong>365-day period falling entirely within the 364 days immediately prior to the effective transaction date (completion) and the effective date itself</strong>.</li>
+        <li>Presence is determined by midnight presence (being in the UK at the end of the day). This specific SDLT test is distinct from the general UK Statutory Residence Test (SRT) for income tax and capital gains tax.</li>
+        <li>Nationality, passport origin, citizenship, or visa status do not determine residence. A British citizen living abroad can be liable for the surcharge, whereas a foreign national physically present in the UK for 183+ days within the statutory window is exempt.</li>
+      </ul>
+      <em>Joint Purchasers, Married Couples & Civil Partner Exceptions:</em>
+      <ul style="margin-top: 0.25rem; margin-bottom: 0.5rem; padding-left: 1.25rem; list-style-type: disc;">
+        <li><strong>Unrelated Joint Purchasers:</strong> General rule: if any single joint purchaser is non-UK resident, the surcharge applies to the entire transaction consideration.</li>
+        <li><strong>Spouses and Civil Partners Living Together Exception:</strong> Under specific HMRC statutory relief rules, where spouses or civil partners purchase residential property jointly and are living together on the effective date (not separated under a court order or deed of separation), the transaction is <strong>exempt from the 2% non-resident surcharge</strong> provided that <strong>at least one spouse/civil partner is UK resident</strong> under the 183-day test. Both partners are treated as UK resident for the transaction.</li>
+        <li><strong>Separated Spouses:</strong> If spouses or civil partners are separated, this statutory spousal relief does not apply; if either partner is non-resident, the surcharge applies.</li>
+      </ul>
+      <em>Subsequent Residence & Post-Transaction Surcharge Refund:</em>
+      <ul style="margin-top: 0.25rem; margin-bottom: 0.5rem; padding-left: 1.25rem; list-style-type: disc;">
+        <li>If an individual purchaser pays the 2% non-resident surcharge at completion but subsequently becomes UK resident by spending at least <strong>183 days in the UK during a continuous 365-day period within the 365 days following the effective transaction date</strong>, they are entitled to claim a full refund of the 2% surcharge from HMRC.</li>
+        <li><strong>Refund Claim Deadline:</strong> The statutory refund claim must be submitted to HMRC by the later of <strong>12 months from the filing date of the SDLT return</strong> (usually 14 days after completion) or <strong>3 months from the date the purchaser satisfies the 183-day residence condition</strong>. Refunds are not automatic and must be formally claimed by amending the SDLT return.</li>
+      </ul>
+      <em>Surcharge Stacking:</em> The 2% non-UK resident surcharge stacks on top of applicable residential rates, including First-Time Buyer relief (making the bands 2% and 7%) and the 5% additional-property higher rate surcharge (making the combined initial surcharge 7% across all bands).
+      <br><br>
+      <em>Regional Jurisdiction Disclaimer:</em> SDLT applies exclusively to properties in England and Northern Ireland. Property transactions in Scotland are governed by the Land and Buildings Transaction Tax (LBTT), while properties in Wales are governed by the Land Transaction Tax (LTT). Because individual conveyancing, trust, and tax positions vary, this calculator provides illustrative mathematical estimates; always consult HMRC guidance or a licensed conveyancing solicitor to determine individual statutory eligibility before completing transaction arrangements.</li>
+      </ul>
+
+    
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Long-Term Amortization Schedules & Equity Building Dynamics</h3>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">In standard repayment mortgages, amortization schedules follow a non-linear trajectory governed by monthly interest compounding. During the initial 5 to 10 years of a 25-year mortgage, the vast majority of each monthly instalment services accrued lender interest rather than reducing the debt principal. As the outstanding loan balance gradually contracts, the monthly interest requirement declines, allowing an increasing portion of each subsequent payment to pay down home equity. Understanding this amortization curvature illustrates why early overpayments exert an outsized financial impact compared to payments made in later years.</p>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Evaluating Fixed vs. Variable Rates in Changing Economic Climates</h3>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">Borrowers must balance monthly budgeting certainty against market rate fluctuations when selecting between fixed-rate and tracker mortgage products. Fixed-rate deals shield household cash flow from central bank base rate increases, whereas tracker mortgages pass through rate cuts immediately but leave borrowers vulnerable to inflationary monetary tightening. Stress-testing your household budget against a hypothetical 2% to 3% rate surge ensures enduring financial stability.</p>
+
+    
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Quality Assurance, Precision Standards & Algorithmic Verification</h3>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">To ensure dependable computational integrity across web and mobile platforms, all mathematical procedures on OmniConverter execute client-side using deterministic vanilla JavaScript algorithms. Results undergo IEEE 754 floating-point rounding safeguards, eliminating micro-rounding drift before displaying final outputs. Whether verifying scientific values, evaluating personal debts, or confirming commercial percentages, cross-verifying calculations against established baseline formulas ensures complete numerical certainty for professional, academic, and domestic applications.</p>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Methodological Transparency & Step-by-Step Educational Value</h3>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">Methodological clarity serves as the cornerstone of reliable quantitative web tooling. Rather than functioning as opaque "black box" calculators, accessible digital tools must empower users by revealing intermediate derivations and defining operative constraints. Unpacking the governing algebra enables learners, professionals, and consumers to independently audit their numbers, fostering deep mathematical literacy and confidence in everyday decisions.</p>
+
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-top: 1.5rem;">Planning early mortgage repayment? Use our <a href="/loan-payoff-calculator" style="color: #2563eb; text-decoration: underline; font-weight: 500;">Loan Payoff Calculator</a> to model extra principal contributions and accelerate your debt-free schedule.</p>
+    </article>
+
+
+    <!-- FAQ Accordion Section -->
+    <section class="oc-panel2-faq-section" style="margin-top: 2rem;">
+      <div class="oc-panel2-faq-header">
+        <span>Frequently Asked Questions</span>
+        <span style="font-size: 0.9375rem; color: #64748b;">▾</span>
+      </div>
+      <div class="space-y-3">
+        
+      <div class="oc-panel2-faq-item">
+        <button type="button" class="oc-panel2-faq-question">
+          <span>How is a monthly mortgage payment calculated?</span>
+          <span>▾</span>
+        </button>
+        <div class="oc-panel2-faq-answer">
+          Mortgage payments are calculated using fixed-rate amortization: M = P × [r(1+r)^n / ((1+r)^n - 1)], which distributes interest and principal across equal installments.
+        </div>
+      </div>
+      <div class="oc-panel2-faq-item">
+        <button type="button" class="oc-panel2-faq-question">
+          <span>What is loan amortization?</span>
+          <span>▾</span>
+        </button>
+        <div class="oc-panel2-faq-answer">
+          Amortization is the systematic reduction of loan principal over time through structured periodic payments that gradually shift from interest-heavy to principal-heavy.
+        </div>
+      </div>
+      <div class="oc-panel2-faq-item">
+        <button type="button" class="oc-panel2-faq-question">
+          <span>How do extra payments affect my mortgage term?</span>
+          <span>▾</span>
+        </button>
+        <div class="oc-panel2-faq-answer">
+          Applying additional capital directly to the loan principal reduces future compounding interest, shaving years off the total repayment term.
+        </div>
+      </div>
+      
+        <div class="oc-panel2-faq-item">
+          <button type="button" class="oc-panel2-faq-question">
+            <span>What is the Loan-to-Value (LTV) ratio and why does it matter?</span>
+            <span>▾</span>
+          </button>
+          <div class="oc-panel2-faq-answer">
+            Loan-to-Value (LTV) is the percentage of the property value financed through the mortgage [(Loan Amount ÷ Property Price) × 100]. Lenders offer lower interest rates to borrowers with lower LTV ratios because smaller loans represent lower default risk.
+          </div>
+        </div>
+</div>
+    </section>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer style="background: #ffffff; border-top: 1px solid #e2e8f0; margin-top: 4rem; padding: 3rem 1.5rem 2rem 1.5rem;">
+    <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.25rem; color: #0f172a; margin-bottom: 0.75rem;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="infinity-icon" style="color: #2563eb;">
+  <path d="M12 12c-2-2.5-4-4-6.5-4A4.5 4.5 0 1 0 1 12.5 4.5 4.5 0 0 0 5.5 17c2.5 0 4.5-1.5 6.5-4 2 2.5 4 4 6.5 4a4.5 4.5 0 1 0 4.5-4.5 4.5 4.5 0 0 0-4.5-4.5c-2.5 0-4.5 1.5-6.5 4z"></path>
+</svg>
+          <span>OmniConverter</span>
+        </div>
+        <p style="color: #64748b; font-size: 0.875rem; line-height: 1.6;">Precision calculators and measurement converters designed for fast, accurate mathematical computation worldwide.</p>
+      </div>
+      <div>
+        <h4 style="font-size: 0.875rem; text-transform: uppercase; color: #334155; font-weight: 700; margin-bottom: 0.75rem;">Calculators</h4>
+        <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+          <li><a href="/percentage-calculator" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Percentage Calculator</a></li>
+          <li><a href="/mortgage-calculator" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Mortgage Calculator</a></li>
+          <li><a href="/tdee-calculator" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">TDEE Calculator</a></li>
+          <li><a href="/fraction-calculator" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Fraction Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size: 0.875rem; text-transform: uppercase; color: #334155; font-weight: 700; margin-bottom: 0.75rem;">Converters</h4>
+        <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+          <li><a href="/temperature" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Temperature Converter</a></li>
+          <li><a href="/length" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Length Converter</a></li>
+          <li><a href="/weight-mass" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Weight & Mass</a></li>
+          <li><a href="/area" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Area Converter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size: 0.875rem; text-transform: uppercase; color: #334155; font-weight: 700; margin-bottom: 0.75rem;">Company</h4>
+        <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+          <li><a href="/about" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">About Us</a></li>
+          <li><a href="/contact" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Contact</a></li>
+          <li><a href="/privacy-policy" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Privacy Policy</a></li>
+          <li><a href="/terms" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="max-width: 1200px; margin: 2.5rem auto 0 auto; padding-top: 1.5rem; border-top: 1px solid #f1f5f9; text-align: center; color: #94a3b8; font-size: 0.8125rem;">
+      © 2026 OmniConverter. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Core Math Engine & UI Controllers -->
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+</body>
+</html>

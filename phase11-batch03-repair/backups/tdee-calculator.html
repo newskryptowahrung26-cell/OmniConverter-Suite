@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TDEE Calculator: Learn Your Total Daily Energy Burn Now</title>
+  <meta name="description" content="Calculate your TDEE (Total Daily Energy Expenditure) and baseline maintenance calorie burn based on your activity level and physical metrics.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/tdee-calculator">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "TDEE Calculator: Learn Your Total Daily Energy Expenditure",
+        "operatingSystem": "All",
+        "applicationCategory": "WebApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Calculate your TDEE (Total Daily Energy Expenditure) and baseline calorie burn based on your activity level and physical stats."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.omniconverter.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Health",
+            "item": "https://www.omniconverter.co.uk/tdee-calculator"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="oc-bg-body">
+  <!-- Standard VIP Header Component -->
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <svg class="oc-brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 12c-2-2.5-4-4-6.5-4A4.5 4.5 0 1 0 1 12.5 4.5 4.5 0 0 0 5.5 17c2.5 0 4.5-1.5 6.5-4 2 2.5 4 4 6.5 4a4.5 4.5 0 1 0 4.5-4.5 4.5 4.5 0 0 0-4.5-4.5c-2.5 0-4.5 1.5-6.5 4z"></path>
+        </svg>
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/#finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/#health-calculators" class="oc-nav-item">Health</a>
+        <a href="/#math-calculators" class="oc-nav-item">Math</a>
+        <a href="/#construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/#converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="oc-calc-container">
+    <!-- Breadcrumb Navigation -->
+    <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/#calculators">Health & Fitness</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <span style="color:var(--vip-text-headline); font-weight:600;">TDEE Calculator</span>
+    </nav>
+
+    <!-- Header Section -->
+    <div class="oc-calc-header">
+      <h1 class="oc-calc-title">TDEE Calculator</h1>
+      <p class="oc-calc-desc">Calculate your TDEE (Total Daily Energy Expenditure) and baseline maintenance calorie burn based on your activity level and physical metrics.</p>
+    </div>
+
+    
+    <!-- Ad Slot 1: Top (8769430001) -->
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Advertisement</span>
+        <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      </div>
+    </div>
+
+    <!-- Calculation Workspace -->
+    <div class="oc-calc-grid">
+      <div class="oc-calc-container" id="calculator-app" data-tool="tdee" data-loc="en">
+      
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label class="oc-input-label">Biological Sex</label>
+          <select id="tdee-gender" class="oc-input-field">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+        <div>
+          <label class="oc-input-label">Age (Years)</label>
+          <input type="number" id="tdee-age" class="oc-input-field" value="30">
+        </div>
+        <div>
+          <label class="oc-input-label">Weight (kg)</label>
+          <input type="number" id="tdee-weight" class="oc-input-field" value="75">
+        </div>
+        <div>
+          <label class="oc-input-label">Height (cm)</label>
+          <input type="number" id="tdee-height" class="oc-input-field" value="178">
+        </div>
+        <div class="sm:col-span-2">
+          <label class="oc-input-label">Activity Level</label>
+          <select id="tdee-activity" class="oc-input-field">
+            <option value="1.2">Sedentary (desk job, little exercise)</option>
+            <option value="1.375">Light Exercise (1-2 days/week)</option>
+            <option value="1.55" selected>Moderate Exercise (3-5 days/week)</option>
+            <option value="1.725">Heavy Exercise (6-7 days/week)</option>
+            <option value="1.9">Athlete / Physical Job (2x/day)</option>
+          </select>
+        </div>
+      </div>
+      <div class="oc-calc-btn-row">
+        <button type="button" id="tdee-calc-btn" class="oc-calc-btn-primary">Calculate TDEE</button>
+      </div>
+      <div class="oc-result-card">
+        <div class="oc-result-title">Daily Maintenance Calories</div>
+        <div id="tdee-result" class="oc-result-val">2,639 kcal/day</div>
+        <div id="tdee-steps" class="oc-math-steps">Basal Metabolic Rate (BMR): 1,703 kcal | Sedentary: 2,044 | Moderate: 2,639 | Heavy: 2,938</div>
+      </div>
+    
+    </div>
+
+    <!-- In-Content Monetization Unit -->
+    
+
+    <!-- Educational & Formula Documentation -->
+    </div>
+
+    
+    <!-- Ad Slot 2: Mid Content (1078642244) -->
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Advertisement</span>
+        <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      </div>
+    </div>
+
+    <!-- Explanatory Content & FAQs -->
+    <article class="oc-panel2-article">
+      <h2>Understanding Total Daily Energy Expenditure (TDEE)</h2>
+      <p>Total Daily Energy Expenditure (TDEE) quantifies the cumulative amount of caloric energy metabolized by the human body across a complete 24-hour cycle. It represents the physiological benchmark required to maintain current body weight: consuming calories exactly matching your TDEE results in weight stability, consuming fewer calories establishes a deficit leading to body mass reduction, and consuming surplus calories facilitates weight gain. Estimating your maintenance energy baseline serves as the foundational starting point for any structured dietary, athletic, or body recomposition program.</p>
+      <p>Human energy expenditure is not a uniform, static figure. Rather, it is a dynamic aggregate derived from four distinct physiological compartments: Basal Metabolic Rate (BMR), Non-Exercise Activity Thermogenesis (NEAT), the Thermic Effect of Food (TEF), and Exercise Activity Thermogenesis (EAT). Understanding the relative contribution of each compartment enables individuals to make precise, scientifically grounded adjustments to their daily energy balance.</p>
+
+      <h2>The Four Pillars of Daily Metabolic Expenditure</h2>
+      <p>The total caloric energy your body expends every day is divided across four distinct components:</p>
+      <ul>
+        <li><strong>Basal Metabolic Rate (BMR, ~60% to 70% of TDEE):</strong> The baseline energetic cost required to maintain life-sustaining autonomic functions while completely at rest in a thermoneutral environment. This encompasses cellular ion transport, central nervous system activity, cardiovascular circulation, pulmonary respiration, and hepatic and renal filtration.</li>
+        <li><strong>Non-Exercise Activity Thermogenesis (NEAT, ~15% of TDEE):</strong> The energy expended performing all non-deliberate physical movement throughout the day, including occupational walking, standing, typing, maintaining posture, fidgeting, and routine daily chores. NEAT varies significantly between individuals and constitutes the most flexible component of daily burn.</li>
+        <li><strong>Thermic Effect of Food (TEF, ~8% to 10% of TDEE):</strong> The energetic cost of digesting, absorbing, transporting, and metabolizing ingested nutrients. Dietary protein requires the highest metabolic cost to assimilate (consuming roughly 20% to 30% of its usable energy), compared to carbohydrates (5% to 10%) and dietary fats (0% to 3%).</li>
+        <li><strong>Exercise Activity Thermogenesis (EAT, ~5% to 10% of TDEE):</strong> The deliberate energy burned through structured cardiovascular exercise, athletic training, resistance workouts, and sports participation. For most non-professional athletes, EAT represents a smaller fraction of total daily expenditure than commonly assumed.</li>
+      </ul>
+
+      <h2>The Mifflin-St Jeor Mathematical Equation</h2>
+      <p>Clinical nutrition researchers recognize the Mifflin-St Jeor formula as the most validated and reliable mathematical predictive equation for calculating Basal Metabolic Rate in healthy adult populations. The equation calculates resting metabolic expenditure based on biological sex, body mass in kilograms, stature in centimeters, and chronological age in years:</p>
+      <p>$\\text{BMR (Men)} = (10 \\times \\text{weight}_{\\text{kg}}) + (6.25 \\times \\text{height}_{\\text{cm}}) - (5 \\times \\text{age}_{\\text{years}}) + 5$</p>
+      <p>$\\text{BMR (Women)} = (10 \\times \\text{weight}_{\\text{kg}}) + (6.25 \\times \\text{height}_{\\text{cm}}) - (5 \\times \\text{age}_{\\text{years}}) - 161$</p>
+      <p>Once baseline BMR is established, the calculator applies a standardized Physical Activity Level (PAL) coefficient to approximate your total daily maintenance requirements: $\\text{TDEE} = \\text{BMR} \\times \\text{Activity Factor}$</p>
+
+      <h2>Activity Multipliers and Objective Classification</h2>
+      <p>Selecting an accurate activity multiplier is essential to prevent overestimating daily maintenance calories. The calculator utilizes standard international coefficients:</p>
+      <ul>
+        <li><strong>Sedentary (1.2):</strong> Minimal physical movement throughout the day; desk job with little to no deliberate exercise.</li>
+        <li><strong>Lightly Active (1.375):</strong> Light occupational activity or structured light exercise 1 to 3 days per week.</li>
+        <li><strong>Moderately Active (1.55):</strong> Moderate exercise or physical training sessions 3 to 5 days per week.</li>
+        <li><strong>Very Active (1.725):</strong> Intense cardiovascular or resistance training 6 to 7 days per week, or strenuous physical labor.</li>
+        <li><strong>Extra Active (1.9):</strong> Extremely strenuous daily athletic conditioning, dual daily training sessions, or demanding physical trade work.</li>
+      </ul>
+
+      <h2>Step-by-Step Worked Calculation Example</h2>
+      <p>Consider a 35-year-old male weighing 80 kilograms, standing 180 centimeters tall, working an office desk job but engaging in light cardiovascular and resistance exercise 2 days per week. His baseline BMR is computed as:</p>
+      <p>$\\text{BMR} = (10 \\times 80) + (6.25 \\times 180) - (5 \\times 35) + 5 = 800 + 1125 - 175 + 5 = 1755\\text{ kcal/day}$</p>
+      <p>Applying the lightly active physical multiplier of 1.375 yields his estimated Total Daily Energy Expenditure:</p>
+      <p>$\\text{Maintenance TDEE} = 1755 \\times 1.375 \\approx 2413\\text{ kcal/day}$</p>
+      <p>To maintain his current weight of 80 kilograms, his estimated daily dietary target is approximately 2,413 kcal. If his goal were body fat reduction, he would apply a moderate deficit (for instance, reducing intake to approximately 1,863 kcal/day for a 550 kcal deficit), whereas lean muscle mass accrual would involve a modest caloric surplus of 200 to 300 kcal above maintenance.</p>
+
+      <h2>Limitations of Predictive Predictive Equations</h2>
+      <p>While the Mifflin-St Jeor formula offers high statistical reliability across general populations, it represents a statistical estimation rather than a direct calorimetric measurement. The equation does not directly measure individual body composition (the ratio of lean skeletal muscle to adipose tissue). An individual with exceptional muscularity will expend more basal energy than predicted, whereas an individual with lower lean mass may have a slightly lower true BMR. Users should track their body weight trends over 2 to 3 weeks and calibrate their intake accordingly.</p>
+
+      <div class="mt-8 pt-8 border-t border-slate-200">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
+        <div class="space-y-4">
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What is the core difference between BMR and TDEE?</span>
+              <span>▾</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              BMR measures only the baseline calories burned to sustain vital involuntary organ functions at rest, whereas TDEE includes BMR plus all physical movement, occupational tasks, and digestion throughout the day.
+            </div>
+          </div>
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Why do people often overestimate their TDEE activity multiplier?</span>
+              <span>▾</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Many individuals exercising 3 to 4 hours weekly choose 'very active' despite sitting for the remaining 160 hours of the week, leading to an overestimation of daily caloric burn by 300 to 500 calories.
+            </div>
+          </div>
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Does increasing muscle mass significantly boost resting TDEE?</span>
+              <span>▾</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Skeletal muscle tissue burns approximately 13 kcal per kilogram at rest compared to 4.5 kcal for adipose tissue. While gaining muscle elevates resting metabolism, meaningful changes require substantial lean mass gains.
+            </div>
+          </div>
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>How should I use my calculated TDEE to lose or gain weight?</span>
+              <span>▾</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              To lose body fat sustainably, subtract 300 to 500 kcal from your TDEE to establish a deficit. To build muscle mass with minimal fat gain, consume a modest surplus of 200 to 300 kcal above your TDEE.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200">
+        <h4 class="text-sm font-semibold uppercase text-slate-500 tracking-wider">Related Fitness & Health Calculators</h4>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <a href="/bmr-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">BMR Calculator</a>
+          <a href="/body-fat-percentage-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Body Fat Percentage Calculator</a>
+          <a href="/calorie-deficit-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Calorie Deficit Calculator</a>
+          <a href="/bmi-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">BMI Calculator</a>
+          <a href="/weight-mass" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Weight & Mass Converter</a>
+          <a href="/percentage-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Percentage Calculator</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Standard VIP Footer Component -->
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <div class="oc-footer-brand-title">OmniConverter 2.0</div>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Page Scripts (Protected Calculators Engine & UI) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+  <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+  <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+</body>
+</html>

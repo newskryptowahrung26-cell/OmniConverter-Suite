@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pythagorean Theorem Calculator: Solve Right Triangle Sides & Hypotenuse</title>
+  <meta name="description" content="Calculate right triangle hypotenuse, missing leg lengths, area, perimeter, and angles online. Free, instant Pythagorean theorem solver with steps.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/pythagorean-theorem-calculator">
+
+  <!-- App Icons & Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/logo.png">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.omniconverter.co.uk/pythagorean-theorem-calculator#webpage",
+      "url": "https://www.omniconverter.co.uk/pythagorean-theorem-calculator",
+      "name": "Pythagorean Theorem Calculator: Solve Right Triangle Sides & Hypotenuse",
+      "isPartOf": {
+        "@id": "https://www.omniconverter.co.uk/#website"
+      },
+      "inLanguage": "en-GB",
+      "dateModified": "2026-11-26"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.omniconverter.co.uk/pythagorean-theorem-calculator#app",
+      "name": "Pythagorean Theorem Calculator",
+      "url": "https://www.omniconverter.co.uk/pythagorean-theorem-calculator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Pythagorean Theorem Calculator; instant calculations, zero server storage, complete privacy",
+      "publisher": {
+        "@id": "https://www.omniconverter.co.uk/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.omniconverter.co.uk/pythagorean-theorem-calculator#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.omniconverter.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pythagorean Theorem Calculator"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  </head>
+<body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex flex-col justify-between">
+
+  <!-- Header & Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2">
+          <img src="/logo.png" alt="OmniConverter" class="h-8 w-8 object-contain">
+          <span class="font-bold text-lg text-slate-800">OmniConverter</span>
+        </a>
+      </div>
+      <nav class="hidden md:flex items-center gap-4 text-sm font-medium text-slate-600">
+        <a href="/" class="hover:text-indigo-600">Home</a>
+        <a href="/blog" class="hover:text-indigo-600">Blog</a>
+        <span class="text-indigo-600 font-semibold">Pythagorean Theorem Calculator</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+    
+    <!-- Title Section -->
+    <div class="mb-6 text-center">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Pythagorean Theorem Calculator</h1>
+      <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl mx-auto">Solve right triangle side lengths, hypotenuse, area, perimeter, and interior angles.</p>
+    </div>
+
+    <!-- AdSense Top Banner -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Interactive Calculator App -->
+    <div class="calc-container" id="calculator-app" data-tool="pythagoras" data-loc="en">
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="sm:col-span-2">
+          <label class="oc-input-label">Missing Side to Solve</label>
+          <select id="pyth-mode" class="oc-input-field">
+            <option value="hyp" selected>Hypotenuse (c) — given legs a and b</option>
+            <option value="leg">Leg (b) — given leg a and hypotenuse c</option>
+          </select>
+        </div>
+        <div>
+          <label class="oc-input-label">Side Length A</label>
+          <input type="number" id="pyth-side-a" class="oc-input-field" value="3" min="0.0001" step="any">
+        </div>
+        <div>
+          <label class="oc-input-label">Side Length B (or Hypotenuse C)</label>
+          <input type="number" id="pyth-side-b" class="oc-input-field" value="4" min="0.0001" step="any">
+        </div>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button type="button" id="pyth-calc-btn" class="oc-btn-primary">Solve Triangle</button>
+        <button type="button" id="pyth-reset-btn" class="oc-btn-secondary">Reset</button>
+      </div>
+      <div class="mt-6 p-4 bg-slate-100 rounded-lg border border-slate-200">
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">Calculated Missing Side</span>
+        <div id="pyth-result" class="text-2xl sm:text-3xl font-extrabold text-indigo-600">—</div>
+        <div id="pyth-steps"></div>
+      </div>
+    </div>
+
+    <!-- AdSense Mid/Bottom Banner -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Rich Explanatory Content & FAQs -->
+    <article class="oc-prose mt-8">
+      
+      <h2>The Geometric Foundations of the Pythagorean Theorem</h2>
+      <p>The Pythagorean theorem is one of the foundational mathematical principles of Euclidean geometry, providing an exact algebraic relationship among the three sides of any right-angled triangle. Named after the ancient Greek philosopher and mathematician Pythagoras of Samos, the theorem states that in any right triangle, the square of the length of the hypotenuse (the side opposite the 90-degree right angle) is strictly equal to the sum of the squares of the lengths of the two remaining perpendicular legs. This Pythagorean theorem calculator solves for unknown triangle sides, derives triangle area and perimeter, and computes acute interior angles instantly.</p>
+      <p>Beyond elementary academic geometry, the Pythagorean relation underpins essential modern applications across engineering, structural architecture, computer graphics, satellite navigation, carpentry, and physics. Whether calculating the diagonal bracing required to reinforce a timber roof truss, plotting shortest-distance travel vectors across Cartesian coordinates, or computing Euclidean distances in multi-dimensional data science, the theorem provides the mathematical bedrock for measuring physical space.</p>
+
+      <h2>The Standard Pythagorean Formula</h2>
+      <p>The universal algebraic formula defining the relationship in a right triangle is written as:</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        a² + b² = c²
+      </div>
+      <p>Where the variable symbols denote the following geometric components:</p>
+      <ul>
+        <li><strong>a:</strong> The length of the first perpendicular leg (base or height).</li>
+        <li><strong>b:</strong> The length of the second perpendicular leg (height or base).</li>
+        <li><strong>c:</strong> The length of the hypotenuse, which is always the longest side of a right triangle and sits directly opposite the 90° angle.</li>
+      </ul>
+
+      <h3>1. Solving for the Hypotenuse (c)</h3>
+      <p>When the lengths of both perpendicular legs (<em>a</em> and <em>b</em>) are known, the hypotenuse is determined by taking the principal square root of the sum of their squares:</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        c = √(a² + b²)
+      </div>
+      <p>For example, if leg <em>a</em> = 3 and leg <em>b</em> = 4: squaring both sides yields 3² = 9 and 4² = 16. Summing these squares gives 9 + 16 = 25. Taking the square root yields c = √25 = 5. This classic (3, 4, 5) configuration represents the most famous primitive Pythagorean triple in integer mathematics.</p>
+
+      <h3>2. Solving for an Unknown Leg (a or b)</h3>
+      <p>When the hypotenuse (<em>c</em>) and one perpendicular leg are known, algebraic rearrangement isolates the missing leg by subtracting the square of the known leg from the square of the hypotenuse:</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        a = √(c² - b²)  &nbsp;|&nbsp;  b = √(c² - a²)
+      </div>
+      <p>A fundamental geometric constraint applies: because the hypotenuse is inherently the longest side of a right triangle, the hypotenuse length must strictly exceed the length of any individual leg (c &gt; a and c &gt; b). If a user attempts to input a leg longer than the hypotenuse, the radicand becomes negative, producing an impossible triangle in real Euclidean space.</p>
+
+      <h2>Deriving Area, Perimeter, and Interior Trigonometric Angles</h2>
+      <p>Once all three side lengths are established, this calculator automatically computes additional geometric characteristics of the right triangle:</p>
+      <ul>
+        <li><strong>Area:</strong> Because the two legs meet at a 90° right angle, one leg serves as the base while the other acts as the perpendicular altitude. The surface area is simply half the product of the legs: Area = (a × b) / 2.</li>
+        <li><strong>Perimeter:</strong> The linear boundary distance equals the sum of all three sides: Perimeter = a + b + c.</li>
+        <li><strong>Acute Interior Angles:</strong> Using standard inverse trigonometric ratios, the acute angles α (opposite leg a) and β (opposite leg b) are derived: α = arcsin(a / c) and β = arcsin(b / c). In accordance with Euclidean geometry, the sum of all three angles equals exactly 180° (α + β + 90° = 180°).</li>
+      </ul>
+
+      <h2>Pythagorean Triples and Practical Construction Methods</h2>
+      <p>In integer arithmetic, sets of three positive whole numbers that satisfy a² + b² = c² are known as Pythagorean triples. Familiar primitive triples include (3, 4, 5), (5, 12, 13), (8, 15, 17), and (7, 24, 25). Multiplying any primitive triple by a common integer scalar creates infinite families of proportional right triangles (such as 6-8-10, 9-12-15, and 30-40-50).</p>
+      <p>Carpenters and construction masons routinely apply this mathematical property through the famous 3-4-5 rule to verify that building corners and wall foundations are perfectly perpendicular. By measuring 3 units along one wall, 4 units along the adjacent perpendicular wall, and verifying that the diagonal distance measures exactly 5 units, builders confirm a precise 90-degree square corner without specialized surveying instruments.</p>
+
+      <h2>Distance in the Cartesian Plane and Multi-Dimensional Vectors</h2>
+      <p>The Pythagorean theorem is also the direct mathematical progenitor of the Euclidean distance formula in Cartesian coordinate systems. Given two coordinate points (x₁, y₁) and (x₂, y₂), the straight-line distance d between them is the hypotenuse of an imaginary right triangle formed by the horizontal difference Δx = |x₂ - x₁| and the vertical difference Δy = |y₂ - y₁|:</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        Distance d = √[ (x₂ - x₁)² + (y₂ - y₁)² ]
+      </div>
+      <p>In three-dimensional spatial computing (such as 3D computer graphics and aerospace navigation), the relationship extends naturally to three orthogonal axes: d = √(Δx² + Δy² + Δz²), demonstrating the enduring universality of Pythagorean geometry across modern science.</p>
+
+      <!-- FAQ Section -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
+        <div class="space-y-4">
+          
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Can the Pythagorean theorem be used on non-right triangles?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              No. The Pythagorean theorem applies strictly to right-angled triangles with one 90-degree angle. For oblique triangles without a right angle, mathematicians use the generalized Law of Cosines: c² = a² + b² - 2ab·cos(C).
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What is a Pythagorean triple?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              A Pythagorean triple consists of three positive whole integers (a, b, c) that satisfy the equation a² + b² = c². The most famous examples are (3, 4, 5) and (5, 12, 13), along with their proportional multiples.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Why must the hypotenuse always be longer than the legs?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              In any triangle, larger interior angles sit opposite longer sides. Because the right angle (90°) is the largest possible angle in a right triangle, the side opposite it (the hypotenuse) is necessarily the longest side.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>How do builders use the 3-4-5 method to square corners?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Builders measure 3 feet along one edge and 4 feet along the connecting edge. If the diagonal distance between the two marked points measures exactly 5 feet, the corner forms an exact 90-degree square right angle.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Tools Grid -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg font-bold text-slate-900 mb-3">Related Calculators & Tools</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          
+          <a href="/square-footage-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Square Footage</a>
+
+          <a href="/ratio-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Ratio Calculator</a>
+
+          <a href="/concrete-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Concrete Calculator</a>
+
+          <a href="/fraction-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Fraction Calculator</a>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4">
+      <p>&copy; 2026 OmniConverter. Accurate, free, high-precision tools and calculations online.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    // FAQ Accordion Toggle Interaction
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.oc-panel2-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const answer = btn.nextElementSibling;
+          if (answer) {
+            const isVisible = answer.style.display === 'block';
+            answer.style.display = isVisible ? 'none' : 'block';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

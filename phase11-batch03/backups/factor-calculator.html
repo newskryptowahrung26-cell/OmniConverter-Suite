@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Factor Calculator: Find Factors, Prime Factorization & Divisors</title>
+  <meta name="description" content="Find all factors of any number, calculate complete prime factorization, and identify factor pairs online. Free, instant integer factoring tool.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/factor-calculator">
+
+  <!-- App Icons & Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/logo.png">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.omniconverter.co.uk/factor-calculator#webpage",
+      "url": "https://www.omniconverter.co.uk/factor-calculator",
+      "name": "Factor Calculator: Find Factors, Prime Factorization & Divisors",
+      "isPartOf": {
+        "@id": "https://www.omniconverter.co.uk/#website"
+      },
+      "inLanguage": "en-GB",
+      "dateModified": "2026-11-26"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.omniconverter.co.uk/factor-calculator#app",
+      "name": "Factor Calculator",
+      "url": "https://www.omniconverter.co.uk/factor-calculator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Factor Calculator; instant calculations, zero server storage, complete privacy",
+      "publisher": {
+        "@id": "https://www.omniconverter.co.uk/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.omniconverter.co.uk/factor-calculator#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.omniconverter.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Factor Calculator"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  </head>
+<body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex flex-col justify-between">
+
+  <!-- Header & Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2">
+          <img src="/logo.png" alt="OmniConverter" class="h-8 w-8 object-contain">
+          <span class="font-bold text-lg text-slate-800">OmniConverter</span>
+        </a>
+      </div>
+      <nav class="hidden md:flex items-center gap-4 text-sm font-medium text-slate-600">
+        <a href="/" class="hover:text-indigo-600">Home</a>
+        <a href="/blog" class="hover:text-indigo-600">Blog</a>
+        <span class="text-indigo-600 font-semibold">Factor Calculator</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+    
+    <!-- Title Section -->
+    <div class="mb-6 text-center">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Factor Calculator</h1>
+      <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl mx-auto">Find all integer factors, factor pairs, prime decomposition, and divisor counts.</p>
+    </div>
+
+    <!-- AdSense Top Banner -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Interactive Calculator App -->
+    <div class="calc-container" id="calculator-app" data-tool="factor" data-loc="en">
+      
+      <div class="grid grid-cols-1 gap-4">
+        <div>
+          <label class="oc-input-label">Integer Number to Factor</label>
+          <input type="number" id="factor-num" class="oc-input-field" value="60" min="1" max="100000000" step="1">
+        </div>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button type="button" id="factor-calc-btn" class="oc-btn-primary">Find Factors</button>
+        <button type="button" id="factor-reset-btn" class="oc-btn-secondary">Reset</button>
+      </div>
+      <div class="mt-6 p-4 bg-slate-100 rounded-lg border border-slate-200">
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">Total Divisors Found</span>
+        <div id="factor-result" class="text-2xl sm:text-3xl font-extrabold text-indigo-600">—</div>
+        <div id="factor-steps"></div>
+      </div>
+    </div>
+
+    <!-- AdSense Mid/Bottom Banner -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Rich Explanatory Content & FAQs -->
+    <article class="oc-prose mt-8">
+      
+      <h2>The Mathematical Theory of Factors and Divisors</h2>
+      <p>In integer arithmetic and elementary number theory, a factor (or divisor) of a positive integer N is an integer that divides N completely without leaving a numerical remainder. Integer factorization is the foundation of prime number cryptography (including RSA public-key encryption), polynomial algebra, greatest common divisor calculations, and modular arithmetic. This factor calculator finds all positive divisors of any integer, arranges them into factor pairs, computes complete prime factorization, and determines whether the input is prime or composite.</p>
+      <p>Factors describe the fundamental multiplicative building blocks of whole numbers. When you express an integer as the product of two smaller integers (A × B = N), the pair (A, B) represents a factor pair. The ability to decompose numbers into their constituent factors is vital for simplifying algebraic fractions, finding common denominators, factoring quadratic polynomials, and organizing grid layouts in web and print design.</p>
+
+      <h2>Mathematical Mechanics of Factoring: Trial Division</h2>
+      <p>To identify every positive factor of an integer N, the most direct deterministic method is trial division. A key mathematical insight simplifies this process: every factor pair (d, N / d) consists of one factor less than or equal to the square root of N (√N) and one factor greater than or equal to √N.</p>
+      <p>Consequently, an efficient factoring algorithm only tests candidate divisors up to the floor of √N:</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        Test integers d from 1 to ⌊√N⌋: if N mod d == 0, then both d and (N / d) are factors.
+      </div>
+      <p>Consider the integer 60. The square root of 60 is approximately 7.746, meaning we only need to test integers from 1 through 7:</p>
+      <ul>
+        <li>60 ÷ 1 = 60 (rem 0) ⟹ Pair: (1, 60)</li>
+        <li>60 ÷ 2 = 30 (rem 0) ⟹ Pair: (2, 30)</li>
+        <li>60 ÷ 3 = 20 (rem 0) ⟹ Pair: (3, 20)</li>
+        <li>60 ÷ 4 = 15 (rem 0) ⟹ Pair: (4, 15)</li>
+        <li>60 ÷ 5 = 12 (rem 0) ⟹ Pair: (5, 12)</li>
+        <li>60 ÷ 6 = 10 (rem 0) ⟹ Pair: (6, 10)</li>
+        <li>60 ÷ 7 = 8 (rem 4) ⟹ Not a factor.</li>
+        <li><a href="/gcf-and-lcm" style="color: #2563eb; text-decoration: none; font-weight: 500;">GCF and LCM Calculator — Solve greatest common divisors and least common multiples</a></li>
+</ul>
+      <p>Sorting these values reveals all 12 positive factors of 60: {1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60}.</p>
+
+      <h2>The Fundamental Theorem of Arithmetic (Prime Factorization)</h2>
+      <p>The Fundamental Theorem of Arithmetic states that every integer greater than 1 is either a prime number itself or can be represented as the unique product of prime numbers, up to the order of the factors. This unique decomposition is known as prime factorization or prime decomposition.</p>
+      <p>For the number 60, successive division by prime numbers yields:</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        60 = 2 × 2 × 3 × 5 = 2² × 3¹ × 5¹
+      </div>
+      <p>Once prime factorization is expressed in canonical exponential form (N = p₁^(e₁) × p₂^(e₂) × ... × p_k^(e_k)), the total number of divisors d(N) can be derived directly by multiplying the incremented exponents:</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        Total Divisors d(N) = (e₁ + 1) × (e₂ + 1) × ... × (e_k + 1)
+      </div>
+      <p>For 60 = 2² × 3¹ × 5¹: d(60) = (2 + 1) × (1 + 1) × (1 + 1) = 3 × 2 × 2 = 12 divisors. This mathematical property verifies that our divisor list is complete.</p>
+
+      <h2>Prime Numbers vs. Composite Numbers</h2>
+      <p>Integers fall into distinct categories based on their divisor counts:</p>
+      <ul>
+        <li><strong>Prime Numbers:</strong> Positive integers strictly greater than 1 that possess exactly two distinct positive divisors: 1 and the number itself (e.g., 2, 3, 5, 7, 11, 13, 17, 19). The number 2 is the only even prime number.</li>
+        <li><strong>Composite Numbers:</strong> Positive integers greater than 1 that possess three or more positive divisors (e.g., 4, 6, 8, 9, 10, 12).</li>
+        <li><strong>The Special Case of 1:</strong> By mathematical definition, the number 1 is neither prime nor composite, as it possesses exactly one positive divisor.</li>
+        <li><strong>Perfect Numbers:</strong> Positive integers that equal the sum of their proper positive divisors (excluding the number itself). The smallest perfect number is 6 (1 + 2 + 3 = 6), followed by 28 (1 + 2 + 4 + 7 + 14 = 28) and 496.</li>
+      </ul>
+
+      <h2>Practical Applications: Cryptography and Computer Science</h2>
+      <p>Integer factorization holds immense significance in cybersecurity. While multiplying two large prime numbers together is computationally instantaneous for computers, reversing the process—factoring a composite number composed of two 1024-bit primes—is so computationally intractable that it forms the cryptographic basis of the RSA encryption algorithm securing worldwide banking transactions and internet traffic.</p>
+      <p>In web development and graphic design, understanding factors helps designers create flexible CSS grid systems. For example, 12 is an exceptionally popular grid column count (in frameworks like Bootstrap and Tailwind) precisely because its high factor count (1, 2, 3, 4, 6, 12) allows symmetrical division into 2, 3, 4, or 6 equal columns without fractional remainders.</p>
+
+      
+      <h2>Historical Evolution of Factorization Algorithms</h2>
+      <p>From the ancient sieve of Eratosthenes developed in classical Greece to modern advanced algorithms like Pollard's rho algorithm and the General Number Field Sieve (GNFS), the quest to factor large numbers efficiently has driven mathematical innovation for millennia.</p>
+      <p>Our online factor calculator employs optimized deterministic trial division to provide instantaneous results for numbers up to 100,000,000, making it an indispensable resource for students checking algebra homework, teachers generating classroom problem sets, and developers exploring numeric modularity.</p>
+
+      <!-- FAQ Section -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
+        <div class="space-y-4">
+          
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What is the difference between a factor and a multiple?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              A factor divides an integer evenly (for example, 3 is a factor of 12). A multiple is the result of multiplying an integer by a whole number (for example, 12 is a multiple of 3).
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Why is the number 1 not considered a prime number?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              By mathematical definition, prime numbers must have exactly two distinct positive divisors: 1 and themselves. The number 1 has only one positive divisor (1), so it is classified as neither prime nor composite.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>How does prime factorization relate to all factors of a number?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Prime factorization breaks a number into its irreducible prime components (e.g., 12 = 2² × 3). Every factor of the number is formed by multiplying subsets of these prime factors together.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What is a factor pair?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              A factor pair consists of two integers that multiply together to produce a given product. For example, the factor pairs of 12 are (1, 12), (2, 6), and (3, 4).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Tools Grid -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg font-bold text-slate-900 mb-3">Related Calculators & Tools</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          
+          <a href="/fraction-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Fraction Calculator</a>
+
+          <a href="/ratio-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Ratio Calculator</a>
+
+          <a href="/percentage-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Percentage Calculator</a>
+
+          <a href="/scientific-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Scientific Calculator</a>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4">
+      <p>&copy; 2026 OmniConverter. Accurate, free, high-precision tools and calculations online.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    // FAQ Accordion Toggle Interaction
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.oc-panel2-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const answer = btn.nextElementSibling;
+          if (answer) {
+            const isVisible = answer.style.display === 'block';
+            answer.style.display = isVisible ? 'none' : 'block';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

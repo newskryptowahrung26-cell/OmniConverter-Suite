@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nettovermögen-Rechner, Vermögen minus Schulden berechnen | OmniConverter</title>
+  <meta name="description" content="Berechnen Sie Ihr persönliches Nettovermögen aus Bargeld, Ersparnissen, Anlagen, Altersvorsorge, Immobilien und Fahrzeugen abzüglich Krediten und Schulden.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/nettovermoegen-rechner">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/net-worth-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-patrimonio-neto">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/nettovermoegen-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-patrimonio-liquido">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/net-worth-calculator">
+  <meta property="og:title" content="Nettovermögen-Rechner — Vermögen minus Schulden berechnen | OmniConverter">
+  <meta property="og:description" content="Berechnen Sie Ihr persönliches Nettovermögen aus Bargeld, Ersparnissen, Anlagen, Altersvorsorge, Immobilien und Fahrzeugen abzüglich Krediten und Schulden.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/de/nettovermoegen-rechner">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nettovermögen-Rechner — Vermögen minus Schulden berechnen | OmniConverter">
+  <meta name="twitter:description" content="Berechnen Sie Ihr persönliches Nettovermögen aus Bargeld, Ersparnissen, Anlagen, Altersvorsorge, Immobilien und Fahrzeugen abzüglich Krediten und Schulden.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.6rem 0.72rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.95rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 0.75rem 0 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.6rem 1rem; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+    .oc-row-del { background: transparent; border: 1px solid #fecaca; color: #b91c1c; border-radius: 6px; padding: 0.25rem 0.55rem; cursor: pointer; font-weight: 700; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.9rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.79rem; color: var(--oc-muted, #475569); margin-bottom: 0.28rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.18rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-table-wrap { width: 100%; overflow-x: auto; margin-top: 0.75rem; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; }
+    .oc-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 480px; }
+    .oc-table th, .oc-table td { padding: 0.55rem 0.65rem; text-align: left; border-bottom: 1px solid var(--oc-border, #e2e8f0); }
+    .oc-table th { background: var(--oc-surface-alt, #f1f5f9); font-weight: 600; }
+    .oc-table input { width: 100%; min-width: 72px; box-sizing: border-box; padding: 0.42rem 0.5rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 8px; font-size: 0.88rem; }
+    .oc-two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul, .oc-content-section ol { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Nettovermögen-Rechner",
+  "url": "https://www.omniconverter.co.uk/de/nettovermoegen-rechner",
+  "description": "Berechnen Sie Ihr persönliches Nettovermögen aus Bargeld, Ersparnissen, Anlagen, Altersvorsorge, Immobilien und Fahrzeugen abzüglich Krediten und Schulden.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "de",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://www.omniconverter.co.uk/de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Persönliche Finanzrechner",
+      "item": "https://www.omniconverter.co.uk/de/rentenrechner"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Nettovermögen-Rechner",
+      "item": "https://www.omniconverter.co.uk/de/nettovermoegen-rechner"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie lautet die Formel für das Nettovermögen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nettovermögen = Gesamtvermögen minus Gesamtverbindlichkeiten."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann das Nettovermögen negativ sein?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, wenn die Schulden höher als die Vermögenswerte sind."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trage ich den vollen Immobilienwert oder nur das Eigenkapital ein?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tragen Sie den aktuellen Marktwert unter Immobilien und die offene Restschuld unter Hypotheken ein, um Doppelzählungen zu vermeiden."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was passiert bei 0 Vermögen oder 0 Schulden?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Prozentanteile werden sauber ohne Division durch Null verarbeitet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich eigene Kategorien hinzufügen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, über die Schaltflächen für benutzerdefinierte Zeilen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum sind negative Eingaben nicht erlaubt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Schulden werden als positive Beträge erfasst und automatisch abgezogen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welchen Wert nehme ich für Autos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Immer den geschätzten aktuellen Marktwert, nicht den Neupreis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Rechnet die Währungsauswahl Kurse um?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein, alle Werte sollten in derselben Währung eingegeben werden."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie oft sollte man das Nettovermögen prüfen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vierteljährlich oder halbjährlich ist ideal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Werden künftige Steuern auf Kapitalerträge abgezogen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein, es handelt sich um eine Brutto-Vermögensbilanz vor Steuern."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter-Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/hypothekenrechner" class="oc-nav-item">Finanzen</a>
+        <a href="/de/bmi-rechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/prozentrechner" class="oc-nav-item">Mathematik</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bauwesen</a>
+        <a href="/de/temperature" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/wissenschaftlicher-rechner" class="oc-mobile-nav-link">Wissenschaftlicher Rechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Ratgeber & Blog</a>
+        <a href="/de/sitemap.html" class="oc-mobile-nav-link">Alle Werkzeuge</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/de/">Startseite</a><span>/</span>
+        <a href="/de/finanzrechner">Finanzrechner</a><span>/</span>
+        <span>Nettovermögen-Rechner</span>
+      </nav>
+      <header class="oc-hero"><h1>Nettovermögen-Rechner</h1><p>Erstellen Sie Ihre persönliche Vermögensbilanz aus Vermögenswerten und Verbindlichkeiten mit eigenen Kategorien und sofortiger Auswertung.</p></header>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <section class="oc-tool-card" aria-label="Nettovermögen-Rechner">
+      <div id="nwError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field"><label for="nwCurrency">Anzeigewährung</label>
+          <select id="nwCurrency"><option value="$" selected>$ (USD)</option><option value="€">€ (EUR)</option><option value="£">£ (GBP)</option><option value="R$">R$ (BRL)</option></select>
+        </div>
+      </div>
+      <div class="oc-two-col">
+        <div>
+          <h3 style="margin:0 0 0.5rem;">Vermögenswerte (Aktiva)</h3>
+          <div class="oc-table-wrap"><table class="oc-table"><tbody id="assetBody"></tbody></table></div>
+          <div class="oc-actions"><button type="button" id="addAssetBtn" class="oc-btn-secondary">+ Eigenen Vermögenswert hinzufügen</button></div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 0.5rem;">Verbindlichkeiten (Passiva)</h3>
+          <div class="oc-table-wrap"><table class="oc-table"><tbody id="liabBody"></tbody></table></div>
+          <div class="oc-actions"><button type="button" id="addLiabBtn" class="oc-btn-secondary">+ Eigene Verbindlichkeit hinzufügen</button></div>
+        </div>
+      </div>
+      <div class="oc-actions">
+        <button type="button" id="nwCalcBtn" class="oc-btn-primary">Nettovermögen berechnen</button>
+        <button type="button" id="nwResetBtn" class="oc-btn-secondary">Zurücksetzen</button>
+      </div>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box"><div class="oc-result-label">Gesamtvermögen</div><div class="oc-result-value" id="nwAssets" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Gesamtverbindlichkeiten</div><div class="oc-result-value" id="nwLiabs" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Geschätztes Nettovermögen</div><div class="oc-result-value" id="nwNet" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Vermögen-zu-Schulden-Verhältnis</div><div class="oc-result-value" id="nwRatio" data-raw="0">—</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Größter Vermögenswert</div><div class="oc-result-value" id="nwTopA" style="font-size:0.98rem;">—</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Größte Verbindlichkeit</div><div class="oc-result-value" id="nwTopL" style="font-size:0.98rem;">—</div></div>
+      </div>
+      <p class="oc-disclaimer">Nur zu Informationszwecken, währungsneutrale Berechnung ohne Wechselkursumrechnung oder Steuerberatung.</p>
+    </section>
+    <script>
+      (function () {
+        const DEF_A = [["Bargeld & Girokonto",8500],["Tagesgeld & Sparkonten",22000],["Wertpapiere & Fonds",65000],["Altersvorsorge",95000],["Immobilien",320000],["Fahrzeuge",18000],["Unternehmensbeteiligungen",0],["Wertgegenstände",5000],["Sonstige Vermögenswerte",0]];
+        const DEF_L = [["Hypotheken / Immobilienkredite",210000],["Grundschulddarlehen",0],["Autokredite",9500],["Studienkredite",12000],["Kreditkartensalden",2500],["Privatkredite",0],["Arzt-/Behandlungsschulden",0],["Geschäftsschulden",0],["Sonstige Verbindlichkeiten",0]];
+        const M = {"errNeg":"Vermögenswerte und Verbindlichkeiten dürfen nicht negativ sein. Geben Sie Schulden als positive Beträge ein."};
+        const aBody = document.getElementById('assetBody'), lBody = document.getElementById('liabBody');
+        function fmtMoney(sym, n) { const s = n < 0 ? '-' : ''; return s + sym + Math.abs(Number(n)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function addRow(tbody, label, val) {
+          const tr = document.createElement('tr');
+          tr.innerHTML = '<td><input type="text" class="nw-lbl" value="' + label + '" aria-label="Eingabewert"></td><td><input type="number" class="nw-val" min="0" step="any" value="' + val + '" aria-label="Eingabewert"></td><td><button type="button" class="oc-row-del">&times;</button></td>';
+          tr.querySelector('.oc-row-del').addEventListener('click', () => { tr.remove(); calcNW(); });
+          tr.querySelectorAll('input').forEach(i => i.addEventListener('change', calcNW));
+          tbody.appendChild(tr);
+        }
+        function loadDefaults() {
+          aBody.innerHTML = ''; lBody.innerHTML = '';
+          DEF_A.forEach(r => addRow(aBody, r[0], r[1]));
+          DEF_L.forEach(r => addRow(lBody, r[0], r[1]));
+          calcNW();
+        }
+        function calcNW() {
+          const errEl = document.getElementById('nwError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const sym = document.getElementById('nwCurrency').value;
+          const readList = (tb) => {
+            let cents = 0, topName = '—', topVal = 0;
+            for (const tr of Array.from(tb.querySelectorAll('tr'))) {
+              const raw = tr.querySelector('.nw-val').value.trim();
+              const v = raw === '' ? 0 : Number(raw);
+              if (!Number.isFinite(v) || v < 0) return null;
+              cents += Math.round(v * 100);
+              if (v > topVal) { topVal = v; topName = tr.querySelector('.nw-lbl').value.trim() || 'Item'; }
+            }
+            return { total: cents / 100, topName, topVal };
+          };
+          const A = readList(aBody), L = readList(lBody);
+          if (!A || !L) { errEl.textContent = M.errNeg; errEl.classList.add('visible'); return; }
+          const net = (Math.round(A.total * 100) - Math.round(L.total * 100)) / 100;
+          const setVal = (id, text, raw) => { const el = document.getElementById(id); el.textContent = text; if (raw !== undefined) el.setAttribute('data-raw', Number(raw).toFixed(2)); };
+          setVal('nwAssets', fmtMoney(sym, A.total), A.total);
+          setVal('nwLiabs', fmtMoney(sym, L.total), L.total);
+          setVal('nwNet', fmtMoney(sym, net), net);
+          setVal('nwRatio', L.total > 0 ? (A.total / L.total).toFixed(2) + 'x' : (A.total > 0 ? 'Debt-Free' : '0.00x'), L.total > 0 ? (A.total / L.total) : 0);
+          setVal('nwTopA', A.topVal > 0 ? A.topName + ' (' + ((A.topVal / A.total) * 100).toFixed(1) + '%)' : '—');
+          setVal('nwTopL', L.topVal > 0 ? L.topName + ' (' + ((L.topVal / L.total) * 100).toFixed(1) + '%)' : '—');
+        }
+        document.getElementById('addAssetBtn').addEventListener('click', () => { addRow(aBody, 'Custom Asset', 0); calcNW(); });
+        document.getElementById('addLiabBtn').addEventListener('click', () => { addRow(lBody, 'Custom Liability', 0); calcNW(); });
+        document.getElementById('nwCalcBtn').addEventListener('click', calcNW);
+        document.getElementById('nwResetBtn').addEventListener('click', loadDefaults);
+        document.getElementById('nwCurrency').addEventListener('change', calcNW);
+        loadDefaults();
+      })();
+    </script>
+      <article class="oc-main-editorial oc2-card">
+
+      <section class="oc-content-section">
+        <h2>Wie der Nettovermögen-Rechner funktioniert</h2>
+        <p>Ihr <strong>Nettovermögen</strong> entspricht der Differenz aus sämtlichen Vermögenswerten und allen offenen Verbindlichkeiten: <code>Nettovermögen = Gesamtvermögen − Gesamtverbindlichkeiten</code>. Sie können alle Standardkategorien anpassen, eigene Zeilen hinzufügen und sofort Gesamtsummen, größte Einzelposten und das Verhältnis von Vermögen zu Schulden ablesen.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Liquide vs. illiquide Vermögenswerte und Doppelzählungen vermeiden</h2>
+        <p>Nicht jeder Vermögenswert steht im Notfall sofort zur Verfügung. <strong>Liquide Mittel</strong>, Bargeld, Girokonten, Tagesgeld und börsengehandelte Fonds, lassen sich kurzfristig verfügbar machen. <strong>Illiquide Vermögenswerte</strong>, Immobilien, Fahrzeuge und Unternehmensbeteiligungen, tragen wesentlich zum Nettovermögen bei, erfordern beim Verkauf jedoch Zeit und Nebenkosten. Verwenden Sie für Immobilien und Autos stets realistische aktuelle Marktwerte statt historischer Kaufpreise und vermeiden Sie Doppelzählungen: Bei einem Hauswert von <code>320.000 $</code> und <code>210.000 $</code> Restschuld tragen Sie <code>320.000 $</code> unter Immobilien und <code>210.000 $</code> unter Hypotheken ein.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Praxisbeispiel: Ihre persönliche Vermögensbilanz richtig lesen</h2>
+        <p>In den voreingestellten Beispieldaten summieren sich die Vermögenswerte auf <code>533.500,00 $</code> und die Verbindlichkeiten auf <code>234.000,00 $</code>. Das ergibt ein <strong>geschätztes Nettovermögen von 299.500,00 $</strong> und ein <strong>Vermögen-zu-Schulden-Verhältnis von 2,28x</strong>. Immobilien bilden den größten Vermögensposten (<code>59,98%</code>), Hypotheken die größte Verbindlichkeit (<code>89,74%</code>). Die prozentuale Aufteilung zeigt sofort, wie viel Kapital langfristig gebunden ist und wie hoch Ihre liquide Sicherheitsreserve ausfällt.</p>
+        <p>Ein <strong>positives Nettovermögen</strong> bedeutet, dass Ihre Aktiva Ihre Schulden übersteigen; <strong>null</strong> bedeutet exakten Ausgleich; ein <strong>negatives Nettovermögen</strong> tritt häufig am Berufsstart mit Studienkrediten oder frisch finanzierten Immobilien auf. Entscheidend ist nicht der Vergleich mit fremden Durchschnittswerten, sondern Ihr eigener Aufwärtstrend über Quartale und Jahre.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Typische Fehler vermeiden und Nettovermögen systematisch steigern</h2>
+        <ul>
+          <li><strong>Keine Doppelzählung von Eigenkapital:</strong> Immer vollen Marktwert als Vermögen und volle Restschuld als Verbindlichkeit erfassen.</li>
+          <li><strong>Alltagsgegenstände realistisch bewerten:</strong> Möbel oder Elektronik haben kaum Wiederverkaufswert; nur echte Wertgegenstände konservativ ansetzen.</li>
+          <li><strong>Alle kleineren Schulden erfassen:</strong> Auch Kreditkarten, Ratenkäufe, Privatdarlehen und Geschäftskredite vollständig berücksichtigen.</li>
+          <li><strong>Einheitliche Währung verwenden:</strong> Alle Beträge in derselben Währung eingeben; die Währungsauswahl rechnet keine Kurse um.</li>
+        </ul>
+        <p>Jede finanzielle Maßnahme verbessert Ihr Nettovermögen über zwei Hebel: Vermögenswerte aufbauen (Sparen und Investieren) oder Verbindlichkeiten tilgen (Schuldenabbau). Die Tilgung von <code>10.000 $</code> Kredit erhöht Ihr Nettovermögen um exakt <code>10.000 $</code>, genauso wie <code>10.000 $</code> zusätzliche Ersparnisse, und spart zugleich künftige Zinsen. Im Zusammenspiel mit dem Schuldenabbau-Rechner und dem Sparziel-Rechner erhalten Sie eine vollständige Übersicht über Ihre persönliche Finanzlage.</p>
+        <p>Eine vierteljährliche oder halbjährliche Aktualisierung Ihrer Bilanz macht Fortschritte sichtbar, schützt vor blinden Flecken bei laufenden Krediten und unterstützt fundierte Entscheidungen rund um Rücklagen, Investitionen und langfristige finanzielle Unabhängigkeit.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Vermögenswerte und Verbindlichkeiten präzise erfassen</h2>
+        <p>Eine verlässliche Vermögensbilanz beginnt mit realistischen, tagesaktuellen Bewertungen. Gliedern Sie Ihre Aktiva von hochliquide bis langfristig gebunden: zuerst Bargeld, Girokonto und Tagesgeld mit exakten Kontoständen; danach Wertpapierdepots (Aktien, ETFs, Anleihen) und Altersvorsorgekonten zum aktuellen Marktwert; anschließend Immobilien und Fahrzeuge zu konservativen, realistischen Verkaufspreisen statt Wunschpreisen; und schließlich Unternehmensanteile oder echte Wertgegenstände nur bei nachvollziehbarem Marktwert.</p>
+        <p>Auf der Passivseite gehören sämtliche offenen Verpflichtungen in die Übersicht: Immobilienkredite, Grundschulddarlehen, Autokredite, Studienkredite, Kreditkartensalden, Privatkredite, Ratenzahlungen und Geschäftsschulden. Tragen Sie alle Verbindlichkeiten stets als positive Beträge ein, der Rechner zieht die Gesamtverbindlichkeiten automatisch centgenau vom Gesamtvermögen ab und verhindert Vorzeichenfehler.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Vermögen-zu-Schulden-Verhältnis deuten und Vermögen ausbauen</h2>
+        <p>Neben dem absoluten Nettovermögen zeigt das <strong>Vermögen-zu-Schulden-Verhältnis</strong> auf einen Blick die Stabilität Ihrer Finanzlage. Ein Wert oberhalb von <code>2,0x</code> steht für eine robuste Bilanz (mindestens zwei Einheiten Vermögen je Einheit Schuld), während ein Wert unter <code>1,0x</code> einem negativen Nettovermögen entspricht und klaren Fokus auf Schuldenabbau nahelegt. Bei null Schulden weist der Rechner sauber den schuldenfreien Status ohne Division durch Null aus.</p>
+        <p>Über benutzerdefinierte Zeilen lassen sich Gemeinschaftskonten, Notgroschen oder Anlageobjekte übersichtlich trennen. Wer seine Bilanz einmal im Quartal aktualisiert, sieht exakt, wie jede Tilgung und jede Sparrate das Nettovermögen Schritt für Schritt nach oben bewegt, währungsneutral, nachvollziehbar und frei von versteckten Steuer- oder Bewertungsannahmen.</p>
+        <p>In Kombination mit einem strukturierten Schuldenabbau- und Sparzielplan entsteht so ein vollständiges, dauerhaft tragfähiges Steuerungsinstrument für Ihre privaten Finanzen.</p>
+      </section>
+    
+
+<section class="oc-section-card">
+  <h2>Nettovermögen, Vermögens-Schulden-Verhältnis und finanzielle Entwicklung richtig deuten</h2>
+  <p>Das Nettovermögen ist eine Momentaufnahme Ihrer persönlichen Bilanz und ergibt sich aus der Differenz zwischen Gesamtvermögen (Aktiva) und Gesamtverbindlichkeiten (Passiva). Da es sowohl Besitz als auch Schulden berücksichtigt, ist das Nettovermögen ein deutlich aussagekräftigerer Maßstab für langfristige finanzielle Stabilität als das reine Jahreseinkommen. Ein Haushalt mit hohem Gehalt, aber hohen Konsumschulden kann ein geringeres Nettovermögen aufweisen als ein Haushalt mit mittlerem Einkommen und konsequenter Sparquote. Eine regelmäßige viertel- oder halbjährliche Aktualisierung macht Ihren finanziellen Fortschritt klar messbar.</p>
+  <p>Neben dem reinen Nettovermögen zeigt unser Rechner Ihr Gesamtvermögen, Ihre gesamten Verbindlichkeiten sowie das Verhältnis von Vermögen zu Schulden an. Ein Verhältnis über 2,0x bedeutet, dass Ihre Vermögenswerte mindestens doppelt so hoch sind wie Ihre Schulden und bietet ein solides finanzielles Polster. Ein Wert unter 1,0x entspricht einem negativen Nettovermögen, was zu Beginn der beruflichen Laufbahn oder nach einem kreditfinanzierten Studium vorkommen kann und sich durch Tilgung und Vermögensaufbau schrittweise verbessert.</p>
+  <h3>Bewährte Grundsätze für eine realistische Bewertung</h3>
+  <ul>
+    <li><strong>Konservative Marktwerte ansetzen:</strong> Bewerten Sie Immobilien anhand realistischer Vergleichspreise und Fahrzeuge zum aktuellen Gebrauchtwagenwert statt zum Neupreis.</li>
+    <li><strong>Liquidität im Blick behalten:</strong> Tagesgeld, Giroguthaben und liquide Wertpapiere sind schnell verfügbar, während Immobilienvermögen oder Altersvorsorgeverträge langfristig gebunden sind.</li>
+    <li><strong>Alle Restschulden vollständig erfassen:</strong> Tragen Sie die exakten Restsalden von Baufinanzierungen, Autokrediten, Studienkrediten, Kreditkarten und Ratenkäufen ein.</li>
+    <li><strong>Gebrauchsgegenstände ausklammern:</strong> Möbel, Kleidung oder Unterhaltungselektronik besitzen meist keinen verlässlichen Wiederverkaufswert und sollten für eine konservative Bilanz außen vor bleiben.</li>
+    <li><strong>Fortschritt regelmäßig dokumentieren:</strong> Durch eine regelmäßige Neuberechnung erkennen Sie sofort, wie stark Tilgung, Sparrate und Rendite Ihr Nettovermögen steigern.</li>
+  </ul>
+  <h3>Bessere Finanzentscheidungen auf Basis Ihrer persönlichen Bilanz</h3>
+  <p>Jede größere finanzielle Entscheidung, ob Sondertilgung, ETF-Sparplan oder Aufbau eines Notgroschens, wirkt sich unmittelbar auf Ihre Vermögensbilanz aus. Wenn Sie hochverzinste Schulden tilgen, bleibt Ihr Nettovermögen am ersten Tag unverändert, wächst aber in den Folgemonaten schneller, da laufende Zinskosten entfallen.</p>
+  <h3>Orientierungswerte nach Lebens- und Berufsphase</h3>
+  <p>Auch wenn Lebenshaltungskosten und persönliche Ziele stark variieren, dient das Verhältnis von Nettovermögen zu Jahreseinkommen als hilfreiche Orientierung. Zu Berufsbeginn steht meist der Übergang zu einem positiven Nettovermögen durch den Abbau von Konsum- oder Studienkrediten sowie den Aufbau eines Notgroschens im Vordergrund. In der mittleren Berufsphase verschieben regelmäßige Wertpapiersparpläne und laufende Immobilien-Tilgungen die Bilanz deutlich zugunsten produktiver Vermögenswerte. Vor dem Ruhestand sorgen ein starkes Vermögens-Schulden-Verhältnis und niedrige Fixkosten für langfristige finanzielle Flexibilität.</p>
+</section>
+
+<section class="oc-section-card">
+  <h2>Häufige Fehler bei der Vermögensbilanz und wie Sie realistisch rechnen</h2>
+  <p>Bei der ersten Aufstellung einer privaten Vermögensbilanz treten häufig zwei Verzerrungen auf: Illiquide Vermögenswerte werden zu optimistisch bewertet, während kleinere oder mittelfristige Verbindlichkeiten übersehen werden. Wer beispielsweise ein Auto zum ehemaligen Kaufpreis statt zum realistischen Gebrauchtwagenwert ansetzt, überschätzt sein tatsächliches Nettovermögen erheblich. Umgekehrt führt das Weglassen von Ratenkäufen, Studienkrediten, Dispositionskrediten oder ausstehenden Steuerforderungen zu einer zu niedrigen Schuldenquote.</p>
+  <p>Besonders hilfreich ist die gedankliche Unterscheidung zwischen liquidem Nettovermögen und gebundenem Gesamtvermögen. Ein Haushalt mit hohem Immobilienanteil besitzt zwar ein beträchtliches Gesamtvermögen, benötigt aber dennoch ausreichende liquide Rücklagen auf Giro- oder Tagesgeldkonten, um Reparaturen, Modernisierungen oder Einkommensschwankungen ohne teure Zwischenfinanzierung abzudecken. Unsere Aufschlüsselung nach einzelnen Aktiva- und Passiva-Positionen macht genau sichtbar, welcher Vermögenswert und welche Schuld den größten Anteil an Ihrer Bilanz ausmachen.</p>
+  <h3>Praxisnahe Checkliste für Ihren regelmäßigen Vermögens-Check</h3>
+  <ul>
+    <li><strong>Einheitlicher Stichtag:</strong> Erfassen Sie Kontostände, Depotwerte und Restschulden möglichst am selben Tag (zum Beispiel jeweils zum Quartalsende), damit Ihre Vergleichsreihe konsistent bleibt.</li>
+    <li><strong>Einheitliche Währung verwenden:</strong> Rechnen Sie Fremdwährungskonten oder internationale Wertpapiere zum aktuellen Wechselkurs in Ihre Hauptwährung um, bevor Sie die Beträge eintragen.</li>
+    <li><strong>Marktwerte konservativ schätzen:</strong> Orientieren Sie sich bei Immobilien an realistischen Verkaufspreisen abzüglich möglicher Verkaufsnebenkosten und bei Fahrzeugen an aktuellen Marktportalen.</li>
+    <li><strong>Altersvorsorge transparent einordnen:</strong> Kapitalgedeckte Vorsorgeverträge und Wertpapierdepots gehören auf die Aktivseite, wobei eventuelle spätere Steuern auf Erträge langfristig mitbedacht werden sollten.</li>
+    <li><strong>Entwicklung statt Momentaufnahme bewerten:</strong> Kurzfristige Kursschwankungen an den Börsen sind normal; entscheidend ist der mehrjährige Trend aus Tilgung, Sparquote und Anlageertrag.</li>
+  </ul>
+  <h3>Wie Sie Ihr Nettovermögen gezielt steigern</h3>
+  <p>Das Nettovermögen wächst grundsätzlich über zwei Hebel: den Aufbau produktiver Vermögenswerte und den konsequenten Abbau von Verbindlichkeiten. Jede reguläre Tilgungsrate eines Immobilien- oder Ratenkredits erhöht Ihr Nettovermögen unmittelbar, ebenso wie regelmäßige Einzahlungen in Tagesgeld, ETFs oder die Altersvorsorge. In Verbindung mit einem strukturierten Schuldenabbauplan liefert dieser Nettovermögen-Rechner eine klare, objektive Grundlage für alle wichtigen Finanzentscheidungen. Wer seine Vermögensbilanz mindestens zweimal pro Jahr aktualisiert, erkennt Fehlentwicklungen frühzeitig, behält seine Schuldenquote im Griff und kann Spar- und Anlageziele realistisch an veränderte Lebensumstände anpassen. Gleichzeitig hilft der klare Überblick über Aktiva und Passiva dabei, Liquiditätsrisiken frühzeitig zu vermeiden und langfristige Meilensteine wie Immobilienkauf oder Ruhestand fundiert zu planen.</p>
+  <h3>Verhältnis von liquidem Vermögen, Sachwerten und Restschulden</h3>
+  <p>Für eine aussagekräftige Finanzplanung lohnt sich neben dem reinen Gesamtsaldo ein Blick auf die Struktur Ihres Vermögens. Liquide Mittel wie Girokonten, Tagesgeld und kurzfristig verkäufliche ETFs sichern Ihre Handlungsfähigkeit im Alltag und bei unerwarteten Ausgaben. Langfristige Sachwerte wie selbstgenutzte oder vermietete Immobilien sowie Altersvorsorgeverträge bilden das stabile Fundament, sind jedoch weniger flexibel verfügbar. Auf der Passivseite sollten kurzfristige, hochverzinste Konsumschulden klar von langfristigen, zinsgünstigen Immobilienfinanzierungen unterschieden werden. Wenn Sie regelmäßig prüfen, wie sich diese Kategorien zueinander entwickeln, erkennen Sie frühzeitig Klumpenrisiken, können überschüssige Liquidität gezielt investieren und bauen Ihr Nettovermögen systematisch, krisenfest und transparent auf. Ergänzend empfiehlt es sich, nach größeren Lebensereignissen, etwa einem Jobwechsel, einer Erbschaft oder einem Immobilienkauf, sofort eine neue Vermögensaufstellung durchzuführen, um Ihre tatsächliche finanzielle Position realistisch einzuordnen und fundierte Entscheidungen für die nächsten Jahre zu treffen.</p>
+</section>
+      </article>
+    
+
+<section class="oc-faq-section" id="faq"><h2>Häufig gestellte Fragen zum Nettovermögen-Rechner</h2><div class="oc-faq-list"><details class="oc-faq-item"><summary>Wie lautet die Formel für das Nettovermögen?</summary><p>Nettovermögen = Gesamtvermögen minus Gesamtverbindlichkeiten.</p></details>
+<details class="oc-faq-item"><summary>Kann das Nettovermögen negativ sein?</summary><p>Ja, wenn die Schulden höher als die Vermögenswerte sind.</p></details>
+<details class="oc-faq-item"><summary>Trage ich den vollen Immobilienwert oder nur das Eigenkapital ein?</summary><p>Tragen Sie den aktuellen Marktwert unter Immobilien und die offene Restschuld unter Hypotheken ein, um Doppelzählungen zu vermeiden.</p></details>
+<details class="oc-faq-item"><summary>Was passiert bei 0 Vermögen oder 0 Schulden?</summary><p>Prozentanteile werden sauber ohne Division durch Null verarbeitet.</p></details>
+<details class="oc-faq-item"><summary>Kann ich eigene Kategorien hinzufügen?</summary><p>Ja, über die Schaltflächen für benutzerdefinierte Zeilen.</p></details>
+<details class="oc-faq-item"><summary>Warum sind negative Eingaben nicht erlaubt?</summary><p>Schulden werden als positive Beträge erfasst und automatisch abgezogen.</p></details>
+<details class="oc-faq-item"><summary>Welchen Wert nehme ich für Autos?</summary><p>Immer den geschätzten aktuellen Marktwert, nicht den Neupreis.</p></details>
+<details class="oc-faq-item"><summary>Rechnet die Währungsauswahl Kurse um?</summary><p>Nein, alle Werte sollten in derselben Währung eingegeben werden.</p></details>
+<details class="oc-faq-item"><summary>Wie oft sollte man das Nettovermögen prüfen?</summary><p>Vierteljährlich oder halbjährlich ist ideal.</p></details>
+<details class="oc-faq-item"><summary>Werden künftige Steuern auf Kapitalerträge abgezogen?</summary><p>Nein, es handelt sich um eine Brutto-Vermögensbilanz vor Steuern.</p></details></div></section>
+<section class="oc-related-section"><h2>Verwandte Finanzrechner</h2><div class="oc-related-grid"><a class="oc-related-card" href="/de/schuldenabbau-rechner"><h3>Schuldenabbau-Rechner</h3><p>Planen Sie den systematischen Abbau Ihrer Verbindlichkeiten.</p></a>
+<a class="oc-related-card" href="/de/sparziel-rechner"><h3>Sparziel-Rechner</h3><p>Planen Sie regelmäßige Sparraten für mehr Vermögen.</p></a>
+<a class="oc-related-card" href="/de/rentenrechner"><h3>Rentenrechner</h3><p>Prognostizieren Sie Ihr Ruhestandskapital.</p></a>
+<a class="oc-related-card" href="/de/eigenkapital-rechner"><h3>Eigenkapital-Rechner</h3><p>Berechnen Sie Immobilien-Anzahlung und Beleihung.</p></a></div></section>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter-Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Jede Formel ist mathematisch geprüft und datenschutzfreundlich.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/tilgungsrechner">Tilgungsrechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Gewinnspannen-Rechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Einheitenumrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+            <li><a href="/de/volume-capacity">Volumen &amp; Kapazität</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Info &amp; Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über OmniConverter</a></li>
+            <li><a href="/de/contact">Kontakt &amp; Support</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Alle Rechte vorbehalten. Berechnungen dienen Informationszwecken.</span>
+        <span>Unabhängige Plattform für präzise digitale Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Navigationsmenü öffnen";
+    const closeLbl = "Navigationsmenü schließen";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

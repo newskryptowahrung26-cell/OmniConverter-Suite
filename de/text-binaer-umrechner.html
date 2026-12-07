@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text / ASCII zu Binär &amp; Hex Umrechner (UTF-8) | OmniConverter</title>
+  <meta name="description" content="Wandeln Sie UTF-8- &amp; ASCII-Text exakt in 8-Bit-Binärcode und Hexadezimal-Bytes um – sowie Binär oder Hex sicher zurück in Text mit strikter UTF-8-Prüfung.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/text-binaer-umrechner">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/text-binary-converter">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/conversor-texto-binario">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/text-binaer-umrechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/conversor-texto-binario">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/text-binary-converter">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Text / ASCII zu Binär &amp; Hex Umrechner (UTF-8) | OmniConverter">
+  <meta property="og:description" content="Wandeln Sie UTF-8- &amp; ASCII-Text exakt in 8-Bit-Binärcode und Hexadezimal-Bytes um – sowie Binär oder Hex sicher zurück in Text mit strikter UTF-8-Prüfung.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/de/text-binaer-umrechner">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Text / ASCII zu Binär &amp; Hex Umrechner (UTF-8) | OmniConverter">
+  <meta name="twitter:description" content="Wandeln Sie UTF-8- &amp; ASCII-Text exakt in 8-Bit-Binärcode und Hexadezimal-Bytes um – sowie Binär oder Hex sicher zurück in Text mit strikter UTF-8-Prüfung.">
+  <link rel="stylesheet" href="../assets/omni-platform.css">
+  <style>
+  .tool-shell { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .breadcrumb { font-size: 0.9rem; color: #52606d; margin-bottom: 0.75rem; }
+  .breadcrumb a { color: #0f4c81; text-decoration: none; }
+  .tool-hero { margin-bottom: 1.5rem; }
+  .tool-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); margin: 0 0 0.5rem; color: #102a43; line-height: 1.2; }
+  .tool-intro { font-size: 1.05rem; color: #334e68; line-height: 1.6; max-width: 78ch; margin: 0; }
+  .calc-card { background: #ffffff; border: 1px solid #d9e2ec; border-radius: 14px; padding: 1.5rem; box-shadow: 0 6px 20px rgba(16,42,67,0.06); margin: 1.5rem 0; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 0.5rem 0 1rem; }
+  .field-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .field-group label { font-size: 0.9rem; font-weight: 600; color: #334e68; }
+  .calc-select, .calc-input { border: 1px solid #bcccdc; border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 1rem; color: #102a43; background: #fff; width: 100%; box-sizing: border-box; }
+  .mono-area { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.95rem; resize: vertical; }
+  .calc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+  .btn-primary { background: #0f4c81; color: #fff; border: none; border-radius: 8px; padding: 0.6rem 1.2rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+  .btn-primary:hover { background: #0b3a63; }
+  .btn-secondary { background: #f0f4f8; color: #243b53; border: 1px solid #bcccdc; border-radius: 8px; padding: 0.6rem 1.1rem; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+  .calc-error { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 8px; background: #fff5f5; border: 1px solid #feb2b2; color: #9b2c2c; font-weight: 600; }
+  .results-panel { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #e2e8f0; }
+  .sub-heading { font-size: 1rem; color: #243b53; margin: 1.1rem 0 0.65rem; }
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.85rem; }
+  .res-box { background: #f8fafc; border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  .res-box.res-primary { background: #eef6ff; border-color: #93c5fd; }
+  .res-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; color: #486581; font-weight: 600; }
+  .res-val { font-size: 1.15rem; color: #102a43; word-break: break-word; }
+  .calc-note { margin-top: 0.85rem; font-size: 0.88rem; color: #486581; }
+  .editorial-section { margin: 2rem 0; line-height: 1.7; color: #243b53; }
+  .editorial-section h2 { font-size: 1.45rem; color: #102a43; margin-bottom: 0.75rem; }
+  .editorial-section h3 { font-size: 1.15rem; color: #102a43; margin: 1.2rem 0 0.4rem; }
+  .editorial-section p { margin: 0 0 0.9rem; }
+  .editorial-section ul { margin: 0 0 1rem 1.25rem; }
+  .editorial-section table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.93rem; display: block; overflow-x: auto; }
+  .editorial-section th, .editorial-section td { border: 1px solid #d9e2ec; padding: 0.6rem 0.75rem; text-align: left; }
+  .editorial-section th { background: #f0f4f8; color: #102a43; }
+  .faq-list { display: flex; flex-direction: column; gap: 0.65rem; }
+  .faq-item { border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.85rem 1rem; background: #fff; }
+  .faq-item summary { font-weight: 600; color: #102a43; cursor: pointer; }
+  .faq-answer { margin-top: 0.55rem; color: #334e68; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+  .related-card { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1rem; border: 1px solid #d9e2ec; border-radius: 10px; background: #fff; color: #0f4c81; text-decoration: none; font-weight: 600; }
+  .related-card:hover { background: #f0f4f8; }
+  .oc-ad-buffer { margin: 1.5rem 0; text-align: center; min-height: 90px; overflow: hidden; }
+  @media (max-width: 640px) { .calc-card { padding: 1rem; } }
+</style>
+  
+  <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Text / ASCII zu Binär & Hex Umrechner","url":"https://www.omniconverter.co.uk/de/text-binaer-umrechner","description":"Wandeln Sie UTF-8- & ASCII-Text exakt in 8-Bit-Binärcode und Hexadezimal-Bytes um – sowie Binär oder Hex sicher zurück in Text mit strikter UTF-8-Prüfung.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"de","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://www.omniconverter.co.uk/de/"},{"@type":"ListItem","position":2,"name":"Text / ASCII zu Binär & Hex Umrechner","item":"https://www.omniconverter.co.uk/de/text-binaer-umrechner"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Warum verwendet dieser Umrechner UTF-8 statt reinem 7-Bit-ASCII?","acceptedAnswer":{"@type":"Answer","text":"UTF-8 ist zu 100 % abwärtskompatibel zu ASCII (A = 01000001 / 41) und kodiert gleichzeitig Umlaute (ä, ö, ü, ß), internationale Schriften und Emojis verlustfrei."}},{"@type":"Question","name":"Was ist der Binär- und Hex-Code für das große „A“?","acceptedAnswer":{"@type":"Answer","text":"Dezimal 65 entspricht 01000001 in 8-Bit-Binär und 41 in Hexadezimal."}},{"@type":"Question","name":"Warum benötigen Umlaute oder Emojis mehr als 1 Byte?","acceptedAnswer":{"@type":"Answer","text":"UTF-8 nutzt variable Bytelängen: ASCII = 1 Byte, Umlaute wie „ü“ = 2 Bytes, „€“ = 3 Bytes und Emojis wie „🚀“ = 4 Bytes."}},{"@type":"Question","name":"Was passiert bei unvollständigen Binär- oder Hex-Bytes?","acceptedAnswer":{"@type":"Answer","text":"Unvollständige Gruppen werden sauber mit einer Fehlermeldung abgewiesen statt stillschweigend aufgefüllt."}},{"@type":"Question","name":"Was passiert bei ungültigen UTF-8-Bytefolgen?","acceptedAnswer":{"@type":"Answer","text":"Der strikte UTF-8-Decoder meldet ungültige Bytes explizit statt fehlerhafte Ersatzzeichen einzufügen."}},{"@type":"Question","name":"Bleiben Leerzeichen, Tabulatoren und Zeilenumbrüche erhalten?","acceptedAnswer":{"@type":"Answer","text":"Ja: Leerzeichen = 20, Tab = 09, Zeilenumbruch LF = 0A – vollständig verlustfrei im Hin- und Rückweg."}},{"@type":"Question","name":"Kann ich Binär- oder Hex-Code ohne Leerzeichen einfügen?","acceptedAnswer":{"@type":"Answer","text":"Ja, solange die Gesamtlänge vollständige 8-Bit-Bytes bzw. 2-stellige Hex-Paare bildet."}},{"@type":"Question","name":"Wird ein UTF-8-BOM hinzugefügt?","acceptedAnswer":{"@type":"Answer","text":"Nein. Es werden reine UTF-8-Bytes ohne BOM erzeugt."}},{"@type":"Question","name":"Ist das Einfügen von HTML- oder Programmcode sicher?","acceptedAnswer":{"@type":"Answer","text":"Ja. Alle Daten werden ausschließlich als Klartext verarbeitet und niemals als HTML gerendert oder ausgeführt."}},{"@type":"Question","name":"Warum ist Hexadezimal beim Debugging beliebter als Binär?","acceptedAnswer":{"@type":"Answer","text":"Jede Hex-Ziffer steht für exakt 4 Bits, sodass 1 Byte nur 2 Zeichen statt 8 Bits benötigt."}}]}</script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter-Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/hypothekenrechner" class="oc-nav-item">Finanzen</a>
+        <a href="/de/bmi-rechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/prozentrechner" class="oc-nav-item">Mathematik</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bauwesen</a>
+        <a href="/de/temperature" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden="">
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/wissenschaftlicher-rechner" class="oc-mobile-nav-link">Wissenschaftlicher Rechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Ratgeber &amp; Blog</a>
+        <a href="/de/sitemap.html" class="oc-mobile-nav-link">Alle Werkzeuge</a>
+      </div>
+    </nav>
+  </header>
+<main class="tool-shell oc-calc-container oc-fw-main" id="main-content" style="height: auto !important;">
+<nav class="breadcrumb oc-breadcrumb" aria-label="Breadcrumb">
+    <a href="https://www.omniconverter.co.uk/de/">Startseite</a> › <span>Text / ASCII zu Binär &amp; Hex Umrechner</span>
+  </nav>
+<div class="oc-calc-header">
+  <h1>Text / ASCII zu Binär &amp; Hex Umrechner</h1>
+    <p class="tool-intro">Kodieren Sie Text, ASCII, deutsche Umlaute, Unicode und Emojis standardkonform in UTF-8-8-Bit-Binärbytes oder Hexadezimalpaare – und dekodieren Sie Binär oder Hex sicher zurück in UTF-8-Text.</p>
+</div>
+<div class="oc-calc-grid" style="height: auto !important;">
+  <div class="oc-panel-inputs" style="height: auto !important;">
+<div class="tool-hero">
+    
+  </div>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1040px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block; overflow: visible;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:1040px;height:280px;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" width="1040" height="280" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-4766868021895107&amp;output=html&amp;h=280&amp;slotname=8769430001&amp;adk=1249940960&amp;adf=2244756779&amp;pi=t.ma~as.8769430001&amp;abgtt=6&amp;w=1040&amp;fwrn=4&amp;fwrnh=100&amp;lmt=1796373211&amp;rafmt=1&amp;format=1040x280&amp;url=about%3Ablank&amp;fwr=0&amp;fwrattr=true&amp;rpe=1&amp;resp_fmts=3&amp;aiof=14&amp;asro=0&amp;aimartd=4&amp;aieuf=1&amp;aicrs=1&amp;dt=1796373211944&amp;bpp=2&amp;bdt=8188&amp;idt=2&amp;shv=r20261203&amp;mjsv=m202612020101&amp;ptt=9&amp;saldr=aa&amp;abxe=1&amp;prev_fmts=0x0%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1118x280%2C1150x280%2C1200x280%2C1200x280%2C1080x280%2C1200x280%2C1080x280%2C1200x280%2C1200x280%2C1040x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1200x280%2C1200x280%2C1200x280%2C1150x280%2C1094x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1080x280%2C1100x280%2C1100x280%2C1100x280%2C1080x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1200x280%2C1200x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280%2C1040x280%2C1100x280%2C1100x280%2C1100x280%2C1040x280%2C1150x280%2C1094x280%2C1040x280%2C1040x280%2C1040x280%2C1150x280%2C1200x280%2C1200x280%2C1080x280%2C1150x280%2C1094x280%2C1150x280&amp;nras=1&amp;correlator=6698174728426&amp;frm=20&amp;pv=1&amp;u_tz=300&amp;u_his=1&amp;u_h=720&amp;u_w=1280&amp;u_ah=720&amp;u_aw=1280&amp;u_cd=24&amp;u_sd=1&amp;adx=120&amp;ady=329&amp;biw=1280&amp;bih=720&amp;scr_x=0&amp;scr_y=0&amp;eid=95404669%2C95409688%2C95409938%2C122881369%2C122882387&amp;oid=2&amp;pvsid=2550689236516655&amp;tmod=1182836495&amp;uas=3&amp;nvt=7&amp;fc=1920&amp;brdim=0%2C0%2C0%2C0%2C1280%2C0%2C1280%2C720%2C1280%2C720&amp;vis=1&amp;rsz=%7C%7CoeE%7C&amp;abl=CS&amp;pfx=0&amp;fu=128&amp;bc=23&amp;bz=1&amp;ifi=104&amp;uci=a!2w&amp;fsb=1&amp;dtd=58" data-google-container-id="a!2w" tabindex="0" title="Advertisement" aria-label="Advertisement"></iframe></div></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+<section class="calc-card" aria-label="Text / ASCII zu Binär &amp; Hex Umrechner">
+  <div class="field-group" style="margin-bottom:1rem;">
+    <label for="tb-mode">Umrechnungsmodus</label>
+    <select id="tb-mode" class="calc-select">
+      <option value="text2bin" selected="">Text → Binär (UTF-8 8-Bit)</option>
+      <option value="text2hex">Text → Hexadezimal (UTF-8)</option>
+      <option value="bin2text">Binär → Text (UTF-8)</option>
+      <option value="hex2text">Hexadezimal → Text (UTF-8)</option>
+    </select>
+  </div>
+  <div class="field-group" style="margin-bottom:1rem;">
+    <label for="tb-input">Eingabe</label>
+    <textarea id="tb-input" rows="4" class="calc-input mono-area">AB</textarea>
+  </div>
+  <div class="calc-actions">
+    <button type="button" id="tb-calc-btn" class="btn-primary">Umrechnen</button>
+    <button type="button" id="tb-copy-btn" class="btn-secondary">Ausgabe kopieren</button>
+    <button type="button" id="tb-clear-btn" class="btn-secondary">Leeren</button>
+  </div>
+  <div id="tb-error" class="calc-error" role="alert" style="display:none;"></div>
+  <div id="tb-results" class="results-panel" aria-live="polite">
+    <div class="field-group" style="margin-bottom:0.85rem;">
+      <label for="tb-output">Umgerechnete Ausgabe</label>
+      <textarea id="tb-output" rows="4" class="calc-input mono-area" readonly=""></textarea>
+    </div>
+    <div class="results-grid">
+      <div class="res-box"><span class="res-label">Kodierung</span><strong class="res-val">UTF-8</strong></div>
+      <div class="res-box"><span class="res-label">UTF-8-Bytes</span><strong id="tb-stat-bytes" class="res-val">2</strong></div>
+      <div class="res-box"><span class="res-label">Zeichen</span><strong id="tb-stat-chars" class="res-val">2</strong></div>
+    </div>
+    <p class="calc-note">Verwendet Standard-UTF-8 (TextEncoder / strikter TextDecoder). Kein BOM, keine stille Unicode-Normalisierung; Eingaben werden strikt als Klartext behandelt.</p>
+  </div>
+</section>
+  
+<section class="editorial-section">
+  <h2>Textkodierung verstehen: Bits, Bytes, ASCII und UTF-8</h2>
+  <p>Computer speichern jedes Zeichen als Folge von 8-Bit-<strong>Bytes</strong>. In <strong>ASCII</strong> und <strong>UTF-8</strong> entspricht <code>A</code> genau <code>01000001</code> (Binär) bzw. <code>41</code> (Hex), während deutsche Umlaute wie <code>ü</code> 2 Bytes (<code>C3 BC</code>) und Emojis wie <code>🚀</code> 4 Bytes (<code>F0 9F 9A 80</code>) belegen. Dieser Umrechner nutzt standardkonformes <code>TextEncoder</code> und striktes <code>TextDecoder('utf-8', { fatal: true })</code>.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Binär, Hexadezimal und Mehrbyte-UTF-8 im Detail</h2>
+  <p>Das genaue Verständnis der Abbildung von Text auf binäre und hexadezimale Bytes gehört zu den wichtigsten Grundlagen in Informatik, Webentwicklung, Netzwerktechnik und Debugging. Jede Datei, jeder HTTP-Header und jeder String im Speicher besteht letztlich aus 8-Bit-Bytes mit Werten von <code>0</code> (<code>00000000</code> / <code>00</code>) bis <code>255</code> (<code>11111111</code> / <code>FF</code>).</p>
+  <h3>1. Text → Binär (8-Bit-Bytegruppierung)</h3>
+  <p>Im Modus <strong>Text → Binär</strong> kodiert der Umrechner den Text über <code>TextEncoder</code> in echtes UTF-8 und stellt jedes Byte als 8-stellige Binärzahl mit führenden Nullen dar: <code>A</code> → <code>01000001</code>, <code>AB</code> → <code>01000001 01000010</code>.</p>
+  <h3>2. Text → Hexadezimal (2-stellige Bytepaare)</h3>
+  <p>Im Modus <strong>Text → Hexadezimal</strong> erscheint jedes UTF-8-Byte als zweistelliges Hex-Paar in Großbuchstaben (<code>00</code>–<code>FF</code>): <code>A</code> → <code>41</code>, <code>AB</code> → <code>41 42</code>. Da eine Hex-Ziffer exakt 4 Bits abbildet, ist Hex viermal kompakter als Binär.</p>
+  <h3>3. Binär → Text und Hex → Text (Strikte UTF-8-Dekodierung)</h3>
+  <p>Beim Zurückwandeln in Text werden sowohl durch Leerzeichen getrennte Bytegruppen (<code>41 42</code> oder <code>01000001 01000010</code>) als auch durchgehende Folgen (<code>4142</code>) akzeptiert, sofern die Länge vollständige Bytes bildet (Vielfaches von 8 Bits bzw. gerade Hex-Länge). Ungültige Zeichen, unvollständige Bytes oder illegale UTF-8-Folgen (z. B. <code>FF FE</code>) werden durch <code>TextDecoder('utf-8', { fatal: true })</code> sauber abgewiesen.</p>
+</section>
+<section class="editorial-section">
+  <h2>Praxiseinsatz in Debugging, Unicode und Sicherheit</h2>
+  <p>Entwickler nutzen Binär- und Hex-Ansichten, um unsichtbare Steuerzeichen wie Tabulatoren (<code>09</code>), Zeilenumbrüche LF (<code>0A</code>) und Leerzeichen (<code>20</code>) sichtbar zu machen und mehrbytige Zeichen wie deutsche Umlaute (<code>ü</code> = <code>C3 BC</code>, <code>ß</code> = <code>C3 9F</code>), spanische/portugiesische Akzente, nicht-lateinische Schriften sowie 4-Byte-Emojis (<code>🚀</code> = <code>F0 9F 9A 80</code>) fehlerfrei zu prüfen.</p>
+  <p><strong>Sicherheit &amp; Determinismus:</strong> Sämtliche Umrechnungen laufen lokal im Browser. Benutzereingaben werden strikt als Klartext verarbeitet – niemals als HTML gerendert und niemals ausgeführt. Es wird kein BOM hinzugefügt und Unicode nicht stillschweigend normalisiert. Mit Byte- und Zeichenzähler sowie Ein-Klick-Kopierfunktion prüfen Sie UTF-8-Nutzdaten schnell, sicher und reproduzierbar.</p>
+  <p>Ob für Informatik-Übungen, Netzwerk-Protokolle, API-Fehlersuche oder Zeichensatz-Analysen: Die strikte Validierung von Binär-, Hex- und UTF-8-Sequenzen schützt zuverlässig vor stillen Kodierungsfehlern.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Aufbau von UTF-8-Bytes und Bedeutung strikter Validierung</h2>
+  <p>UTF-8 kombiniert volle ASCII-Kompatibilität mit selbstsynchronisierender Mehrbyte-Kodierung für den gesamten Unicode-Zeichensatz. Das erste Byte jedes Zeichens legt über sein Bitmuster eindeutig die Länge fest: <code>0xxxxxxx</code> für 1-Byte-ASCII (0–127), <code>110xxxxx</code> für 2 Bytes (Umlaute wie <code>ä</code>, <code>ö</code>, <code>ü</code>, <code>ß</code> oder <code>ñ</code>), <code>1110xxxx</code> für 3 Bytes (z. B. <code>€</code> und viele asiatische Schriften) sowie <code>11110xxx</code> für 4 Bytes (Emojis wie <code>🚀</code>). Jedes Folgebyte beginnt zwingend mit <code>10xxxxxx</code>.</p>
+  <p>Deshalb sind beliebige Bytefolgen wie <code>FF FE</code> oder ein abgeschnittenes Leitbyte <code>C3</code> <strong>ungültiges UTF-8</strong>. Nachsichtige Decoder ersetzen solche Fehler stillschweigend durch <code></code> und verschleiern dadurch Fehler in Protokollen oder Schnittstellen. Dank <code>TextDecoder('utf-8', { fatal: true })</code> erkennt dieser Umrechner ungültige UTF-8-Folgen sofort und meldet sie explizit.</p>
+  <h3>Typische Einsatzbereiche in Entwicklung und Unterricht</h3>
+  <ul>
+    <li><strong>ASCII- &amp; Steuerzeichen prüfen:</strong> Exakte Bytes für Leerzeichen (<code>20</code>), Tabulator (<code>09</code>), Zeilenumbruch LF (<code>0A</code>), Ziffern (<code>30–39</code>) und Buchstaben (<code>41–5A</code>, <code>61–7A</code>).</li>
+    <li><strong>Internationale APIs &amp; Datenbanken debuggen:</strong> Mehrbyte-UTF-8-Folgen für Deutsch, Spanisch, Portugiesisch, Kyrillisch, Japanisch und Emojis vor dem Versand per HTTP oder JSON verifizieren.</li>
+    <li><strong>Informatik-Grundlagen veranschaulichen:</strong> 8-Bit-Binärbytes, Hexadezimal-Nibbles und variable Unicode-Längen direkt im Hin- und Rückweg testen.</li>
+  </ul>
+  <p>Sämtliche Eingaben werden lokal im Browser strikt als Klartext verarbeitet – ohne HTML-Ausführung, ohne BOM und ohne stille Normalisierung. Mit Live-Bytezähler, Zeichenzähler und Kopier-Schaltfläche prüfen und übernehmen Sie jeden Binär-, Hex- oder Textwert sicher und reproduzierbar.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>ASCII-Steuerzeichen, druckbare Bereiche und UTF-8-Kompatibilität</h2>
+  <p>Alle Ein-Byte-Zeichen in UTF-8 von dezimal <code>0</code> bis <code>127</code> (hexadezimal <code>00</code> bis <code>7F</code>) entsprechen Bit für Bit der klassischen ASCII-Tabelle. Darin belegen <code>00</code>–<code>1F</code> Steuerzeichen wie den horizontalen Tabulator (<code>09</code> / <code>00001001</code>), den Zeilenumbruch LF (<code>0A</code> / <code>00001010</code>) und den Wagenrücklauf CR (<code>0D</code> / <code>00001101</code>). Druckbare Zeichen beginnen beim Leerzeichen (<code>20</code>), gefolgt von Satzzeichen, Ziffern <code>0–9</code> (<code>30–39</code>), Großbuchstaben <code>A–Z</code> (<code>41–5A</code>) und Kleinbuchstaben <code>a–z</code> (<code>61–7A</code>). Durch Umschalten von Bit 5 (Differenz hex <code>20</code> bzw. dezimal 32) wechselt man direkt zwischen Groß- und Kleinbuchstaben (<code>A = 41</code> vs. <code>a = 61</code>).</p>
+  <p>Ab Codepunkt <code>U+0080</code> nutzt UTF-8 Mehrbyte-Sequenzen aus den Bytebereichen <code>80–F4</code>, die sich niemals mit ASCII-Bytes (<code>00–7F</code>) überschneiden. Dadurch können Textwerkzeuge und Protokoll-Parser sicher nach Trennzeichen wie Leerzeichen (<code>20</code>), Kommas (<code>2C</code>) oder Zeilenumbrüchen (<code>0A</code>) suchen, ohne jemals deutsche Umlaute (<code>ä</code>, <code>ö</code>, <code>ü</code>, <code>ß</code>), Akzente, nicht-lateinische Schriften oder 4-Byte-Emojis (<code>🚀</code>) mitten im Zeichen zu zerschneiden.</p>
+  <h3>Bytegruppierung, strikte Prüfung und verlustfreier Hin- und Rückweg</h3>
+  <p>Beim Kodieren trennt dieser Umrechner jedes 8-Bit-Byte sauber durch ein Leerzeichen (<code>41 42</code> bzw. <code>01000001 01000010</code>), damit Bytegrenzen sofort erkennbar bleiben. Beim Dekodieren von Binär oder Hex zurück zu Text werden sowohl getrennte Gruppen als auch durchgehende Folgen (<code>4142</code>) akzeptiert, solange vollständige 8-Bit-Bytes vorliegen. Ungültige Ziffern, unvollständige Bytes oder fehlerhafte UTF-8-Sequenzen (wie <code>FF FE</code>) werden über <code>TextDecoder('utf-8', { fatal: true })</code> explizit gemeldet, statt stillschweigend beschädigten Text auszugeben.</p>
+  <p>Die parallele Anzeige von UTF-8-Byteanzahl und Zeichenanzahl macht Mehrbyte-Zeichen sofort sichtbar (ein Emoji wie <code>🚀</code> zählt als 1 Zeichen, benötigt jedoch exakt 4 UTF-8-Bytes). Da sämtliche Schritte lokal im Browser ablaufen, kein BOM hinzugefügt wird und Benutzereingaben niemals als HTML oder Code ausgeführt werden, eignet sich dieses Werkzeug ideal für Softwareentwicklung, Netzwerkanalyse, Studium und tägliches Debugging.</p>
+  <p>Über die Kopier- und Leeren-Schaltflächen testen Sie komplette Hin- und Rückrechnungen zwischen Text, 8-Bit-Binär und Hexadezimal in Sekunden – mit garantierter 100-%-Parität in allen vier Sprachen.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Vollständige Hin-und-Zurück-Beispiele: ASCII, Umlaute und Emojis</h2>
+  <p>Konkrete Rundreisen zwischen Text, Binär und Hexadezimal zeigen, wie sauber UTF-8 alle Zeichenklassen ohne Datenverlust abbildet:</p>
+  <ul>
+    <li><strong>Reines ASCII (<code>Hallo</code>):</strong> 5 Zeichen → 5 UTF-8-Bytes → Hex <code>48 61 6C 6C 6F</code> → Binär <code>01001000 01100001 01101100 01101100 01101111</code>. Die Rückwandlung liefert exakt <code>Hallo</code>.</li>
+    <li><strong>Steuerzeichen (<code>A	B
+</code>):</strong> 4 Zeichen → 4 UTF-8-Bytes → Hex <code>41 09 42 0A</code>. Tabulatoren (<code>09</code>) und Zeilenumbrüche (<code>0A</code>) bleiben unverändert erhalten.</li>
+    <li><strong>Deutsche Umlaute (<code>über</code> / <code>Straße</code>):</strong> <code>ü</code> = <code>C3 BC</code> (2 Bytes) und <code>ß</code> = <code>C3 9F</code> (2 Bytes), verlustfrei im Hin- und Rückweg.</li>
+    <li><strong>Spanische &amp; portugiesische Akzente (<code>ñ</code> / <code>ç</code> / <code>ã</code>):</strong> <code>ñ</code> = <code>C3 B1</code>, <code>ç</code> = <code>C3 A7</code>, <code>ã</code> = <code>C3 A3</code> – vollständig kompatibel ohne Zeichenfehler.</li>
+    <li><strong>Nicht-lateinische Schrift &amp; Emoji (<code>日本🚀</code>):</strong> 3 Zeichen → 10 UTF-8-Bytes (<code>E6 97 A5 E6 9C AC F0 9F 9A 80</code>): zwei 3-Byte-Zeichen plus ein 4-Byte-Emoji.</li>
+  </ul>
+  <p>Da der Umrechner vollständige 8-Bit-Binärbytes (nur <code>0</code> und <code>1</code>), gerade Hexadezimal-Folgen (<code>0–9</code>, <code>A–F</code>) sowie gültige UTF-8-Bytefolgen strikt prüft (<code>fatal: true</code>), werden beschädigte oder abgeschnittene Daten sofort abgefangen. Weder HTML noch Skripte werden ausgeführt, und es wird kein BOM vorangestellt.</p>
+  <p>Für Entwickler, Administratoren und Studierende bietet diese Kombination aus exakter UTF-8-Kodierung, Live-Bytezähler, Zeichenzähler, Kopierfunktion und vier-sprachiger Parität eine verlässliche, alltägliche Referenz direkt im Browser.</p>
+  <p>So prüfen Sie Netzwerk-Payloads, Konfigurationsdateien, Datenbankstrings und Informatikaufgaben jederzeit fehlerfrei und ohne externe Software.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Schnell-Checkliste für Entwickler, Administratoren und Studierende</h2>
+  <p>Bei der täglichen Arbeit mit Text-, Binär- und Hexadezimaldaten helfen vier einfache Kontrollpunkte: Erstens besitzt <strong>UTF-8</strong> variable Bytelängen – klassisches ASCII belegt stets 1 Byte, europäische Umlaute und Akzente (<code>ä</code>, <code>ö</code>, <code>ü</code>, <code>ß</code>, <code>ñ</code>, <code>ç</code>) belegen 2 Bytes, Zeichen wie <code>€</code> und viele asiatische Schriftzeichen 3 Bytes und moderne Emojis wie <code>🚀</code> genau 4 Bytes. Zweitens müssen Binäreingaben beim Dekodieren eine durch 8 teilbare Länge (nur <code>0</code> und <code>1</code>) und Hex-Eingaben eine gerade Zeichenanzahl (<code>0–9</code>, <code>A–F</code>) aufweisen.</p>
+  <p>Drittens schützt die strikte UTF-8-Prüfung (<code>fatal: true</code>) zuverlässig vor fehlerhaften Bytefolgen wie <code>FF FE</code>, indem sie ungültige Daten explizit meldet, statt stillschweigend Ersatzzeichen auszugeben. Viertens bleiben auch unsichtbare Zeichen wie Leerzeichen (<code>20</code>), Tabulatoren (<code>09</code>) und Zeilenumbrüche (<code>0A</code>) beim Hin- und Rückweg bitgenau erhalten. Da sämtliche Berechnungen lokal im Browser stattfinden, kein BOM hinzugefügt wird und Eingaben niemals als HTML oder ausführbarer Code interpretiert werden, eignet sich dieser Umrechner perfekt für Debugging, API-Tests, Protokollanalysen und Informatik-Unterricht.</p>
+  <p>Mit einem Klick auf „Ausgabe kopieren“ übernehmen Sie das geprüfte Ergebnis sofort fehlerfrei in Ihren Editor, Ihr Terminal oder Ihre Dokumentation – bei voller vier-sprachiger Parität. Ob Sie einzelne ASCII-Zeichen wie <code>A</code> (<code>01000001</code> / <code>41</code>), deutsche Umlaute wie <code>ü</code> (<code>C3 BC</code>) und <code>ß</code> (<code>C3 9F</code>), internationale Sonderzeichen oder 4-Byte-Emojis wie <code>🚀</code> (<code>F0 9F 9A 80</code>) kodieren und zurückwandeln: Die strikte Validierung erkennt Tippfehler, unvollständige Bytes und ungültige UTF-8-Sequenzen sofort. Dadurch eignet sich der Umrechner gleichermaßen für Webentwicklung, Netzwerk-Debugging, Datenbankanalyse, Ausbildung und IT-Dokumentation – schnell, sicher, lokal im Browser und ohne Datenverlust bei jedem Hin- und Rückweg. Auch Leerzeichen, Tabulatoren und Zeilenumbrüche werden exakt abgebildet, sodass selbst mehrzeilige Textblöcke zuverlässig geprüft und kopiert werden können. So verbindet dieser Text-zu-Binär- und Hex-Umrechner strikte UTF-8-Standardkonformität mit schneller, sicherer Bedienung im Browser – ohne Serverübertragung, ohne Datenverlust und mit garantierter Konsistenz zwischen Text, 8-Bit-Binärbytes und Hexadezimalpaaren in allen vier Sprachen. Ob für schnelle Byte-Kontrollen im Alltag, sichere UTF-8-Fehlersuche oder den Informatikunterricht – jede Konvertierung liefert sofort verlässliche und nachvollziehbare Resultate auf jedem Endgerät. So sparen Entwickler, Administratoren und Lernende bei jeder UTF-8-Kodierung, Binärprüfung oder Hex-Analyse wertvolle Zeit und schließen stille Kodierungsfehler dauerhaft aus. Damit steht Ihnen ein schnelles, präzises und datenschutzfreundliches Werkzeug für jede Text-, Binär- und Hexadezimalumrechnung direkt im Browser bereit.</p>
+</section>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_1_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1040px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"></div></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+  <section class="editorial-section related-section"><h2>Verwandte Entwickler- &amp; Kodierungs-Tools</h2><div class="related-grid">
+    <a class="related-card" href="/de/zahlensystem-umrechner">
+      <span class="related-title">Zahlensystem-Umrechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/farb-umrechner">
+      <span class="related-title">Farb-Umrechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/roemische-zahlen-umrechner">
+      <span class="related-title">Römische-Zahlen-Umrechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/drehmoment-umrechner">
+      <span class="related-title">Drehmoment-Umrechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/winkel-umrechner">
+      <span class="related-title">Winkel-Umrechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/frequenz-umrechner">
+      <span class="related-title">Frequenz-Umrechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a></div></section>
+  </div>
+  <div class="oc-panel-result">
+<div class="oc-result-fallback"><h3>Umgerechnetes Ergebnis</h3><p>Geben Sie links einen Wert ein, um das Ergebnis zu sehen.</p></div>
+  </div>
+</div>
+<article class="oc-panel2-educational-content oc2-card"><h2>Conversion Guide &amp; Formula</h2><p>Use the converter above to calculate accurate values between supported units.</p></article>
+<section class="editorial-section faq-section oc-panel2-faq-section" id="faq"><h2>Häufig gestellte Fragen</h2><div class="faq-list">
+    <details class="faq-item" open="">
+      <summary>Warum verwendet dieser Umrechner UTF-8 statt reinem 7-Bit-ASCII?</summary>
+      <div class="faq-answer"><p>UTF-8 ist zu 100 % abwärtskompatibel zu ASCII (A = 01000001 / 41) und kodiert gleichzeitig Umlaute (ä, ö, ü, ß), internationale Schriften und Emojis verlustfrei.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Was ist der Binär- und Hex-Code für das große „A“?</summary>
+      <div class="faq-answer"><p>Dezimal 65 entspricht 01000001 in 8-Bit-Binär und 41 in Hexadezimal.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Warum benötigen Umlaute oder Emojis mehr als 1 Byte?</summary>
+      <div class="faq-answer"><p>UTF-8 nutzt variable Bytelängen: ASCII = 1 Byte, Umlaute wie „ü“ = 2 Bytes, „€“ = 3 Bytes und Emojis wie „🚀“ = 4 Bytes.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Was passiert bei unvollständigen Binär- oder Hex-Bytes?</summary>
+      <div class="faq-answer"><p>Unvollständige Gruppen werden sauber mit einer Fehlermeldung abgewiesen statt stillschweigend aufgefüllt.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Was passiert bei ungültigen UTF-8-Bytefolgen?</summary>
+      <div class="faq-answer"><p>Der strikte UTF-8-Decoder meldet ungültige Bytes explizit statt fehlerhafte Ersatzzeichen einzufügen.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Bleiben Leerzeichen, Tabulatoren und Zeilenumbrüche erhalten?</summary>
+      <div class="faq-answer"><p>Ja: Leerzeichen = 20, Tab = 09, Zeilenumbruch LF = 0A – vollständig verlustfrei im Hin- und Rückweg.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Kann ich Binär- oder Hex-Code ohne Leerzeichen einfügen?</summary>
+      <div class="faq-answer"><p>Ja, solange die Gesamtlänge vollständige 8-Bit-Bytes bzw. 2-stellige Hex-Paare bildet.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Wird ein UTF-8-BOM hinzugefügt?</summary>
+      <div class="faq-answer"><p>Nein. Es werden reine UTF-8-Bytes ohne BOM erzeugt.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Ist das Einfügen von HTML- oder Programmcode sicher?</summary>
+      <div class="faq-answer"><p>Ja. Alle Daten werden ausschließlich als Klartext verarbeitet und niemals als HTML gerendert oder ausgeführt.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Warum ist Hexadezimal beim Debugging beliebter als Binär?</summary>
+      <div class="faq-answer"><p>Jede Hex-Ziffer steht für exakt 4 Bits, sodass 1 Byte nur 2 Zeichen statt 8 Bits benötigt.</p></div>
+    </details></div></section>
+<nav class="oc-related-links" aria-label="Verwandt:">
+  <span><strong>Verwandt:</strong></span> <a href="/de/bmi-rechner">BMI-Rechner</a> <a href="/de/length">Längen-Umrechner</a> <a href="/de/weight-mass">Gewichts-Umrechner</a> <a href="/de/temperature">Temperatur-Umrechner</a>
+</nav>
+</main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter-Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Jede Formel ist mathematisch geprüft und datenschutzfreundlich.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/tilgungsrechner">Tilgungsrechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Gewinnspannen-Rechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Einheitenumrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+            <li><a href="/de/volume-capacity">Volumen &amp; Kapazität</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Info &amp; Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über OmniConverter</a></li>
+            <li><a href="/de/contact">Kontakt &amp; Support</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>© 2026 OmniConverter. Alle Rechte vorbehalten. Berechnungen dienen Informationszwecken.</span>
+        <span>Unabhängige Plattform für präzise digitale Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+<script src="../assets/omni-search.js" defer=""></script>
+<script>
+(function(){
+  const CFG = {"errEmpty":"Bitte geben Sie Text, Binär- oder Hex-Daten ein.","errBin":"Ungültige Binäreingabe. Geben Sie 8-Bit-Bytes (z. B. 01000001 01000010) oder ein ganzzahliges Vielfaches von 8 Binärziffern (nur 0 und 1) ein.","errHex":"Ungültige Hex-Eingabe. Geben Sie 2-stellige Hex-Bytes (z. B. 41 42) oder eine gerade Anzahl von Hex-Zeichen (0–9, A–F) ein.","errUtf8":"Ungültige UTF-8-Bytefolge. Die eingegebenen Bytes ergeben keinen gültigen UTF-8-Text.","copyBtn":"Ausgabe kopieren","copiedBtn":"Kopiert!"};
+  const modeEl = document.getElementById('tb-mode');
+  const inEl = document.getElementById('tb-input');
+  const outEl = document.getElementById('tb-output');
+  const errEl = document.getElementById('tb-error');
+  const bytesEl = document.getElementById('tb-stat-bytes');
+  const charsEl = document.getElementById('tb-stat-chars');
+  const copyBtn = document.getElementById('tb-copy-btn');
+  const enc = new TextEncoder();
+  const dec = new TextDecoder('utf-8', { fatal: true });
+
+  function showErr(msg) {
+    errEl.textContent = msg;
+    errEl.style.display = 'block';
+    outEl.value = '';
+    bytesEl.textContent = '0';
+    charsEl.textContent = '0';
+  }
+  function clearErr() {
+    errEl.textContent = '';
+    errEl.style.display = 'none';
+  }
+
+  function convert() {
+    clearErr();
+    const mode = modeEl.value;
+    const raw = inEl.value;
+    if (raw.length === 0) return showErr(CFG.errEmpty);
+
+    if (mode === 'text2bin' || mode === 'text2hex') {
+      const bytes = enc.encode(raw);
+      const formatted = Array.from(bytes).map(b =>
+        mode === 'text2bin' ? b.toString(2).padStart(8, '0') : b.toString(16).toUpperCase().padStart(2, '0')
+      ).join(' ');
+      outEl.value = formatted;
+      bytesEl.textContent = String(bytes.length);
+      charsEl.textContent = String(Array.from(raw).length);
+      return;
+    }
+
+    if (mode === 'bin2text') {
+      const cleaned = raw.replace(/\s+/g, '');
+      if (!cleaned || !/^[01]+$/.test(cleaned) || cleaned.length % 8 !== 0) return showErr(CFG.errBin);
+      const arr = new Uint8Array(cleaned.length / 8);
+      for (let i = 0; i < arr.length; i++) arr[i] = parseInt(cleaned.slice(i * 8, i * 8 + 8), 2);
+      try {
+        const text = dec.decode(arr);
+        outEl.value = text;
+        bytesEl.textContent = String(arr.length);
+        charsEl.textContent = String(Array.from(text).length);
+      } catch {
+        return showErr(CFG.errUtf8);
+      }
+      return;
+    }
+
+    if (mode === 'hex2text') {
+      const cleaned = raw.replace(/\s+/g, '');
+      if (!cleaned || !/^[0-9a-fA-F]+$/.test(cleaned) || cleaned.length % 2 !== 0) return showErr(CFG.errHex);
+      const arr = new Uint8Array(cleaned.length / 2);
+      for (let i = 0; i < arr.length; i++) arr[i] = parseInt(cleaned.slice(i * 2, i * 2 + 2), 16);
+      try {
+        const text = dec.decode(arr);
+        outEl.value = text;
+        bytesEl.textContent = String(arr.length);
+        charsEl.textContent = String(Array.from(text).length);
+      } catch {
+        return showErr(CFG.errUtf8);
+      }
+    }
+  }
+
+  document.getElementById('tb-calc-btn').addEventListener('click', convert);
+  modeEl.addEventListener('change', convert);
+  document.getElementById('tb-clear-btn').addEventListener('click', () => {
+    inEl.value = ''; outEl.value = ''; clearErr(); bytesEl.textContent = '0'; charsEl.textContent = '0';
+  });
+  copyBtn.addEventListener('click', async () => {
+    if (!outEl.value) return;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(outEl.value);
+      else { outEl.select(); document.execCommand('copy'); }
+      copyBtn.textContent = CFG.copiedBtn;
+      setTimeout(() => { copyBtn.textContent = CFG.copyBtn; }, 1200);
+    } catch {}
+  });
+  convert();
+})();
+</script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Navigationsmenü öffnen";
+    const closeLbl = "Navigationsmenü schließen";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+
+
+</body><iframe id="google_esf" name="google_esf" src="https://googleads.g.doubleclick.net/pagead/html/r20261203/r20190131/zrt_lookup.html" style="display: none;"></iframe></html>

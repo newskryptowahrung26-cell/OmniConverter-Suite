@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TDEE Calculator: Learn Your Total Daily Energy Burn Now</title>
+  <meta name="description" content="Calculate your TDEE (Total Daily Energy Expenditure) and baseline maintenance calorie burn based on your activity level and physical metrics.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/tdee-calculator">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/tdee-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-tdee">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/tdee-rechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/calculadora-tdee">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/tdee-calculator">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TDEE Calculator","url":"https://www.omniconverter.co.uk/tdee-calculator","applicationCategory":"HealthApplication","operatingSystem":"All","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.omniconverter.co.uk/"},{"@type":"ListItem","position":2,"name":"TDEE Calculator","item":"https://www.omniconverter.co.uk/tdee-calculator"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between BMR and TDEE?","acceptedAnswer":{"@type":"Answer","text":"BMR (Basal Metabolic Rate) estimates the energy your body uses at complete rest for vital functions such as breathing and circulation. TDEE (Total Daily Energy Expenditure) multiplies BMR by an illustrative activity multiplier to estimate total daily energy burn including movement and exercise."}},{"@type":"Question","name":"Which equation does this TDEE calculator use?","acceptedAnswer":{"@type":"Answer","text":"It uses the published Mifflin-St Jeor equation: BMR = 10 × weight(kg) + 6.25 × height(cm) − 5 × age(years) + 5 (male equation coefficient) or − 161 (female equation coefficient), then multiplies by the selected activity factor."}},{"@type":"Question","name":"Why does the Mifflin-St Jeor equation ask for a male or female coefficient?","acceptedAnswer":{"@type":"Answer","text":"The published Mifflin-St Jeor formula uses two population-derived constants (+5 and −161) to reflect average differences in lean body mass in the study sample. Selecting a coefficient is a mathematical input for the equation, not a determination of gender identity."}},{"@type":"Question","name":"Are the activity multipliers exact physiological measurements?","acceptedAnswer":{"@type":"Answer","text":"No. Multipliers such as 1.2 (sedentary), 1.375 (lightly active), 1.55 (moderately active), 1.725 (very active), and 1.9 (extra active) are illustrative approximations. Actual daily energy expenditure varies substantially from person to person."}},{"@type":"Question","name":"Is this TDEE calculator appropriate for children or teenagers?","acceptedAnswer":{"@type":"Answer","text":"No. This calculator is designed exclusively for adults aged 18 and older. Children and adolescents have growth-related energy needs that require pediatric professional guidance."}},{"@type":"Question","name":"Can I use this calculator during pregnancy or breastfeeding?","acceptedAnswer":{"@type":"Answer","text":"No. Pregnancy, lactation, recovery from illness, and medical nutrition therapy involve specialized energy requirements that standard adult TDEE equations do not capture. Consult a qualified healthcare professional or registered dietitian."}},{"@type":"Question","name":"How do I convert kcal/day to kJ/day?","acceptedAnswer":{"@type":"Answer","text":"Multiply kilocalories (kcal) by 4.184 to obtain kilojoules (kJ). For example, 2,000 kcal/day equals approximately 8,368 kJ/day."}},{"@type":"Question","name":"Why can my real-world energy needs differ from the TDEE estimate?","acceptedAnswer":{"@type":"Answer","text":"Individual muscle mass, genetics, thyroid and hormonal status, non-exercise activity thermogenesis (NEAT), sleep, and medications all affect true energy expenditure, so equation outputs should be treated as a starting estimate rather than an exact measurement."}},{"@type":"Question","name":"Does this calculator prescribe a weight-loss diet or calorie deficit?","acceptedAnswer":{"@type":"Answer","text":"No. This tool provides informational energy-expenditure estimates only. It does not diagnose medical conditions, prescribe calorie deficits, or guarantee weight-loss or weight-gain outcomes."}},{"@type":"Question","name":"Who should avoid relying on numerical calorie calculators?","acceptedAnswer":{"@type":"Answer","text":"Anyone currently experiencing or recovering from an eating disorder or disordered eating should avoid using numerical calorie calculators as self-management tools and instead work with a qualified clinical team."}}]}</script>
+
+  <!-- Approved Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+
+  <!-- GA4 Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+  <link rel="stylesheet" href="/assets/calculators-style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "TDEE Calculator: Learn Your Total Daily Energy Expenditure",
+        "operatingSystem": "All",
+        "applicationCategory": "WebApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Calculate your TDEE (Total Daily Energy Expenditure) and baseline calorie burn based on your activity level and physical stats."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.omniconverter.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Health",
+            "item": "https://www.omniconverter.co.uk/tdee-calculator"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights & Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="oc-calc-container oc-fw-main oc2-card">
+    <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/finance-calculators">Health & Fitness</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/health-calculators" aria-current="page" style="color:var(--vip-text-headline); font-weight:600;">Health Calculators</a>
+    </nav>
+
+    <div class="oc-calc-header">
+      <h1 class="oc-calc-title">TDEE Calculator</h1>
+      <p class="oc-calc-desc">Calculate your TDEE (Total Daily Energy Expenditure) and baseline maintenance calorie burn based on your activity level and physical metrics.</p>
+    </div>
+
+    <!-- Top Monetization Leaderboard Unit (Non-Shifting min-height 90px) -->
+    <div class="oc-ad-slot-buffer" style="text-align: center;">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <div class="oc-calc-grid">
+      <!-- Interactive Calculator Card -->
+    <div class="oc-calc-container oc2-card" id="calculator-app" data-tool="tdee" data-loc="en">
+      
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label class="oc-input-label">Biological Sex</label>
+          <select id="tdee-gender" class="oc-input-field" aria-label="Biological Sex">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+        <div>
+          <label class="oc-input-label">Age (Years)</label>
+          <input type="number" id="tdee-age" class="oc-input-field" value="30" aria-label="Age (Years)">
+        </div>
+        <div>
+          <label class="oc-input-label">Weight (kg)</label>
+          <input type="number" id="tdee-weight" class="oc-input-field" value="75" aria-label="Weight (kg)">
+        </div>
+        <div>
+          <label class="oc-input-label">Height (cm)</label>
+          <input type="number" id="tdee-height" class="oc-input-field" value="178" aria-label="Height (cm)">
+        </div>
+        <div class="sm:col-span-2">
+          <label class="oc-input-label">Activity Level</label>
+          <select id="tdee-activity" class="oc-input-field" aria-label="Activity Level">
+            <option value="1.2">Sedentary (desk job, little exercise)</option>
+            <option value="1.375">Light Exercise (1-2 days/week)</option>
+            <option value="1.55" selected>Moderate Exercise (3-5 days/week)</option>
+            <option value="1.725">Heavy Exercise (6-7 days/week)</option>
+            <option value="1.9">Athlete / Physical Job (2x/day)</option>
+          </select>
+        </div>
+      </div>
+      <div class="oc-calc-btn-row">
+        <button type="button" id="tdee-calc-btn" class="oc-calc-btn-primary">Calculate TDEE</button>
+      </div>
+      <div class="oc-result-card">
+        <div class="oc-result-title">Daily Maintenance Calories</div>
+        <div id="tdee-result" class="oc-result-val">2,639 kcal/day</div>
+        <div id="tdee-steps" class="oc-math-steps">Basal Metabolic Rate (BMR): 1,703 kcal | Sedentary: 2,044 | Moderate: 2,639 | Heavy: 2,938</div>
+      </div>
+    
+    </div>
+    </div>
+
+    <!-- In-Content Monetization Unit -->
+    <div class="oc-ad-slot-buffer" style="text-align: center;">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Educational & Formula Documentation -->
+        <article class="oc-panel2-article">
+      <h2>Understanding Total Daily Energy Expenditure (TDEE)</h2>
+      <p>Total Daily Energy Expenditure (TDEE) quantifies the cumulative amount of caloric energy metabolized by the human body across a complete 24-hour cycle. It represents the physiological benchmark required to maintain current body weight: consuming calories exactly matching your TDEE results in weight stability, consuming fewer calories establishes a deficit leading to body mass reduction, and consuming surplus calories facilitates weight gain. Estimating your maintenance energy baseline serves as the foundational starting point for any structured dietary, athletic, or body recomposition program.</p>
+      <p>Human energy expenditure is not a uniform, static figure. Rather, it is a dynamic aggregate derived from four distinct physiological compartments: Basal Metabolic Rate (BMR), Non-Exercise Activity Thermogenesis (NEAT), the Thermic Effect of Food (TEF), and Exercise Activity Thermogenesis (EAT). Understanding the relative contribution of each compartment enables individuals to make precise, scientifically grounded adjustments to their daily energy balance.</p>
+
+      <h2>The Four Pillars of Daily Metabolic Expenditure</h2>
+      <p>The total caloric energy your body expends every day is divided across four distinct components:</p>
+      <ul>
+        <li><strong>Basal Metabolic Rate (BMR, ~60% to 70% of TDEE):</strong> The baseline energetic cost required to maintain life-sustaining autonomic functions while completely at rest in a thermoneutral environment. This encompasses cellular ion transport, central nervous system activity, cardiovascular circulation, pulmonary respiration, and hepatic and renal filtration.</li>
+        <li><strong>Non-Exercise Activity Thermogenesis (NEAT, ~15% of TDEE):</strong> The energy expended performing all non-deliberate physical movement throughout the day, including occupational walking, standing, typing, maintaining posture, fidgeting, and routine daily chores. NEAT varies significantly between individuals and constitutes the most flexible component of daily burn.</li>
+        <li><strong>Thermic Effect of Food (TEF, ~8% to 10% of TDEE):</strong> The energetic cost of digesting, absorbing, transporting, and metabolizing ingested nutrients. Dietary protein requires the highest metabolic cost to assimilate (consuming roughly 20% to 30% of its usable energy), compared to carbohydrates (5% to 10%) and dietary fats (0% to 3%).</li>
+        <li><strong>Exercise Activity Thermogenesis (EAT, ~5% to 10% of TDEE):</strong> The deliberate energy burned through structured cardiovascular exercise, athletic training, resistance workouts, and sports participation. For most non-professional athletes, EAT represents a smaller fraction of total daily expenditure than commonly assumed.</li>
+      </ul>
+
+      <h2>The Mifflin-St Jeor Mathematical Equation</h2>
+      <p>Clinical nutrition researchers recognize the Mifflin-St Jeor formula as the most validated and reliable mathematical predictive equation for calculating Basal Metabolic Rate in healthy adult populations. The equation calculates resting metabolic expenditure based on biological sex, body mass in kilograms, stature in centimeters, and chronological age in years:</p>
+      <p>$\\text{BMR (Men)} = (10 \\times \\text{weight}_{\\text{kg}}) + (6.25 \\times \\text{height}_{\\text{cm}}) - (5 \\times \\text{age}_{\\text{years}}) + 5$</p>
+      <p>$\\text{BMR (Women)} = (10 \\times \\text{weight}_{\\text{kg}}) + (6.25 \\times \\text{height}_{\\text{cm}}) - (5 \\times \\text{age}_{\\text{years}}) - 161$</p>
+      <p>Once baseline BMR is established, the calculator applies a standardized Physical Activity Level (PAL) coefficient to approximate your total daily maintenance requirements: $\\text{TDEE} = \\text{BMR} \\times \\text{Activity Factor}$</p>
+
+      <h2>Activity Multipliers and Objective Classification</h2>
+      <p>Selecting an accurate activity multiplier is essential to prevent overestimating daily maintenance calories. The calculator utilizes standard international coefficients:</p>
+      <ul>
+        <li><strong>Sedentary (1.2):</strong> Minimal physical movement throughout the day; desk job with little to no deliberate exercise.</li>
+        <li><strong>Lightly Active (1.375):</strong> Light occupational activity or structured light exercise 1 to 3 days per week.</li>
+        <li><strong>Moderately Active (1.55):</strong> Moderate exercise or physical training sessions 3 to 5 days per week.</li>
+        <li><strong>Very Active (1.725):</strong> Intense cardiovascular or resistance training 6 to 7 days per week, or strenuous physical labor.</li>
+        <li><strong>Extra Active (1.9):</strong> Extremely strenuous daily athletic conditioning, dual daily training sessions, or demanding physical trade work.</li>
+      </ul>
+
+      <h2>Step-by-Step Worked Calculation Example</h2>
+      <p>Consider a 35-year-old male weighing 80 kilograms, standing 180 centimeters tall, working an office desk job but engaging in light cardiovascular and resistance exercise 2 days per week. His baseline BMR is computed as:</p>
+      <p>$\\text{BMR} = (10 \\times 80) + (6.25 \\times 180) - (5 \\times 35) + 5 = 800 + 1125 - 175 + 5 = 1755\\text{ kcal/day}$</p>
+      <p>Applying the lightly active physical multiplier of 1.375 yields his estimated Total Daily Energy Expenditure:</p>
+      <p>$\\text{Maintenance TDEE} = 1755 \\times 1.375 \\approx 2413\\text{ kcal/day}$</p>
+      <p>To maintain his current weight of 80 kilograms, his estimated daily dietary target is approximately 2,413 kcal. If his goal were body fat reduction, he would apply a moderate deficit (for instance, reducing intake to approximately 1,863 kcal/day for a 550 kcal deficit), whereas lean muscle mass accrual would involve a modest caloric surplus of 200 to 300 kcal above maintenance.</p>
+
+      <h2>Limitations of Predictive Predictive Equations</h2>
+      <p>While the Mifflin-St Jeor formula offers high statistical reliability across general populations, it represents a statistical estimation rather than a direct calorimetric measurement. The equation does not directly measure individual body composition (the ratio of lean skeletal muscle to adipose tissue). An individual with exceptional muscularity will expend more basal energy than predicted, whereas an individual with lower lean mass may have a slightly lower true BMR. Users should track their body weight trends over 2 to 3 weeks and calibrate their intake accordingly.</p>
+
+      <div class="mt-8 pt-8 border-t border-slate-200">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
+        <div class="space-y-4">
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What is the core difference between BMR and TDEE?</span>
+              <span>▾</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              BMR measures only the baseline calories burned to sustain vital involuntary organ functions at rest, whereas TDEE includes BMR plus all physical movement, occupational tasks, and digestion throughout the day.
+            </div>
+          </div>
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Why do people often overestimate their TDEE activity multiplier?</span>
+              <span>▾</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Many individuals exercising 3 to 4 hours weekly choose 'very active' despite sitting for the remaining 160 hours of the week, leading to an overestimation of daily caloric burn by 300 to 500 calories.
+            </div>
+          </div>
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Does increasing muscle mass significantly boost resting TDEE?</span>
+              <span>▾</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Skeletal muscle tissue burns approximately 13 kcal per kilogram at rest compared to 4.5 kcal for adipose tissue. While gaining muscle elevates resting metabolism, meaningful changes require substantial lean mass gains.
+            </div>
+          </div>
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>How should I use my calculated TDEE to lose or gain weight?</span>
+              <span>▾</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              To lose body fat sustainably, subtract 300 to 500 kcal from your TDEE to establish a deficit. To build muscle mass with minimal fat gain, consume a modest surplus of 200 to 300 kcal above your TDEE.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200">
+        <h4 class="text-sm font-semibold uppercase text-slate-500 tracking-wider">Related Fitness & Health Calculators</h4>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <a href="/bmr-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">BMR Calculator</a>
+          <a href="/body-fat-percentage-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Body Fat Percentage Calculator</a>
+          <a href="/calorie-deficit-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Calorie Deficit Calculator</a>
+          <a href="/bmi-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">BMI Calculator</a>
+          <a href="/weight-mass" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Weight & Mass Converter</a>
+          <a href="/percentage-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Percentage Calculator</a>
+        </div>
+      </div>
+    </article>
+    
+
+    
+  
+<section class="editorial-section" style="margin:2rem 0;line-height:1.7;">
+  <h2>Understanding Mifflin-St Jeor, Activity Multipliers, and Energy Units</h2>
+  <p>The Mifflin-St Jeor equation is widely used in adult nutrition research to estimate Basal Metabolic Rate (BMR) from weight, height, and age: <code>BMR = 10 × weight(kg) + 6.25 × height(cm) − 5 × age(years) + 5</code> (male equation coefficient) or <code>− 161</code> (female equation coefficient). Multiplying BMR by an illustrative activity factor, 1.2 for sedentary routines, 1.375 for lightly active schedules, 1.55 for moderately active weeks, 1.725 for very active training, and 1.9 for extra active physical labor, produces an estimate of Total Daily Energy Expenditure (TDEE) in kilocalories per day (kcal/day), which can also be expressed in kilojoules per day by multiplying by 4.184.</p>
+  <p>Because activity categories are broad approximations rather than measured physiological constants, two adults who select the same category can still differ by several hundred kilocalories per day due to body composition, lean muscle mass, non-exercise movement (NEAT), sleep quality, genetics, and metabolic adaptation. Both metric (kg, cm) and imperial (lb, ft/in) inputs are converted internally using exact international factors without premature rounding so results remain mathematically consistent across unit systems.</p>
+  <h3>Important Health-Information Limitations (Adults 18+ Only)</h3>
+  <p>This TDEE calculator provides general educational estimates for adults aged 18 and older. It is not a medical measurement, clinical diagnosis, or individualized diet prescription, and it does not guarantee weight-loss or weight-gain outcomes. It is not designed for children or adolescents, nor is it appropriate for pregnancy, breastfeeding, medical nutrition management, or individuals with a current or past history of eating disorders or disordered eating. For personalized nutrition or health guidance, consult a qualified physician or registered dietitian.</p>
+</section>
+
+<section class="editorial-section" style="margin:2rem 0;line-height:1.7;">
+  <h2>Worked TDEE Examples and Interpreting Your Daily Estimate</h2>
+  <p>Seeing how the Mifflin-St Jeor equation behaves with concrete numbers makes the relationship between Basal Metabolic Rate (BMR) and Total Daily Energy Expenditure (TDEE) much easier to interpret. Consider a 30-year-old adult weighing 75 kg (165.3 lb) at a height of 175 cm (5 ft 8.9 in). Using the male equation coefficient (+5): <code>BMR = (10 × 75) + (6.25 × 175) − (5 × 30) + 5 = 750 + 1,093.75 − 150 + 5 = 1,698.75 kcal/day</code> (approximately 7,108 kJ/day). Multiplying by the moderately active illustrative factor (1.55) produces an estimated TDEE of <code>2,633 kcal/day</code> (11,017 kJ/day).</p>
+  <p>Using the female equation coefficient (−161) for a 30-year-old adult weighing 65 kg (143.3 lb) at 165 cm (5 ft 5.0 in): <code>BMR = (10 × 65) + (6.25 × 165) − (5 × 30) − 161 = 650 + 1,031.25 − 150 − 161 = 1,370.25 kcal/day</code>. At the lightly active multiplier (1.375), estimated TDEE is <code>1,884 kcal/day</code> (7,883 kJ/day). Notice how choosing a different activity tier shifts the estimate by several hundred kilocalories per day. Because daily movement, job demands, and exercise intensity fluctuate across the week, treat your TDEE output as a flexible informational baseline rather than a rigid daily quota, and consult a qualified healthcare professional or registered dietitian for individualized nutrition advice.</p>
+</section>
+<section class="editorial-section faq-section" id="faq" style="margin:2rem 0;">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list" style="display:flex;flex-direction:column;gap:0.65rem;">
+    <details class="faq-item" open style="border:1px solid #d9e2ec;border-radius:10px;padding:0.85rem 1rem;background:#fff;"><summary style="font-weight:600;cursor:pointer;">What is the difference between BMR and TDEE?</summary><div class="faq-answer" style="margin-top:0.5rem;"><p>BMR (Basal Metabolic Rate) estimates the energy your body uses at complete rest for vital functions such as breathing and circulation. TDEE (Total Daily Energy Expenditure) multiplies BMR by an illustrative activity multiplier to estimate total daily energy burn including movement and exercise.</p></div></details>
+    <details class="faq-item" style="border:1px solid #d9e2ec;border-radius:10px;padding:0.85rem 1rem;background:#fff;"><summary style="font-weight:600;cursor:pointer;">Which equation does this TDEE calculator use?</summary><div class="faq-answer" style="margin-top:0.5rem;"><p>It uses the published Mifflin-St Jeor equation: BMR = 10 × weight(kg) + 6.25 × height(cm) − 5 × age(years) + 5 (male equation coefficient) or − 161 (female equation coefficient), then multiplies by the selected activity factor.</p></div></details>
+    <details class="faq-item" style="border:1px solid #d9e2ec;border-radius:10px;padding:0.85rem 1rem;background:#fff;"><summary style="font-weight:600;cursor:pointer;">Why does the Mifflin-St Jeor equation ask for a male or female coefficient?</summary><div class="faq-answer" style="margin-top:0.5rem;"><p>The published Mifflin-St Jeor formula uses two population-derived constants (+5 and −161) to reflect average differences in lean body mass in the study sample. Selecting a coefficient is a mathematical input for the equation, not a determination of gender identity.</p></div></details>
+    <details class="faq-item" style="border:1px solid #d9e2ec;border-radius:10px;padding:0.85rem 1rem;background:#fff;"><summary style="font-weight:600;cursor:pointer;">Are the activity multipliers exact physiological measurements?</summary><div class="faq-answer" style="margin-top:0.5rem;"><p>No. Multipliers such as 1.2 (sedentary), 1.375 (lightly active), 1.55 (moderately active), 1.725 (very active), and 1.9 (extra active) are illustrative approximations. Actual daily energy expenditure varies substantially from person to person.</p></div></details>
+    <details class="faq-item" style="border:1px solid #d9e2ec;border-radius:10px;padding:0.85rem 1rem;background:#fff;"><summary style="font-weight:600;cursor:pointer;">Is this TDEE calculator appropriate for children or teenagers?</summary><div class="faq-answer" style="margin-top:0.5rem;"><p>No. This calculator is designed exclusively for adults aged 18 and older. Children and adolescents have growth-related energy needs that require pediatric professional guidance.</p></div></details>
+    <details class="faq-item" style="border:1px solid #d9e2ec;border-radius:10px;padding:0.85rem 1rem;background:#fff;"><summary style="font-weight:600;cursor:pointer;">Can I use this calculator during pregnancy or breastfeeding?</summary><div class="faq-answer" style="margin-top:0.5rem;"><p>No. Pregnancy, lactation, recovery from illness, and medical nutrition therapy involve specialized energy requirements that standard adult TDEE equations do not capture. Consult a qualified healthcare professional or registered dietitian.</p></div></details>
+    <details class="faq-item" style="border:1px solid #d9e2ec;border-radius:10px;padding:0.85rem 1rem;background:#fff;"><summary style="font-weight:600;cursor:pointer;">How do I convert kcal/day to kJ/day?</summary><div class="faq-answer" style="margin-top:0.5rem;"><p>Multiply kilocalories (kcal) by 4.184 to obtain kilojoules (kJ). For example, 2,000 kcal/day equals approximately 8,368 kJ/day.</p></div></details>
+    <details class="faq-item" style="border:1px solid #d9e2ec;border-radius:10px;padding:0.85rem 1rem;background:#fff;"><summary style="font-weight:600;cursor:pointer;">Why can my real-world energy needs differ from the TDEE estimate?</summary><div class="faq-answer" style="margin-top:0.5rem;"><p>Individual muscle mass, genetics, thyroid and hormonal status, non-exercise activity thermogenesis (NEAT), sleep, and medications all affect true energy expenditure, so equation outputs should be treated as a starting estimate rather than an exact measurement.</p></div></details>
+    <details class="faq-item" style="border:1px solid #d9e2ec;border-radius:10px;padding:0.85rem 1rem;background:#fff;"><summary style="font-weight:600;cursor:pointer;">Does this calculator prescribe a weight-loss diet or calorie deficit?</summary><div class="faq-answer" style="margin-top:0.5rem;"><p>No. This tool provides informational energy-expenditure estimates only. It does not diagnose medical conditions, prescribe calorie deficits, or guarantee weight-loss or weight-gain outcomes.</p></div></details>
+    <details class="faq-item" style="border:1px solid #d9e2ec;border-radius:10px;padding:0.85rem 1rem;background:#fff;"><summary style="font-weight:600;cursor:pointer;">Who should avoid relying on numerical calorie calculators?</summary><div class="faq-answer" style="margin-top:0.5rem;"><p>Anyone currently experiencing or recovering from an eating disorder or disordered eating should avoid using numerical calorie calculators as self-management tools and instead work with a qualified clinical team.</p></div></details>
+  </div>
+</section>
+
+</main>
+
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

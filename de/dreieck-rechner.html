@@ -1,0 +1,633 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dreieck-Rechner, Fläche, Umfang, Winkel &amp; Rechtwinkliges Dreieck | OmniConverter</title>
+  <meta name="description" content="Kostenloser Online-Dreieck-Rechner. Berechnen Sie SSS, SWS, WSW, WWS, rechtwinklige Dreiecke und Grundseite × Höhe mit Heron-Formel, Sinus- und Kosinussatz.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/dreieck-rechner">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/triangle-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-triangulos">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/dreieck-rechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/calculadora-triangulos">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/triangle-calculator">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Dreieck-Rechner — Fläche, Umfang, Winkel &amp; Rechtwinkliges Dreieck | OmniConverter">
+  <meta property="og:description" content="Kostenloser Online-Dreieck-Rechner. Berechnen Sie SSS, SWS, WSW, WWS, rechtwinklige Dreiecke und Grundseite × Höhe mit Heron-Formel, Sinus- und Kosinussatz.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/de/dreieck-rechner">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Dreieck-Rechner — Fläche, Umfang, Winkel &amp; Rechtwinkliges Dreieck | OmniConverter">
+  <meta name="twitter:description" content="Kostenloser Online-Dreieck-Rechner. Berechnen Sie SSS, SWS, WSW, WWS, rechtwinklige Dreiecke und Grundseite × Höhe mit Heron-Formel, Sinus- und Kosinussatz.">
+  <link rel="stylesheet" href="../assets/omni-platform.css">
+  <style>
+  .tool-shell { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .breadcrumb { font-size: 0.9rem; color: #52606d; margin-bottom: 0.75rem; }
+  .breadcrumb a { color: #0f4c81; text-decoration: none; }
+  .tool-hero { margin-bottom: 1.5rem; }
+  .tool-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); margin: 0 0 0.5rem; color: #102a43; line-height: 1.2; }
+  .tool-intro { font-size: 1.05rem; color: #334e68; line-height: 1.6; max-width: 78ch; margin: 0; }
+  .calc-card { background: #ffffff; border: 1px solid #d9e2ec; border-radius: 14px; padding: 1.5rem; box-shadow: 0 6px 20px rgba(16,42,67,0.06); margin: 1.5rem 0; }
+  .calc-toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+  .unit-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.92rem; font-weight: 600; color: #243b53; }
+  .calc-select, .calc-input { border: 1px solid #bcccdc; border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 1rem; color: #102a43; background: #fff; max-width: 100%; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .field-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .field-group label { font-size: 0.9rem; font-weight: 600; color: #334e68; }
+  .formula-bar { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.55rem 0.9rem; font-size: 0.95rem; color: #243b53; margin-bottom: 0.75rem; }
+  .formula-bar code { font-weight: 700; color: #0f4c81; }
+  .calc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+  .btn-primary { background: #0f4c81; color: #fff; border: none; border-radius: 8px; padding: 0.65rem 1.35rem; font-size: 0.98rem; font-weight: 600; cursor: pointer; }
+  .btn-primary:hover { background: #0b3a63; }
+  .btn-secondary { background: #f0f4f8; color: #243b53; border: 1px solid #bcccdc; border-radius: 8px; padding: 0.65rem 1.2rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+  .calc-error { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 8px; background: #fff5f5; border: 1px solid #feb2b2; color: #9b2c2c; font-weight: 600; }
+  .results-panel { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #e2e8f0; }
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; }
+  .res-box { background: #f8fafc; border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  .res-box.res-primary { background: #eef6ff; border-color: #93c5fd; }
+  .res-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; color: #486581; font-weight: 600; }
+  .res-val { font-size: 1.22rem; color: #102a43; word-break: break-word; }
+  .results-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.65rem; margin-top: 1rem; }
+  .detail-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.65rem 0.8rem; display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; font-size: 0.92rem; }
+  .detail-item span { color: #486581; }
+  .calc-note { margin-top: 0.85rem; font-size: 0.88rem; color: #486581; }
+  .editorial-section { margin: 2rem 0; line-height: 1.7; color: #243b53; }
+  .editorial-section h2 { font-size: 1.45rem; color: #102a43; margin-bottom: 0.75rem; }
+  .editorial-section h3 { font-size: 1.15rem; color: #102a43; margin: 1.2rem 0 0.4rem; }
+  .editorial-section p { margin: 0 0 0.9rem; }
+  .editorial-section ul, .editorial-section ol { margin: 0 0 1rem 1.25rem; }
+  .editorial-section table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.93rem; display: block; overflow-x: auto; }
+  .editorial-section th, .editorial-section td { border: 1px solid #d9e2ec; padding: 0.6rem 0.75rem; text-align: left; }
+  .editorial-section th { background: #f0f4f8; color: #102a43; }
+  .faq-list { display: flex; flex-direction: column; gap: 0.65rem; }
+  .faq-item { border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.85rem 1rem; background: #fff; }
+  .faq-item summary { font-weight: 600; color: #102a43; cursor: pointer; }
+  .faq-answer { margin-top: 0.55rem; color: #334e68; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+  .related-card { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1rem; border: 1px solid #d9e2ec; border-radius: 10px; background: #fff; color: #0f4c81; text-decoration: none; font-weight: 600; }
+  .related-card:hover { background: #f0f4f8; }
+  .oc-ad-buffer { margin: 1.5rem 0; text-align: center; min-height: 90px; overflow: hidden; }
+  @media (max-width: 640px) { .calc-card { padding: 1rem; } }
+</style>
+  
+  <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Dreieck-Rechner","url":"https://www.omniconverter.co.uk/de/dreieck-rechner","description":"Kostenloser Online-Dreieck-Rechner. Berechnen Sie SSS, SWS, WSW, WWS, rechtwinklige Dreiecke und Grundseite × Höhe mit Heron-Formel, Sinus- und Kosinussatz.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"de","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://www.omniconverter.co.uk/de/"},{"@type":"ListItem","position":2,"name":"Dreieck-Rechner","item":"https://www.omniconverter.co.uk/de/dreieck-rechner"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie berechnet die Heron-Formel die Dreiecksfläche (SSS)?","acceptedAnswer":{"@type":"Answer","text":"Mit s = (a + b + c) / 2 gilt Fläche = √[s(s − a)(s − b)(s − c)]. Für 3-4-5 ergibt sich s = 6 und Fläche = 6."}},{"@type":"Question","name":"Was besagt die Dreiecksungleichung?","acceptedAnswer":{"@type":"Answer","text":"Die Summe zweier beliebiger Seiten muss strikt größer sein als die dritte Seite (a + b > c)."}},{"@type":"Question","name":"Wie löst der Kosinussatz ein SWS-Dreieck?","acceptedAnswer":{"@type":"Answer","text":"c = √(a² + b² − 2ab cos(C)) und Fläche = ½ab sin(C)."}},{"@type":"Question","name":"Wie arbeiten WSW und WWS?","acceptedAnswer":{"@type":"Answer","text":"Zuerst C = 180° − A − B bestimmen, dann fehlende Seiten über den Sinussatz berechnen."}},{"@type":"Question","name":"Wie werden Dreiecke klassifiziert?","acceptedAnswer":{"@type":"Answer","text":"Nach Seiten: gleichseitig, gleichschenklig, unregelmäßig. Nach Winkeln: spitzwinklig, rechtwinklig, stumpfwinklig."}},{"@type":"Question","name":"Warum zeigt Grundseite & Höhe keinen Umfang?","acceptedAnswer":{"@type":"Answer","text":"Viele verschiedene Dreiecke teilen Grundseite und Höhe; nur die Fläche ½bh ist eindeutig."}},{"@type":"Question","name":"Wann ist eine Hypotenuse ungültig?","acceptedAnswer":{"@type":"Answer","text":"Wenn sie kleiner oder gleich einer Kathete ist."}},{"@type":"Question","name":"Was ist ein entartetes Dreieck?","acceptedAnswer":{"@type":"Answer","text":"Wenn a + b = c gilt und die Fläche null ist; es wird abgelehnt."}},{"@type":"Question","name":"Wie werden Flächeneinheiten dargestellt?","acceptedAnswer":{"@type":"Answer","text":"In der entsprechenden Quadrateinheit (cm → cm², m → m²)."}},{"@type":"Question","name":"Warum beträgt die Innenwinkelsumme 180°?","acceptedAnswer":{"@type":"Answer","text":"Das ist ein Grundsatz der ebenen euklidischen Geometrie."}}]}</script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter-Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/hypothekenrechner" class="oc-nav-item">Finanzen</a>
+        <a href="/de/bmi-rechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/prozentrechner" class="oc-nav-item">Mathematik</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bauwesen</a>
+        <a href="/de/temperature" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden="">
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/wissenschaftlicher-rechner" class="oc-mobile-nav-link">Wissenschaftlicher Rechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Ratgeber &amp; Blog</a>
+        <a href="/de/sitemap.html" class="oc-mobile-nav-link">Alle Werkzeuge</a>
+      </div>
+    </nav>
+  </header>
+<main class="tool-shell oc-calc-container oc-fw-main" id="main-content" style="height: auto !important;">
+<nav class="breadcrumb oc-breadcrumb" aria-label="Breadcrumb">
+    <a href="https://www.omniconverter.co.uk/de/">Startseite</a> › <span>Dreieck-Rechner</span>
+  </nav>
+<div class="oc-calc-header">
+  <h1>Dreieck-Rechner</h1>
+    <p class="tool-intro">Berechnen Sie jedes gültige Dreieck über SSS (drei Seiten), SWS (zwei Seiten &amp; eingeschlossener Winkel), WSW/WWS, rechtwinkliges Dreieck oder Grundseite &amp; Höhe.</p>
+</div>
+<div class="oc-calc-grid" style="height: auto !important;">
+  <div class="oc-panel-inputs" style="height: auto !important;">
+<div class="tool-hero">
+    
+  </div>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1040px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block; overflow: visible;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:1040px;height:280px;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" width="1040" height="280" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-4766868021895107&amp;output=html&amp;h=280&amp;slotname=8769430001&amp;adk=1249940960&amp;adf=2244756779&amp;pi=t.ma~as.8769430001&amp;abgtt=6&amp;w=1040&amp;fwrn=4&amp;fwrnh=100&amp;lmt=1796373210&amp;rafmt=1&amp;format=1040x280&amp;url=about%3Ablank&amp;fwr=0&amp;fwrattr=true&amp;rpe=1&amp;resp_fmts=3&amp;aiof=14&amp;asro=0&amp;aimartd=4&amp;aieuf=1&amp;aicrs=1&amp;dt=1796373210203&amp;bpp=4&amp;bdt=6447&amp;idt=4&amp;shv=r20261203&amp;mjsv=m202612020101&amp;ptt=9&amp;saldr=aa&amp;abxe=1&amp;prev_fmts=0x0%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1118x280%2C1150x280%2C1200x280%2C1200x280%2C1080x280%2C1200x280%2C1080x280%2C1200x280%2C1200x280%2C1040x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1200x280%2C1200x280%2C1200x280%2C1150x280%2C1094x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1080x280%2C1100x280%2C1100x280%2C1100x280%2C1080x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1200x280%2C1200x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280&amp;nras=1&amp;correlator=6698174728426&amp;frm=20&amp;pv=1&amp;u_tz=300&amp;u_his=1&amp;u_h=720&amp;u_w=1280&amp;u_ah=720&amp;u_aw=1280&amp;u_cd=24&amp;u_sd=1&amp;adx=120&amp;ady=302&amp;biw=1280&amp;bih=720&amp;scr_x=0&amp;scr_y=0&amp;eid=95404669%2C95409688%2C95409938%2C122881369%2C122882387&amp;oid=2&amp;pvsid=2550689236516655&amp;tmod=1182836495&amp;uas=3&amp;nvt=7&amp;fc=1920&amp;brdim=0%2C0%2C0%2C0%2C1280%2C0%2C1280%2C720%2C1280%2C720&amp;vis=1&amp;rsz=%7C%7CoeE%7C&amp;abl=CS&amp;pfx=0&amp;fu=128&amp;bc=23&amp;bz=1&amp;ifi=80&amp;uci=a!28&amp;fsb=1&amp;dtd=56" data-google-container-id="a!28" tabindex="0" title="Advertisement" aria-label="Advertisement"></iframe></div></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+<section class="calc-card oc2-card" aria-label="Dreieck-Rechner">
+  <div class="calc-toolbar">
+    <div class="unit-picker">
+      <label for="tri-mode">Berechnungsmodus</label>
+      <select id="tri-mode" class="calc-select">
+        <option value="sss" selected="">Drei Seiten (SSS)</option>
+        <option value="sas">Zwei Seiten &amp; eingeschlossener Winkel (SWS / SAS)</option>
+        <option value="asa">Zwei Winkel &amp; eingeschlossene Seite (WSW / ASA)</option>
+        <option value="aas">Zwei Winkel &amp; gegenüberliegende Seite (WWS / AAS)</option>
+        <option value="right_legs">Rechtwinkliges Dreieck — Zwei Katheten (a, b)</option>
+        <option value="right_hyp">Rechtwinkliges Dreieck — Kathete &amp; Hypotenuse (a, c)</option>
+        <option value="right_ang">Rechtwinkliges Dreieck — Kathete &amp; spitzer Winkel (a, A)</option>
+        <option value="bh">Grundseite &amp; Höhe (Fläche)</option>
+      </select>
+    </div>
+    <div class="unit-picker">
+      <label for="tri-unit">Längeneinheit</label>
+      <select id="tri-unit" class="calc-select"><option value="mm">mm</option><option value="cm" selected="">cm</option><option value="m">m</option><option value="km">km</option><option value="in">in</option><option value="ft">ft</option><option value="yd">yd</option></select>
+    </div>
+  </div>
+
+  <div id="tri-inputs" class="calc-grid "><div class="field-group"><label for="in-a">Seite a (cm)</label><input id="in-a" type="number" step="any" class="calc-input" value="3" inputmode="decimal"></div><div class="field-group"><label for="in-b">Seite b (cm)</label><input id="in-b" type="number" step="any" class="calc-input" value="4" inputmode="decimal"></div><div class="field-group"><label for="in-c">Seite c / Hypotenuse (cm)</label><input id="in-c" type="number" step="any" class="calc-input" value="5" inputmode="decimal"></div></div>
+
+  <div class="calc-actions">
+    <button type="button" id="tri-calc-btn" class="btn-primary">Dreieck berechnen</button>
+    <button type="button" id="tri-reset-btn" class="btn-secondary">Zurücksetzen</button>
+  </div>
+
+  <div id="tri-error" class="calc-error" role="alert" style="display:none;"></div>
+
+  <div id="tri-results" class="results-panel" aria-live="polite" style="opacity: 1;">
+    <div class="results-grid">
+      <div class="res-box res-primary"><span class="res-label">Fläche</span><strong id="tri-out-area" class="res-val">6 cm²</strong></div>
+      <div class="res-box"><span class="res-label">Umfang</span><strong id="tri-out-perim" class="res-val">12 cm</strong></div>
+      <div class="res-box"><span class="res-label">Halbumfang (s)</span><strong id="tri-out-s" class="res-val">6 cm</strong></div>
+      <div class="res-box"><span class="res-label">Klassifizierung</span><strong id="tri-out-type" class="res-val">Unregelmäßig · Rechtwinklig</strong></div>
+    </div>
+    <div class="results-detail-grid" id="tri-detail-grid">
+      <div class="detail-item"><span>Seiten (a, b, c)</span><strong id="tri-out-sides">3, 4, 5 cm</strong></div>
+      <div class="detail-item"><span>Winkel (A, B, C)</span><strong id="tri-out-angles">36,87°, 53,13°, 90°</strong></div>
+    </div>
+    <p class="calc-note">Winkel in Grad mit IEEE-754-Genauigkeit. Der Modus Grundseite &amp; Höhe berechnet die Fläche ohne unbekannte Seiten zu erfinden.</p>
+  </div>
+</section>
+  
+
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Alle fünf Dreiecks-Berechnungsmodi Schritt für Schritt erklärt</h2>
+  <p>Je nach bekannten Größen wählt unser Dreieck-Rechner automatisch den passenden geometrischen Satz mit voller IEEE-754-Genauigkeit:</p>
+  <ul>
+    <li><strong>Modus A, Drei Seiten (SSS):</strong> Prüft strikt die Dreiecksungleichung (<code>a + b &gt; c</code>), berechnet mit Heron <code>s = (a + b + c)/2</code> und <code>Fläche = √[s(s − a)(s − b)(s − c)]</code> sowie alle Innenwinkel über den Kosinussatz.</li>
+    <li><strong>Modus B, Zwei Seiten &amp; eingeschlossener Winkel (SWS / SAS):</strong> Ermittelt <code>c = √(a² + b² − 2ab cos(C))</code> und <code>Fläche = ½ab sin(C)</code>.</li>
+    <li><strong>Modus C, Zwei Winkel &amp; eine Seite (WSW / WWS):</strong> Berechnet <code>C = 180° − A − B</code> und die fehlenden Seiten über den Sinussatz.</li>
+    <li><strong>Modus D, Rechtwinkliges Dreieck:</strong> Zwei Katheten (<code>a² + b² = c²</code>), Kathete &amp; Hypotenuse (<code>c &gt; a</code>) oder Kathete &amp; spitzer Winkel (<code>0° &lt; A &lt; 90°</code>).</li>
+    <li><strong>Modus E, Grundseite &amp; Höhe:</strong> Berechnet <code>Fläche = ½bh</code> ohne fehlende Seiten zu erfinden.</li>
+  </ul>
+  <h3>Klassifizierung und Rechenbeispiele</h3>
+  <p>Jedes vollständige Dreieck wird nach Seiten (Gleichseitig, Gleichschenklig, Unregelmäßig) und Winkeln (Spitzwinklig, Rechtwinklig, Stumpfwinklig) klassifiziert. Beispiel: 3-4-5 liefert Umfang 12, Fläche 6 und Winkel 36,87°, 53,13°, 90°; ein gleichseitiges Dreieck (6-6-6) liefert Umfang 18, Fläche 15,5885 und dreimal 60°.</p>
+  <h3>Typische Fehler und Grenzen</h3>
+  <p>Verwechseln Sie niemals Grad mit Bogenmaß, prüfen Sie stets <code>c &gt; a</code> bei rechtwinkligen Dreiecken und beachten Sie, dass entartete Dreiecke (<code>a + b = c</code>) abgelehnt werden.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Sinussatz, Kosinussatz und numerische Stabilität bei Dreiecken</h2>
+  <p>Der Satz des Pythagoras (<code>a² + b² = c²</code>) gilt ausschließlich für rechtwinklige Dreiecke mit einem 90°-Winkel. Für beliebige spitz- oder stumpfwinklige Dreiecke greifen zwei universelle Sätze der ebenen Trigonometrie:</p>
+  <ul>
+    <li><strong>Kosinussatz:</strong> <code>c² = a² + b² − 2ab cos(C)</code>. Für <code>C = 90°</code> ist <code>cos(90°) = 0</code>, sodass der Kosinussatz direkt in den Satz des Pythagoras übergeht. Umgeformt liefert er alle drei Innenwinkel aus drei bekannten Seitenlängen (SSS).</li>
+    <li><strong>Sinussatz:</strong> <code>a / sin(A) = b / sin(B) = c / sin(C)</code>. Sind zwei Winkel und eine Seite bekannt (WSW oder WWS), ergibt sich zuerst der dritte Winkel über <code>180° − A − B</code> und danach jede fehlende Seite exakt.</li>
+  </ul>
+  <h3>Praktische Anwendungen in Bauwesen, Handwerk und Vermessung</h3>
+  <p>Dreiecke sind die einzige geometrisch starre Grundform, weshalb Brücken, Dachstühle, Kräne und Fachwerktürme aus Dreiecksverbänden bestehen. Zimmerleute prüfen rechte Winkel auf der Baustelle mit dem 3-4-5-Dreieck; Vermessungsingenieure bestimmen unzugängliche Entfernungen per Triangulation (WSW); und in der Physik werden Kräftezerlegungen über SWS- und rechtwinklige Dreiecke gelöst.</p>
+  <h3>Umgang mit Grenzbereichen, Einheiten und Klassifizierung</h3>
+  <p>Bei sehr kleinen Maßen, sehr großen Entfernungen oder fast entarteten Dreiecken klemmt unser Dreieck-Rechner jedes <code>acos</code>-Argument sicher auf <code>[-1, 1]</code>, prüft die Dreiecksungleichung vor der Heron-Wurzel und gibt Flächen automatisch in der passenden Quadrateinheit (mm², cm², m², km², in², ft², yd²) aus. Jedes vollständig bestimmte Dreieck wird automatisch nach Seiten (gleichseitig, gleichschenklig, unregelmäßig) und Winkeln (spitz-, recht-, stumpfwinklig) mit Toleranz <code>1e-6</code> klassifiziert.</p>
+  <h3>Kurz-Checkliste für die richtige Moduswahl</h3>
+  <ul>
+    <li><strong>Alle drei Seiten bekannt?</strong> Modus <strong>SSS</strong> wählen.</li>
+    <li><strong>Zwei Seiten und der eingeschlossene Winkel bekannt?</strong> Modus <strong>SWS (SAS)</strong> wählen.</li>
+    <li><strong>Zwei Winkel und eine Seite bekannt?</strong> Modus <strong>WSW (ASA)</strong> oder <strong>WWS (AAS)</strong> wählen.</li>
+    <li><strong>Rechtwinkliges Dreieck?</strong> Zwei Katheten, Kathete &amp; Hypotenuse oder Kathete &amp; spitzer Winkel.</li>
+    <li><strong>Nur Grundseite und senkrechte Höhe bekannt?</strong> Modus <strong>Grundseite &amp; Höhe</strong> für die exakte Fläche ½bh nutzen, ohne fehlende Seiten zu erfinden.</li>
+  </ul>
+  <p>Alle Berechnungen erfolgen intern mit voller 64-Bit-Gleitkommapräzision ohne vorzeitige Rundung, lehnen unmögliche Dreiecke zuverlässig ab und liefern in allen vier Sprachversionen hundertprozentig identische mathematische Ergebnisse.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Höhen, Halbumfang und besondere Dreiecke in Praxis und Mathematik</h2>
+  <p>Jedes Dreieck besitzt drei senkrechte Höhen, jeweils eine von jedem Eckpunkt zur gegenüberliegenden Seite. Sobald die Fläche A und eine Seite b bekannt sind, ergibt sich die zugehörige Höhe unmittelbar aus <code>h = 2A / b</code>. Im klassischen 3-4-5-Dreieck (Fläche 6) beträgt die Höhe auf der Hypotenuse 5 exakt <code>12 / 5 = 2,4</code>. Der Halbumfang <code>s = (a + b + c) / 2</code> dient nicht nur in der Heron-Formel, sondern bestimmt auch direkt den Inkreisradius <code>r = Fläche / s</code>.</p>
+  <h3>Wichtige besondere Dreiecke als schnelle Referenz</h3>
+  <ul>
+    <li><strong>Pythagoreische Tripel (3-4-5, 5-12-13, 8-15-17):</strong> Rechtwinklige Dreiecke mit exakten ganzzahligen Seitenlängen, ideal zum Abstecken rechter Winkel auf der Baustelle.</li>
+    <li><strong>45°-45°-90°-Dreieck:</strong> Gleichschenklig-rechtwinkliges Dreieck mit Seitenverhältnis <code>1 : 1 : √2</code> (ca. 1 : 1 : 1,4142), die Hälfte eines Quadrats.</li>
+    <li><strong>30°-60°-90°-Dreieck:</strong> Seitenverhältnis <code>1 : √3 : 2</code> (ca. 1 : 1,7321 : 2), die Hälfte eines gleichseitigen Dreiecks.</li>
+  </ul>
+  <h3>Mathematische Validierung und Genauigkeitsgarantien</h3>
+  <p>Unser Dreieck-Rechner arbeitet intern im Bogenmaß mit voller 64-Bit-IEEE-754-Präzision und prüft jede Eingabe konsequent: Alle Seiten müssen positiv sein, SSS-Eingaben müssen die strikte Dreiecksungleichung (<code>a + b &gt; c</code>) erfüllen, zwei bekannte Winkel müssen positiv sein und in Summe unter 180° liegen, und im rechtwinkligen Dreieck muss die Hypotenuse zwingend länger als jede Kathete sein. Entartete Dreiecke mit Fläche null sowie negative oder leere Werte werden klar abgewiesen.</p>
+  <p>Im Modus „Grundseite &amp; Höhe“ wird bewusst ausschließlich die exakte Fläche <code>½bh</code> berechnet, ohne unbekannte Seitenlängen oder einen Umfang zu erfinden. Alle sieben Längeneinheiten (mm, cm, m, km, in, ft, yd) werden konsistent mit der passenden Quadrateinheit für die Fläche verknüpft, ideal für Schule, Studium, Handwerk, Architektur und Vermessung auf Desktop und Smartphone.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Dreieckslösungen sicher prüfen und Einheiten konsistent anwenden</h2>
+  <p>Zwei einfache geometrische Kontrollen bestätigen sofort die Richtigkeit jeder Dreiecksberechnung: Erstens müssen alle drei Innenwinkel zusammen exakt 180° ergeben, und zweitens liegt die längste Seite stets gegenüber dem größten Winkel, während die kürzeste Seite dem kleinsten Winkel gegenüberliegt. Im gleichseitigen Dreieck sind alle drei Seiten gleich lang und alle Winkel 60° groß; im rechtwinkligen Dreieck liegt die längste Seite, die Hypotenuse, immer gegenüber dem 90°-Winkel.</p>
+  <h3>Alle fünf Lösungsmodi im direkten Überblick</h3>
+  <ul>
+    <li><strong>SSS (Drei Seiten):</strong> Prüft strikt die Dreiecksungleichung (<code>a + b &gt; c</code>) und berechnet Fläche per Heron-Formel sowie alle Winkel über den Kosinussatz.</li>
+    <li><strong>SWS (Zwei Seiten &amp; eingeschlossener Winkel):</strong> Ermittelt die dritte Seite per Kosinussatz und die Fläche exakt über <code>½ab sin(C)</code>.</li>
+    <li><strong>WSW / WWS (Zwei Winkel &amp; eine Seite):</strong> Bestimmt den dritten Winkel als <code>180° − A − B</code> und berechnet die fehlenden Seiten über den Sinussatz.</li>
+    <li><strong>Rechtwinkliges Dreieck:</strong> Löst aus zwei Katheten, Kathete &amp; Hypotenuse oder Kathete &amp; spitzem Winkel exakt nach Pythagoras und Trigonometrie.</li>
+    <li><strong>Grundseite &amp; senkrechte Höhe:</strong> Berechnet ausschließlich die exakte Fläche <code>½bh</code>, ohne fehlende Seitenlängen oder einen Umfang zu erfinden.</li>
+  </ul>
+  <h3>Klare Abgrenzung bei Einheiten, Toleranzen und Sonderfällen</h3>
+  <p>Wählen Sie einfach Ihre gewünschte Längeneinheit (mm, cm, m, km, in, ft oder yd): Seiten, Umfang und Halbumfang erscheinen in dieser Längeneinheit, die Fläche automatisch in der zugehörigen Quadrateinheit (mm², cm², m², km², in², ft², yd²). Durch die <code>1e-6</code>-Toleranz bei der Klassifizierung nach Seiten (gleichseitig, gleichschenklig, unregelmäßig) und Winkeln (spitz-, recht-, stumpfwinklig) sowie strikte Ablehnung von Nullwerten, negativen Längen und entarteten Dreiecken liefert dieser Dreieck-Rechner in Schule, Studium, Handwerk und Ingenieurwesen stets verlässliche, reproduzierbare Ergebnisse, vollständig im Browser und ohne vorzeitige Rundung.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Plausibilitätsprüfung und Praxistipps für Dreiecksberechnungen</h2>
+  <p>Nach jeder Berechnung in den Modi SSS, SWS, WSW, WWS oder Rechtwinkliges Dreieck helfen drei schnelle Kontrollen, Eingabefehler sofort auszuschließen. Erstens muss die Innenwinkelsumme α + β + γ innerhalb der Rundungsgenauigkeit exakt 180° ergeben. Zweitens gilt in jedem ebenen Dreieck die feste Seiten-Winkel-Beziehung: Dem längsten Schenkel liegt stets der größte Innenwinkel gegenüber, und der kürzesten Seite liegt immer der kleinste Winkel gegenüber. Drittens müssen bei gleichschenkligen Dreiecken die beiden Basiswinkel exakt übereinstimmen, und bei gleichseitigen Dreiecken betragen alle drei Winkel genau 60°.</p>
+  <p>Achten Sie im Handwerk, bei Dachkonstruktionen, im Gartenbau oder in der Vermessung darauf, sämtliche Strecken vor der Eingabe in eine einheitliche Längeneinheit umzurechnen. Wenn für ein Bauteil ausschließlich die Grundlinie und die senkrechte Höhe bekannt sind, wählen Sie gezielt den Modus Grundlinie &amp; Höhe: Der Rechner bestimmt dann ausschließlich den exakten Flächeninhalt A = ½ × b × h, ohne fehlende Seitenlängen oder Umfänge willkürlich zu ergänzen. So bleiben alle Ergebnisse mathematisch eindeutig und unmittelbar für Materialbedarf, Zuschnitt oder statische Vorberechnungen nutzbar.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Numerische Genauigkeit, Rundung und Klassifizierungstoleranzen</h2>
+  <p>In der digitalen Gleitkommaberechnung können winzige Rundungsabweichungen auftreten, wenn Winkel nahe bei 0° oder 180° liegen oder wenn ein Dreieck exakt rechtwinklig bzw. gleichseitig ist. Um ungültige Zwischenwerte beim Arkuskosinus auszuschließen, begrenzt dieser Dreieck-Rechner jedes Kosinusargument strikt auf das Intervall [-1, 1] und prüft die Dreiecksungleichung mit fester Toleranz, damit entartete kollineare Eingaben sauber abgewiesen werden. Die Klassifizierung nach Seiten (gleichseitig, gleichschenklig, unregelmäßig) und Winkeln (spitzwinklig, rechtwinklig, stumpfwinklig) nutzt eine Toleranz von 10<sup>-6</sup>, sodass klassische Beispiele wie das 3-4-5-Dreieck oder das gleichseitige 60°-Dreieck zuverlässig erkannt werden.</p>
+  <p>Darüber hinaus zeigt der Rechner neben Seitenlängen, Winkeln, Umfang und Flächeninhalt direkt die zugehörige Grundlinienhöhe an. Dadurch lassen sich statische Querschnitte, Dachneigungen, Grundstücksgrenzen und Konstruktionszeichnungen ohne manuelle Zwischenschritte überprüfen und direkt in Stücklisten oder CAD-Skizzen übernehmen. Auch im Mathematikunterricht, bei der Prüfungsvorbereitung für Trigonometrie und Geometrie sowie bei der Kontrolle handwerklicher Zuschnitte liefert die sofortige Gegenüberstellung von Seiten, Winkeln und Flächeninhalt eine verlässliche, reproduzierbare Grundlage für jede weitere Berechnung.</p>
+</section>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_1_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1040px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"></div></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+
+  
+<section class="editorial-section related-section">
+  <h2>Verwandte Geometrie-Rechner</h2>
+  <div class="related-grid">
+
+    <a class="related-card" href="/de/volumen-rechner">
+      <span class="related-title">Volumen-Rechner (3D-Körper)</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/kreisrechner">
+      <span class="related-title">Kreisrechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/quadratische-gleichung-rechner">
+      <span class="related-title">Quadratische Gleichung Rechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/wissenschaftlicher-rechner">
+      <span class="related-title">Wissenschaftlicher Rechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+  </div>
+  <div class="oc-panel-result">
+<div class="oc-result-fallback"><h3>Umgerechnetes Ergebnis</h3><p>Geben Sie links einen Wert ein, um das Ergebnis zu sehen.</p></div>
+  </div>
+</div>
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Grundlagen der Dreiecksgeometrie: Fläche, Umfang und Winkelsätze</h2>
+  <p>Ein <strong>Dreieck</strong> besitzt in der ebenen euklidischen Geometrie stets eine Innenwinkelsumme von exakt <strong>180°</strong>. Dieser Dreieck-Rechner löst SSS, SWS, WSW, WWS, rechtwinklige Dreiecke sowie Grundseite × Höhe präzise in metrischen und imperialen Einheiten.</p>
+</section>
+<section class="editorial-section faq-section oc-panel2-faq-section" id="faq">
+  <h2>Häufig gestellte Fragen</h2>
+  <div class="faq-list">
+
+    <details class="faq-item" open="">
+      <summary>Wie berechnet die Heron-Formel die Dreiecksfläche (SSS)?</summary>
+      <div class="faq-answer"><p>Mit s = (a + b + c) / 2 gilt Fläche = √[s(s − a)(s − b)(s − c)]. Für 3-4-5 ergibt sich s = 6 und Fläche = 6.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Was besagt die Dreiecksungleichung?</summary>
+      <div class="faq-answer"><p>Die Summe zweier beliebiger Seiten muss strikt größer sein als die dritte Seite (a + b &gt; c).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Wie löst der Kosinussatz ein SWS-Dreieck?</summary>
+      <div class="faq-answer"><p>c = √(a² + b² − 2ab cos(C)) und Fläche = ½ab sin(C).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Wie arbeiten WSW und WWS?</summary>
+      <div class="faq-answer"><p>Zuerst C = 180° − A − B bestimmen, dann fehlende Seiten über den Sinussatz berechnen.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Wie werden Dreiecke klassifiziert?</summary>
+      <div class="faq-answer"><p>Nach Seiten: gleichseitig, gleichschenklig, unregelmäßig. Nach Winkeln: spitzwinklig, rechtwinklig, stumpfwinklig.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Warum zeigt Grundseite &amp; Höhe keinen Umfang?</summary>
+      <div class="faq-answer"><p>Viele verschiedene Dreiecke teilen Grundseite und Höhe; nur die Fläche ½bh ist eindeutig.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Wann ist eine Hypotenuse ungültig?</summary>
+      <div class="faq-answer"><p>Wenn sie kleiner oder gleich einer Kathete ist.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Was ist ein entartetes Dreieck?</summary>
+      <div class="faq-answer"><p>Wenn a + b = c gilt und die Fläche null ist; es wird abgelehnt.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Wie werden Flächeneinheiten dargestellt?</summary>
+      <div class="faq-answer"><p>In der entsprechenden Quadrateinheit (cm → cm², m → m²).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Warum beträgt die Innenwinkelsumme 180°?</summary>
+      <div class="faq-answer"><p>Das ist ein Grundsatz der ebenen euklidischen Geometrie.</p></div>
+    </details>
+  </div>
+</section>
+<nav class="oc-related-links" aria-label="Verwandt:">
+  <span><strong>Verwandt:</strong></span> <a href="/de/bmi-rechner">BMI-Rechner</a> <a href="/de/length">Längen-Umrechner</a> <a href="/de/weight-mass">Gewichts-Umrechner</a> <a href="/de/temperature">Temperatur-Umrechner</a>
+</nav>
+</main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter-Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Jede Formel ist mathematisch geprüft und datenschutzfreundlich.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/tilgungsrechner">Tilgungsrechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Gewinnspannen-Rechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Einheitenumrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+            <li><a href="/de/volume-capacity">Volumen &amp; Kapazität</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Info &amp; Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über OmniConverter</a></li>
+            <li><a href="/de/contact">Kontakt &amp; Support</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>© 2026 OmniConverter. Alle Rechte vorbehalten. Berechnungen dienen Informationszwecken.</span>
+        <span>Unabhängige Plattform für präzise digitale Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+<script src="../assets/omni-search.js" defer=""></script>
+<script>
+(function(){
+  const CFG = {"lang":"de","ui":{"modeLabel":"Berechnungsmodus","modeSSS":"Drei Seiten (SSS)","modeSAS":"Zwei Seiten & eingeschlossener Winkel (SWS / SAS)","modeASA":"Zwei Winkel & eingeschlossene Seite (WSW / ASA)","modeAAS":"Zwei Winkel & gegenüberliegende Seite (WWS / AAS)","modeRightLegs":"Rechtwinkliges Dreieck — Zwei Katheten (a, b)","modeRightHyp":"Rechtwinkliges Dreieck — Kathete & Hypotenuse (a, c)","modeRightAng":"Rechtwinkliges Dreieck — Kathete & spitzer Winkel (a, A)","modeBaseH":"Grundseite & Höhe (Fläche)","unitLabel":"Längeneinheit","lblA":"Seite a","lblB":"Seite b","lblC":"Seite c / Hypotenuse","lblAngA":"Winkel A (°)","lblAngB":"Winkel B (°)","lblAngC":"Eingeschlossener Winkel C (°)","lblBase":"Grundseite (b)","lblHeight":"Senkrechte Höhe (h)","calcBtn":"Dreieck berechnen","resetBtn":"Zurücksetzen","resArea":"Fläche","resPerim":"Umfang","resSemi":"Halbumfang (s)","resSides":"Seiten (a, b, c)","resAngles":"Winkel (A, B, C)","resType":"Klassifizierung","errInvalid":"Ungültige Dreiecksgeometrie. Alle Längen > 0, Dreiecksungleichung (a + b > c), Winkel > 0° mit Summe < 180° und Hypotenuse > Kathete erforderlich.","disclaimer":"Winkel in Grad mit IEEE-754-Genauigkeit. Der Modus Grundseite & Höhe berechnet die Fläche ohne unbekannte Seiten zu erfinden.","faqTitle":"Häufig gestellte Fragen","relatedTitle":"Verwandte Geometrie-Rechner"},"cls":{"eq":"Gleichseitig","iso":"Gleichschenklig","sca":"Unregelmäßig","acute":"Spitzwinklig","right":"Rechtwinklig","obtuse":"Stumpfwinklig"}};
+  const UI = CFG.ui;
+  const CLS = CFG.cls;
+  const DEG = Math.PI / 180;
+  const RAD = 180 / Math.PI;
+  const EPS = 1e-6;
+  const clamp = v => Math.max(-1, Math.min(1, v));
+  const fmt = (n, dec = 4) => {
+    if (!Number.isFinite(n)) return '—';
+    const r = Math.abs(n) < 1e-12 ? 0 : n;
+    return Number(r.toFixed(dec)).toLocaleString(CFG.lang, { maximumFractionDigits: dec });
+  };
+
+  const modeSel = document.getElementById('tri-mode');
+  const unitSel = document.getElementById('tri-unit');
+  const inputsEl = document.getElementById('tri-inputs');
+  const errEl = document.getElementById('tri-error');
+  const resEl = document.getElementById('tri-results');
+
+  const FIELD_SPECS = {
+    sss: [
+      { id: 'in-a', label: UI.lblA, val: '3' },
+      { id: 'in-b', label: UI.lblB, val: '4' },
+      { id: 'in-c', label: UI.lblC, val: '5' }
+    ],
+    sas: [
+      { id: 'in-a', label: UI.lblA, val: '7' },
+      { id: 'in-b', label: UI.lblB, val: '10' },
+      { id: 'in-C', label: UI.lblAngC, val: '60', isAngle: true }
+    ],
+    asa: [
+      { id: 'in-A', label: UI.lblAngA, val: '50', isAngle: true },
+      { id: 'in-c', label: UI.lblC, val: '10' },
+      { id: 'in-B', label: UI.lblAngB, val: '60', isAngle: true }
+    ],
+    aas: [
+      { id: 'in-A', label: UI.lblAngA, val: '40', isAngle: true },
+      { id: 'in-B', label: UI.lblAngB, val: '70', isAngle: true },
+      { id: 'in-a', label: UI.lblA, val: '8' }
+    ],
+    right_legs: [
+      { id: 'in-a', label: UI.lblA, val: '6' },
+      { id: 'in-b', label: UI.lblB, val: '8' }
+    ],
+    right_hyp: [
+      { id: 'in-a', label: UI.lblA, val: '5' },
+      { id: 'in-c', label: UI.lblC, val: '13' }
+    ],
+    right_ang: [
+      { id: 'in-a', label: UI.lblA, val: '10' },
+      { id: 'in-A', label: UI.lblAngA, val: '30', isAngle: true }
+    ],
+    bh: [
+      { id: 'in-base', label: UI.lblBase, val: '12' },
+      { id: 'in-height', label: UI.lblHeight, val: '5' }
+    ]
+  };
+
+  function renderInputs() {
+    const specs = FIELD_SPECS[modeSel.value];
+    const unit = unitSel.value;
+    inputsEl.innerHTML = specs.map(f =>
+      '<div class="field-group">' +
+        '<label for="' + f.id + '">' + f.label + (f.isAngle ? '' : ' (' + unit + ')') + '</label>' +
+        '<input id="' + f.id + '" type="number" step="any" class="calc-input" value="' + f.val + '" inputmode="decimal">' +
+      '</div>'
+    ).join('');
+    inputsEl.querySelectorAll('input').forEach(inp => inp.addEventListener('input', calculate));
+  }
+
+  function showError(msg) {
+    errEl.textContent = msg;
+    errEl.style.display = 'block';
+    resEl.style.opacity = '0.45';
+  }
+  function clearError() {
+    errEl.textContent = '';
+    errEl.style.display = 'none';
+    resEl.style.opacity = '1';
+  }
+
+  function classify(a, b, c, A, B, C) {
+    const ab = Math.abs(a - b) <= EPS * Math.max(1, a, b);
+    const bc = Math.abs(b - c) <= EPS * Math.max(1, b, c);
+    const ac = Math.abs(a - c) <= EPS * Math.max(1, a, c);
+    const sideT = (ab && bc) ? CLS.eq : ((ab || bc || ac) ? CLS.iso : CLS.sca);
+    const maxA = Math.max(A, B, C);
+    const angT = Math.abs(maxA - 90) <= 1e-4 ? CLS.right : (maxA > 90 + 1e-4 ? CLS.obtuse : CLS.acute);
+    return sideT + ' · ' + angT;
+  }
+
+  function getVal(id) {
+    const el = document.getElementById(id);
+    if (!el || el.value.trim() === '') return NaN;
+    return Number(el.value);
+  }
+
+  function calculate() {
+    clearError();
+    const mode = modeSel.value;
+    const u = unitSel.value;
+    const u2 = u + '²';
+
+    if (mode === 'bh') {
+      const base = getVal('in-base');
+      const h = getVal('in-height');
+      if (!Number.isFinite(base) || !Number.isFinite(h) || base <= 0 || h <= 0) return showError(UI.errInvalid);
+      const area = 0.5 * base * h;
+      document.getElementById('tri-out-area').textContent = fmt(area) + ' ' + u2;
+      document.getElementById('tri-out-perim').textContent = '—';
+      document.getElementById('tri-out-s').textContent = '—';
+      document.getElementById('tri-out-type').textContent = '—';
+      document.getElementById('tri-out-sides').textContent = '—';
+      document.getElementById('tri-out-angles').textContent = '—';
+      return;
+    }
+
+    let a, b, c, A, B, C;
+    if (mode === 'sss') {
+      a = getVal('in-a'); b = getVal('in-b'); c = getVal('in-c');
+      if (![a, b, c].every(v => Number.isFinite(v) && v > 0)) return showError(UI.errInvalid);
+      if (a + b <= c + 1e-12 || a + c <= b + 1e-12 || b + c <= a + 1e-12) return showError(UI.errInvalid);
+      A = Math.acos(clamp((b*b + c*c - a*a) / (2*b*c))) * RAD;
+      B = Math.acos(clamp((a*a + c*c - b*b) / (2*a*c))) * RAD;
+      C = 180 - A - B;
+    } else if (mode === 'sas') {
+      a = getVal('in-a'); b = getVal('in-b'); C = getVal('in-C');
+      if (!Number.isFinite(a) || !Number.isFinite(b) || a <= 0 || b <= 0) return showError(UI.errInvalid);
+      if (!Number.isFinite(C) || C <= 0 || C >= 180) return showError(UI.errInvalid);
+      c = Math.sqrt(Math.max(0, a*a + b*b - 2*a*b*Math.cos(C * DEG)));
+      if (c <= 1e-12) return showError(UI.errInvalid);
+      A = Math.acos(clamp((b*b + c*c - a*a) / (2*b*c))) * RAD;
+      B = 180 - A - C;
+    } else if (mode === 'asa') {
+      A = getVal('in-A'); c = getVal('in-c'); B = getVal('in-B');
+      if (!Number.isFinite(c) || c <= 0) return showError(UI.errInvalid);
+      if (!Number.isFinite(A) || !Number.isFinite(B) || A <= 0 || B <= 0 || A + B >= 180) return showError(UI.errInvalid);
+      C = 180 - A - B;
+      const sinC = Math.sin(C * DEG);
+      a = c * Math.sin(A * DEG) / sinC;
+      b = c * Math.sin(B * DEG) / sinC;
+    } else if (mode === 'aas') {
+      A = getVal('in-A'); B = getVal('in-B'); a = getVal('in-a');
+      if (!Number.isFinite(a) || a <= 0) return showError(UI.errInvalid);
+      if (!Number.isFinite(A) || !Number.isFinite(B) || A <= 0 || B <= 0 || A + B >= 180) return showError(UI.errInvalid);
+      C = 180 - A - B;
+      const sinA = Math.sin(A * DEG);
+      b = a * Math.sin(B * DEG) / sinA;
+      c = a * Math.sin(C * DEG) / sinA;
+    } else if (mode === 'right_legs') {
+      a = getVal('in-a'); b = getVal('in-b'); C = 90;
+      if (!Number.isFinite(a) || !Number.isFinite(b) || a <= 0 || b <= 0) return showError(UI.errInvalid);
+      c = Math.hypot(a, b);
+      A = Math.atan2(a, b) * RAD;
+      B = 90 - A;
+    } else if (mode === 'right_hyp') {
+      a = getVal('in-a'); c = getVal('in-c'); C = 90;
+      if (!Number.isFinite(a) || !Number.isFinite(c) || a <= 0 || c <= 0 || c <= a + 1e-12) return showError(UI.errInvalid);
+      b = Math.sqrt(c*c - a*a);
+      A = Math.asin(clamp(a / c)) * RAD;
+      B = 90 - A;
+    } else if (mode === 'right_ang') {
+      a = getVal('in-a'); A = getVal('in-A'); C = 90;
+      if (!Number.isFinite(a) || a <= 0 || !Number.isFinite(A) || A <= 0 || A >= 90) return showError(UI.errInvalid);
+      B = 90 - A;
+      b = a / Math.tan(A * DEG);
+      c = a / Math.sin(A * DEG);
+    }
+
+    const perim = a + b + c;
+    const s = perim / 2;
+    const area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
+
+    document.getElementById('tri-out-area').textContent = fmt(area) + ' ' + u2;
+    document.getElementById('tri-out-perim').textContent = fmt(perim) + ' ' + u;
+    document.getElementById('tri-out-s').textContent = fmt(s) + ' ' + u;
+    document.getElementById('tri-out-type').textContent = classify(a, b, c, A, B, C);
+    document.getElementById('tri-out-sides').textContent = fmt(a) + ', ' + fmt(b) + ', ' + fmt(c) + ' ' + u;
+    document.getElementById('tri-out-angles').textContent = fmt(A, 2) + '°, ' + fmt(B, 2) + '°, ' + fmt(C, 2) + '°';
+  }
+
+  modeSel.addEventListener('change', () => { renderInputs(); calculate(); });
+  unitSel.addEventListener('change', () => { renderInputs(); calculate(); });
+  document.getElementById('tri-calc-btn').addEventListener('click', calculate);
+  document.getElementById('tri-reset-btn').addEventListener('click', () => { renderInputs(); calculate(); });
+
+  renderInputs();
+  calculate();
+})();
+</script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Navigationsmenü öffnen";
+    const closeLbl = "Navigationsmenü schließen";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+
+
+</body><iframe id="google_esf" name="google_esf" src="https://googleads.g.doubleclick.net/pagead/html/r20261203/r20190131/zrt_lookup.html" style="display: none;"></iframe></html>

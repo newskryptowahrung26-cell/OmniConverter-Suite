@@ -1,0 +1,519 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Angle Converter, Degrees, Radians, Gradians, Arcminutes &amp; Turns | OmniConverter</title>
+  <meta name="description" content="Convert angles accurately between degrees (°), radians (rad), gradians (gon), arcminutes (′), arcseconds (″), revolutions/turns, and milliradians (mrad).">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/angle-converter">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/angle-converter">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/conversor-angulos">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/winkel-umrechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/conversor-angulos">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/angle-converter">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Angle Converter — Degrees, Radians, Gradians, Arcminutes &amp; Turns | OmniConverter">
+  <meta property="og:description" content="Convert angles accurately between degrees (°), radians (rad), gradians (gon), arcminutes (′), arcseconds (″), revolutions/turns, and milliradians (mrad).">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/angle-converter">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Angle Converter — Degrees, Radians, Gradians, Arcminutes &amp; Turns | OmniConverter">
+  <meta name="twitter:description" content="Convert angles accurately between degrees (°), radians (rad), gradians (gon), arcminutes (′), arcseconds (″), revolutions/turns, and milliradians (mrad).">
+  <link rel="stylesheet" href="assets/omni-platform.css">
+  <style>
+  .tool-shell { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .breadcrumb { font-size: 0.9rem; color: #52606d; margin-bottom: 0.75rem; }
+  .breadcrumb a { color: #0f4c81; text-decoration: none; }
+  .tool-hero { margin-bottom: 1.5rem; }
+  .tool-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); margin: 0 0 0.5rem; color: #102a43; line-height: 1.2; }
+  .tool-intro { font-size: 1.05rem; color: #334e68; line-height: 1.6; max-width: 78ch; margin: 0; }
+  .calc-card { background: #ffffff; border: 1px solid #d9e2ec; border-radius: 14px; padding: 1.5rem; box-shadow: 0 6px 20px rgba(16,42,67,0.06); margin: 1.5rem 0; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 0.5rem 0 1rem; }
+  .field-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .field-group label { font-size: 0.9rem; font-weight: 600; color: #334e68; }
+  .calc-select, .calc-input { border: 1px solid #bcccdc; border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 1rem; color: #102a43; background: #fff; width: 100%; box-sizing: border-box; }
+  .calc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+  .btn-primary { background: #0f4c81; color: #fff; border: none; border-radius: 8px; padding: 0.6rem 1.2rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+  .btn-primary:hover { background: #0b3a63; }
+  .btn-secondary { background: #f0f4f8; color: #243b53; border: 1px solid #bcccdc; border-radius: 8px; padding: 0.6rem 1.1rem; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+  .calc-error { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 8px; background: #fff5f5; border: 1px solid #feb2b2; color: #9b2c2c; font-weight: 600; }
+  .results-panel { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #e2e8f0; }
+  .sub-heading { font-size: 1rem; color: #243b53; margin: 1.1rem 0 0.65rem; }
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.85rem; }
+  .res-box { background: #f8fafc; border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  .res-box.res-primary { background: #eef6ff; border-color: #93c5fd; }
+  .res-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; color: #486581; font-weight: 600; }
+  .res-val { font-size: 1.18rem; color: #102a43; word-break: break-word; }
+  .calc-note { margin-top: 0.85rem; font-size: 0.88rem; color: #486581; }
+  .editorial-section { margin: 2rem 0; line-height: 1.7; color: #243b53; }
+  .editorial-section h2 { font-size: 1.45rem; color: #102a43; margin-bottom: 0.75rem; }
+  .editorial-section h3 { font-size: 1.15rem; color: #102a43; margin: 1.2rem 0 0.4rem; }
+  .editorial-section p { margin: 0 0 0.9rem; }
+  .editorial-section ul { margin: 0 0 1rem 1.25rem; }
+  .editorial-section table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.93rem; display: block; overflow-x: auto; }
+  .editorial-section th, .editorial-section td { border: 1px solid #d9e2ec; padding: 0.6rem 0.75rem; text-align: left; }
+  .editorial-section th { background: #f0f4f8; color: #102a43; }
+  .faq-list { display: flex; flex-direction: column; gap: 0.65rem; }
+  .faq-item { border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.85rem 1rem; background: #fff; }
+  .faq-item summary { font-weight: 600; color: #102a43; cursor: pointer; }
+  .faq-answer { margin-top: 0.55rem; color: #334e68; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+  .related-card { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1rem; border: 1px solid #d9e2ec; border-radius: 10px; background: #fff; color: #0f4c81; text-decoration: none; font-weight: 600; }
+  .related-card:hover { background: #f0f4f8; }
+  .oc-ad-buffer { margin: 1.5rem 0; text-align: center; min-height: 90px; overflow: hidden; }
+  @media (max-width: 640px) { .calc-card { padding: 1rem; } }
+</style>
+  <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+  <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Angle Converter","url":"https://www.omniconverter.co.uk/angle-converter","description":"Convert angles accurately between degrees (°), radians (rad), gradians (gon), arcminutes (′), arcseconds (″), revolutions/turns, and milliradians (mrad).","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.omniconverter.co.uk/"},{"@type":"ListItem","position":2,"name":"Angle Converter","item":"https://www.omniconverter.co.uk/angle-converter"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert degrees to radians?","acceptedAnswer":{"@type":"Answer","text":"Multiply degrees by π / 180 (approximately 0.0174532925). For example, 180° = π rad (≈ 3.141593 rad) and 90° = π/2 rad (≈ 1.570796 rad)."}},{"@type":"Question","name":"How do I convert radians to degrees?","acceptedAnswer":{"@type":"Answer","text":"Multiply radians by 180 / π (approximately 57.2957795). For example, 1 radian equals approximately 57.2958° and 2π radians equal exactly 360°."}},{"@type":"Question","name":"What is a gradian (gon) and where is it used?","acceptedAnswer":{"@type":"Answer","text":"A gradian (gon) divides a full circle into 400 equal parts, making a right angle exactly 100 gon. It is widely used in European land surveying and civil engineering."}},{"@type":"Question","name":"How many arcminutes and arcseconds are in one degree?","acceptedAnswer":{"@type":"Answer","text":"One degree equals exactly 60 arcminutes (60′), and one arcminute equals exactly 60 arcseconds (60″), so 1° = 3,600″."}},{"@type":"Question","name":"What is a milliradian (mrad)?","acceptedAnswer":{"@type":"Answer","text":"One milliradian equals 0.001 radians (1,000 mrad = 1 rad). Because sin(0.001) ≈ 0.001, 1 mrad subtends roughly 1 metre at a distance of 1,000 metres, making it popular in optics, surveying, and ballistics."}},{"@type":"Question","name":"Does this converter support negative angles and angles above 360°?","acceptedAnswer":{"@type":"Answer","text":"Yes. Negative angles (clockwise rotation) and multi-revolution angles (such as 720° = 2 turns) are converted mathematically without silently wrapping them into 0°–360°."}},{"@type":"Question","name":"What is 1 revolution (turn) in degrees, radians, and gradians?","acceptedAnswer":{"@type":"Answer","text":"One full revolution equals exactly 360°, 2π radians (≈ 6.283185 rad), 400 gradians, 21,600 arcminutes, and 1,296,000 arcseconds."}},{"@type":"Question","name":"Why is radian the standard SI unit for plane angles?","acceptedAnswer":{"@type":"Answer","text":"In calculus and physics, derivatives of sin(x) and cos(x) and arc-length formula s = rθ only hold cleanly without extra scaling factors when θ is measured in radians."}},{"@type":"Question","name":"What happens when I enter 0?","acceptedAnswer":{"@type":"Answer","text":"Zero in any angle unit converts to exactly 0 in every other angle unit."}},{"@type":"Question","name":"How are very small or very large angles formatted?","acceptedAnswer":{"@type":"Answer","text":"Internal math uses full IEEE-754 double precision; displayed outputs trim meaningless trailing zeroes and switch to scientific notation only for extreme magnitudes."}}]}</script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden="">
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights &amp; Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
+  </header>
+<main class="tool-shell oc-calc-container oc-fw-main" id="main-content">
+<nav class="breadcrumb oc-breadcrumb" aria-label="Breadcrumb">
+    <a href="https://www.omniconverter.co.uk/">Home</a> › <span>Angle Converter</span>
+  </nav>
+<div class="oc-calc-header">
+  <h1>Angle Converter</h1>
+    <p class="tool-intro">Convert plane angles accurately between degrees (°), radians (rad), gradians/gons (gon), arcminutes (′), arcseconds (″), revolutions/turns, and milliradians (mrad) using exact radian-based mathematics.</p>
+</div>
+<div class="oc-calc-grid">
+  <div class="oc-panel-inputs">
+<div class="tool-hero">
+    
+  </div>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+<section class="calc-card" aria-label="Angle Converter">
+  <div class="calc-grid ">
+    <div class="field-group">
+      <label for="ang-val">Angle Value</label>
+      <input id="ang-val" type="text" inputmode="decimal" class="calc-input" value="180">
+    </div>
+    <div class="field-group">
+      <label for="ang-from">From Unit</label>
+      <select id="ang-from" class="calc-select">
+    <option value="deg">Degrees (° / deg)</option>
+    <option value="rad">Radians (rad)</option>
+    <option value="grad">Gradians / Gons (grad / gon)</option>
+    <option value="arcmin">Arcminutes (′ / arcmin)</option>
+    <option value="arcsec">Arcseconds (″ / arcsec)</option>
+    <option value="rev">Revolutions / Turns (rev)</option>
+    <option value="mrad">Milliradians (mrad)</option></select>
+    </div>
+    <div class="field-group">
+      <label for="ang-to">To Unit</label>
+      <select id="ang-to" class="calc-select">
+    <option value="deg">Degrees (° / deg)</option>
+    <option value="rad" selected="">Radians (rad)</option>
+    <option value="grad">Gradians / Gons (grad / gon)</option>
+    <option value="arcmin">Arcminutes (′ / arcmin)</option>
+    <option value="arcsec">Arcseconds (″ / arcsec)</option>
+    <option value="rev">Revolutions / Turns (rev)</option>
+    <option value="mrad">Milliradians (mrad)</option></select>
+    </div>
+  </div>
+  <div class="calc-actions">
+    <button type="button" id="ang-calc-btn" class="btn-primary">Convert Angle</button>
+    <button type="button" id="ang-swap-btn" class="btn-secondary">Swap Units</button>
+    <button type="button" id="ang-reset-btn" class="btn-secondary">Reset</button>
+  </div>
+  <div id="ang-error" class="calc-error" role="alert" style="display:none;"></div>
+  <div id="ang-results" class="results-panel" aria-live="polite" style="opacity: 1;">
+    <div class="results-grid">
+      <div class="res-box res-primary"><span class="res-label">Converted Angle</span><strong id="ang-out-main" class="res-val">3.141593 rad</strong></div>
+      <div class="res-box"><span class="res-label">Formula Used</span><strong id="ang-out-formula" class="res-val" style="font-size:0.95rem;">180° → 3.141593 rad</strong></div>
+    </div>
+    <h3 class="sub-heading">All Equivalent Angle Units</h3>
+    <div class="results-grid">
+      <div class="res-box"><span class="res-label">deg (°)</span><strong id="ang-out-deg" class="res-val">180°</strong></div>
+      <div class="res-box"><span class="res-label">rad</span><strong id="ang-out-rad" class="res-val">3.141593 rad</strong></div>
+      <div class="res-box"><span class="res-label">gon / grad</span><strong id="ang-out-grad" class="res-val">200 gon</strong></div>
+      <div class="res-box"><span class="res-label">arcmin (′)</span><strong id="ang-out-arcmin" class="res-val">10,800′</strong></div>
+      <div class="res-box"><span class="res-label">arcsec (″)</span><strong id="ang-out-arcsec" class="res-val">648,000″</strong></div>
+      <div class="res-box"><span class="res-label">rev / turns</span><strong id="ang-out-rev" class="res-val">0.5 rev</strong></div>
+      <div class="res-box"><span class="res-label">mrad</span><strong id="ang-out-mrad" class="res-val">3,141.592654 mrad</strong></div>
+    </div>
+    <p class="calc-note">All conversions route internally through radians (1 rev = 360° = 2π rad = 400 gon) with zero intermediate rounding. Negative and multi-revolution angles are preserved without silent normalization.</p>
+  </div>
+</section>
+  
+<section class="editorial-section">
+  <h2>What an Angle Measures and Why Multiple Units Exist</h2>
+  <p>A plane angle quantifies the amount of rotation between two rays sharing a common vertex. Although everyday life, school geometry, and navigation rely heavily on <strong>degrees (°)</strong>, mathematics, physics, surveying, astronomy, and optics each developed specialized angular units, <strong>radians</strong>, <strong>gradians (gons)</strong>, <strong>arcminutes</strong>, <strong>arcseconds</strong>, <strong>revolutions (turns)</strong>, and <strong>milliradians</strong>, to simplify their core equations.</p>
+  <p>Every unit in this converter measures the exact same geometric rotation, anchored by one full circle: <code>1 revolution = 360° = 2π rad = 400 gon = 21,600′ = 1,296,000″ = 2000π mrad</code>. Internally, the converter transforms every input directly into radians without intermediate rounding, then converts from radians into the target unit for maximum precision.</p>
+</section>
+<section class="editorial-section">
+  <h2>The Seven Supported Angle Units Explained</h2>
+  <ul>
+    <li><strong>Degrees (°):</strong> Divides a full circle into 360 equal parts; a right angle is 90° and a straight line is 180°.</li>
+    <li><strong>Radians (rad):</strong> The SI derived unit of plane angle. One radian subtends an arc whose length equals the circle's radius, so a full circle is <code>2π ≈ 6.2831853 rad</code>.</li>
+    <li><strong>Gradians / Gons (grad / gon):</strong> Divides a full circle into 400 equal parts (100 gon per right angle; <code>1 gon = 0.9°</code>), favored in European geodesy and surveying.</li>
+    <li><strong>Arcminutes (′):</strong> One-sixtieth of a degree (<code>1° = 60′</code>), used in maritime navigation, GPS coordinates, and astronomy.</li>
+    <li><strong>Arcseconds (″):</strong> One-sixtieth of an arcminute (<code>1° = 3,600″</code>), used for telescopic resolution, stellar parallax, and precision surveying.</li>
+    <li><strong>Revolutions / Turns (rev):</strong> Measures complete full-circle rotations (<code>1 rev = 360° = 2π rad</code>), common in mechanical engineering and robotics.</li>
+    <li><strong>Milliradians (mrad):</strong> One-thousandth of a radian (<code>1 rad = 1,000 mrad</code>), prized in optics and rangefinding because 1 mrad spans 1 unit at 1,000 units of distance.</li>
+  </ul>
+</section>
+<section class="editorial-section">
+  <h2>Reference Angle Conversion Table</h2>
+  <table>
+    <thead><tr><th>Degrees (°)</th><th>Radians (rad)</th><th>Gradians (gon)</th><th>Turns (rev)</th><th>Arcminutes (′)</th></tr></thead>
+    <tbody>
+      <tr><td>0°</td><td>0</td><td>0</td><td>0</td><td>0′</td></tr>
+      <tr><td>30°</td><td>π/6 (0.523599)</td><td>33.3333</td><td>0.083333</td><td>1,800′</td></tr>
+      <tr><td>45°</td><td>π/4 (0.785398)</td><td>50</td><td>0.125</td><td>2,700′</td></tr>
+      <tr><td>90°</td><td>π/2 (1.570796)</td><td>100</td><td>0.25</td><td>5,400′</td></tr>
+      <tr><td>180°</td><td>π (3.141593)</td><td>200</td><td>0.5</td><td>10,800′</td></tr>
+      <tr><td>270°</td><td>3π/2 (4.712389)</td><td>300</td><td>0.75</td><td>16,200′</td></tr>
+      <tr><td>360°</td><td>2π (6.283185)</td><td>400</td><td>1</td><td>21,600′</td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="editorial-section">
+  <h2>Negative Angles, Multi-Revolution Angles, and Practical Applications</h2>
+  <p>In trigonometry, robotics, and rotational mechanics, angles are not restricted to 0°–360°. A <strong>negative angle</strong> such as <code>−90°</code> indicates clockwise rotation (<code>−π/2 rad</code>), while an angle greater than one full turn such as <code>720°</code> represents exactly <code>2 revolutions</code> (<code>4π rad</code>). Because silently wrapping 720° to 0° would destroy information about total shaft rotation or phase accumulation, this converter preserves the exact mathematical sign and magnitude of every input.</p>
+  <p><strong>Worked Example 1 (Engineering CAD):</strong> A robotic joint rotates through <code>2.5 revolutions</code>. In degrees, <code>2.5 × 360 = 900°</code>; in radians, <code>2.5 × 2π ≈ 15.707963 rad</code>; in gradians, <code>2.5 × 400 = 1,000 gon</code>.</p>
+  <p><strong>Worked Example 2 (Astronomy &amp; Optics):</strong> The apparent angular diameter of the full Moon is roughly <code>31 arcminutes</code>. Converting to degrees gives <code>31 / 60 ≈ 0.516667°</code>; converting to arcseconds gives <code>31 × 60 = 1,860″</code>; converting to milliradians gives <code>9.0175 mrad</code>.</p>
+  <p><strong>Precision &amp; Rounding:</strong> Because π is irrational, conversions between degrees/gradians and radians/milliradians cannot be expressed as terminating decimals. All intermediate operations run in full IEEE-754 double precision (~15–17 significant digits), and displayed results remove meaningless trailing zeroes so both exact rational values (like <code>90° = 100 gon</code>) and transcendental values (like <code>1 rad ≈ 57.29578°</code>) remain clean and dependable.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Deep Dive into Angle Conversion Constants and Formulas</h2>
+  <p>Understanding the exact mathematical bridge between angular units prevents subtle bugs in CAD software, navigation scripts, physics simulations, and trigonometric spreadsheets. Because every programming language (JavaScript <code>Math.sin</code>, Python <code>math.cos</code>, C++ <code>&lt;cmath&gt;</code>) expects angles in <strong>radians</strong> while human users almost always read and type <strong>degrees</strong>, converting accurately between the two is one of the most frequent operations in STEM.</p>
+  <h3>Degrees ↔ Radians</h3>
+  <p>A full circle spans 360° or <code>2π</code> radians, so half a circle spans 180° or <code>π</code> radians. Therefore, <code>radians = degrees × (π / 180)</code> and <code>degrees = radians × (180 / π)</code>. Notice that <code>1 radian ≈ 57.295779513°</code>, slightly less than an equilateral triangle's 60° corner.</p>
+  <h3>Degrees ↔ Gradians (Gons)</h3>
+  <p>Gradians (also called gons or grades) were introduced alongside the metric system to align right angles with base-10 arithmetic: <code>1 right angle = 100 gon = 90°</code>. Converting between degrees and gradians is an exact rational ratio: <code>gon = deg × (10 / 9)</code> and <code>deg = gon × 0.9</code>. In civil surveying, slopes and horizontal bearings are routinely recorded in gons so decimal subdivisions (milligons) remain clean.</p>
+  <h3>Degrees ↔ Arcminutes and Arcseconds</h3>
+  <p>Inherited from Babylonian base-60 astronomy, each degree divides into 60 arcminutes (<code>′</code>) and each arcminute divides into 60 arcseconds (<code>″</code>). Thus <code>1° = 60′ = 3,600″</code>. On Earth's surface, 1 arcminute of latitude equals approximately 1 nautical mile (1,852 metres), which is why maritime charts and aviation navigation still rely on degrees and arcminutes.</p>
+  <h3>Milliradians and Revolutions</h3>
+  <p>A <strong>milliradian (mrad)</strong> is simply <code>0.001 rad</code> (<code>1 rev = 2000π ≈ 6,283.185 mrad</code>). For small angles, <code>tan(θ) ≈ θ</code> in radians, meaning an object 1 metre tall at 1,000 metres distance spans almost exactly 1 mrad. Meanwhile, <strong>revolutions (turns)</strong> express full rotations directly: <code>1 rev = 360° = 2π rad = 400 gon</code>, making gear ratios, stepper-motor indexing, and shaft-encoder counts effortless to calculate.</p>
+</section>
+<section class="editorial-section">
+  <h2>Applications Across Engineering, Navigation, Astronomy, and Optics</h2>
+  <p>Angle conversions underpin dozens of technical disciplines. In <strong>mechanical engineering and robotics</strong>, servo motors and CNC rotary axes are often programmed in revolutions or radians while mechanical drawings specify degrees. In <strong>surveying and geodesy</strong>, total stations frequently export horizontal angles in gradians (gons) that must be translated to degrees or radians for GIS software. In <strong>astronomy</strong>, telescope angular resolution is measured in arcseconds (for example, 0.05″ for a space telescope), while star coordinates use degrees, arcminutes, and arcseconds. In <strong>optics and laser physics</strong>, beam divergence is almost universally quoted in milliradians.</p>
+  <p>Whatever your discipline, remember two key best practices: never round intermediate radian values before performing the final conversion, and keep track of sign conventions (counterclockwise positive, clockwise negative) and multi-turn totals (such as 1,080° = 3 turns) rather than blindly reducing modulo 360°.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Worked Angle Conversion Scenarios for Students, Engineers, and Surveyors</h2>
+  <p>Seeing how angular conversions operate across real-world scenarios helps build intuition and catch unit-entry mistakes before they affect calculations or hardware.</p>
+  <h3>Scenario 1: Converting Compass Bearings and Latitude Arcminutes</h3>
+  <p>Suppose a marine navigator reads a course correction of <code>2° 30′</code>. Converting the 30 arcminutes to decimal degrees gives <code>30 / 60 = 0.5°</code>, for a total of <code>2.5°</code>. Entering <code>2.5</code> degrees into the converter immediately shows <code>150 arcminutes</code>, <code>9,000 arcseconds</code>, <code>0.043633 radians</code>, <code>43.6332 milliradians</code>, and <code>2.7778 gradians</code>. Because 1 arcminute of latitude along a meridian equals roughly 1 nautical mile, <code>150′</code> corresponds directly to about 150 nautical miles of north-south travel.</p>
+  <h3>Scenario 2: Programming Trigonometric Functions and Rotations in Code</h3>
+  <p>In JavaScript, Python, Java, and C++, trigonometric functions such as <code>sin()</code>, <code>cos()</code>, and <code>atan2()</code> require radians. If a game engine or CAD script needs to rotate a camera by <code>45°</code> counterclockwise, multiplying by <code>π / 180</code> yields <code>0.785398 rad</code> (<code>π/4</code>). Rotating clockwise by <code>−135°</code> yields <code>−2.356194 rad</code> (<code>−3π/4</code>). Preserving the negative sign ensures the rotation matrix turns in the exact intended direction rather than wrapping around the opposite side of the circle.</p>
+  <h3>Scenario 3: Surveying with Gradians (Gons) and Total Stations</h3>
+  <p>A European land surveyor measures a building corner at <code>100 gon</code> and an adjacent boundary deflection at <code>125.5 gon</code>. Multiplying by <code>0.9</code> converts <code>100 gon</code> to exactly <code>90°</code> and <code>125.5 gon</code> to exactly <code>112.95°</code> (<code>1.971349 rad</code>). Because the degree-to-gradian factor is exact (<code>9/10</code>), converting back and forth between degrees and gradians introduces zero irrational rounding error.</p>
+  <h3>Scenario 4: Multi-Revolution Shaft and Gear Indexing</h3>
+  <p>A stepper motor drives a lead screw through <code>3.75 revolutions</code>. In degrees, <code>3.75 × 360 = 1,350°</code>; in radians, <code>3.75 × 2π = 23.561945 rad</code>; in gradians, <code>3.75 × 400 = 1,500 gon</code>. Notice why this converter never silently clamps angles to <code>[0°, 360°)</code>: clamping <code>1,350°</code> to <code>270°</code> would erase three full turns of linear travel.</p>
+</section>
+<section class="editorial-section">
+  <h2>Common Angle Conversion Mistakes and How to Avoid Them</h2>
+  <ul>
+    <li><strong>Mixing degrees and radians in calculators or code:</strong> Evaluating <code>sin(90)</code> in radian mode returns <code>0.893997</code> instead of <code>1</code>. Always confirm the active unit before plugging values into trigonometric formulas.</li>
+    <li><strong>Confusing arcminutes with time minutes:</strong> Both use base 60 (<code>1° = 60′</code>), but arcminutes measure angular separation, not elapsed time.</li>
+    <li><strong>Rounding π too early:</strong> Using <code>3.14</code> instead of full machine <code>Math.PI</code> introduces a 0.05% error, large enough to miss a target by 50 centimetres over a 1-kilometre survey line.</li>
+    <li><strong>Assuming 1 gradian equals 1 degree:</strong> Remember <code>1 gon = 0.9°</code>, so 100 gon is a right angle (90°), not 100°.</li>
+  </ul>
+</section>
+
+
+<section class="editorial-section">
+  <h2>Choosing the Right Angle Unit for Your Workflow</h2>
+  <p>Selecting the right angular unit at the start of a project saves time and reduces conversion errors. Use <strong>degrees (°)</strong> for architectural plans, mechanical drawings, compass headings, and user-facing interfaces where human readability comes first. Use <strong>radians (rad)</strong> for calculus, physics equations, signal processing, and every programming language math library so derivatives and arc lengths require no extra scaling constants. Use <strong>gradians (gon)</strong> when working with European land-surveying instruments or decimal right-angle subdivisions (100 gon = 90°). Use <strong>arcminutes (′)</strong> and <strong>arcseconds (″)</strong> for celestial coordinates, optical resolution, and nautical charts, <strong>milliradians (mrad)</strong> for laser divergence and rangefinding, and <strong>revolutions (turns)</strong> for rotary encoders, gearboxes, and stepper motors. Whenever you switch between disciplines, this converter keeps every unit synchronized through exact radian arithmetic.</p>
+</section>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+  <section class="editorial-section related-section"><h2>Related Geometry &amp; Engineering Tools</h2><div class="related-grid">
+    <a class="related-card" href="/frequency-converter">
+      <span class="related-title">Frequency Converter</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/triangle-calculator">
+      <span class="related-title">Triangle Calculator</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/circle-calculator">
+      <span class="related-title">Circle Calculator</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/volume-calculator">
+      <span class="related-title">Volume Calculator</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/scientific-calculator">
+      <span class="related-title">Scientific Calculator</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/number-base-converter">
+      <span class="related-title">Number Base Converter</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a></div></section>
+  </div>
+  <div class="oc-panel-result">
+<div class="oc-result-fallback"><h3>Converted Result</h3><p>Enter a value on the left to see the live conversion.</p></div>
+  </div>
+</div>
+<article class="oc-panel2-educational-content oc2-card"><h2>Conversion Guide &amp; Formula</h2><p>Use the converter above to calculate accurate values between supported units.</p></article>
+<section class="editorial-section faq-section oc-panel2-faq-section" id="faq"><h2>Frequently Asked Questions</h2><div class="faq-list">
+    <details class="faq-item" open="">
+      <summary>How do I convert degrees to radians?</summary>
+      <div class="faq-answer"><p>Multiply degrees by π / 180 (approximately 0.0174532925). For example, 180° = π rad (≈ 3.141593 rad) and 90° = π/2 rad (≈ 1.570796 rad).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>How do I convert radians to degrees?</summary>
+      <div class="faq-answer"><p>Multiply radians by 180 / π (approximately 57.2957795). For example, 1 radian equals approximately 57.2958° and 2π radians equal exactly 360°.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>What is a gradian (gon) and where is it used?</summary>
+      <div class="faq-answer"><p>A gradian (gon) divides a full circle into 400 equal parts, making a right angle exactly 100 gon. It is widely used in European land surveying and civil engineering.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>How many arcminutes and arcseconds are in one degree?</summary>
+      <div class="faq-answer"><p>One degree equals exactly 60 arcminutes (60′), and one arcminute equals exactly 60 arcseconds (60″), so 1° = 3,600″.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>What is a milliradian (mrad)?</summary>
+      <div class="faq-answer"><p>One milliradian equals 0.001 radians (1,000 mrad = 1 rad). Because sin(0.001) ≈ 0.001, 1 mrad subtends roughly 1 metre at a distance of 1,000 metres, making it popular in optics, surveying, and ballistics.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Does this converter support negative angles and angles above 360°?</summary>
+      <div class="faq-answer"><p>Yes. Negative angles (clockwise rotation) and multi-revolution angles (such as 720° = 2 turns) are converted mathematically without silently wrapping them into 0°–360°.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>What is 1 revolution (turn) in degrees, radians, and gradians?</summary>
+      <div class="faq-answer"><p>One full revolution equals exactly 360°, 2π radians (≈ 6.283185 rad), 400 gradians, 21,600 arcminutes, and 1,296,000 arcseconds.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Why is radian the standard SI unit for plane angles?</summary>
+      <div class="faq-answer"><p>In calculus and physics, derivatives of sin(x) and cos(x) and arc-length formula s = rθ only hold cleanly without extra scaling factors when θ is measured in radians.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>What happens when I enter 0?</summary>
+      <div class="faq-answer"><p>Zero in any angle unit converts to exactly 0 in every other angle unit.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>How are very small or very large angles formatted?</summary>
+      <div class="faq-answer"><p>Internal math uses full IEEE-754 double precision; displayed outputs trim meaningless trailing zeroes and switch to scientific notation only for extreme magnitudes.</p></div>
+    </details></div></section>
+<nav class="oc-related-links" aria-label="Related:">
+  <span><strong>Related:</strong></span> <a href="/bmi-calculator">BMI Calculator</a> <a href="/length">Length Converter</a> <a href="/weight-mass">Weight Converter</a> <a href="/temperature">Temperature Converter</a>
+</nav>
+</main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight &amp; Mass</a></li>
+            <li><a href="/volume-capacity">Volume &amp; Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust &amp; Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About &amp; Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap &amp; Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>© 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+<script src="assets/omni-search.js" defer=""></script>
+<script>
+(function(){
+  const CFG = {"lang":"en","err":"Please enter a valid finite number. Empty or non-numeric input cannot be converted."};
+  const TO_RAD = {
+    deg: Math.PI / 180,
+    rad: 1,
+    grad: Math.PI / 200,
+    arcmin: Math.PI / (180 * 60),
+    arcsec: Math.PI / (180 * 3600),
+    rev: 2 * Math.PI,
+    mrad: 0.001
+  };
+  const SYM = { deg: '°', rad: ' rad', grad: ' gon', arcmin: '′', arcsec: '″', rev: ' rev', mrad: ' mrad' };
+  const valEl = document.getElementById('ang-val');
+  const fromEl = document.getElementById('ang-from');
+  const toEl = document.getElementById('ang-to');
+  const errEl = document.getElementById('ang-error');
+  const resEl = document.getElementById('ang-results');
+
+  function parseInput(raw) {
+    const s = String(raw || '').trim().replace(/\s+/g, '');
+    if (!s) return NaN;
+    if (/^-?\d+,\d+$/.test(s)) return Number(s.replace(',', '.'));
+    if (/^-?\d+(\.\d+)?(e[+-]?\d+)?$/i.test(s)) return Number(s);
+    return NaN;
+  }
+
+  function fmt(n) {
+    if (!Number.isFinite(n)) return '—';
+    const r = Math.abs(n) < 1e-12 ? 0 : n;
+    if (r !== 0 && (Math.abs(r) >= 1e9 || Math.abs(r) < 1e-5)) return r.toExponential(6);
+    return Number(r.toFixed(6)).toLocaleString(CFG.lang, { maximumFractionDigits: 6 });
+  }
+
+  function calculate() {
+    errEl.style.display = 'none';
+    resEl.style.opacity = '1';
+    const v = parseInput(valEl.value);
+    if (!Number.isFinite(v)) {
+      errEl.textContent = CFG.err;
+      errEl.style.display = 'block';
+      resEl.style.opacity = '0.45';
+      return;
+    }
+    const f = fromEl.value, t = toEl.value;
+    const rad = v * TO_RAD[f];
+    const out = rad / TO_RAD[t];
+    document.getElementById('ang-out-main').textContent = fmt(out) + SYM[t];
+    document.getElementById('ang-out-formula').textContent = fmt(v) + SYM[f] + ' → ' + fmt(out) + SYM[t];
+    for (const k of Object.keys(TO_RAD)) {
+      document.getElementById('ang-out-' + k).textContent = fmt(rad / TO_RAD[k]) + SYM[k];
+    }
+  }
+
+  valEl.addEventListener('input', calculate);
+  fromEl.addEventListener('change', calculate);
+  toEl.addEventListener('change', calculate);
+  document.getElementById('ang-calc-btn').addEventListener('click', calculate);
+  document.getElementById('ang-swap-btn').addEventListener('click', () => {
+    const tmp = fromEl.value; fromEl.value = toEl.value; toEl.value = tmp; calculate();
+  });
+  document.getElementById('ang-reset-btn').addEventListener('click', () => {
+    valEl.value = '180'; fromEl.value = 'deg'; toEl.value = 'rad'; calculate();
+  });
+  calculate();
+})();
+</script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quadratische-Gleichung-Rechner, ax² + bx + c = 0 Schritt für Schritt lösen | OmniConverter</title>
+  <meta name="description" content="Lösen Sie jede quadratische Gleichung ax² + bx + c = 0 sofort. Berechnet Diskriminante, reelle und komplexe Nullstellen, Scheitelpunkt und Rechenweg.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/quadratische-gleichung-rechner">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/quadratic-formula-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-formula-cuadratica">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/quadratische-gleichung-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-formula-quadratica">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/quadratic-formula-calculator">
+  <meta property="og:title" content="Quadratische-Gleichung-Rechner — ax² + bx + c = 0 Schritt für Schritt lösen | OmniConverter">
+  <meta property="og:description" content="Lösen Sie jede quadratische Gleichung ax² + bx + c = 0 sofort. Berechnet Diskriminante, reelle und komplexe Nullstellen, Scheitelpunkt und Rechenweg.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/de/quadratische-gleichung-rechner">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quadratische-Gleichung-Rechner — ax² + bx + c = 0 Schritt für Schritt lösen | OmniConverter">
+  <meta name="twitter:description" content="Lösen Sie jede quadratische Gleichung ax² + bx + c = 0 sofort. Berechnet Diskriminante, reelle und komplexe Nullstellen, Scheitelpunkt und Rechenweg.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 1rem; margin-bottom: 1.15rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.75rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem; margin-bottom: 1rem; align-items: center; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.55rem 0.95rem; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.95rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.8rem; color: var(--oc-muted, #475569); margin-bottom: 0.3rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.26rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-steps-box { margin-top: 1.15rem; background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; }
+    .oc-steps-box h3 { margin: 0 0 0.6rem; font-size: 1rem; }
+    .oc-steps-box ol { margin: 0 0 0 1.25rem; padding: 0; line-height: 1.65; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88rem; overflow-wrap: anywhere; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    .oc-hidden { display: none !important; }
+    @media (max-width: 640px) {
+      .oc-calc-shell { padding: 1rem 0.75rem 2rem; }
+      .oc-tool-card { padding: 1rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Quadratische-Gleichung-Rechner",
+  "url": "https://www.omniconverter.co.uk/de/quadratische-gleichung-rechner",
+  "description": "Lösen Sie jede quadratische Gleichung ax² + bx + c = 0 sofort. Berechnet Diskriminante, reelle und komplexe Nullstellen, Scheitelpunkt und Rechenweg.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "de",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://www.omniconverter.co.uk/de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Mathe-Rechner",
+      "item": "https://www.omniconverter.co.uk/de/wissenschaftlicher-rechner"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Quadratische-Gleichung-Rechner",
+      "item": "https://www.omniconverter.co.uk/de/quadratische-gleichung-rechner"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie lautet die allgemeine quadratische Lösungsformel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Die Mitternachtsformel (abc-Formel) lautet x = (-b ± √(b² - 4ac)) / (2a) und löst jede quadratische Gleichung ax² + bx + c = 0 mit a ≠ 0."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was sagt die Diskriminante D = b² - 4ac aus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Für D > 0 gibt es zwei reelle Lösungen, für D = 0 eine doppelte reelle Lösung und für D < 0 zwei komplex konjugierte Lösungen mit der imaginären Einheit i."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was passiert, wenn der Koeffizient a gleich 0 ist?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bei a = 0 entfällt der x²-Term und die Gleichung ist linear (bx + c = 0). Der Rechner teilt nicht durch Null, sondern löst x = -c / b."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann der Rechner negative und dezimale Koeffizienten verarbeiten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Sie können beliebige positive, negative, ganze oder dezimale Zahlen für a, b und c eingeben."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie werden komplexe Lösungen dargestellt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bei negativer Diskriminante (D < 0) erscheinen die Lösungen in der Standardform p + qi und p - qi mit p = -b / (2a) und q = √(|D|) / (2a)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was ist der Scheitelpunkt einer Parabel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Der Scheitelpunkt (h, k) ist der höchste oder tiefste Punkt der Parabel y = ax² + bx + c bei h = -b / (2a) und k = ah² + bh + c."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie gehe ich vor, wenn die Gleichung nicht gleich Null gesetzt ist?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bringen Sie alle Terme auf die linke Seite, fassen Sie gleichartige Glieder zusammen und lesen Sie dann a, b und c ab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie kann ich die berechneten Nullstellen überprüfen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Setzen Sie jede Lösung in ax² + bx + c ein oder nutzen Sie den Satz von Vieta: x₁ + x₂ = -b/a und x₁ · x₂ = c/a."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welches Ergebnis liefert 3x² + 0x + 0 = 0?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Für a = 3, b = 0 und c = 0 ist D = 0; es ergibt sich genau eine doppelte reelle Lösung bei x = 0."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Liefert die pq-Formel dasselbe Ergebnis wie die abc-Formel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Nach Division durch a sind pq-Formel und abc-Formel mathematisch identisch und liefern exakt dieselben Lösungen."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter-Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/hypothekenrechner" class="oc-nav-item">Finanzen</a>
+        <a href="/de/bmi-rechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/prozentrechner" class="oc-nav-item">Mathematik</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bauwesen</a>
+        <a href="/de/temperature" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/wissenschaftlicher-rechner" class="oc-mobile-nav-link">Wissenschaftlicher Rechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Ratgeber & Blog</a>
+        <a href="/de/sitemap.html" class="oc-mobile-nav-link">Alle Werkzeuge</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/de/">Startseite</a>
+        <span>/</span>
+        <a href="/de/mathematikrechner">Mathematikrechner</a>
+        <span>/</span>
+        <span>Quadratische-Gleichung-Rechner</span>
+      </nav>
+      <header class="oc-hero">
+        <h1>Quadratische-Gleichung-Rechner</h1>
+        <p>Lösen Sie ax² + bx + c = 0 mit Diskriminantenanalyse, reellen und komplexen Lösungen, Scheitelpunkt und Schritt-für-Schritt-Einsetzung.</p>
+      </header>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <section class="oc-tool-card" aria-label="Quadratische-Gleichung-Rechner">
+      <div id="quadError" class="oc-error-banner" role="alert"></div>
+      <form id="quadForm" onsubmit="return false;">
+        <div class="oc-form-grid">
+          <div class="oc-field">
+            <label for="coefA">Koeffizient a (x²-Term)</label>
+            <input type="number" id="coefA" value="1" step="any">
+          </div>
+          <div class="oc-field">
+            <label for="coefB">Koeffizient b (x-Term)</label>
+            <input type="number" id="coefB" value="-5" step="any">
+          </div>
+          <div class="oc-field">
+            <label for="coefC">Konstante c</label>
+            <input type="number" id="coefC" value="6" step="any">
+          </div>
+        </div>
+        <div class="oc-actions">
+          <button type="button" id="quadCalcBtn" class="oc-btn-primary">Gleichung lösen</button>
+          <button type="button" id="quadResetBtn" class="oc-btn-secondary">Zurücksetzen</button>
+        </div>
+        <div class="oc-actions">
+          <span style="font-size:0.86rem;font-weight:600;color:#475569;">Schnellbeispiele:</span>
+          <button type="button" class="oc-btn-secondary quad-ex" data-a="1" data-b="-5" data-c="6">x² - 5x + 6 = 0</button>
+          <button type="button" class="oc-btn-secondary quad-ex" data-a="1" data-b="-4" data-c="4">x² - 4x + 4 = 0</button>
+          <button type="button" class="oc-btn-secondary quad-ex" data-a="1" data-b="1" data-c="1">x² + x + 1 = 0</button>
+          <button type="button" class="oc-btn-secondary quad-ex" data-a="2" data-b="3" data-c="-2">2x² + 3x - 2 = 0</button>
+        </div>
+      </form>
+
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Erste Lösung (x₁)</div>
+          <div class="oc-result-value" id="qRoot1" data-raw="">—</div>
+        </div>
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Zweite Lösung (x₂)</div>
+          <div class="oc-result-value" id="qRoot2" data-raw="">—</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Diskriminante (D = b² - 4ac)</div>
+          <div class="oc-result-value" id="qDisc" data-raw="">—</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Anzahl der Lösungen</div>
+          <div class="oc-result-value" id="qCount" data-raw="">—</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Art der Lösungen</div>
+          <div class="oc-result-value" id="qClass" style="font-size:1rem;">—</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Scheitelpunkt der Parabel (h, k)</div>
+          <div class="oc-result-value" id="qVertex" data-raw="">—</div>
+        </div>
+      </div>
+
+      <div class="oc-steps-box">
+        <h3>Schritt-für-Schritt-Einsetzung in die Mitternachtsformel</h3>
+        <ol id="qSteps"></ol>
+      </div>
+      <p class="oc-disclaimer">Berechnungen erfolgen mit IEEE-754-Doppelpräzision und sauberer Rundung. Für a = 0 ist die Gleichung linear (bx + c = 0) statt quadratisch.</p>
+    </section>
+
+    <script>
+      (function () {
+        const M = {"clsTwoReal":"Zwei verschiedene reelle Lösungen (D > 0)","clsOneReal":"Eine doppelte reelle Lösung (D = 0)","clsTwoComplex":"Zwei komplex konjugierte Lösungen (D < 0)","clsLinear":"Lineare Gleichung (a = 0, nicht quadratisch)","clsIdentity":"Unendlich viele Lösungen (0 = 0)","clsNoSol":"Keine Lösung (Widerspruch)","errInvalid":"Bitte geben Sie gültige endliche Zahlen für a, b und c ein."};
+
+        function cleanNum(n) {
+          if (Math.abs(n) < 1e-12) return 0;
+          return Number(n.toFixed(6));
+        }
+        function fmt(n) {
+          const v = cleanNum(n);
+          return String(v);
+        }
+
+        function solve() {
+          const errEl = document.getElementById('quadError');
+          errEl.classList.remove('visible');
+          errEl.textContent = '';
+
+          const rawA = document.getElementById('coefA').value.trim();
+          const rawB = document.getElementById('coefB').value.trim();
+          const rawC = document.getElementById('coefC').value.trim();
+          const a = Number(rawA), b = Number(rawB), c = Number(rawC);
+
+          if (rawA === '' || rawB === '' || rawC === '' || !Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(c)) {
+            errEl.textContent = M.errInvalid;
+            errEl.classList.add('visible');
+            return;
+          }
+
+          const setEl = (id, text, raw) => {
+            const el = document.getElementById(id);
+            el.textContent = text;
+            if (raw !== undefined) el.setAttribute('data-raw', String(raw));
+          };
+          const steps = [];
+
+          if (a === 0) {
+            setEl('qDisc', 'N/A', 'NA');
+            setEl('qVertex', 'N/A', 'NA');
+            if (b === 0) {
+              if (c === 0) {
+                setEl('qClass', M.clsIdentity);
+                setEl('qCount', '∞', 'INF');
+                setEl('qRoot1', '∞', 'INF');
+                setEl('qRoot2', '—', 'NA');
+                steps.push('0x² + 0x + 0 = 0 => 0 = 0 (identity)');
+              } else {
+                setEl('qClass', M.clsNoSol);
+                setEl('qCount', '0', '0');
+                setEl('qRoot1', '—', 'NA');
+                setEl('qRoot2', '—', 'NA');
+                steps.push(fmt(c) + ' = 0 (contradiction, no solution)');
+              }
+            } else {
+              const x = cleanNum(-c / b);
+              setEl('qClass', M.clsLinear);
+              setEl('qCount', '1', '1');
+              setEl('qRoot1', fmt(x), fmt(x));
+              setEl('qRoot2', '—', 'NA');
+              steps.push('a = 0 => linear equation: ' + fmt(b) + 'x + (' + fmt(c) + ') = 0');
+              steps.push('x = -(' + fmt(c) + ') / (' + fmt(b) + ') = ' + fmt(x));
+            }
+            document.getElementById('qSteps').innerHTML = steps.map(s => '<li>' + s + '</li>').join('');
+            return;
+          }
+
+          const D = cleanNum(b * b - 4 * a * c);
+          const h = cleanNum(-b / (2 * a));
+          const k = cleanNum(a * h * h + b * h + c);
+          setEl('qDisc', fmt(D), fmt(D));
+          setEl('qVertex', '(' + fmt(h) + ', ' + fmt(k) + ')', fmt(h) + ',' + fmt(k));
+
+          steps.push('Equation: (' + fmt(a) + ')x² + (' + fmt(b) + ')x + (' + fmt(c) + ') = 0');
+          steps.push('D = b² - 4ac = (' + fmt(b) + ')² - 4(' + fmt(a) + ')(' + fmt(c) + ') = ' + fmt(D));
+
+          if (D > 0) {
+            const sqrtD = Math.sqrt(D);
+            const r1 = cleanNum((-b + sqrtD) / (2 * a));
+            const r2 = cleanNum((-b - sqrtD) / (2 * a));
+            setEl('qClass', M.clsTwoReal);
+            setEl('qCount', '2', '2');
+            setEl('qRoot1', fmt(r1), fmt(r1));
+            setEl('qRoot2', fmt(r2), fmt(r2));
+            steps.push('√D = √' + fmt(D) + ' = ' + fmt(sqrtD));
+            steps.push('x₁ = (-(' + fmt(b) + ') + ' + fmt(sqrtD) + ') / (2·' + fmt(a) + ') = ' + fmt(r1));
+            steps.push('x₂ = (-(' + fmt(b) + ') - ' + fmt(sqrtD) + ') / (2·' + fmt(a) + ') = ' + fmt(r2));
+          } else if (D === 0) {
+            const r = cleanNum(-b / (2 * a));
+            setEl('qClass', M.clsOneReal);
+            setEl('qCount', '1', '1');
+            setEl('qRoot1', fmt(r), fmt(r));
+            setEl('qRoot2', fmt(r), fmt(r));
+            steps.push('D = 0 => repeated real root');
+            steps.push('x = -(' + fmt(b) + ') / (2·' + fmt(a) + ') = ' + fmt(r));
+          } else {
+            const realPart = cleanNum(-b / (2 * a));
+            const imagPart = cleanNum(Math.sqrt(Math.abs(D)) / Math.abs(2 * a));
+            const c1 = fmt(realPart) + ' + ' + fmt(imagPart) + 'i';
+            const c2 = fmt(realPart) + ' - ' + fmt(imagPart) + 'i';
+            setEl('qClass', M.clsTwoComplex);
+            setEl('qCount', '2 (complex)', '2C');
+            setEl('qRoot1', c1, c1);
+            setEl('qRoot2', c2, c2);
+            steps.push('D < 0 => √|D| = √' + fmt(Math.abs(D)) + ' = ' + fmt(Math.sqrt(Math.abs(D))));
+            steps.push('x₁ = ' + c1 + ',  x₂ = ' + c2);
+          }
+
+          document.getElementById('qSteps').innerHTML = steps.map(s => '<li>' + s + '</li>').join('');
+        }
+
+        document.getElementById('quadCalcBtn').addEventListener('click', solve);
+        document.getElementById('quadResetBtn').addEventListener('click', function () {
+          document.getElementById('coefA').value = '1';
+          document.getElementById('coefB').value = '-5';
+          document.getElementById('coefC').value = '6';
+          solve();
+        });
+        document.querySelectorAll('.quad-ex').forEach(btn => {
+          btn.addEventListener('click', function () {
+            document.getElementById('coefA').value = btn.getAttribute('data-a');
+            document.getElementById('coefB').value = btn.getAttribute('data-b');
+            document.getElementById('coefC').value = btn.getAttribute('data-c');
+            solve();
+          });
+        });
+        ['coefA', 'coefB', 'coefC'].forEach(id => document.getElementById(id).addEventListener('change', solve));
+        solve();
+      })();
+    </script>
+      <article class="oc-main-editorial oc2-card">
+
+      <section class="oc-content-section">
+        <h2>Wie der Quadratische-Gleichung-Rechner funktioniert</h2>
+        <p>Eine quadratische Gleichung ist eine Polynomgleichung zweiten Grades in der allgemeinen Form <code>ax² + bx + c = 0</code>, wobei <code>a</code>, <code>b</code> und <code>c</code> bekannte reelle Zahlen sind und <code>a ≠ 0</code> gilt. Quadratische Gleichungen begegnen uns überall in Schule, Studium, Physik, Technik und Wirtschaft, etwa bei Wurfparabeln, Bremswegen, elektrischen Schwingkreisen oder der Gewinnmaximierung. Während einfache ganzzahlige Gleichungen manchmal durch Ausklammern oder den Satz von Vieta gelöst werden können, liefert die allgemeine Lösungsformel (abc-Formel bzw. Mitternachtsformel) für beliebige Dezimalzahlen, negative Koeffizienten und komplexe Nullstellen stets ein exaktes Ergebnis.</p>
+        <p>Dieser Rechner wertet automatisch die Diskriminante <code>D = b² - 4ac</code> aus, ordnet die Lösungen eindeutig ein (zwei reelle Lösungen, eine doppelte reelle Lösung oder zwei komplex konjugierte Lösungen), berechnet den Scheitelpunkt der zugehörigen Parabel und dokumentiert jeden Einsetzungsschritt. Auch der Sonderfall <code>a = 0</code> wird sauber ohne Division durch Null behandelt und als lineare Gleichung <code>bx + c = 0</code> gelöst.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Die Mitternachtsformel (abc-Formel) und die Diskriminante</h2>
+        <p>Durch quadratische Ergänzung der Gleichung <code>ax² + bx + c = 0</code> erhält man die bekannte Mitternachtsformel:</p>
+        <p><code>x = (-b ± √(b² - 4ac)) / (2a)</code></p>
+        <p>Der Ausdruck unter der Wurzel, <code>D = b² - 4ac</code>, heißt <strong>Diskriminante</strong>. Ihr Vorzeichen entscheidet sofort über die Anzahl und Art der Lösungen sowie über die Lage der Parabel <code>y = ax² + bx + c</code> zur x-Achse:</p>
+        <ul>
+          <li><strong>D &gt; 0 (Positive Diskriminante):</strong> Die Quadratwurzel aus <code>D</code> ist eine positive reelle Zahl; es gibt <strong>zwei verschiedene reelle Lösungen</strong>. Die Parabel schneidet die x-Achse an zwei Punkten.</li>
+          <li><strong>D = 0 (Diskriminante gleich Null):</strong> Der Wurzelterm entfällt, sodass <strong>eine doppelte reelle Lösung</strong> bei <code>x = -b / (2a)</code> entsteht. Der Scheitelpunkt berührt die x-Achse genau einmal.</li>
+          <li><strong>D &lt; 0 (Negative Diskriminante):</strong> Die Wurzel aus einer negativen Zahl führt zur imaginären Einheit <code>i = √(-1)</code> und liefert <strong>zwei komplex konjugierte Lösungen</strong> der Form <code>p + qi</code> und <code>p - qi</code> mit <code>p = -b / (2a)</code> und <code>q = √(|D|) / (2a)</code>. Die Parabel hat keine reellen Schnittpunkte mit der x-Achse.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Durchgerechnete Beispiele für alle Fälle</h2>
+        <p>Die folgenden Beispiele zeigen alle typischen Konstellationen, die in Prüfungen und praktischen Anwendungen auftreten:</p>
+        <ul>
+          <li><strong>Beispiel 1, Zwei reelle Lösungen (<code>x² - 5x + 6 = 0</code>):</strong> Mit <code>a = 1</code>, <code>b = -5</code>, <code>c = 6</code> gilt <code>D = (-5)² - 4(1)(6) = 1</code>. Daraus folgen <code>x₁ = 3</code> und <code>x₂ = 2</code>.</li>
+          <li><strong>Beispiel 2, Doppelte Nullstelle (<code>x² - 4x + 4 = 0</code>):</strong> Mit <code>a = 1</code>, <code>b = -4</code>, <code>c = 4</code> ist <code>D = 16 - 16 = 0</code>, also genau eine doppelte Lösung <code>x = 2</code> entsprechend <code>(x - 2)² = 0</code>.</li>
+          <li><strong>Beispiel 3, Komplexe Lösungen (<code>x² + x + 1 = 0</code>):</strong> Mit <code>a = 1</code>, <code>b = 1</code>, <code>c = 1</code> ergibt sich <code>D = -3</code>, was zu <code>x₁ = -0.5 + 0.866025i</code> und <code>x₂ = -0.5 - 0.866025i</code> führt.</li>
+          <li><strong>Beispiel 4, Führender Koeffizient a ≠ 1 (<code>2x² + 3x - 2 = 0</code>):</strong> Hier ist <code>D = 9 + 16 = 25</code>, somit <code>x = (-3 ± 5) / 4</code> mit <code>x₁ = 0.5</code> und <code>x₂ = -2</code>.</li>
+          <li><strong>Beispiel 5, Linearer Grenzfall (<code>0x² + 4x - 8 = 0</code>):</strong> Bei <code>a = 0</code> vermeidet der Rechner die Division durch Null und löst <code>4x - 8 = 0</code> direkt zu <code>x = 2</code>.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Scheitelpunkt, Symmetrieachse und pq-Formel im Vergleich</h2>
+        <p>Jede quadratische Funktion <code>f(x) = ax² + bx + c</code> beschreibt eine Parabel mit dem <strong>Scheitelpunkt</strong> <code>(h, k)</code>, wobei <code>h = -b / (2a)</code> und <code>k = f(h) = c - b² / (4a)</code> gilt. Für <code>a &gt; 0</code> ist die Parabel nach oben geöffnet und der Scheitelpunkt ist das globale Minimum; für <code>a &lt; 0</code> ist sie nach unten geöffnet und der Scheitelpunkt bildet das Maximum.</p>
+        <p>Im deutschsprachigen Unterricht wird neben der abc-Formel häufig die <strong>pq-Formel</strong> eingesetzt, nachdem man die gesamte Gleichung durch <code>a</code> teilt (<code>x² + px + q = 0</code> mit <code>p = b/a</code> und <code>q = c/a</code>). Beide Verfahren sind mathematisch vollständig äquivalent und liefern exakt dieselben Nullstellen; die abc-Formel spart jedoch den vorbereitenden Divisionsschritt.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Satz von Vieta zur schnellen Ergebniskontrolle</h2>
+        <p>Über den Satz von Vieta lassen sich die Lösungen <code>x₁</code> und <code>x₂</code> in Sekunden überprüfen:</p>
+        <ul>
+          <li><strong>Summe der Lösungen:</strong> <code>x₁ + x₂ = -b / a</code></li>
+          <li><strong>Produkt der Lösungen:</strong> <code>x₁ · x₂ = c / a</code></li>
+        </ul>
+        <p>Diese beiden Beziehungen gelten sowohl für reelle als auch für komplexe Nullstellen und decken Vorzeichenfehler sofort auf.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Numerische Stabilität und Gleitkommagenauigkeit</h2>
+        <p>Bei sehr großen oder sehr kleinen Dezimalkoeffizienten können einfache Rechenprogramme unschöne Gleitkommaartefakte wie <code>-0</code> erzeugen. Dieser Rechner normalisiert negative Nullen sauber auf <code>0</code>, nutzt numerisch stabile Ausdrücke und zeigt bis zu sechs aussagekräftige Nachkommastellen an, während exakte ganze Zahlen ohne unnötige Nachkommastellen erscheinen.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Praktische Anwendungen in Physik, Technik und Wirtschaft</h2>
+        <p>In der Mechanik beschreibt <code>h(t) = -½gt² + v₀t + h₀</code> die Höhe eines geworfenen Körpers zu jedem Zeitpunkt <code>t</code>; die Flugdauer bis zum Aufprall ergibt sich als positive Nullstelle dieser quadratischen Gleichung. In der Elektrotechnik entscheidet die Diskriminante der charakteristischen Gleichung eines RLC-Schwingkreises darüber, ob das System aperiodisch gedämpft (<code>D &gt; 0</code>), im aperiodischen Grenzfall (<code>D = 0</code>) oder schwingungsfähig (<code>D &lt; 0</code>) arbeitet. In der Betriebswirtschaftslehre führt eine lineare Preis-Absatz-Funktion zu einer quadratischen Erlösfunktion, deren Scheitelpunkt den umsatzmaximalen Preis liefert.</p>
+        <p>Auch in der Architektur bei Parabelbögen, in der Flächenberechnung und bei Abstandsproblemen im Koordinatensystem entstehen regelmäßig quadratische Gleichungen. Der Schritt-für-Schritt-Rechenweg hilft dabei, eigene Handrechnungen zuverlässig zu prüfen und Zusammenhänge zwischen Koeffizienten und Parabelform direkt nachzuvollziehen.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Typische Rechenfehler beim Lösen von Hand vermeiden</h2>
+        <p>Die vier häufigsten Fehlerquellen beim schriftlichen Rechnen sind: die Gleichung vor dem Ablesen von <code>a</code>, <code>b</code> und <code>c</code> nicht auf Null umzustellen; beim Quadrieren eines negativen <code>b</code> das Minuszeichen stehen zu lassen (<code>(-5)²</code> ist stets <code>+25</code>); das Vorzeichen von <code>-4ac</code> bei negativem <code>c</code> falsch zu setzen; sowie nur die Wurzel statt des gesamten Zählers <code>-b ± √D</code> durch <code>2a</code> zu teilen. Ein schneller Abgleich mit der Schritt-für-Schritt-Ausgabe dieses Rechners macht jeden dieser Fehler sofort sichtbar.</p>
+        <p>Darüber hinaus lohnt sich bei Anwendungsaufgaben aus Physik und Technik stets eine Plausibilitätsprüfung der erhaltenen Lösungen: Bei Zeit- oder Längenberechnungen ist häufig nur die positive reelle Wurzel physikalisch sinnvoll, während die zweite mathematische Lösung außerhalb des betrachteten Definitionsbereichs liegt. Durch die gleichzeitige Anzeige von Diskriminante, beiden Lösungen und Scheitelpunkt behalten Sie alle relevanten Kenngrößen einer quadratischen Gleichung jederzeit klar im Blick.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Faktorisieren, quadratische Ergänzung und Mitternachtsformel im Vergleich</h2>
+        <p>Für das Lösen von <code>ax² + bx + c = 0</code> stehen drei bewährte algebraische Verfahren bereit. Das <strong>Faktorisieren</strong> (etwa über den Satz von Vieta) ist am schnellsten, wenn kleine ganzzahlige Koeffizienten vorliegen und die Diskriminante eine Quadratzahl ist, wie bei <code>x² - 5x + 6 = (x - 2)(x - 3) = 0</code>. Die <strong>quadratische Ergänzung</strong> überführt die Gleichung in die Scheitelpunktform <code>a(x - h)² + k = 0</code>, wodurch der Scheitelpunkt unmittelbar ablesbar wird, ein entscheidender Vorteil in der Analysis und Kurvendiskussion. Die <strong>Mitternachtsformel (abc-Formel)</strong> schließlich ist das universelle Werkzeug, das ohne Probieren auch bei Dezimalzahlen, großen Koeffizienten, irrationalen Wurzeln und komplexen Lösungen zuverlässig funktioniert.</p>
+        <p>Besonders hilfreich für Klausuren und technische Berechnungen ist die schnelle Diagnose über die Diskriminante <code>D = b² - 4ac</code>: Sind <code>a</code>, <code>b</code> und <code>c</code> ganze Zahlen und ist <code>D</code> eine nichtnegative Quadratzahl (wie 0, 1, 4, 9, 16 oder 25), besitzt die Gleichung stets rationale Lösungen und lässt sich sauber faktorisieren. Ist <code>D</code> positiv, aber keine Quadratzahl, entstehen irrationale reelle Nullstellen; bei negativem <code>D</code> liegen zwei komplex konjugierte Lösungen vor. Im Zusammenspiel mit dem Scheitelpunkt und dem Rechenweg erhalten Sie so jederzeit eine vollständige mathematische Auswertung.</p>
+        <p>Darüber hinaus erlaubt die Darstellung im komplexen Zahlenraum das nahtlose Weiterrechnen in der Elektrotechnik, Signalverarbeitung und Regelungstechnik, wo komplexe Eigenwerte Schwingungsfrequenzen und Dämpfungsfaktoren präzise beschreiben. Unabhängig davon, ob Sie Schulaufgaben kontrollieren, eine Ingenieurformel auswerten oder Parameterstudien durchführen, liefert dieser Rechner in Sekunden verlässliche und nachvollziehbare Ergebnisse.</p>
+        <p>Auch der direkte Zusammenhang zwischen den einzelnen Koeffizienten und der grafischen Parabelform lässt sich mithilfe des Rechners anschaulich nachvollziehen: Ein größerer Betrag von <code>a</code> streckt die Parabel enger zusammen, ein Vorzeichenwechsel von <code>a</code> spiegelt sie an der x-Achse, und eine Änderung der Konstante <code>c</code> verschiebt den gesamten Graphen senkrecht nach oben oder unten, ohne die Öffnungsweite zu verändern. Wenn Sie schrittweise einzelne Parameter variieren, erkennen Sie sofort, ab welchem Schwellenwert die Diskriminante das Vorzeichen wechselt und reelle Nullstellen in komplexe Lösungen übergehen, ein besonders hilfreicher Effekt für Klausuren, Physikaufgaben und technische Optimierungsmodelle. Probieren Sie dazu auch die vorgefertigten Schnellbeispiele oberhalb des Ergebnisbereichs aus, um alle drei Diskriminantenfälle direkt miteinander zu vergleichen. So gewinnen Sie im Handumdrehen ein sicheres Gefühl für reelle, doppelte und komplexe Lösungen in Schule, Studium und technischer Praxis. Gleichzeitig dokumentiert die schrittweise Einsetzung jede einzelne Rechenoperation transparent, sodass sich auch komplexe Aufgaben mit Dezimalzahlen oder negativen Vorzeichen mühelos nachvollziehen und ohne Flüchtigkeitsfehler sicher Schritt für Schritt im Alltag kontrollieren lassen.</p>
+      </section>
+    
+      </article>
+    
+
+
+    <section class="oc-faq-section" id="faq">
+      <h2>Häufig gestellte Fragen zum Quadratische-Gleichung-Rechner</h2>
+      <div class="oc-faq-list">
+        <details class="oc-faq-item">
+          <summary>Wie lautet die allgemeine quadratische Lösungsformel?</summary>
+          <p>Die Mitternachtsformel (abc-Formel) lautet x = (-b ± √(b² - 4ac)) / (2a) und löst jede quadratische Gleichung ax² + bx + c = 0 mit a ≠ 0.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Was sagt die Diskriminante D = b² - 4ac aus?</summary>
+          <p>Für D &gt; 0 gibt es zwei reelle Lösungen, für D = 0 eine doppelte reelle Lösung und für D &lt; 0 zwei komplex konjugierte Lösungen mit der imaginären Einheit i.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Was passiert, wenn der Koeffizient a gleich 0 ist?</summary>
+          <p>Bei a = 0 entfällt der x²-Term und die Gleichung ist linear (bx + c = 0). Der Rechner teilt nicht durch Null, sondern löst x = -c / b.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Kann der Rechner negative und dezimale Koeffizienten verarbeiten?</summary>
+          <p>Ja. Sie können beliebige positive, negative, ganze oder dezimale Zahlen für a, b und c eingeben.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Wie werden komplexe Lösungen dargestellt?</summary>
+          <p>Bei negativer Diskriminante (D &lt; 0) erscheinen die Lösungen in der Standardform p + qi und p - qi mit p = -b / (2a) und q = √(|D|) / (2a).</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Was ist der Scheitelpunkt einer Parabel?</summary>
+          <p>Der Scheitelpunkt (h, k) ist der höchste oder tiefste Punkt der Parabel y = ax² + bx + c bei h = -b / (2a) und k = ah² + bh + c.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Wie gehe ich vor, wenn die Gleichung nicht gleich Null gesetzt ist?</summary>
+          <p>Bringen Sie alle Terme auf die linke Seite, fassen Sie gleichartige Glieder zusammen und lesen Sie dann a, b und c ab.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Wie kann ich die berechneten Nullstellen überprüfen?</summary>
+          <p>Setzen Sie jede Lösung in ax² + bx + c ein oder nutzen Sie den Satz von Vieta: x₁ + x₂ = -b/a und x₁ · x₂ = c/a.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Welches Ergebnis liefert 3x² + 0x + 0 = 0?</summary>
+          <p>Für a = 3, b = 0 und c = 0 ist D = 0; es ergibt sich genau eine doppelte reelle Lösung bei x = 0.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Liefert die pq-Formel dasselbe Ergebnis wie die abc-Formel?</summary>
+          <p>Ja. Nach Division durch a sind pq-Formel und abc-Formel mathematisch identisch und liefern exakt dieselben Lösungen.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="oc-related-section">
+      <h2>Verwandte Mathe-Rechner</h2>
+      <div class="oc-related-grid">
+        <a class="oc-related-card" href="/de/wissenschaftlicher-rechner">
+          <h3>Wissenschaftlicher Rechner</h3>
+          <p>Berechnen Sie trigonometrische, logarithmische und algebraische Ausdrücke.</p>
+        </a>
+        <a class="oc-related-card" href="/de/prozentrechner">
+          <h3>Prozentrechner</h3>
+          <p>Ermitteln Sie Prozentwerte, Änderungen und Verhältnisse schnell.</p>
+        </a>
+        <a class="oc-related-card" href="/de/bruchrechner">
+          <h3>Bruchrechner</h3>
+          <p>Addieren, subtrahieren, multiplizieren, dividieren und kürzen Sie Brüche.</p>
+        </a>
+        <a class="oc-related-card" href="/de/standardabweichung-rechner">
+          <h3>Standardabweichungsrechner</h3>
+          <p>Berechnen Sie Varianz, Mittelwert und Standardabweichung.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter-Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Jede Formel ist mathematisch geprüft und datenschutzfreundlich.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/tilgungsrechner">Tilgungsrechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Gewinnspannen-Rechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Einheitenumrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+            <li><a href="/de/volume-capacity">Volumen &amp; Kapazität</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Info &amp; Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über OmniConverter</a></li>
+            <li><a href="/de/contact">Kontakt &amp; Support</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Alle Rechte vorbehalten. Berechnungen dienen Informationszwecken.</span>
+        <span>Unabhängige Plattform für präzise digitale Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Navigationsmenü öffnen";
+    const closeLbl = "Navigationsmenü schließen";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

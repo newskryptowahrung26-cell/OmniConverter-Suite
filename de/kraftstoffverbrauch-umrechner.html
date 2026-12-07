@@ -1,0 +1,531 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kraftstoffverbrauch-Umrechner (L/100 km, km/L, MPG US &amp; Imperial) | OmniConverter</title>
+  <meta name="description" content="Rechnen Sie Kraftstoffverbrauch exakt zwischen L/100 km, km/L, MPG (US) und MPG (Imperial/UK) mit internationalen Konstanten und Kehrwertformeln um.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/kraftstoffverbrauch-umrechner">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/fuel-economy-converter">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/conversor-consumo-combustible">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/kraftstoffverbrauch-umrechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/conversor-consumo-combustivel">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/fuel-economy-converter">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Kraftstoffverbrauch-Umrechner (L/100 km, km/L, MPG US &amp; Imperial) | OmniConverter">
+  <meta property="og:description" content="Rechnen Sie Kraftstoffverbrauch exakt zwischen L/100 km, km/L, MPG (US) und MPG (Imperial/UK) mit internationalen Konstanten und Kehrwertformeln um.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/de/kraftstoffverbrauch-umrechner">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Kraftstoffverbrauch-Umrechner (L/100 km, km/L, MPG US &amp; Imperial) | OmniConverter">
+  <meta name="twitter:description" content="Rechnen Sie Kraftstoffverbrauch exakt zwischen L/100 km, km/L, MPG (US) und MPG (Imperial/UK) mit internationalen Konstanten und Kehrwertformeln um.">
+  <link rel="stylesheet" href="../assets/omni-platform.css">
+  <style>
+  .tool-shell { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .breadcrumb { font-size: 0.9rem; color: #52606d; margin-bottom: 0.75rem; }
+  .breadcrumb a { color: #0f4c81; text-decoration: none; }
+  .tool-hero { margin-bottom: 1.5rem; }
+  .tool-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); margin: 0 0 0.5rem; color: #102a43; line-height: 1.2; }
+  .tool-intro { font-size: 1.05rem; color: #334e68; line-height: 1.6; max-width: 78ch; margin: 0; }
+  .calc-card { background: #ffffff; border: 1px solid #d9e2ec; border-radius: 14px; padding: 1.5rem; box-shadow: 0 6px 20px rgba(16,42,67,0.06); margin: 1.5rem 0; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 0.5rem 0 1rem; }
+  .field-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .field-group label, .group-title { font-size: 0.9rem; font-weight: 600; color: #334e68; display: block; margin-bottom: 0.3rem; }
+  .calc-select, .calc-input { border: 1px solid #bcccdc; border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 1rem; color: #102a43; background: #fff; width: 100%; box-sizing: border-box; }
+  .calc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+  .btn-primary { background: #0f4c81; color: #fff; border: none; border-radius: 8px; padding: 0.6rem 1.2rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+  .btn-primary:hover { background: #0b3a63; }
+  .btn-secondary { background: #f0f4f8; color: #243b53; border: 1px solid #bcccdc; border-radius: 8px; padding: 0.6rem 1.1rem; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+  .btn-copy { background: #eef6ff; color: #0f4c81; border: 1px solid #93c5fd; border-radius: 6px; padding: 0.4rem 0.8rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .calc-error { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 8px; background: #fff5f5; border: 1px solid #feb2b2; color: #9b2c2c; font-weight: 600; }
+  .results-panel { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #e2e8f0; }
+  .sub-heading { font-size: 1rem; color: #243b53; margin: 1.1rem 0 0.65rem; }
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; }
+  .res-box { background: #f8fafc; border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  .res-box.res-primary { background: #eef6ff; border-color: #93c5fd; }
+  .res-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; color: #486581; font-weight: 600; display: block; }
+  .res-val { font-size: 1.2rem; color: #102a43; word-break: break-word; }
+  .color-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .color-group { margin-bottom: 1.1rem; }
+  .inline-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .inline-row .calc-input { flex: 1 1 140px; }
+  .triple-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 0.6rem; }
+  .triple-row label { font-size: 0.82rem; font-weight: 600; color: #486581; display: flex; flex-direction: column; gap: 0.25rem; }
+  .color-swatch { width: 100%; height: 120px; border-radius: 12px; border: 1px solid #cbd5e1; margin-bottom: 1rem; }
+  .copy-list { display: flex; flex-direction: column; gap: 0.6rem; }
+  .copy-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; background: #f8fafc; border: 1px solid #d9e2ec; border-radius: 8px; padding: 0.6rem 0.8rem; }
+  .copy-row strong { font-size: 0.98rem; color: #102a43; word-break: break-all; }
+  .calc-note { margin-top: 0.85rem; font-size: 0.88rem; color: #486581; }
+  .editorial-section { margin: 2rem 0; line-height: 1.7; color: #243b53; }
+  .editorial-section h2 { font-size: 1.45rem; color: #102a43; margin-bottom: 0.75rem; }
+  .editorial-section h3 { font-size: 1.15rem; color: #102a43; margin: 1.2rem 0 0.4rem; }
+  .editorial-section p { margin: 0 0 0.9rem; }
+  .editorial-section ul { margin: 0 0 1rem 1.25rem; }
+  .editorial-section table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.93rem; display: block; overflow-x: auto; }
+  .editorial-section th, .editorial-section td { border: 1px solid #d9e2ec; padding: 0.6rem 0.75rem; text-align: left; }
+  .editorial-section th { background: #f0f4f8; color: #102a43; }
+  .faq-list { display: flex; flex-direction: column; gap: 0.65rem; }
+  .faq-item { border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.85rem 1rem; background: #fff; }
+  .faq-item summary { font-weight: 600; color: #102a43; cursor: pointer; }
+  .faq-answer { margin-top: 0.55rem; color: #334e68; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+  .related-card { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1rem; border: 1px solid #d9e2ec; border-radius: 10px; background: #fff; color: #0f4c81; text-decoration: none; font-weight: 600; }
+  .related-card:hover { background: #f0f4f8; }
+  .oc-ad-buffer { margin: 1.5rem 0; text-align: center; min-height: 90px; overflow: hidden; }
+  @media (max-width: 640px) { .calc-card { padding: 1rem; } }
+</style>
+  
+  <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Kraftstoffverbrauch-Umrechner","url":"https://www.omniconverter.co.uk/de/kraftstoffverbrauch-umrechner","description":"Rechnen Sie Kraftstoffverbrauch exakt zwischen L/100 km, km/L, MPG (US) und MPG (Imperial/UK) mit internationalen Konstanten und Kehrwertformeln um.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"de","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://www.omniconverter.co.uk/de/"},{"@type":"ListItem","position":2,"name":"Kraftstoffverbrauch-Umrechner","item":"https://www.omniconverter.co.uk/de/kraftstoffverbrauch-umrechner"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Warum entsprechen 10 km/L genau 10 L/100 km?","acceptedAnswer":{"@type":"Answer","text":"Weil L/100 km = 100 / (km/L) gilt. Fährt ein Fahrzeug 10 km mit 1 Liter Kraftstoff, benötigt es für 100 km exakt 100 / 10 = 10 Liter."}},{"@type":"Question","name":"Warum unterscheiden sich MPG (US) und MPG (Imperial/UK)?","acceptedAnswer":{"@type":"Answer","text":"Die britische Imperial-Gallone fasst 4,54609 Liter und ist damit rund 20,095 % größer als die US-Gallone (3,785411784 Liter). Dasselbe Fahrzeug erzielt daher in MPG Imperial immer einen höheren Zahlenwert als in MPG US."}},{"@type":"Question","name":"Ist ein niedrigerer oder höherer L/100-km-Wert besser?","acceptedAnswer":{"@type":"Answer","text":"Ein niedrigerer L/100-km-Wert ist besser, weil weniger Kraftstoff je 100 km verbraucht wird. Bei km/L und MPG ist dagegen ein höherer Wert besser."}},{"@type":"Question","name":"Warum darf bei der Umrechnung nicht 0 eingegeben werden?","acceptedAnswer":{"@type":"Answer","text":"Zwischen Verbrauchs- und Reichweiteneinheiten besteht eine reziproke Beziehung (Division durch den Eingabewert). Eine Division durch Null ist mathematisch unzulässig."}},{"@type":"Question","name":"Wie rechne ich MPG US in MPG Imperial um?","acceptedAnswer":{"@type":"Answer","text":"Multiplizieren Sie MPG US mit dem exakten Gallonenverhältnis 4,54609 / 3,785411784 (ca. 1,20095). 30 MPG US entsprechen etwa 36,0285 MPG Imperial."}},{"@type":"Question","name":"Wie rechne ich MPG Imperial in MPG US um?","acceptedAnswer":{"@type":"Answer","text":"Multiplizieren Sie MPG Imperial mit 3,785411784 / 4,54609 (ca. 0,832674). 30 MPG Imperial entsprechen etwa 24,9802 MPG US."}},{"@type":"Question","name":"Was sind 30 MPG US in L/100 km und km/L?","acceptedAnswer":{"@type":"Answer","text":"30 MPG US entsprechen exakt gerundet 12,7543 km/L beziehungsweise 7,8405 L/100 km."}},{"@type":"Question","name":"Berücksichtigt der Rechner Stadt- und Autobahnverbrauch?","acceptedAnswer":{"@type":"Answer","text":"Nein. Der Rechner wandelt ausschließlich Verbrauchseinheiten mathematisch exakt um. Reale Verbrauchswerte hängen von Fahrweise, Beladung, Reifen und Prüfzyklus (WLTP vs. EPA) ab."}},{"@type":"Question","name":"Kann ich Dezimalzahlen eingeben?","acceptedAnswer":{"@type":"Answer","text":"Ja. Positive Dezimalwerte werden in voller Gleitkommapräzision verarbeitet und übersichtlich formatiert ausgegeben."}},{"@type":"Question","name":"Wie genau rechnet dieser Umrechner?","acceptedAnswer":{"@type":"Answer","text":"Alle Zwischenschritte erfolgen ohne vorzeitige Rundung in IEEE-754-Doppelpräzision; Ergebnisse werden auf bis zu 4 Nachkommastellen gerundet angezeigt."}}]}</script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter-Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/hypothekenrechner" class="oc-nav-item">Finanzen</a>
+        <a href="/de/bmi-rechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/prozentrechner" class="oc-nav-item">Mathematik</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bauwesen</a>
+        <a href="/de/temperature" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden="">
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/wissenschaftlicher-rechner" class="oc-mobile-nav-link">Wissenschaftlicher Rechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Ratgeber &amp; Blog</a>
+        <a href="/de/sitemap.html" class="oc-mobile-nav-link">Alle Werkzeuge</a>
+      </div>
+    </nav>
+  </header>
+<main class="tool-shell oc-calc-container oc-fw-main" id="main-content" style="height: auto !important;">
+<nav class="breadcrumb oc-breadcrumb" aria-label="Breadcrumb">
+    <a href="https://www.omniconverter.co.uk/de/">Startseite</a> › <span>Kraftstoffverbrauch-Umrechner</span>
+  </nav>
+<div class="oc-calc-header">
+  <h1>Kraftstoffverbrauch-Umrechner</h1>
+    <p class="tool-intro">Rechnen Sie Kraftstoffverbrauch und Reichweite exakt zwischen Litern pro 100 Kilometer (L/100 km), Kilometern pro Liter (km/L), Meilen pro US-Gallone (MPG US) und Meilen pro Imperial-Gallone (MPG Imperial) um.</p>
+</div>
+<div class="oc-calc-grid" style="height: auto !important;">
+  <div class="oc-panel-inputs" style="height: auto !important;">
+<div class="tool-hero">
+    
+  </div>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1040px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block; overflow: visible;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:1040px;height:280px;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" width="1040" height="280" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-4766868021895107&amp;output=html&amp;h=280&amp;slotname=8769430001&amp;adk=1249940960&amp;adf=2244756779&amp;pi=t.ma~as.8769430001&amp;abgtt=6&amp;w=1040&amp;fwrn=4&amp;fwrnh=100&amp;lmt=1796373210&amp;rafmt=1&amp;format=1040x280&amp;url=about%3Ablank&amp;fwr=0&amp;fwrattr=true&amp;rpe=1&amp;resp_fmts=3&amp;aiof=14&amp;asro=0&amp;aimartd=4&amp;aieuf=1&amp;aicrs=1&amp;dt=1796373210945&amp;bpp=3&amp;bdt=7189&amp;idt=3&amp;shv=r20261203&amp;mjsv=m202612020101&amp;ptt=9&amp;saldr=aa&amp;abxe=1&amp;prev_fmts=0x0%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1118x280%2C1150x280%2C1200x280%2C1200x280%2C1080x280%2C1200x280%2C1080x280%2C1200x280%2C1200x280%2C1040x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1200x280%2C1200x280%2C1200x280%2C1150x280%2C1094x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1080x280%2C1100x280%2C1100x280%2C1100x280%2C1080x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1200x280%2C1200x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280%2C1040x280%2C1100x280%2C1100x280%2C1100x280%2C1040x280%2C1150x280%2C1094x280%2C1040x280%2C1040x280&amp;nras=1&amp;correlator=6698174728426&amp;frm=20&amp;pv=1&amp;u_tz=300&amp;u_his=1&amp;u_h=720&amp;u_w=1280&amp;u_ah=720&amp;u_aw=1280&amp;u_cd=24&amp;u_sd=1&amp;adx=120&amp;ady=329&amp;biw=1280&amp;bih=720&amp;scr_x=0&amp;scr_y=0&amp;eid=95404669%2C95409688%2C95409938%2C122881369%2C122882387&amp;oid=2&amp;pvsid=2550689236516655&amp;tmod=1182836495&amp;uas=3&amp;nvt=7&amp;fc=1920&amp;brdim=0%2C0%2C0%2C0%2C1280%2C0%2C1280%2C720%2C1280%2C720&amp;vis=1&amp;rsz=%7C%7CoeE%7C&amp;abl=CS&amp;pfx=0&amp;fu=128&amp;bc=23&amp;bz=1&amp;ifi=94&amp;uci=a!2m&amp;fsb=1&amp;dtd=123" data-google-container-id="a!2m" tabindex="0" title="Advertisement" aria-label="Advertisement"></iframe></div></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+<section class="calc-card" aria-label="Kraftstoffverbrauch-Umrechner">
+  <div class="calc-grid ">
+    <div class="field-group">
+      <label for="fuel-val">Verbrauch / Reichweite</label>
+      <input id="fuel-val" type="text" inputmode="decimal" class="calc-input" value="10">
+    </div>
+    <div class="field-group">
+      <label for="fuel-from">Ausgangseinheit</label>
+      <select id="fuel-from" class="calc-select">
+    <option value="kml">Kilometer pro Liter (km/L)</option>
+    <option value="l100">Liter pro 100 Kilometer (L/100 km)</option>
+    <option value="mpg_us">Meilen pro US-Gallone (MPG US)</option>
+    <option value="mpg_imp">Meilen pro Imperial-Gallone (MPG Imperial / UK)</option></select>
+    </div>
+    <div class="field-group">
+      <label for="fuel-to">Zieleinheit</label>
+      <select id="fuel-to" class="calc-select">
+    <option value="kml">Kilometer pro Liter (km/L)</option>
+    <option value="l100" selected="">Liter pro 100 Kilometer (L/100 km)</option>
+    <option value="mpg_us">Meilen pro US-Gallone (MPG US)</option>
+    <option value="mpg_imp">Meilen pro Imperial-Gallone (MPG Imperial / UK)</option></select>
+    </div>
+  </div>
+  <div class="calc-actions">
+    <button type="button" id="fuel-calc-btn" class="btn-primary">Verbrauch umrechnen</button>
+    <button type="button" id="fuel-reset-btn" class="btn-secondary">Zurücksetzen</button>
+  </div>
+  <div id="fuel-error" class="calc-error" role="alert" style="display:none;"></div>
+  <div id="fuel-results" class="results-panel" aria-live="polite" style="opacity: 1;">
+    <div class="results-grid">
+      <div class="res-box res-primary"><span class="res-label">Umgerechneter Wert</span><strong id="fuel-out-main" class="res-val">10 L/100 km</strong></div>
+      <div class="res-box"><span class="res-label">Verwendete Formel &amp; Konstante</span><strong id="fuel-out-formula" class="res-val" style="font-size:0.95rem;">100 ÷ 10 = 10</strong></div>
+    </div>
+    <h3 class="sub-heading">Alle äquivalenten Verbrauchswerte</h3>
+    <div class="results-grid">
+      <div class="res-box"><span class="res-label">km/L</span><strong id="fuel-out-kml" class="res-val">10 km/L</strong></div>
+      <div class="res-box"><span class="res-label">L/100 km</span><strong id="fuel-out-l100" class="res-val">10 L/100 km</strong></div>
+      <div class="res-box"><span class="res-label">MPG (US)</span><strong id="fuel-out-mpgus" class="res-val">23,5215 MPG (US)</strong></div>
+      <div class="res-box"><span class="res-label">MPG (Imperial / UK)</span><strong id="fuel-out-mpgimp" class="res-val">28,2481 MPG (Imperial)</strong></div>
+    </div>
+    <p class="calc-note">Exakte Konstanten: 1 internationale Meile = 1,609344 km, 1 US-Gallone = 3,785411784 L, 1 Imperial-Gallone = 4,54609 L. Dies ist ein Einheitenumrechner, kein Fahrzeug-Verbrauchsschätzer.</p>
+  </div>
+</section>
+  
+<section class="editorial-section">
+  <h2>Kraftstoffverbrauch vs. Kraftstoffeffizienz verstehen</h2>
+  <p>Bei Angaben zur Sparsamkeit von Fahrzeugen treffen weltweit zwei mathematisch gegenläufige Systeme aufeinander: <strong>Kraftstoffverbrauch</strong> (Volumen pro Strecke) und <strong>Kraftstoffeffizienz</strong> (Strecke pro Volumen). Im deutschsprachigen Raum sowie in der gesamten Europäischen Union, Kanada und Australien wird der Verbrauch in <strong>Litern pro 100 Kilometer (L/100 km)</strong> angegeben – je kleiner der Wert, desto sparsamer das Fahrzeug.</p>
+  <p>In den USA, Großbritannien, Japan und Brasilien dominieren hingegen Reichweitenangaben wie <strong>Meilen pro Gallone (MPG)</strong> oder <strong>Kilometer pro Liter (km/L)</strong> – je größer die Zahl, desto weiter fährt das Fahrzeug mit derselben Kraftstoffmenge.</p>
+</section>
+<section class="editorial-section">
+  <h2>Die vier internationalen Verbrauchseinheiten im Überblick</h2>
+  <ul>
+    <li><strong>Liter pro 100 Kilometer (L/100 km):</strong> Standard in Deutschland, Österreich, der Schweiz und der EU. Ein Verbrauch von 6,0 L/100 km bedeutet 6 Liter Kraftstoff für 100 gefahrene Kilometer.</li>
+    <li><strong>Kilometer pro Liter (km/L):</strong> Gebräuchlich in Japan, Brasilien und Teilen Asiens. 15 km/L bedeuten 15 Kilometer Reichweite pro Liter.</li>
+    <li><strong>Meilen pro US-Gallone (MPG US):</strong> Amtliche US-Einheit (EPA) auf Basis der US-Gallone mit exakt 3,785411784 Litern.</li>
+    <li><strong>Meilen pro Imperial-Gallone (MPG Imperial / UK):</strong> Britische Einheit auf Basis der Imperial-Gallone mit exakt 4,54609 Litern.</li>
+  </ul>
+</section>
+<section class="editorial-section">
+  <h2>Warum US-Gallone und Imperial-Gallone strikt getrennt werden müssen</h2>
+  <p>Obwohl beide Länder dieselbe internationale Meile (1,609344 km) verwenden, fasst die britische Imperial-Gallone über 20 % mehr Volumen als die US-Flüssiggallone. Wer US- und UK-Testberichte ohne Unterscheidung vergleicht, überschätzt oder unterschätzt den tatsächlichen Verbrauch systematisch um rund ein Fünftel. Deshalb kennzeichnet dieser Rechner beide Gallonenarten stets eindeutig.</p>
+</section>
+<section class="editorial-section">
+  <h2>Exakte Konstanten und reziproke Umrechnungsformeln</h2>
+  <p>Sämtliche Berechnungen basieren auf exakten internationalen Definitionen: <code>1 Meile = 1,609344 km</code>, <code>1 US-Gallone = 3,785411784 L</code> und <code>1 Imperial-Gallone = 4,54609 L</code>. Daraus folgen die exakten Formeln: <code>L/100 km = 100 / (km/L)</code>, <code>MPG US = km/L × 2,352145833</code> und <code>MPG Imperial = km/L × 2,824809363</code>. Da L/100 km reziprok zu km/L und MPG ist, halbiert sich der Verbrauch bei doppelter Effizienz.</p>
+</section>
+<section class="editorial-section">
+  <h2>Praxisbeispiele zur Kraftstoff-Umrechnung</h2>
+  <table>
+    <thead><tr><th>Eingabe</th><th>km/L</th><th>L/100 km</th><th>MPG (US)</th><th>MPG (Imperial)</th></tr></thead>
+    <tbody>
+      <tr><td>10 km/L</td><td>10,0000</td><td>10,0000</td><td>23,5215</td><td>28,2481</td></tr>
+      <tr><td>20 km/L</td><td>20,0000</td><td>5,0000</td><td>47,0429</td><td>56,4962</td></tr>
+      <tr><td>5 L/100 km</td><td>20,0000</td><td>5,0000</td><td>47,0429</td><td>56,4962</td></tr>
+      <tr><td>30 MPG US</td><td>12,7543</td><td>7,8405</td><td>30,0000</td><td>36,0285</td></tr>
+      <tr><td>30 MPG Imperial</td><td>10,6202</td><td>9,4160</td><td>24,9802</td><td>30,0000</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Rechenbeispiel:</strong> Ein Kompaktwagen mit 5,5 L/100 km erreicht <code>100 / 5,5 = 18,1818 km/L</code>. Das entspricht <code>42,7663 MPG US</code> und <code>51,3602 MPG Imperial</code>.</p>
+</section>
+<section class="editorial-section">
+  <h2>MPG-Illusion, Vergleichsgrenzen und typische Fehler</h2>
+  <p>Die Angabe in L/100 km zeigt reale Kraftstoffersparnisse wesentlich transparenter als MPG: Ein Sprung von 15 auf 20 MPG US spart 3,92 Liter je 100 km, während ein Sprung von 40 auf 50 MPG US nur 1,18 Liter je 100 km einspart. Beachten Sie bei internationalen Fahrzeugvergleichen zudem unterschiedliche Prüfverfahren (WLTP vs. EPA), Reifendruck, Zuladung und Kraftstoffsorte. Vermeiden Sie das Verwechseln von US- und UK-Gallonen, lineare Skalierung von L/100 km sowie vorzeitiges Runden von Zwischenwerten.</p>
+  <p>Ob beim Gebrauchtwagenimport, bei der Reiseplanung im Ausland oder beim Vergleich von Herstellerangaben in internationalen Fachmagazinen: Die simultane Anzeige aller vier Einheiten liefert sofortige Klarheit über den tatsächlichen Energiebedarf pro Strecke und schützt zuverlässig vor kostspieligen Umrechnungsfehlern.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Internationale Standards für Kraftstoffverbrauch im Vergleich</h2>
+  <p>Da Automobile weltweit entwickelt, getestet und verkauft werden, begegnen Autofahrern in Testberichten, Mietwagen im Ausland oder beim Gebrauchtwagenimport regelmäßig unterschiedliche Verbrauchseinheiten. Wer die Systematik hinter den vier großen Einheiten kennt, vergleicht Fahrzeugdaten sicher und ohne Missverständnisse.</p>
+  <p>In Deutschland, Österreich, der Schweiz und der gesamten Europäischen Union sowie in Kanada, Australien und China ist <strong>Liter pro 100 Kilometer (L/100 km)</strong> verbindlich vorgeschrieben. Der große Vorteil dieser Verbrauchsskala liegt darin, dass Kraftstoffkosten und CO₂-Ausstoß direkt proportional zum Zahlenwert steigen. In den USA veröffentlicht die Umweltbehörde EPA Werte in <strong>Meilen pro US-Gallone (MPG US)</strong>, während Großbritannien <strong>Meilen pro Imperial-Gallone (MPG Imperial)</strong> nutzt. In Japan, Brasilien und Indien dominiert hingegen <strong>Kilometer pro Liter (km/L)</strong> als metrische Reichweitenangabe.</p>
+</section>
+<section class="editorial-section">
+  <h2>Schritt-für-Schritt-Anleitung für alle Umrechnungen</h2>
+  <h3>1. Zwischen L/100 km und km/L umrechnen</h3>
+  <p>Da beide Einheiten rein metrisch sind, genügt der Kehrwert bezogen auf 100: <code>L/100 km = 100 ÷ km/L</code> sowie <code>km/L = 100 ÷ (L/100 km)</code>. Genau bei 10 schneiden sich beide Skalen: 10 km/L entsprechen exakt 10 L/100 km. Sparsame Kleinwagen liegen oberhalb von 10 km/L und damit unterhalb von 10 L/100 km.</p>
+  <h3>2. Von km/L zu MPG US und MPG Imperial</h3>
+  <p>Zur Umrechnung von km/L in MPG US multiplizieren Sie mit <code>3,785411784 ÷ 1,609344 ≈ 2,352145833</code>. Für MPG Imperial multiplizieren Sie mit <code>4,54609 ÷ 1,609344 ≈ 2,824809363</code>. Die Division durch dieselben exakten Faktoren liefert umgekehrt wieder km/L.</p>
+  <h3>3. Direkt von L/100 km zu MPG US oder MPG Imperial</h3>
+  <p>Durch Kombination des Kehrwerts mit den exakten Meilen- und Gallonenkonstanten entstehen zwei kompakte Formeln: <code>MPG US = 235,2145833 ÷ (L/100 km)</code> und <code>MPG Imperial = 282,4809363 ÷ (L/100 km)</code>. Umgekehrt gilt <code>L/100 km = 235,2145833 ÷ MPG US</code> sowie <code>L/100 km = 282,4809363 ÷ MPG Imperial</code>.</p>
+  <h3>4. Zwischen MPG US und MPG Imperial</h3>
+  <p>Da beide Einheiten exakt dieselbe internationale Meile (1,609344 km) verwenden, entscheidet allein das Verhältnis der Gallonen: <code>MPG Imperial = MPG US × (4,54609 ÷ 3,785411784) ≈ MPG US × 1,200949926</code>, beziehungsweise rückwärts <code>MPG US = MPG Imperial × 0,832674185</code>.</p>
+</section>
+<section class="editorial-section">
+  <h2>Praxistipps für Auslandsreisen, Fuhrparkkosten und reale Abweichungen</h2>
+  <p>Wer in den USA oder Großbritannien einen Mietwagen übernimmt, kann die Bordcomputer-Anzeige sofort in gewohnte L/100 km übersetzen und Tankstopps realistisch kalkulieren. Zeigt ein US-Mietwagen 32 MPG US an, entspricht das <code>235,2145833 ÷ 32 ≈ 7,35 L/100 km</code>. Für internationale Fuhrparkanalysen empfiehlt es sich, sämtliche Verbrauchsdaten auf L/100 km zu vereinheitlichen, da sich Gesamtkosten und Treibhausgasemissionen nur auf der Verbrauchsskala linear summieren lassen.</p>
+  <p>Beachten Sie schließlich, dass reale Verbrauchswerte stark von Kurzstrecken bei kaltem Motor, Autobahntempo (quadratisch steigender Luftwiderstand), Dachboxen, Reifendruck, Klimaanlage und Kraftstoffsorte (z. B. E5 vs. E10 oder Diesel) abhängen. Auch unterscheiden sich Laborwerte nach WLTP und EPA methodisch. Nutzen Sie diesen Umrechner für mathematisch exakte Einheitenumwandlungen und ermitteln Sie den realen Praxisverbrauch Ihres Fahrzeugs über mehrere Volltankungen hinweg.</p>
+  <p>Besonders beim Vergleich von Hybridfahrzeugen, Plug-in-Hybriden und klassischen Verbrennern aus internationalen Fachzeitschriften schafft die parallele Darstellung aller vier Einheiten sofortige Transparenz. So erkennen Sie auf einen Blick, ob ein vermeintlich hoher britischer MPG-Wert tatsächlich sparsamer ist als ein europäischer WLTP-Wert in L/100 km.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Schnelle Orientierungswerte für Alltag, Kaufberatung und Technik</h2>
+  <p>Um internationale Verbrauchsangaben auch ohne Taschenrechner rasch einzuordnen, helfen drei markante Ankerwerte: <code>10 km/L = 10,0 L/100 km ≈ 23,52 MPG US ≈ 28,25 MPG Imperial</code>; <code>15 km/L = 6,67 L/100 km ≈ 35,28 MPG US ≈ 42,37 MPG Imperial</code>; sowie <code>20 km/L = 5,0 L/100 km ≈ 47,04 MPG US ≈ 56,50 MPG Imperial</code>.</p>
+  <p>Diese drei Eckpunkte decken vom schweren Geländewagen über den typischen Familienkombi bis zum sparsamen Vollhybrid den gesamten Pkw-Markt ab. Wer Datenblätter aus den USA, Großbritannien, Japan und der EU nebeneinanderlegt, erkennt mit diesen Referenzpunkten sofort, wie stark sich die verschiedenen Einheiten auswirken.</p>
+</section>
+<section class="editorial-section">
+  <h2>Einfluss von Fahrprofil, Kraftstoffart und Wartung auf den Verbrauch</h2>
+  <p>Neben der exakten mathematischen Umrechnung zwischen L/100 km, km/L, MPG US und MPG Imperial lohnt ein Blick auf die technischen Ursachen realer Verbrauchsunterschiede. Dieselkraftstoff besitzt pro Liter eine höhere Energiedichte als Benzin, weshalb Dieselmotoren bei gleicher Leistung häufig niedrigere L/100-km-Werte erzielen. Umgekehrt weisen Kraftstoffe mit höherem Ethanolanteil (wie E10 oder E85) einen etwas geringeren Energiegehalt pro Liter auf.</p>
+  <p>Auch der Wartungszustand spielt eine messbare Rolle: Bereits 0,3 bar zu niedriger Reifendruck erhöht den Rollwiderstand spürbar, ein zugesetzter Luftfilter verschlechtert die Verbrennung, und unnötige Dachgepäckträger vergrößern die Stirnfläche bei Autobahntempo. Wer den realen Verbrauch über mehrere Tankfüllungen dokumentiert und anschließend mit diesem Umrechner in internationale Skalen überträgt, erhält eine verlässliche Grundlage für Kostenvergleiche, Reisebudgets und Flottenentscheidungen.</p>
+  <p>Darüber hinaus hilft die exakte Trennung von US-Gallone (3,785411784 L) und Imperial-Gallone (4,54609 L) besonders bei historischen Fahrzeugdaten, Importgutachten und internationalen Vergleichstests, in denen häufig nur das Kürzel „MPG“ ohne Landesangabe genannt wird. Prüfen Sie daher stets das Erscheinungsland der Quelle, bevor Sie einen MPG-Wert in L/100 km oder km/L umrechnen.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Rechenkontrolle und typische Anwendungsfälle für den Kraftstoff-Umrechner</h2>
+  <p>In der Praxis kommt die Umrechnung zwischen L/100 km, km/L, MPG US und MPG Imperial in drei Alltagssituationen besonders häufig vor: Erstens beim Vergleich von Fahrzeugtests aus amerikanischen, britischen und deutschen Fachmagazinen, zweitens beim Ablesen des Bordcomputers in Mietwagen im Ausland und drittens bei der Kalkulation von Reise- und Pendelkosten für Firmenflotten.</p>
+  <p>Eine einfache Plausibilitätsprüfung schützt vor Zahlendrehern: Bei identischem Fahrzeug ist der Wert in <strong>MPG Imperial</strong> immer um rund 20,1 % höher als der Wert in <strong>MPG US</strong>. Gleichzeitig sinkt der Wert in <strong>L/100 km</strong> immer dann, wenn <strong>km/L</strong> steigt. Prüfen Sie bei jeder Eingabe kurz, ob das Vorzeichen positiv ist und ob die gewählte Ausgangseinheit wirklich zur Quelle (z. B. US-EPA oder UK-Herstellerangabe) passt. Da sämtliche Berechnungen intern ohne Zwischenrundung mit exakten internationalen Konstanten erfolgen, lassen sich auch sehr kleine oder sehr große Verbrauchswerte von Motorrädern, Pkw und Nutzfahrzeugen zuverlässig und reproduzierbar umrechnen.</p>
+  <p>Wer regelmäßig internationale Fahrzeugdaten vergleicht, profitiert zudem von der gleichzeitigen Übersicht aller vier Einheiten: Eine einzige Eingabe genügt, um sofort den exakten Verbrauch in L/100 km, die metrische Reichweite in km/L sowie beide MPG-Varianten nebeneinander abzulesen und direkt für Reisekosten- oder Flottenvergleiche zu dokumentieren. Achten Sie bei längeren Fahrten darauf, nicht nur den Durchschnittsverbrauch, sondern auch Tankvolumen und regionale Kraftstoffpreise einzubeziehen, damit Ihre Reichweitenplanung realistisch bleibt. So vergleichen Sie europäische, amerikanische und britische Herstellerangaben jederzeit schnell, transparent und mathematisch präzise.</p>
+</section>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_1_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1040px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"></div></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+  <section class="editorial-section related-section"><h2>Verwandte Einheitenumrechner</h2><div class="related-grid">
+    <a class="related-card" href="/de/volumen-rechner">
+      <span class="related-title">Volumen-Rechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/dreieck-rechner">
+      <span class="related-title">Dreieck-Rechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/kreisrechner">
+      <span class="related-title">Kreisrechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/farb-umrechner">
+      <span class="related-title">Farb-Umrechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/zahlensystem-umrechner">
+      <span class="related-title">Zahlensystem-Umrechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/roemische-zahlen-umrechner">
+      <span class="related-title">Römische-Zahlen-Umrechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a></div></section>
+  </div>
+  <div class="oc-panel-result">
+<div class="oc-result-fallback"><h3>Umgerechnetes Ergebnis</h3><p>Geben Sie links einen Wert ein, um das Ergebnis zu sehen.</p></div>
+  </div>
+</div>
+<article class="oc-panel2-educational-content oc2-card"><h2>Conversion Guide &amp; Formula</h2><p>Use the converter above to calculate accurate values between supported units.</p></article>
+<section class="editorial-section faq-section oc-panel2-faq-section" id="faq"><h2>Häufig gestellte Fragen</h2><div class="faq-list">
+    <details class="faq-item" open="">
+      <summary>Warum entsprechen 10 km/L genau 10 L/100 km?</summary>
+      <div class="faq-answer"><p>Weil L/100 km = 100 / (km/L) gilt. Fährt ein Fahrzeug 10 km mit 1 Liter Kraftstoff, benötigt es für 100 km exakt 100 / 10 = 10 Liter.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Warum unterscheiden sich MPG (US) und MPG (Imperial/UK)?</summary>
+      <div class="faq-answer"><p>Die britische Imperial-Gallone fasst 4,54609 Liter und ist damit rund 20,095 % größer als die US-Gallone (3,785411784 Liter). Dasselbe Fahrzeug erzielt daher in MPG Imperial immer einen höheren Zahlenwert als in MPG US.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Ist ein niedrigerer oder höherer L/100-km-Wert besser?</summary>
+      <div class="faq-answer"><p>Ein niedrigerer L/100-km-Wert ist besser, weil weniger Kraftstoff je 100 km verbraucht wird. Bei km/L und MPG ist dagegen ein höherer Wert besser.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Warum darf bei der Umrechnung nicht 0 eingegeben werden?</summary>
+      <div class="faq-answer"><p>Zwischen Verbrauchs- und Reichweiteneinheiten besteht eine reziproke Beziehung (Division durch den Eingabewert). Eine Division durch Null ist mathematisch unzulässig.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Wie rechne ich MPG US in MPG Imperial um?</summary>
+      <div class="faq-answer"><p>Multiplizieren Sie MPG US mit dem exakten Gallonenverhältnis 4,54609 / 3,785411784 (ca. 1,20095). 30 MPG US entsprechen etwa 36,0285 MPG Imperial.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Wie rechne ich MPG Imperial in MPG US um?</summary>
+      <div class="faq-answer"><p>Multiplizieren Sie MPG Imperial mit 3,785411784 / 4,54609 (ca. 0,832674). 30 MPG Imperial entsprechen etwa 24,9802 MPG US.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Was sind 30 MPG US in L/100 km und km/L?</summary>
+      <div class="faq-answer"><p>30 MPG US entsprechen exakt gerundet 12,7543 km/L beziehungsweise 7,8405 L/100 km.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Berücksichtigt der Rechner Stadt- und Autobahnverbrauch?</summary>
+      <div class="faq-answer"><p>Nein. Der Rechner wandelt ausschließlich Verbrauchseinheiten mathematisch exakt um. Reale Verbrauchswerte hängen von Fahrweise, Beladung, Reifen und Prüfzyklus (WLTP vs. EPA) ab.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Kann ich Dezimalzahlen eingeben?</summary>
+      <div class="faq-answer"><p>Ja. Positive Dezimalwerte werden in voller Gleitkommapräzision verarbeitet und übersichtlich formatiert ausgegeben.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Wie genau rechnet dieser Umrechner?</summary>
+      <div class="faq-answer"><p>Alle Zwischenschritte erfolgen ohne vorzeitige Rundung in IEEE-754-Doppelpräzision; Ergebnisse werden auf bis zu 4 Nachkommastellen gerundet angezeigt.</p></div>
+    </details></div></section>
+<nav class="oc-related-links" aria-label="Verwandt:">
+  <span><strong>Verwandt:</strong></span> <a href="/de/bmi-rechner">BMI-Rechner</a> <a href="/de/length">Längen-Umrechner</a> <a href="/de/weight-mass">Gewichts-Umrechner</a> <a href="/de/temperature">Temperatur-Umrechner</a>
+</nav>
+</main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter-Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Jede Formel ist mathematisch geprüft und datenschutzfreundlich.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/tilgungsrechner">Tilgungsrechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Gewinnspannen-Rechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Einheitenumrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+            <li><a href="/de/volume-capacity">Volumen &amp; Kapazität</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Info &amp; Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über OmniConverter</a></li>
+            <li><a href="/de/contact">Kontakt &amp; Support</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>© 2026 OmniConverter. Alle Rechte vorbehalten. Berechnungen dienen Informationszwecken.</span>
+        <span>Unabhängige Plattform für präzise digitale Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+<script src="../assets/omni-search.js" defer=""></script>
+<script>
+(function(){
+  const CFG = {"lang":"de","err":"Bitte geben Sie eine gültige positive Zahl größer als 0 ein. Null, negative, leere oder ungültige Werte können nicht umgerechnet werden."};
+  const MILE_KM = 1.609344;
+  const GAL_US_L = 3.785411784;
+  const GAL_IMP_L = 4.54609;
+  const KML_TO_US = GAL_US_L / MILE_KM;
+  const KML_TO_IMP = GAL_IMP_L / MILE_KM;
+
+  const valEl = document.getElementById('fuel-val');
+  const fromEl = document.getElementById('fuel-from');
+  const toEl = document.getElementById('fuel-to');
+  const errEl = document.getElementById('fuel-error');
+  const resEl = document.getElementById('fuel-results');
+
+  const LABELS = { kml: 'km/L', l100: 'L/100 km', mpg_us: 'MPG (US)', mpg_imp: 'MPG (Imperial)' };
+
+  function parseInput(raw) {
+    const s = String(raw || '').trim().replace(/\s+/g, '');
+    if (!s) return NaN;
+    if (/^-?\d+,\d+$/.test(s)) return Number(s.replace(',', '.'));
+    if (/^-?\d+(\.\d+)?$/.test(s)) return Number(s);
+    return NaN;
+  }
+
+  function fmt(n) {
+    if (!Number.isFinite(n)) return '—';
+    const r = Math.abs(n) < 1e-12 ? 0 : n;
+    return Number(r.toFixed(4)).toLocaleString(CFG.lang, { maximumFractionDigits: 4 });
+  }
+
+  function calculate() {
+    errEl.style.display = 'none';
+    resEl.style.opacity = '1';
+    const v = parseInput(valEl.value);
+    if (!Number.isFinite(v) || v <= 0 || v > 1e12) {
+      errEl.textContent = CFG.err;
+      errEl.style.display = 'block';
+      resEl.style.opacity = '0.45';
+      return;
+    }
+    const f = fromEl.value;
+    const t = toEl.value;
+    let kml;
+    if (f === 'kml') kml = v;
+    else if (f === 'l100') kml = 100 / v;
+    else if (f === 'mpg_us') kml = v / KML_TO_US;
+    else kml = v / KML_TO_IMP;
+
+    const res = {
+      kml: kml,
+      l100: 100 / kml,
+      mpg_us: kml * KML_TO_US,
+      mpg_imp: kml * KML_TO_IMP
+    };
+
+    if (!Object.values(res).every(x => Number.isFinite(x) && x > 0)) {
+      errEl.textContent = CFG.err;
+      errEl.style.display = 'block';
+      resEl.style.opacity = '0.45';
+      return;
+    }
+
+    document.getElementById('fuel-out-main').textContent = fmt(res[t]) + ' ' + LABELS[t];
+    document.getElementById('fuel-out-kml').textContent = fmt(res.kml) + ' km/L';
+    document.getElementById('fuel-out-l100').textContent = fmt(res.l100) + ' L/100 km';
+    document.getElementById('fuel-out-mpgus').textContent = fmt(res.mpg_us) + ' MPG (US)';
+    document.getElementById('fuel-out-mpgimp').textContent = fmt(res.mpg_imp) + ' MPG (Imperial)';
+
+    let formula = LABELS[f] + ' → ' + LABELS[t];
+    if ((f === 'kml' && t === 'l100') || (f === 'l100' && t === 'kml')) formula = '100 ÷ ' + fmt(v) + ' = ' + fmt(res[t]);
+    else if (f === 'kml' && t === 'mpg_us') formula = fmt(v) + ' × 2.352145833';
+    else if (f === 'kml' && t === 'mpg_imp') formula = fmt(v) + ' × 2.824809363';
+    else if (f === 'mpg_us' && t === 'mpg_imp') formula = fmt(v) + ' × (4.54609 ÷ 3.785411784)';
+    else if (f === 'mpg_imp' && t === 'mpg_us') formula = fmt(v) + ' × (3.785411784 ÷ 4.54609)';
+    document.getElementById('fuel-out-formula').textContent = formula;
+  }
+
+  valEl.addEventListener('input', calculate);
+  fromEl.addEventListener('change', calculate);
+  toEl.addEventListener('change', calculate);
+  document.getElementById('fuel-calc-btn').addEventListener('click', calculate);
+  document.getElementById('fuel-reset-btn').addEventListener('click', () => {
+    valEl.value = '10'; fromEl.value = 'kml'; toEl.value = 'l100'; calculate();
+  });
+  calculate();
+})();
+</script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Navigationsmenü öffnen";
+    const closeLbl = "Navigationsmenü schließen";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+
+
+</body><iframe id="google_esf" name="google_esf" src="https://googleads.g.doubleclick.net/pagead/html/r20261203/r20190131/zrt_lookup.html" style="display: none;"></iframe></html>

@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Consumo de Agua, Litros, mL y US fl oz | OmniConverter</title>
+  <meta name="description" content="Calculadora gratuita de consumo diario de agua. Estima líquidos diarios a partir del peso corporal (kg/lb) con factor base transparente (30–35 mL/kg) y ajustes opcionales.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/es/calculadora-consumo-agua">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/water-intake-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-consumo-agua">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/wasserbedarf-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-consumo-agua">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/water-intake-calculator">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de Consumo de Agua",
+  "url": "https://www.omniconverter.co.uk/es/calculadora-consumo-agua",
+  "description": "Calculadora gratuita de consumo diario de agua. Estima líquidos diarios a partir del peso corporal (kg/lb) con factor base transparente (30–35 mL/kg) y ajustes opcionales.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "es",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://www.omniconverter.co.uk/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculadoras de Salud",
+      "item": "https://www.omniconverter.co.uk/es/calculadora-imc"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Calculadora de Consumo de Agua",
+      "item": "https://www.omniconverter.co.uk/es/calculadora-consumo-agua"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cómo calcula esta herramienta el consumo diario de agua?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Convierte tu peso a kilogramos (1 kg = 2,2046226218 lb) y lo multiplica por el factor base elegido (30–35 mL/kg), mostrando aparte cualquier ajuste opcional."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Todo el líquido diario debe provenir de agua sola?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Alrededor del 20% suele provenir de alimentos ricos en agua y otras bebidas, y cerca del 80% de agua potable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuál es la diferencia entre onzas líquidas estadounidenses (US fl oz) e imperiales?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1 US fl oz equivale a 29,5735 mL, mientras que 1 onza imperial equivale a 28,4131 mL. Esta calculadora usa y etiqueta explícitamente US fl oz."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Los ajustes de actividad y calor son prescripciones médicas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Son estimaciones ilustrativas opcionales y transparentes, no requerimientos clínicos individualizados."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué se separa la línea base de los ajustes opcionales?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para garantizar transparencia total y evitar multiplicadores ocultos o arbitrarios."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Deben usar esta estimación personas con enfermedad renal o cardíaca?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Cualquier persona con restricción médica de líquidos debe seguir exclusivamente las indicaciones de su médico."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Beber demasiada agua puede ser perjudicial?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Forzar una ingesta excesiva puede diluir el sodio en sangre (hiponatremia)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué se utiliza 30 mL/kg como valor base predeterminado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "30 a 35 mL/kg es un rango orientativo habitual para adultos sanos en condiciones templadas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo convertir libras a kilogramos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide las libras entre 2,2046226218."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Existe una cantidad única válida para todas las personas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Depende del tamaño corporal, clima, sudoración, dieta y estado de salud."
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .oc-calc-shell { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .oc-breadcrumb { font-size: 0.88rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero-h1 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); margin: 0 0 0.6rem; line-height: 1.2; color: var(--oc-text, #0f172a); }
+    .oc-hero-intro { font-size: 1.03rem; color: var(--oc-muted, #334155); margin: 0 0 1.4rem; max-width: 78ch; line-height: 1.6; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.4rem; box-shadow: 0 8px 24px rgba(15,23,42,0.06); margin-bottom: 1.5rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.86rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.78rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-input-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1rem 0; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.68rem 1.35rem; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+    .oc-btn-secondary { background: transparent; color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.1rem; font-weight: 600; font-size: 0.92rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.9rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.79rem; color: var(--oc-muted, #475569); margin-bottom: 0.28rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.15rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-table-wrap { width: 100%; overflow-x: auto; margin-top: 1rem; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; }
+    .oc-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 420px; }
+    .oc-table th, .oc-table td { padding: 0.55rem 0.7rem; text-align: left; border-bottom: 1px solid var(--oc-border, #e2e8f0); }
+    .oc-table th { background: var(--oc-surface-alt, #f1f5f9); font-weight: 600; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section h3 { font-size: 1.1rem; margin: 1.1rem 0 0.45rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul, .oc-content-section ol { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/es/" class="oc-brand" aria-label="OmniConverter Inicio">
+        <img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegación Principal">
+        <a href="/es/calculadora-hipoteca" class="oc-nav-item">Finanzas</a>
+        <a href="/es/calculadora-imc" class="oc-nav-item">Salud</a>
+        <a href="/es/calculadora-porcentajes" class="oc-nav-item">Matemáticas</a>
+        <a href="/es/calculadora-metros-cuadrados" class="oc-nav-item">Construcción</a>
+        <a href="/es/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/es/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar herramientas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar herramientas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegación móvil" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/es/" class="oc-mobile-nav-link">Inicio</a>
+        <a href="/es/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/es/blog" class="oc-mobile-nav-link">Guías y Blog</a>
+        <a href="/es/sitemap.html" class="oc-mobile-nav-link">Directorio de Herramientas</a>
+      </div>
+    </nav>
+  </header>
+  <main class="oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/es/">Inicio</a><span>/</span>
+        <a href="/es/calculadoras-salud">Calculadoras de Salud</a><span>/</span>
+        <span aria-current="page">Calculadora de Consumo de Agua</span>
+      </nav>
+      <h1 class="oc-hero-h1">Calculadora de Consumo de Agua</h1>
+      <p class="oc-hero-intro">Estima tu ingesta diaria total de líquidos a partir de tu peso corporal (kg o lb) mediante un factor base transparente (predeterminado 30 mL/kg, rango 30–35 mL/kg) y ajustes ilustrativos opcionales por actividad y calor.</p>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <section class="oc-tool-card" aria-label="Calculadora de Consumo de Agua">
+      <div id="waterError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field"><label for="wWeight">Peso corporal</label><input type="number" id="wWeight" value="70" min="0.1" step="0.1"></div>
+        <div class="oc-field"><label for="wUnit">Unidad de peso</label>
+          <select id="wUnit"><option value="kg" selected>kg</option><option value="lb">lb</option></select>
+        </div>
+        <div class="oc-field"><label for="wFactor">Factor base (mL/kg)</label>
+          <select id="wFactor">
+            <option value="30" selected>30 mL/kg</option>
+            <option value="32">32 mL/kg</option>
+            <option value="35">35 mL/kg</option>
+          </select>
+        </div>
+        <div class="oc-field"><label for="wAct">Ajuste opcional por actividad (Ilustrativo)</label>
+          <select id="wAct">
+            <option value="0" selected>Ninguno (+0 mL)</option>
+            <option value="300">Ejercicio ligero (+300 mL)</option>
+            <option value="500">Ejercicio moderado (+500 mL)</option>
+            <option value="750">Ejercicio intenso (+750 mL)</option>
+          </select>
+        </div>
+        <div class="oc-field"><label for="wHeat">Ajuste opcional por calor / clima (Ilustrativo)</label>
+          <select id="wHeat">
+            <option value="0" selected>Templado (+0 mL)</option>
+            <option value="300">Clima cálido (+300 mL)</option>
+            <option value="500">Clima caluroso / húmedo (+500 mL)</option>
+          </select>
+        </div>
+      </div>
+      <div class="oc-actions">
+        <button type="button" id="waterCalcBtn" class="oc-btn-primary">Calcular consumo de agua</button>
+        <button type="button" id="waterResetBtn" class="oc-btn-secondary">Restablecer</button>
+      </div>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box"><div class="oc-result-label">Peso normalizado (kg)</div><div class="oc-result-value" id="wResKg" data-raw="0">0 kg</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Líquido base sin ajustes</div><div class="oc-result-value" id="wResBase" data-raw="0">0 mL</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Ajuste ilustrativo opcional</div><div class="oc-result-value" id="wResAdj" data-raw="0">+0 mL</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Líquido total estimado (L)</div><div class="oc-result-value" id="wResL" data-raw="0">0 L</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Líquido total estimado (mL)</div><div class="oc-result-value" id="wResMl" data-raw="0">0 mL</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Líquido total estimado (US fl oz)</div><div class="oc-result-value" id="wResOz" data-raw="0">0 US fl oz</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Agua potable estimada (~80%)</div><div class="oc-result-value" id="wResPlain" data-raw="0">0 L</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Alimentos y otras bebidas (~20%)</div><div class="oc-result-value" id="wResFood" data-raw="0">0 L</div></div>
+      </div>
+      <p class="oc-disclaimer">Estimación informativa general, no es una prescripción médica. Las necesidades varían según cada persona; quienes tengan restricciones médicas de líquidos (riñón, corazón) deben seguir a su médico.</p>
+    </section>
+    <script>
+      (function () {
+        const LB_PER_KG = 2.2046226218;
+        const ML_PER_US_OZ = 29.5735295625;
+        const MSG = {"errInvalid":"Introduce un peso corporal positivo válido (mayor que 0 y hasta 500 kg / 1.100 lb)."};
+        function setVal(id, text, raw) { const el = document.getElementById(id); el.textContent = text; el.dataset.raw = String(raw); }
+        function calc() {
+          const errEl = document.getElementById('waterError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const rawW = document.getElementById('wWeight').value.trim();
+          const unit = document.getElementById('wUnit').value;
+          const factor = Number(document.getElementById('wFactor').value);
+          const actMl = Number(document.getElementById('wAct').value);
+          const heatMl = Number(document.getElementById('wHeat').value);
+          if (rawW === '' || (unit !== 'kg' && unit !== 'lb')) { errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return; }
+          const w = Number(rawW);
+          if (!Number.isFinite(w) || w <= 0) { errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return; }
+          const kg = unit === 'kg' ? w : (w / LB_PER_KG);
+          if (kg > 500) { errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return; }
+          const baseMl = kg * factor;
+          const adjMl = actMl + heatMl;
+          const totalMl = baseMl + adjMl;
+          const totalL = totalMl / 1000;
+          const totalOz = totalMl / ML_PER_US_OZ;
+          const plainL = totalL * 0.8;
+          const foodL = totalL * 0.2;
+          setVal('wResKg', kg.toFixed(2) + ' kg', kg);
+          setVal('wResBase', Math.round(baseMl).toLocaleString('en-US') + ' mL', baseMl);
+          setVal('wResAdj', '+' + Math.round(adjMl).toLocaleString('en-US') + ' mL', adjMl);
+          setVal('wResL', totalL.toFixed(2) + ' L', totalL);
+          setVal('wResMl', Math.round(totalMl).toLocaleString('en-US') + ' mL', totalMl);
+          setVal('wResOz', totalOz.toFixed(1) + ' US fl oz', totalOz);
+          setVal('wResPlain', plainL.toFixed(2) + ' L', plainL);
+          setVal('wResFood', foodL.toFixed(2) + ' L', foodL);
+        }
+        document.getElementById('waterCalcBtn').addEventListener('click', calc);
+        document.getElementById('waterResetBtn').addEventListener('click', () => {
+          document.getElementById('wWeight').value = '70';
+          document.getElementById('wUnit').value = 'kg';
+          document.getElementById('wFactor').value = '30';
+          document.getElementById('wAct').value = '0';
+          document.getElementById('wHeat').value = '0';
+          calc();
+        });
+        ['wUnit', 'wFactor', 'wAct', 'wHeat'].forEach(id => document.getElementById(id).addEventListener('change', calc));
+        calc();
+      })();
+    </script>
+      <article>
+
+<section class="oc-content-section oc2-card oc-calc-grid">
+  <h2>Hidratación diaria y estimación transparente basada en peso corporal</h2>
+  <p>El agua es esencial para regular la temperatura corporal y transportar nutrientes, pero no existe una cifra universal única para todas las personas. Esta Calculadora de Consumo de Agua aplica una fórmula transparente: <strong>Líquido base (mL) = Peso (kg) × Factor base (30–35 mL/kg)</strong>, separando claramente los ajustes ilustrativos opcionales por ejercicio y calor.</p>
+</section>
+<section class="oc-content-section oc2-card">
+  <h2>Líquido total frente a agua potable y conversiones exactas</h2>
+  <p>Aproximadamente el 20% de los líquidos diarios proviene de alimentos y otras bebidas, mientras que cerca del 80% corresponde a agua potable. Las conversiones emplean factores exactos: 1 kg = 2,2046226218 lb, 1 L = 1.000 mL y 1 US fl oz = 29,5735295625 mL.</p>
+</section>
+<section class="oc-content-section oc2-card">
+  <h2>Seguridad, restricciones médicas y errores comunes</h2>
+  <ul>
+    <li><strong>No es prescripción médica:</strong> Solo orientación informativa general.</li>
+    <li><strong>Restricciones de líquidos:</strong> Personas con afecciones renales o cardíacas deben seguir la pauta de su médico.</li>
+    <li><strong>Evita el exceso:</strong> Nunca fuerces un consumo desmedido de agua.</li>
+  </ul>
+</section>
+
+<section class="oc-content-section oc2-card">
+  <h2>Ejemplos prácticos paso a paso: peso, línea base y ajustes opcionales</h2>
+  <p>Revisar ejemplos numéricos concretos permite comprobar la total transparencia del cálculo sin multiplicadores ocultos:</p>
+  <ul>
+    <li><strong>Ejemplo 1 (Solo línea base en kg):</strong> Un adulto de 70 kg con el factor base predeterminado de 30 mL/kg y sin ajustes opcionales obtiene 70 × 30 = <strong>2.100 mL (2,10 L o 71,0 US fl oz)</strong>. Con una proporción orientativa 80/20, equivale aproximadamente a 1.680 mL de agua potable y 420 mL procedentes de alimentos y otras bebidas.</li>
+    <li><strong>Ejemplo 2 (Equivalencia libras a kilogramos):</strong> Un peso de 154,32 lb dividido entre 2,2046226218 equivale exactamente a 70,00 kg, produciendo el mismo resultado base de <strong>2.100 mL (2,10 L / 71,0 US fl oz)</strong>.</li>
+    <li><strong>Ejemplo 3 (Ajustes ilustrativos por actividad y calor):</strong> Una persona de 80 kg a 30 mL/kg tiene una base de 2.400 mL (2,40 L). Al añadir ejercicio moderado (+500 mL) y clima cálido (+300 mL), el ajuste opcional visible suma +800 mL para un total ilustrativo de <strong>3.200 mL (3,20 L o 108,2 US fl oz)</strong>.</li>
+  </ul>
+  <h3>Por qué distinguir US fl oz de las onzas líquidas imperiales</h3>
+  <p>Una <strong>onza líquida estadounidense (US fl oz)</strong> equivale exactamente a 29,5735295625 mL, mientras que una onza líquida imperial británica equivale a 28,4130625 mL (alrededor de un 4% menos). Para evitar cualquier confusión internacional, esta calculadora utiliza y etiqueta de forma explícita <strong>US fl oz</strong> junto con litros y mililitros.</p>
+  <h3>Aporte de alimentos, variación individual y seguridad</h3>
+  <p>Frutas, verduras, sopas, leche, infusiones y otras bebidas aportan normalmente cerca del 20% de los líquidos diarios. Además, las necesidades reales cambian según la tasa de sudoración, altitud, humedad, fiebre, embarazo, lactancia y alimentación. Nunca fuerces una ingesta excesiva de agua para cumplir una cifra teórica; escuchar la sed y observar un color de orina amarillo claro son referencias cotidianas útiles. Quienes tengan enfermedades renales, cardíacas o restricciones médicas de líquidos deben seguir exclusivamente las indicaciones de su médico.</p>
+</section>
+
+<section class="oc-content-section oc2-card">
+  <h2>Planificación práctica de la hidratación según clima, ejercicio y rutina</h2>
+  <p>Convertir una estimación diaria en un hábito cómodo resulta mucho más eficaz que beber grandes cantidades de golpe. Por ejemplo, si tu proporción orientativa de agua potable ronda entre 1,7 y 2,2 litros al día, distribuir vasos de unos 250 mL a lo largo de la mañana, las comidas y la tarde mantiene una hidratación estable sin molestias ni interrupciones del sueño nocturno.</p>
+  <p>Durante ejercicio prolongado o intenso en ambientes calurosos y húmedos, el sudor implica pérdida tanto de agua como de electrolitos (principalmente sodio). En esfuerzos de larga duración conviene valorar la reposición de electrolitos junto con el agua y no depender únicamente de una fórmula general por peso corporal.</p>
+  <h3>Resumen de supuestos transparentes y limitaciones</h3>
+  <ul>
+    <li><strong>Sin multiplicadores ocultos:</strong> Los ajustes opcionales por actividad y calor comienzan en +0 mL y solo se suman si los seleccionas expresamente, mostrándose siempre por separado de la línea base.</li>
+    <li><strong>Sin datos sensibles innecesarios:</strong> Basta el peso corporal y las opciones de actividad o clima para obtener una estimación clara.</li>
+    <li><strong>Etiquetado exacto de unidades:</strong> Cada resultado se presenta en litros (L), mililitros (mL) y onzas líquidas estadounidenses (US fl oz) con factores exactos.</li>
+    <li><strong>Aviso médico:</strong> Ante enfermedades renales, cardíacas o restricciones médicas de líquidos, sigue siempre la pauta indicada por tu profesional de salud.</li>
+  </ul>
+</section>
+
+<section class="oc-content-section oc2-card">
+  <h2>Cómo interactúan el peso corporal, el clima y la actividad en el equilibrio hídrico</h2>
+  <p>Cada día el organismo pierde agua de forma continua a través de cuatro vías principales: la orina, la evaporación insensible por la piel, el vapor de agua exhalado al respirar y las pérdidas digestivas. En condiciones templadas y de actividad cotidiana ligera, el peso corporal es una de las referencias prácticas más claras para estimar el recambio basal de líquidos, razón por la cual suele utilizarse el rango orientativo general de <strong>30 a 35 mL por kilogramo de peso corporal</strong> en adultos sanos.</p>
+  <p>Cuando sube la temperatura ambiental o aumenta la intensidad del ejercicio físico, la pérdida de agua por sudoración crece de forma notable. En climas cálidos y húmedos el sudor se evapora con menor eficiencia, lo que puede aumentar aún más la transpiración para regular la temperatura interna. Por eso nuestra Calculadora de Consumo de Agua mantiene siempre visible la línea base sin ajustes y permite añadir, solo si el usuario lo desea, ajustes ilustrativos claramente etiquetados para actividad ligera (+300 mL), moderada (+500 mL) o intensa (+750 mL) y clima cálido (+300 mL) o caluroso/húmedo (+500 mL).</p>
+  <h3>Claves prácticas para interpretar tu estimación sin falsa precisión</h3>
+  <ul>
+    <li><strong>Evita la falsa precisión:</strong> Una diferencia de 50 mL carece de relevancia práctica; interpreta el resultado en litros, mililitros y US fl oz como una franja orientativa flexible.</li>
+    <li><strong>Considera el agua de los alimentos:</strong> Frutas frescas, verduras, sopas, yogur y otras bebidas hidratantes aportan habitualmente cerca del 20% del líquido diario total, por lo que no es necesario cubrir el 100% únicamente con agua sola.</li>
+    <li><strong>Reparte la ingesta durante el día:</strong> Beber pequeños volúmenes repartidos desde la mañana hasta media tarde resulta más cómodo que beber grandes cantidades antes de dormir.</li>
+    <li><strong>Escucha las señales del cuerpo:</strong> La sed y una orina de color amarillo pálido suelen ser buenos indicadores cotidianos de hidratación adecuada.</li>
+    <li><strong>Prioriza siempre la indicación médica:</strong> Las personas con enfermedad renal, insuficiencia cardíaca, cirrosis o restricciones médicas de líquidos deben seguir estrictamente el plan de su médico y no usar calculadoras generales.</li>
+  </ul>
+  <p>Asimismo, durante esfuerzos deportivos prolongados bajo calor intenso, reponer únicamente grandes cantidades de agua sin electrolitos puede diluir el sodio sanguíneo (hiponatremia). Mantener un enfoque equilibrado, transparente y adaptado a tus circunstancias personales es siempre la opción más segura.</p>
+</section>
+
+<section class="oc-content-section oc2-card">
+  <h2>Cómo elegir entre 30, 32 y 35 mL/kg y entender las unidades de volumen</h2>
+  <p>Nuestra Calculadora de Consumo de Agua ofrece tres factores base transparentes, 30 mL/kg (predeterminado), 32 mL/kg y 35 mL/kg, para que compruebes cómo varía el rango orientativo general según tu peso exacto. Para una persona de 70 kg sin ajustes adicionales, 30 mL/kg corresponden a 2,10 L (71,0 US fl oz), 32 mL/kg a 2,24 L (75,7 US fl oz) y 35 mL/kg a 2,45 L (82,8 US fl oz). Mostrar un rango claro y verificable evita la ilusión de una cifra mágica única.</p>
+  <h3>Equivalencias prácticas con vasos y botellas cotidianas</h3>
+  <ul>
+    <li><strong>Vaso estándar (250 mL):</strong> Aproximadamente 8,5 US fl oz; 2,0 litros equivalen a 8 vasos de 250 mL.</li>
+    <li><strong>Botella pequeña (500 mL):</strong> Equivale a 0,5 L o unas 16,9 US fl oz.</li>
+    <li><strong>Botella grande (1 L):</strong> Equivale exactamente a 1.000 mL o aproximadamente 33,8 US fl oz.</li>
+  </ul>
+  <h3>Preguntas clave antes de modificar tu ingesta diaria de líquidos</h3>
+  <p>Antes de incrementar de forma brusca tu consumo diario de agua, recuerda que alrededor del 20% del total suele llegar a través de frutas, verduras, caldos, leche e infusiones. Además, factores como la altitud, la fiebre, el embarazo, la lactancia o la toma de ciertos medicamentos pueden modificar tus necesidades reales. En caso de enfermedad renal, insuficiencia cardíaca o cualquier restricción médica de líquidos, sigue siempre de forma estricta la recomendación de tu médico en lugar de cualquier estimador general en línea.</p>
+  <p>También es útil revisar la diferencia entre hidratación cotidiana y reposición deportiva específica. En entrenamientos de resistencia de más de una hora con sudoración abundante, combinar agua con electrolitos ayuda a mantener el equilibrio mineral sin sobrecargar los riñones. Por último, recuerda que esta calculadora muestra siempre por separado tu peso normalizado en kilogramos, tu línea base sin ajustes y cualquier ajuste ilustrativo opcional, para que puedas verificar cada cifra con total claridad en litros, mililitros y US fl oz y adaptarla con sentido común a tu rutina diaria y a las condiciones climáticas de cada estación del año.</p>
+  <p>Si deseas comprobar la equivalencia entre el sistema métrico y el imperial, prueba a introducir tu peso en kilogramos y luego su valor equivalente en libras: comprobarás que la herramienta aplica el factor exacto 1 kg = 2,2046226218 lb y mantiene resultados idénticos en litros, mililitros y onzas líquidas estadounidenses (US fl oz). Esta transparencia convierte la calculadora en un apoyo práctico para el bienestar diario sin promesas médicas infundadas ni multiplicadores ocultos.</p>
+</section>
+      </article>
+    
+
+<section class="oc-faq-section" id="faq"><h2>Preguntas Frecuentes</h2><div class="oc-faq-list"><details class="oc-faq-item"><summary>¿Cómo calcula esta herramienta el consumo diario de agua?</summary><p>Convierte tu peso a kilogramos (1 kg = 2,2046226218 lb) y lo multiplica por el factor base elegido (30–35 mL/kg), mostrando aparte cualquier ajuste opcional.</p></details>
+<details class="oc-faq-item"><summary>¿Todo el líquido diario debe provenir de agua sola?</summary><p>No. Alrededor del 20% suele provenir de alimentos ricos en agua y otras bebidas, y cerca del 80% de agua potable.</p></details>
+<details class="oc-faq-item"><summary>¿Cuál es la diferencia entre onzas líquidas estadounidenses (US fl oz) e imperiales?</summary><p>1 US fl oz equivale a 29,5735 mL, mientras que 1 onza imperial equivale a 28,4131 mL. Esta calculadora usa y etiqueta explícitamente US fl oz.</p></details>
+<details class="oc-faq-item"><summary>¿Los ajustes de actividad y calor son prescripciones médicas?</summary><p>No. Son estimaciones ilustrativas opcionales y transparentes, no requerimientos clínicos individualizados.</p></details>
+<details class="oc-faq-item"><summary>¿Por qué se separa la línea base de los ajustes opcionales?</summary><p>Para garantizar transparencia total y evitar multiplicadores ocultos o arbitrarios.</p></details>
+<details class="oc-faq-item"><summary>¿Deben usar esta estimación personas con enfermedad renal o cardíaca?</summary><p>No. Cualquier persona con restricción médica de líquidos debe seguir exclusivamente las indicaciones de su médico.</p></details>
+<details class="oc-faq-item"><summary>¿Beber demasiada agua puede ser perjudicial?</summary><p>Sí. Forzar una ingesta excesiva puede diluir el sodio en sangre (hiponatremia).</p></details>
+<details class="oc-faq-item"><summary>¿Por qué se utiliza 30 mL/kg como valor base predeterminado?</summary><p>30 a 35 mL/kg es un rango orientativo habitual para adultos sanos en condiciones templadas.</p></details>
+<details class="oc-faq-item"><summary>¿Cómo convertir libras a kilogramos?</summary><p>Divide las libras entre 2,2046226218.</p></details>
+<details class="oc-faq-item"><summary>¿Existe una cantidad única válida para todas las personas?</summary><p>No. Depende del tamaño corporal, clima, sudoración, dieta y estado de salud.</p></details></div></section>
+<section class="oc-related-section"><h2>Calculadoras de Salud Relacionadas</h2><div class="oc-related-grid"><a class="oc-related-card" href="/es/calculadora-sueno"><h3>Calculadora de Sueño</h3><p>Planifica horarios sugeridos para acostarte y despertarte por ciclos.</p></a>
+<a class="oc-related-card" href="/es/calculadora-imc"><h3>Calculadora de IMC</h3><p>Calcula el Índice de Masa Corporal en unidades métricas o imperiales.</p></a>
+<a class="oc-related-card" href="/es/calculadora-macros"><h3>Calculadora de Macros</h3><p>Planifica objetivos diarios de proteínas, carbohidratos y grasas.</p></a>
+<a class="oc-related-card" href="/es/calculadora-cientifica"><h3>Calculadora Científica</h3><p>Cálculos científicos y conversiones precisas.</p></a></div></section>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/es/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Herramientas y calculadoras precisas, gratuitas y de alta precisión en línea. Cada fórmula está verificada matemáticamente y orientada a la privacidad.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Destacadas</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/es/calculadora-amortizacion">Tabla de Amortización</a></li>
+            <li><a href="/es/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/es/calculadora-porcentajes">Calculadora de Porcentajes</a></li>
+            <li><a href="/es/calculadora-margen">Calculadora de Margen</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/temperature">Convertidor de Temperatura</a></li>
+            <li><a href="/es/currency">Convertidor de Divisas</a></li>
+            <li><a href="/es/length">Convertidor de Longitud</a></li>
+            <li><a href="/es/weight-mass">Peso y Masa</a></li>
+            <li><a href="/es/volume-capacity">Volumen y Capacidad</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Información y Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/about">Acerca de OmniConverter</a></li>
+            <li><a href="/es/contact">Contacto y Soporte</a></li>
+            <li><a href="/es/privacy-policy">Política de Privacidad</a></li>
+            <li><a href="/es/terms">Términos de Servicio</a></li>
+            <li><a href="/es/sitemap">Mapa del Sitio</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Todos los derechos reservados. Cálculos con fines informativos.</span>
+        <span>Plataforma independiente de utilidades digitales de precisión.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menú de navegación";
+    const closeLbl = "Cerrar menú de navegación";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

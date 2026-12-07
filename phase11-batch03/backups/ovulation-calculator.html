@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ovulation Calculator: Fertile Window & Menstrual Cycle Tracker</title>
+  <meta name="description" content="Calculate your ovulation date, peak fertile window, and upcoming period schedule online. Free, 100% private client-side fertility calculator.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/ovulation-calculator">
+
+  <!-- App Icons & Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/logo.png">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.omniconverter.co.uk/ovulation-calculator#webpage",
+      "url": "https://www.omniconverter.co.uk/ovulation-calculator",
+      "name": "Ovulation Calculator: Fertile Window & Menstrual Cycle Tracker",
+      "isPartOf": {
+        "@id": "https://www.omniconverter.co.uk/#website"
+      },
+      "inLanguage": "en-GB",
+      "dateModified": "2026-11-26"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.omniconverter.co.uk/ovulation-calculator#app",
+      "name": "Ovulation Calculator",
+      "url": "https://www.omniconverter.co.uk/ovulation-calculator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Ovulation Calculator; instant calculations, zero server storage, complete privacy",
+      "publisher": {
+        "@id": "https://www.omniconverter.co.uk/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.omniconverter.co.uk/ovulation-calculator#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.omniconverter.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ovulation Calculator"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  </head>
+<body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex flex-col justify-between">
+
+  <!-- Header & Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2">
+          <img src="/logo.png" alt="OmniConverter" class="h-8 w-8 object-contain">
+          <span class="font-bold text-lg text-slate-800">OmniConverter</span>
+        </a>
+      </div>
+      <nav class="hidden md:flex items-center gap-4 text-sm font-medium text-slate-600">
+        <a href="/" class="hover:text-indigo-600">Home</a>
+        <a href="/blog" class="hover:text-indigo-600">Blog</a>
+        <span class="text-indigo-600 font-semibold">Ovulation Calculator</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+    
+    <!-- Title Section -->
+    <div class="mb-6 text-center">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Ovulation Calculator</h1>
+      <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl mx-auto">Predict your ovulation day, fertile window boundaries, and subsequent menstrual cycle.</p>
+    </div>
+
+    <!-- AdSense Top Banner -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Interactive Calculator App -->
+    <div class="calc-container" id="calculator-app" data-tool="ovulation" data-loc="en">
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="oc-input-label">First Day of Last Period</label>
+          <input type="date" id="ovu-last-period" class="oc-input-field" value="2026-03-01">
+        </div>
+        <div>
+          <label class="oc-input-label">Average Menstrual Cycle Length (Days)</label>
+          <input type="number" id="ovu-cycle-length" class="oc-input-field" value="28" min="20" max="45" step="1">
+        </div>
+        <div class="sm:col-span-2">
+          <label class="oc-input-label">Luteal Phase (Days)</label>
+          <input type="number" id="ovu-luteal-phase" class="oc-input-field" value="14" min="10" max="18" step="1">
+        </div>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button type="button" id="ovu-calc-btn" class="oc-btn-primary">Calculate Fertile Window</button>
+        <button type="button" id="ovu-reset-btn" class="oc-btn-secondary">Reset</button>
+      </div>
+      <div class="mt-6 p-4 bg-slate-100 rounded-lg border border-slate-200">
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">Estimated Ovulation Date</span>
+        <div id="ovu-result" class="text-2xl sm:text-3xl font-extrabold text-indigo-600">—</div>
+        <div id="ovu-steps"></div>
+      </div>
+    </div>
+
+    <!-- AdSense Mid/Bottom Banner -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Rich Explanatory Content & FAQs -->
+    <article class="oc-prose mt-8">
+      
+      <div class="p-4 bg-amber-50 border-l-4 border-amber-500 rounded text-amber-900 text-sm mb-6">
+        <strong>Important Medical & Contraception Notice:</strong> This ovulation calculator provides mathematical estimations based on standardized biological models of the menstrual cycle. It does not constitute medical advice or a diagnostic evaluation. Because human ovulation fluctuates naturally due to hormonal, physiological, and lifestyle factors, this tool <strong>must never be used as a reliable method of contraception or birth control</strong>. Couples seeking pregnancy support or individuals experiencing fertility concerns should consult a certified reproductive endocrinologist or gynecologist. All data entered is processed locally inside your web browser and is never transmitted to any external server.
+      </div>
+
+      <h2>Understanding the Menstrual Cycle and Ovulation Biology</h2>
+      <p>Ovulation is the central physiological event of the female reproductive cycle, representing the moment a mature ovarian follicle ruptures and releases a viable oocyte (egg) into the fallopian tube. Understanding the timing of ovulation enables individuals to identify their fertile window—the specific multi-day interval during which intercourse or insemination can result in conception. This ovulation calculator computes the statistical date of ovulation, defines the boundaries of the six-day fertile window, and projects the onset of your subsequent menstrual cycle.</p>
+      <p>Human reproduction relies on an asymmetrical biological timing mechanism. While a released ovum remains viable for fertilization for only 12 to 24 hours following follicular rupture, human spermatozoa can survive within supportive cervical mucus and the female reproductive tract for up to five full days. Consequently, the biological fertile window spans approximately six days: the five days preceding ovulation plus the day of ovulation itself. The highest probability of conception occurs during the 48 hours immediately preceding ovulation.</p>
+
+      <h2>Mathematical Mechanics of Cycle Phasing</h2>
+      <p>The menstrual cycle consists of two distinct chronological phases divided by ovulation: the follicular phase and the luteal phase. A widespread clinical misconception assumes that ovulation consistently occurs on cycle day 14. In physiological reality, the pre-ovulatory follicular phase exhibits substantial variability among individuals (and from cycle to cycle within the same individual), whereas the post-ovulatory luteal phase remains relatively constant, typically lasting between 12 and 16 days (with an average duration of 14 days).</p>
+      <p>Because the luteal phase operates as the biologically stable anchor, reproductive endocrinology determines the timing of ovulation by counting backward from the expected onset of the subsequent menstrual period, rather than counting forward from the last period. The mathematical formula is expressed as:</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        Ovulation Day = Cycle Length (Days) - Luteal Phase Duration (Days)
+      </div>
+      <p>To project the calendar date of ovulation, the formula adds this calculated offset to the first day of your last menstrual period (LMP):</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        Estimated Ovulation Date = LMP + (Cycle Length - Luteal Phase) Days
+      </div>
+      <p>For an individual with a regular 32-day cycle and a standard 14-day luteal phase, ovulation occurs on cycle day 18 (32 - 14 = 18). Assuming an LMP of March 1st, ovulation is projected for March 19th. The corresponding fertile window extends from March 14th through March 19th, with the subsequent menstrual cycle anticipated on April 2nd.</p>
+
+      <h2>Physical Biomarkers and Clinical Signs of Ovulation</h2>
+      <p>While calendar calculators provide valuable planning frameworks, combining mathematical models with direct physiological observation provides superior precision. Key clinical indicators include:</p>
+      <ul>
+        <li><strong>Cervical Mucus Changes:</strong> As estrogen levels surge prior to ovulation, cervical fluid transitions from dry or sticky to clear, slippery, and stretchy (resembling raw egg whites). This fertile mucus nourishes sperm and facilitates their transit through the cervix.</li>
+        <li><strong>Luteinizing Hormone (LH) Surge:</strong> Home ovulation predictor kits (OPKs) detect elevated concentrations of LH in urine. An LH surge typically occurs 24 to 36 hours before follicular rupture, identifying peak fertility.</li>
+        <li><strong>Basal Body Temperature (BBT) Shift:</strong> Following ovulation, the corpus luteum produces progesterone, causing a sustained thermal elevation of approximately 0.3°C to 0.6°C (0.5°F to 1.0°F) until menstruation. While BBT confirms that ovulation has occurred retroactively, it does not predict ovulation in advance.</li>
+        <li><strong>Mittelschmerz:</strong> Some individuals experience mild, unilateral lower abdominal cramping or twinges coinciding with the physical release of the egg.</li>
+      </ul>
+
+      <h2>Variability Factors and Reproductive Health Privacy</h2>
+      <p>Natural menstrual cycle irregularity is widespread and can be triggered by acute psychological stress, international travel across time zones, intensive athletic training, sudden caloric restriction, thyroid imbalances, or Polycystic Ovary Syndrome (PCOS). In cases of significant cycle variability (exceeding 7 days between shortest and longest cycles), mathematical calendar formulas should be supplemented by clinical consultation and hormone testing.</p>
+      <p>Protecting the confidentiality of reproductive health records is a paramount ethical standard. This application operates entirely through deterministic client-side JavaScript execution. None of your menstrual dates, cycle parameters, or calculated fertility windows are ever transmitted across networks, stored in browser cookies, or tracked in analytical monitoring systems.</p>
+
+      
+      <h2>Optimizing Nutrition and Lifestyle for Conception</h2>
+      <p>Couples preparing for conception can support reproductive wellness through evidence-based dietary and lifestyle choices. Maintaining adequate intake of folate (folic acid), zinc, omega-3 fatty acids, and antioxidants supports optimal oocyte quality and sperm morphology. Minimizing tobacco exposure, limiting alcohol consumption, and moderating caffeine intake are widely recommended across major fertility guidelines.</p>
+      <p>Moderate physical activity enhances insulin sensitivity and hormonal balance, whereas extreme overtraining can disrupt hypothalamic signaling and delay ovulation. Tracking resting heart rate and sleep consistency provides additional holistic context when interpreting cycle patterns.</p>
+
+      <!-- FAQ Section -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
+        <div class="space-y-4">
+          
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Can this ovulation calculator be used as natural birth control?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              No. Ovulation timing fluctuates due to illness, travel, and hormonal shifts, and sperm can survive in the reproductive tract for up to five days. Relying on calendar calculations as contraception carries a substantial risk of unintended pregnancy.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>How long after ovulation can an egg be fertilized?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Once released from the ovary, an egg remains viable for fertilization for approximately 12 to 24 hours. If fertilization does not take place within this window, the egg disintegrates and is absorbed by the body.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>How does luteal phase length affect ovulation calculation?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              The luteal phase is the time between ovulation and your next period, averaging 14 days. If your luteal phase is 12 days, ovulation occurs 12 days before your period rather than 14. Adjusting this value ensures personalized mathematical precision.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>When is the most fertile time to try to conceive?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Clinical research shows that the highest likelihood of conception occurs from sexual intercourse during the two days immediately preceding ovulation and on the day of ovulation itself, when viable sperm are present to meet the freshly released egg.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Tools Grid -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg font-bold text-slate-900 mb-3">Related Calculators & Tools</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          
+          <a href="/pregnancy-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Pregnancy Calculator</a>
+
+          <a href="/age-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Age Calculator</a>
+
+          <a href="/bmi-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">BMI Calculator</a>
+
+          <a href="/tdee-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">TDEE Calculator</a>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4">
+      <p>&copy; 2026 OmniConverter. Accurate, free, high-precision tools and calculations online.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    // FAQ Accordion Toggle Interaction
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.oc-panel2-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const answer = btn.nextElementSibling;
+          if (answer) {
+            const isVisible = answer.style.display === 'block';
+            answer.style.display = isVisible ? 'none' : 'block';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

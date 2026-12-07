@@ -1,0 +1,1760 @@
+@import url("/assets/global-design-system.css");
+
+/**
+ * OmniConverter 2.0 — OmniPlatform VIP Core Design System
+ * ==========================================================================
+ * Architected from A to Z for high-authority calculator & converter platform.
+ * Inspired by OmniCalculator usability, structured hierarchy, and category discovery.
+ * 
+ * Features:
+ * - 100% self-contained: zero external CDNs, zero runtime font blocking.
+ * - Light-first color palette: crisp white surfaces, soft neutral background, slate text.
+ * - Accessible WCAG 2.1 AA contrast & 44px+ touch targets.
+ * - Fully responsive: fluid grids, desktop side-by-side calculation panes, mobile stacking.
+ * - AdSense safety: responsive non-shifting ad wrappers with max-width containment.
+ * - Built-in instant search modal with keyboard navigation.
+ * ==========================================================================
+ */
+
+/* --------------------------------------------------------------------------
+   1. CSS VARIABLES & SYSTEM DESIGN TOKENS
+   -------------------------------------------------------------------------- */
+:root {
+  /* Canvas & Surfaces */
+  --vip-canvas: #f8fafc;
+  --vip-surface: #ffffff;
+  --vip-surface-raised: #f1f5f9;
+  --vip-surface-subtle: #f8fafc;
+
+  /* Typography Colors */
+  --vip-text-headline: #0f172a;
+  --vip-text-body: #334155;
+  --vip-text-muted: #64748b;
+  --vip-text-subtle: #94a3b8;
+
+  /* Brand Colors */
+  --vip-brand-primary: #2563eb;
+  --vip-brand-primary-hover: #1d4ed8;
+  --vip-brand-indigo: #4f46e5;
+  --vip-brand-accent: #0284c7;
+
+  /* Semantic Feedback */
+  --vip-success: #059669;
+  --vip-success-bg: #ecfdf5;
+  --vip-warning: #d97706;
+  --vip-warning-bg: #fffbeb;
+  --vip-danger: #dc2626;
+  --vip-danger-bg: #fef2f2;
+
+  /* Borders & Dividers */
+  --vip-border: #e2e8f0;
+  --vip-border-subtle: #f1f5f9;
+  --vip-border-focus: #2563eb;
+
+  /* Shadows */
+  --vip-shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  --vip-shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --vip-shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.03);
+  --vip-shadow-modal: 0 20px 25px -5px rgba(15, 23, 42, 0.15), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+
+  /* Radii */
+  --vip-radius-sm: 6px;
+  --vip-radius-md: 10px;
+  --vip-radius-lg: 14px;
+  --vip-radius-xl: 20px;
+  --vip-radius-full: 9999px;
+
+  /* Fonts */
+  --vip-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --vip-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET & BASE ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--vip-font-sans);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  color: var(--vip-text-headline);
+  background-color: var(--vip-canvas);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--vip-brand-primary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--vip-brand-primary-hover);
+  text-decoration: underline;
+}
+
+img, svg {
+  vertical-align: middle;
+}
+
+/* Accessible Skip Link */
+.oc-skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 9999;
+  background: var(--vip-brand-indigo);
+  color: #ffffff;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--vip-radius-md);
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-decoration: none;
+  box-shadow: var(--vip-shadow-lg);
+  transition: top 0.15s ease;
+}
+
+.oc-skip-link:focus {
+  top: 1rem;
+  outline: 3px solid #facc15;
+}
+
+/* --------------------------------------------------------------------------
+   3. UNIVERSAL VIP HEADER
+   -------------------------------------------------------------------------- */
+.oc-header {
+  background: var(--vip-surface);
+  border-bottom: 1px solid var(--vip-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.oc-header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  height: 4.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.oc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none !important;
+  color: var(--vip-text-headline);
+  font-size: 1.35rem;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+}
+
+.oc-brand-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--vip-brand-primary);
+  flex-shrink: 0;
+}
+
+.oc-nav-desktop {
+  display: none;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+@media (min-width: 1024px) {
+  .oc-nav-desktop {
+    display: flex;
+    gap: 1.75rem;
+  }
+}
+
+.oc-nav-item {
+  color: var(--vip-text-body);
+  text-decoration: none !important;
+  transition: color 0.15s ease;
+  padding: 0.5rem 0;
+  position: relative;
+}
+
+.oc-nav-item:hover,
+.oc-nav-item.active {
+  color: var(--vip-brand-primary);
+}
+
+.oc-nav-item.active::after {
+  content: "";
+  position: absolute;
+  bottom: -0.75rem;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--vip-brand-primary);
+  border-radius: 2px;
+}
+
+.oc-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.oc-search-btn-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.875rem;
+  background: var(--vip-surface-raised);
+  border: 1px solid var(--vip-border);
+  border-radius: var(--vip-radius-md);
+  color: var(--vip-text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 40px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+  .oc-search-btn-trigger kbd {
+    display: none;
+  }
+  .oc-search-btn-trigger span {
+    display: none;
+  }
+  .oc-search-btn-trigger {
+    padding: 0.5rem 0.65rem;
+  }
+}
+
+.oc-search-btn-trigger:hover {
+  background: var(--vip-border);
+  color: var(--vip-text-headline);
+  border-color: var(--vip-text-subtle);
+}
+
+.oc-search-btn-trigger kbd {
+  background: var(--vip-surface);
+  border: 1px solid var(--vip-border);
+  border-radius: 4px;
+  padding: 0.15rem 0.35rem;
+  font-size: 0.75rem;
+  font-family: var(--vip-font-mono);
+  color: var(--vip-text-subtle);
+}
+
+/* --------------------------------------------------------------------------
+   4. UNIVERSAL VIP FOOTER
+   -------------------------------------------------------------------------- */
+.oc-footer {
+  background: var(--vip-surface);
+  border-top: 1px solid var(--vip-border);
+  margin-top: auto;
+  padding: 3.5rem 1.25rem 2rem;
+  color: var(--vip-text-muted);
+  font-size: 0.875rem;
+}
+
+.oc-footer-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.oc-footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .oc-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .oc-footer-grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+}
+
+.oc-footer-brand-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--vip-text-headline);
+  margin: 0 0 0.75rem;
+}
+
+.oc-footer-heading {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vip-text-headline);
+  margin: 0 0 1rem;
+}
+
+.oc-footer-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.oc-footer-nav-list a {
+  color: var(--vip-text-muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.oc-footer-nav-list a:hover {
+  color: var(--vip-brand-primary);
+  text-decoration: underline;
+}
+
+.oc-footer-bottom {
+  padding-top: 2rem;
+  border-top: 1px solid var(--vip-border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--vip-text-subtle);
+}
+
+@media (min-width: 768px) {
+  .oc-footer-bottom {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. ADSENSE WRAPPERS & BUFFER ARCHITECTURE
+   -------------------------------------------------------------------------- */
+.oc-ad-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  margin: 1.75rem auto;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.oc-ad-buffer {
+  background: var(--vip-surface);
+  border: 1px dashed var(--vip-border);
+  border-radius: var(--vip-radius-md);
+  padding: 0.5rem;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.oc-ad-label {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vip-text-subtle);
+  margin-bottom: 0.25rem;
+}
+
+/* Safeguard fixed 728px ads on mobile screens */
+.adsbygoogle {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 768px) {
+  .oc-ad-wrapper {
+    overflow-x: hidden;
+  }
+  .oc-ad-buffer {
+    overflow-x: hidden;
+  }
+  .adsbygoogle {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. VIP HOMEPAGE PLATFORM STYLES
+   -------------------------------------------------------------------------- */
+.oc-hero {
+  background: linear-gradient(180deg, var(--vip-surface) 0%, var(--vip-canvas) 100%);
+  border-bottom: 1px solid var(--vip-border);
+  padding: 3.5rem 1.25rem 3rem;
+  text-align: center;
+}
+
+.oc-hero-inner {
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+.oc-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  background: var(--vip-surface-raised);
+  border: 1px solid var(--vip-border);
+  border-radius: var(--vip-radius-full);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--vip-brand-indigo);
+  margin-bottom: 1.25rem;
+}
+
+.oc-hero-title {
+  font-size: 2.25rem;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  color: var(--vip-text-headline);
+  margin: 0 0 1rem;
+}
+
+@media (min-width: 768px) {
+  .oc-hero-title {
+    font-size: 3.25rem;
+  }
+}
+
+.oc-hero-subtitle {
+  font-size: 1.125rem;
+  color: var(--vip-text-body);
+  line-height: 1.6;
+  margin: 0 auto 2rem;
+  max-width: 650px;
+}
+
+/* Prominent Hero Search Bar */
+.oc-hero-search-wrap {
+  position: relative;
+  max-width: 620px;
+  margin: 0 auto 1.5rem;
+  cursor: pointer;
+}
+
+.oc-hero-search-input {
+  width: 100%;
+  padding: 1rem 3.5rem 1rem 1.25rem;
+  font-size: 1.05rem;
+  font-family: inherit;
+  color: var(--vip-text-headline);
+  background: var(--vip-surface);
+  border: 2px solid var(--vip-border);
+  border-radius: var(--vip-radius-lg);
+  box-shadow: var(--vip-shadow-md);
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.oc-hero-search-wrap:hover .oc-hero-search-input {
+  border-color: var(--vip-brand-primary);
+  box-shadow: var(--vip-shadow-lg);
+}
+
+.oc-hero-search-btn {
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--vip-brand-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--vip-radius-md);
+  cursor: pointer;
+}
+
+/* Category Filter Pills */
+.oc-hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.oc-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  background: var(--vip-surface);
+  border: 1px solid var(--vip-border);
+  border-radius: var(--vip-radius-full);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--vip-text-body);
+  text-decoration: none !important;
+  transition: all 0.15s ease;
+}
+
+.oc-hero-pill:hover {
+  border-color: var(--vip-brand-primary);
+  color: var(--vip-brand-primary);
+  background: var(--vip-surface-raised);
+}
+
+/* Category Discovery Section */
+.oc-section {
+  max-width: 1240px;
+  margin: 3.5rem auto;
+  padding: 0 1.25rem;
+}
+
+.oc-section-header {
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .oc-section-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.oc-section-title {
+  font-size: 1.75rem;
+  font-weight: 850;
+  letter-spacing: -0.025em;
+  color: var(--vip-text-headline);
+  margin: 0;
+}
+
+.oc-section-desc {
+  font-size: 0.95rem;
+  color: var(--vip-text-muted);
+  margin: 0;
+}
+
+/* Category Grid */
+.oc-category-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .oc-category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .oc-category-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.oc-category-card {
+  background: var(--vip-surface);
+  border: 1px solid var(--vip-border);
+  border-radius: var(--vip-radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--vip-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.oc-category-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--vip-shadow-md);
+  border-color: var(--vip-brand-primary);
+}
+
+.oc-category-header {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.oc-category-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--vip-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  background: var(--vip-surface-raised);
+  color: var(--vip-brand-primary);
+  flex-shrink: 0;
+}
+
+.oc-category-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--vip-text-headline);
+  margin: 0;
+}
+
+.oc-category-tools-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.oc-category-tools-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--vip-radius-sm);
+  color: var(--vip-text-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.oc-category-tools-list a:hover {
+  background: var(--vip-surface-raised);
+  color: var(--vip-brand-primary);
+}
+
+/* --------------------------------------------------------------------------
+   7. VIP CALCULATOR PAGE TEMPLATE (TPL-CALC)
+   -------------------------------------------------------------------------- */
+.oc-calc-main {
+  max-width: 1240px;
+  margin: 2rem auto 4rem;
+  padding: 0 1.25rem;
+  width: 100%;
+}
+
+.oc-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  color: var(--vip-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.oc-breadcrumb a {
+  color: var(--vip-text-muted);
+  text-decoration: none;
+}
+
+.oc-breadcrumb a:hover {
+  color: var(--vip-brand-primary);
+  text-decoration: underline;
+}
+
+.oc-breadcrumb-separator {
+  color: var(--vip-text-subtle);
+}
+
+.oc-calc-header {
+  margin-bottom: 2rem;
+}
+
+.oc-calc-title {
+  font-size: 2.25rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--vip-text-headline);
+  margin: 0 0 0.75rem;
+}
+
+.oc-calc-desc {
+  font-size: 1.125rem;
+  color: var(--vip-text-body);
+  margin: 0;
+  max-width: 800px;
+  line-height: 1.6;
+}
+
+/* Two-Column Modern Calculation Grid */
+.oc-calc-grid {
+  display: grid;
+  grid-template-columns: 100%;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .oc-calc-grid {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2rem;
+  }
+}
+
+/* Left Column: Input Workspace */
+.oc-card-input-panel {
+  background: var(--vip-surface);
+  border: 1px solid var(--vip-border);
+  border-radius: var(--vip-radius-xl);
+  padding: 1.25rem;
+  box-shadow: var(--vip-shadow-md);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+@media (min-width: 640px) {
+  .oc-card-input-panel {
+    padding: 2rem;
+  }
+}
+
+.oc-form-group {
+  margin-bottom: 1.25rem;
+}
+
+.oc-form-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vip-text-body);
+  margin-bottom: 0.45rem;
+}
+
+.oc-form-input,
+.oc-form-select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--vip-text-headline);
+  background: var(--vip-surface);
+  border: 1.5px solid var(--vip-border);
+  border-radius: var(--vip-radius-md);
+  transition: all 0.15s ease;
+  min-height: 48px;
+}
+
+.oc-form-input:focus,
+.oc-form-select:focus {
+  border-color: var(--vip-brand-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  outline: none;
+}
+
+.oc-btn-row {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.oc-btn-primary {
+  flex: 2;
+  padding: 0.875rem 1.5rem;
+  background: var(--vip-brand-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--vip-radius-md);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+  min-height: 48px;
+}
+
+.oc-btn-primary:hover {
+  background: var(--vip-brand-primary-hover);
+}
+
+.oc-btn-secondary {
+  flex: 1;
+  padding: 0.875rem 1rem;
+  background: var(--vip-surface-raised);
+  color: var(--vip-text-body);
+  border: 1px solid var(--vip-border);
+  border-radius: var(--vip-radius-md);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 48px;
+}
+
+.oc-btn-secondary:hover {
+  background: var(--vip-border);
+  color: var(--vip-text-headline);
+}
+
+/* Right Column: Prominent Sticky Result Card */
+.oc-card-result-panel {
+  background: var(--vip-surface);
+  border: 1px solid var(--vip-border);
+  border-radius: var(--vip-radius-xl);
+  padding: 1.25rem;
+  box-shadow: var(--vip-shadow-md);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+@media (min-width: 640px) {
+  .oc-card-result-panel {
+    padding: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .oc-card-result-panel {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.oc-result-header-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vip-text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.oc-result-big-val {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--vip-brand-primary);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+}
+
+.oc-result-breakdown {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--vip-border-subtle);
+  font-size: 0.9375rem;
+  color: var(--vip-text-body);
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   8. EDUCATIONAL CONTENT & PROSE SECTION
+   -------------------------------------------------------------------------- */
+.oc-prose-container {
+  background: var(--vip-surface);
+  border: 1px solid var(--vip-border);
+  border-radius: var(--vip-radius-xl);
+  padding: 2.5rem;
+  box-shadow: var(--vip-shadow-sm);
+  margin-bottom: 3rem;
+  max-width: 100%;
+}
+
+.oc-prose-container h2 {
+  font-size: 1.75rem;
+  font-weight: 850;
+  letter-spacing: -0.025em;
+  color: var(--vip-text-headline);
+  margin: 2rem 0 1rem;
+}
+
+.oc-prose-container h2:first-child {
+  margin-top: 0;
+}
+
+.oc-prose-container h3 {
+  font-size: 1.25rem;
+  font-weight: 750;
+  color: var(--vip-text-headline);
+  margin: 1.5rem 0 0.75rem;
+}
+
+.oc-prose-container p {
+  color: var(--vip-text-body);
+  line-height: 1.75;
+  margin: 1rem 0;
+  font-size: 1rem;
+}
+
+.oc-prose-container ul,
+.oc-prose-container ol {
+  color: var(--vip-text-body);
+  line-height: 1.75;
+  margin: 1rem 0 1.5rem 1.5rem;
+}
+
+.oc-prose-container li {
+  margin-bottom: 0.5rem;
+}
+
+/* FAQ Accordion */
+.oc-faq-item {
+  border: 1px solid var(--vip-border);
+  border-radius: var(--vip-radius-md);
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  background: var(--vip-surface);
+}
+
+.oc-faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--vip-text-headline);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.oc-faq-question:hover {
+  background: var(--vip-surface-raised);
+}
+
+.oc-faq-answer {
+  padding: 0 1.5rem 1.25rem;
+  font-size: 0.95rem;
+  color: var(--vip-text-body);
+  line-height: 1.65;
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   9. BUILT-IN VIP SEARCH MODAL (CLIENT CONTROLLER COMPATIBLE)
+   -------------------------------------------------------------------------- */
+.oc-search-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4rem 1rem 1rem;
+}
+
+.oc-search-modal-backdrop.is-open {
+  display: flex;
+}
+
+.oc-search-modal-panel {
+  background: var(--vip-surface);
+  border: 1px solid var(--vip-border);
+  border-radius: var(--vip-radius-xl);
+  box-shadow: var(--vip-shadow-modal);
+  width: 100%;
+  max-width: 620px;
+  overflow: hidden;
+  animation: 0.2s cubic-bezier(0.16, 1, 0.3, 1) modalZoomIn;
+}
+
+@keyframes modalZoomIn {
+  from { opacity: 0; transform: scale(0.96) translateY(-10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.oc-search-input-wrap {
+  position: relative;
+  border-bottom: 1px solid var(--vip-border);
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+}
+
+.oc-search-icon-pos {
+  color: var(--vip-text-muted);
+  margin-right: 0.75rem;
+  flex-shrink: 0;
+}
+
+.oc-search-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 1.125rem;
+  font-family: inherit;
+  color: var(--vip-text-headline);
+  background: transparent;
+  padding: 0.75rem 0;
+}
+
+.oc-search-results-list {
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.oc-search-result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  border-radius: var(--vip-radius-md);
+  color: var(--vip-text-headline);
+  text-decoration: none !important;
+  font-size: 0.95rem;
+  transition: background 0.15s ease;
+}
+
+.oc-search-result-item:hover,
+.oc-search-result-item.is-selected {
+  background: var(--vip-surface-raised);
+  color: var(--vip-brand-primary);
+}
+
+.oc-search-category-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.5rem;
+  background: var(--vip-border-subtle);
+  border: 1px solid var(--vip-border);
+  border-radius: var(--vip-radius-sm);
+  color: var(--vip-text-muted);
+}
+
+.oc-search-footer {
+  padding: 0.75rem 1rem;
+  background: var(--vip-surface-raised);
+  border-top: 1px solid var(--vip-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--vip-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   10. PROFESSIONAL WIDE HORIZONTAL SCIENTIFIC CALCULATOR COMPONENT
+   -------------------------------------------------------------------------- */
+.oc-sci-calc-card {
+  background: var(--vip-surface);
+  border: 1px solid var(--vip-border);
+  border-radius: var(--vip-radius-xl);
+  box-shadow: var(--vip-shadow-lg);
+  max-width: 980px;
+  margin: 0 auto 2.5rem;
+  padding: 1.5rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .oc-sci-calc-card {
+    padding: 2rem;
+  }
+}
+
+.oc-sci-screen-wrap {
+  background: #f8fafc;
+  border: 2px solid var(--vip-border);
+  border-radius: var(--vip-radius-lg);
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  text-align: right;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.oc-sci-display-expr {
+  min-height: 1.5rem;
+  font-size: 1rem;
+  font-family: var(--vip-font-mono);
+  color: var(--vip-text-muted);
+  overflow-x: auto;
+  white-space: nowrap;
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.02em;
+}
+
+.oc-sci-display-val {
+  min-height: 2.75rem;
+  font-size: 2.35rem;
+  font-weight: 850;
+  font-family: var(--vip-font-mono);
+  color: var(--vip-text-headline);
+  overflow-x: auto;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+
+.oc-sci-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  font-size: 0.8125rem;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.oc-sci-mode-group {
+  display: flex;
+  background: var(--vip-surface-raised);
+  border: 1px solid var(--vip-border);
+  border-radius: var(--vip-radius-md);
+  padding: 2px;
+}
+
+.oc-sci-mode-btn {
+  padding: 0.4rem 0.85rem;
+  border: none;
+  background: transparent;
+  color: var(--vip-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border-radius: var(--vip-radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.oc-sci-mode-btn.active {
+  background: var(--vip-brand-primary);
+  color: #ffffff;
+  box-shadow: var(--vip-shadow-sm);
+}
+
+/* Wide Dual-Section Grid: Left = Scientific Functions (5 cols), Right = Numeric & Arithmetic (4 cols) */
+.oc-sci-dual-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .oc-sci-dual-body {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+}
+
+.oc-sci-section-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.oc-sci-pane-header {
+  font-size: 0.75rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vip-text-subtle);
+  margin-bottom: 0.25rem;
+  padding-left: 0.2rem;
+}
+
+/* Scientific Keypad: 5 columns x 4 rows */
+.oc-sci-keypad-scientific {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+}
+
+/* Numeric Keypad: 4 columns x 5 rows */
+.oc-sci-keypad-numeric {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.oc-sci-btn {
+  padding: 0.75rem 0.25rem;
+  font-family: var(--vip-font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--vip-text-headline);
+  background: var(--vip-surface);
+  border: 1px solid var(--vip-border);
+  border-radius: var(--vip-radius-md);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.oc-sci-btn:hover {
+  background: var(--vip-surface-raised);
+  border-color: var(--vip-text-subtle);
+}
+
+.oc-sci-btn:active {
+  transform: translateY(1px);
+}
+
+.oc-sci-btn-fn {
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.875rem;
+}
+
+.oc-sci-btn-op {
+  background: #f0f9ff;
+  color: #0284c7;
+  font-size: 1.2rem;
+  font-weight: 750;
+  border-color: #bae6fd;
+}
+
+.oc-sci-btn-op:hover {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+}
+
+.oc-sci-btn-num {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--vip-text-headline);
+  background: #ffffff;
+}
+
+.oc-sci-btn-action {
+  background: #fee2e2;
+  color: #dc2626;
+  font-weight: 750;
+  border-color: #fecaca;
+}
+
+.oc-sci-btn-action:hover {
+  background: #fca5a5;
+  color: #b91c1c;
+}
+
+.oc-sci-btn-equal {
+  background: var(--vip-brand-primary);
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 850;
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+
+.oc-sci-btn-equal:hover {
+  background: var(--vip-brand-primary-hover);
+}
+
+/* ==========================================================================
+   OmniConverter 2.0 — VIP Financial Calculator Shared Components (Additions)
+   ========================================================================== */
+
+/* Form Helper & Select Additions */
+.oc-form-help {
+  font-size: 0.75rem;
+  color: var(--vip-text-muted, #64748b);
+  display: block;
+  margin-top: 0.375rem;
+  line-height: 1.4;
+}
+
+/* FAQ Accordion Styling */
+.oc-faq-container {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--vip-border, #e2e8f0);
+}
+
+.oc-faq-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--vip-text-headline, #0f172a);
+  margin-bottom: 1.25rem;
+}
+
+.oc-faq-item {
+  border: 1px solid var(--vip-border, #e2e8f0);
+  border-radius: var(--vip-radius-md, 8px);
+  margin-bottom: 0.75rem;
+  background: var(--vip-surface, #ffffff);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.oc-faq-item:hover {
+  border-color: var(--vip-border-focus, #94a3b8);
+}
+
+.oc-faq-question {
+  width: 100%;
+  text-align: left;
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--vip-text-headline, #0f172a);
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-family: inherit;
+}
+
+.oc-faq-question:hover {
+  background: var(--vip-surface-raised, #f8fafc);
+}
+
+.oc-faq-arrow {
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  color: var(--vip-text-muted, #64748b);
+}
+
+.oc-faq-item.active .oc-faq-arrow {
+  transform: rotate(180deg);
+}
+
+.oc-faq-answer {
+  display: none;
+  padding: 0 1.25rem 1.25rem;
+  font-size: 0.9375rem;
+  color: var(--vip-text-body, #334155);
+  line-height: 1.6;
+}
+
+.oc-faq-item.active .oc-faq-answer {
+  display: block;
+}
+
+/* Output Cards Grid (for 2-col or 4-col results) */
+.oc-result-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 480px) {
+  .oc-result-metric-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.oc-result-metric-card {
+  background: var(--vip-surface-raised, #f8fafc);
+  padding: 0.75rem 1rem;
+  border-radius: var(--vip-radius-md, 8px);
+  border: 1px solid var(--vip-border, #e2e8f0);
+}
+
+.oc-result-metric-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--vip-text-muted, #64748b);
+  display: block;
+  letter-spacing: 0.025em;
+  margin-bottom: 0.25rem;
+}
+
+.oc-result-metric-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--vip-text-headline, #0f172a);
+}
+
+/* Ensure AdSense container and ins tags adapt cleanly to viewports without horizontal clipping */
+.oc-ad-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.oc-ad-buffer {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.oc-ad-buffer ins.adsbygoogle {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Global Overflow Protection */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+.oc-calc-main {
+  overflow-x: hidden;
+}
+
+
+/* ==========================================================================
+   OC2-GLOBAL-SEVEN-ISSUE-ARCHITECTURE-REMEDIATION-01
+   Shared Architecture: Article Flow, Alignment, Forms, Overflow,
+   Breadcrumbs & Global Language Switcher (Desktop + Mobile)
+   ========================================================================== */
+
+/* Issue 1: Article single-column prose flow (max-width 850px, centered) */
+main article.oc-article-body,
+main .article-content,
+main .guide-content,
+main .blog-content,
+main .prose {
+  display: block;
+  width: 100%;
+  max-width: 850px;
+  margin-inline: auto;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+/* Issue 2: Global content text alignment (left-aligned prose, lists, forms) */
+main article p,
+main article h2,
+main article h3,
+main article h4,
+main article ul,
+main article ol,
+main .scenario-box,
+main .callout-box,
+main .formula-box,
+main form label {
+  text-align: left;
+}
+
+/* Issue 3: Shared Calculator Form & Control Design System */
+main .calculator-card,
+main .converter-card,
+main .oc-calc-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+main .calculator-card label,
+main .converter-card label,
+main .oc-calc-card label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--vip-text-headline, #0f172a);
+}
+
+main .calculator-card input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+main .calculator-card select,
+main .calculator-card textarea,
+main .converter-card input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+main .converter-card select {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+main .calculator-card input:focus-visible,
+main .calculator-card select:focus-visible,
+main .converter-card input:focus-visible,
+main .converter-card select:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+main .oc-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (max-width: 768px) {
+  main .oc-comparison-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.oc-badge,
+.oc-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: #eef2ff;
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
+}
+
+/* Issue 5: Scenario, Callout & Formula/Code Overflow Protection */
+main .scenario-box,
+main .scenario-card,
+main .callout-box,
+main .info-box,
+main .example-box {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-align: left;
+}
+
+main .formula-box,
+main .formula-block,
+main pre,
+main pre code {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  text-align: left;
+}
+
+/* Issue 6A: Shared Breadcrumb Visual System */
+nav.breadcrumb,
+.breadcrumb,
+.breadcrumb-nav,
+.oc-breadcrumb,
+.oc-hub-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: #64748b;
+  margin-bottom: 1.25rem;
+}
+
+nav.breadcrumb a,
+.breadcrumb a,
+.breadcrumb-nav a,
+.oc-breadcrumb a,
+.oc-hub-breadcrumb a,
+nav.breadcrumb a:visited,
+.breadcrumb a:visited,
+.oc-breadcrumb a:visited,
+.oc-hub-breadcrumb a:visited {
+  color: #475569;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+nav.breadcrumb a:hover,
+.breadcrumb a:hover,
+.breadcrumb-nav a:hover,
+.oc-breadcrumb a:hover,
+.oc-hub-breadcrumb a:hover {
+  color: #0f172a;
+  text-decoration: underline;
+}
+
+nav.breadcrumb a:focus-visible,
+.breadcrumb a:focus-visible,
+.oc-breadcrumb a:focus-visible,
+.oc-hub-breadcrumb a:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+nav.breadcrumb [aria-current="page"],
+.breadcrumb [aria-current="page"],
+.oc-breadcrumb [aria-current="page"],
+.oc-hub-breadcrumb span:last-child {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* Issue 7: Global Language Switcher (Desktop Top-Right + Mobile Drawer) */
+.oc-lang-switcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.5rem;
+  flex-shrink: 0;
+  z-index: 1200;
+}
+
+.oc-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.72rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.2;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.oc-lang-btn:hover {
+  border-color: #4f46e5;
+  background: #f8fafc;
+}
+
+.oc-lang-btn:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+.oc-lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 150px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+  padding: 0.35rem;
+  display: none;
+  flex-direction: column;
+  gap: 0.15rem;
+  z-index: 1300;
+}
+
+.oc-lang-menu.is-open {
+  display: flex;
+}
+
+.oc-lang-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.7rem;
+  border-radius: 7px;
+  color: #1e293b;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.oc-lang-option:hover,
+.oc-lang-option:focus-visible {
+  background: #eef2ff;
+  color: #3730a3;
+  outline: none;
+}
+
+.oc-lang-option[aria-current="true"] {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+@media (max-width: 1023px) {
+  .oc-lang-switcher {
+    display: inline-flex;
+  }
+}
+
+.oc-mobile-lang-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.75rem 0.85rem 0.25rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.oc-mobile-lang-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.oc-mobile-lang-link[aria-current="true"] {
+  background: #4f46e5;
+  border-color: #4f46e5;
+  color: #ffffff;
+}
+
+
+/* Permanent BMI-Master 1140px Container & Tailwind Utility Compatibility */
+main.oc-calc-container,
+main.oc-fw-main {
+  max-width: 1140px !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 24px 16px !important;
+  box-sizing: border-box !important;
+  text-align: left !important;
+}
+
+
+/* Permanent Fix: Prevent .oc-calc-grid from turning editorial/article sections into 2-column grids */
+article.oc-main-editorial,
+article.oc-main-editorial .oc-content-section,
+article.oc-main-editorial .oc-calc-grid,
+section.oc-content-section.oc-calc-grid,
+section.oc-content-section.oc2-card {
+  display: block !important;
+  grid-template-columns: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  text-align: left !important;
+}

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inflation Calculator: Purchasing Power & Price Adjustments</title>
+  <meta name="description" content="Calculate historical purchasing power changes, cumulative inflation, and future equivalent values using our free, transparent inflation calculator.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/inflation-calculator">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/inflation-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-inflacion">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/inflationsrechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-inflacao">
+
+  <!-- App Icons & Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/logo.png">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+<!-- Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.omniconverter.co.uk/inflation-calculator#webpage",
+        "url": "https://www.omniconverter.co.uk/inflation-calculator",
+        "name": "Inflation Calculator: Purchasing Power & Price Adjustments",
+        "isPartOf": {
+          "@id": "https://www.omniconverter.co.uk/#website"
+        },
+        "inLanguage": "en-GB",
+        "dateModified": "2026-11-27"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://www.omniconverter.co.uk/inflation-calculator#app",
+        "name": "Inflation Calculator",
+        "url": "https://www.omniconverter.co.uk/inflation-calculator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": "Inflation Calculator; client-side precision calculations, zero server storage, complete privacy",
+        "publisher": {
+          "@id": "https://www.omniconverter.co.uk/#organization"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.omniconverter.co.uk/inflation-calculator#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.omniconverter.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Inflation Calculator"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between future equivalent value and purchasing power?\n              &#9662;","acceptedAnswer":{"@type":"Answer","text":"Future equivalent value represents the larger dollar amount you will need in the future to purchase the exact same basket of goods. Purchasing power describes the declining real value of a fixed nominal cash amount as consumer prices rise."}},{"@type":"Question","name":"What happens if the annual inflation rate is zero or negative?\n              &#9662;","acceptedAnswer":{"@type":"Answer","text":"If inflation is zero, price levels remain flat and future purchasing power equals starting purchasing power. If inflation is negative (deflation), prices decrease over time and future purchasing power expands, meaning money buys more goods in the future."}},{"@type":"Question","name":"Why does our calculator rely on user-specified annual rates rather than an external CPI feed?\n              &#9662;","acceptedAnswer":{"@type":"Answer","text":"Providing a user-specified rate engine keeps the tool entirely private, client-side, and deterministic. It allows users to model custom economic scenarios, forward projections, and historical approximations without server latency or unverified API dependencies."}},{"@type":"Question","name":"How can investors protect their capital against long-term inflation?\n              &#9662;","acceptedAnswer":{"@type":"Answer","text":"Investors typically defend their purchasing power by holding productive assets whose earnings grow alongside consumer prices, such as diversified equities, real estate holdings, infrastructure investments, and inflation-indexed government bonds (such as US TIPS or UK Index-Linked Gilts)."}}]}</script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex flex-col justify-between oc-bg-body oc-fullwidth-pilot">
+
+  <!-- Header & Navigation -->
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights & Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Container -->
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    
+    <!-- Title Section -->
+    <div class="mb-6 text-center">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Inflation Calculator</h1>
+      <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl mx-auto">Estimate purchasing power erosion, cumulative price changes, and future equivalent costs.</p>
+    </div>
+
+    <!-- AdSense Top Banner -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Interactive Calculator App -->
+    
+        <!-- Dual-Column Modern Calculation Grid -->
+    <div class="oc-calc-grid">
+      
+      <!-- Left Column: Input Form (Protected IDs & Data Attributes) -->
+      <div class="oc-card-input-panel" id="calculator-app" data-tool="inflation" data-loc="en">
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1.25rem;">
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="inf-amount">Starting Amount</label>
+            <input type="number" id="inf-amount" class="oc-form-input" value="1000" step="10">
+          </div>
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="inf-syear">Start Year</label>
+            <input type="number" id="inf-syear" class="oc-form-input" value="2010" step="1">
+          </div>
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="inf-eyear">Target / End Year</label>
+            <input type="number" id="inf-eyear" class="oc-form-input" value="2025" step="1">
+          </div>
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="inf-rate">Assumed Annual Inflation Rate (%)</label>
+            <input type="number" id="inf-rate" class="oc-form-input" value="3.0" step="0.1">
+          </div>
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="inf-currency">Currency</label>
+            <select id="inf-currency" class="oc-form-select">
+              <option value="USD" selected>USD ($)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="CAD">CAD (C$)</option>
+              <option value="AUD">AUD (A$)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="oc-btn-row">
+          <button type="button" id="inf-calc-btn" class="oc-btn-primary">Calculate Inflation Impact</button>
+          <button type="button" id="inf-reset-btn" class="oc-btn-secondary">Reset</button>
+        </div>
+      </div>
+
+      <!-- Right Column: Prominent Sticky Result Panel -->
+      <div class="oc-card-result-panel">
+        <div class="oc-result-header-title">Future Equivalent Cost</div>
+        <div id="inf-result" class="oc-result-big-val">$1,557.97</div>
+        
+        <div class="oc-result-breakdown">
+          <div id="inf-steps" style="line-height:1.6; font-size:0.875rem; color:var(--vip-text-body);">Cumulative Price Increase: +55.80% | Implied Real Purchasing Power: 64.19%</div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- Ad Slot 2: Mid Content (1078642244) -->
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Advertisement</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4766868021895107"
+             data-ad-slot="1078642244"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </div>
+    </div>
+
+    <article class="oc-prose-container oc2-card">
+      
+      <h2>The Dynamics of Currency Inflation and Purchasing Power Erosion</h2>
+      <p>Inflation describes the persistent, generalized increase in the overall price level of goods and services throughout an economy over time. When inflation takes hold, each individual monetary unit buys a smaller quantity of food, energy, housing, and healthcare than it did in previous periods. Consequently, inflation reflects a direct reduction in the purchasing power of money.</p>
+      
+      <p>Understanding the distinction between nominal currency values and real purchasing power is fundamental for long-term financial planning. A static cash sum stored in a safe or non-interest-bearing bank account does not decline in nominal terms; a ten-thousand-dollar balance remains ten thousand dollars indefinitely. However, as the prices of consumer goods climb, the real purchasing power of that cash pool diminishes steadily, requiring ever-larger monetary figures to acquire the exact same physical basket of products.</p>
+
+      <p>Modeling price inflation requires examining compound growth rates over multi-year periods. Because annual price increases compound upon previous increases, even modest inflation rates produce significant changes over ten, twenty, or thirty years. Examining both forward inflation projections and historical monetary corrections enables individuals to set realistic retirement targets, wage negotiation benchmarks, and investment return requirements.</p>
+
+      <h2>Mathematical Mechanics of Compound Inflation Calculations</h2>
+      <p>The mathematical relationship governing constant-rate annual price level adjustments relies on exponential compounding over elapsed time intervals:</p>
+      
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        FV = PV × (1 + i)^t
+      </div>
+
+      <p>Where the mathematical variables correspond to:</p>
+      <ul>
+        <li><strong>FV:</strong> Future equivalent monetary amount needed to replicate the identical purchasing power.</li>
+        <li><strong>PV:</strong> Present or starting monetary sum evaluated at the initial year.</li>
+        <li><strong>i:</strong> Annual inflation rate expressed in decimal form (for example, 3.0% equals 0.03).</li>
+        <li><strong>t:</strong> Number of elapsed calendar years between the starting year and the target year.</li>
+      </ul>
+
+      <p>Conversely, evaluating how much the original sum's purchasing power has eroded in today's terms uses the inverse discounting formula: PP = PV / (1 + i)^t. Cumulative inflation across the entire multi-year window is given by Cumulative % = ((1 + i)^t - 1) × 100.</p>
+
+      <h2>Step-by-Step Practical Calculation Example</h2>
+      <p>To examine the compound inflation model in detail, consider an evaluation of $1,000 from the year 2010 projected forward to 2025 (a period of 15 years) assuming an average annual inflation rate of 3.0%:</p>
+      
+      <ul>
+        <li>Starting Amount (PV) = $1,000</li>
+        <li>Starting Year = 2010</li>
+        <li>Ending Year = 2025</li>
+        <li>Elapsed Years (t) = 15</li>
+        <li>Annual Rate (i) = 0.03</li>
+      </ul>
+
+      <p>First, calculate the cumulative inflation multiplier: (1 + 0.03)^15 equals approximately 1.55797. This represents a cumulative price increase of 55.80% over the fifteen-year timeframe. Multiplying $1,000 by 1.55797 reveals that an individual in 2025 would require approximately $1,557.97 to purchase what $1,000 bought in 2010. Conversely, looking at purchasing power, a nominal $1,000 cash balance preserved without interest from 2010 would have an equivalent real purchasing power of only $641.86 in 2025 goods.</p>
+
+      <h2>Transparent Modeling and Data Integrity Limitations</h2>
+      <p>Official governmental consumer price indices (such as the US CPI, UK CPIH, or German VPI) track broad representative baskets of consumer expenditures based on complex statistical surveys. Because national statistical bodies periodically re-weight index components, adjust for quality improvements, and report varying regional figures, our client-side tool operates as a transparent user-specified projection engine.</p>
+
+      <p>This approach ensures complete visibility into the underlying mathematics without relying on third-party external APIs or obscured datasets. Users can input specific historical average rates, statutory inflation targets, or prospective economic scenarios to evaluate purchasing power shifts across custom timelines.</p>
+
+      <h2>Drivers of Price Inflation: Demand-Pull and Cost-Push Pressures</h2>
+      <p>Economists categorize inflationary pressures into two broad underlying mechanisms: demand-pull inflation and cost-push inflation. Demand-pull inflation occurs when aggregate consumer and business demand for goods and services outpaces an economy's productive capacity, creating shortages that bid up market clearing prices. This phenomenon is frequently accompanied by expansionary monetary policies and rapid money supply growth.</p>
+
+      <p>Cost-push inflation develops when supply-side disruptions or geopolitical events increase the aggregate costs of key inputs, such as crude oil, agricultural commodities, or industrial metals. Producers pass these escalating production expenses onto retail consumers in the form of higher finished goods prices. In both scenarios, the underlying result is identical: wages and cash reserves experience progressive purchasing power dilution unless nominal compensation rises proportionally.</p>
+
+      <h2>Statistical Methodologies: CPI Baskets and Chained Calculations</h2>
+      <p>National statistical agencies calculate consumer price indices by constructing representative consumer baskets comprising thousands of everyday expenditures, including food, transport, apparel, housing rents, and energy bills. Each expenditure category carries a statistical weight reflecting its average proportion of typical household consumption.</p>
+
+      <p>Because consumer spending habits adapt when specific product prices rise (for example, consumers substituting chicken for beef during meat price spikes), modern inflation measures use chained weighting formulas. Chained metrics adjust category weights continuously to reflect real-world consumer substitution behaviors, preventing overestimation of cost-of-living increases.</p>
+
+      <h2>The Cantillon Effect and Unequal Distribution of Inflation</h2>
+      <p>In theoretical economics, inflation is often introduced as a uniform rise in all prices across an economy. In reality, newly created money enters the economic system at specific points, altering relative prices sequentially rather than simultaneously, a dynamic known as the Cantillon Effect. Early recipients of new capital, such as financial institutions and government contractors, purchase assets and services at prevailing lower price levels.</p>
+
+      <p>As the money disperses through consumer markets, prices increase for everyday essentials before wages adjust. Fixed-income retirees, hourly wage earners, and cash savers absorb the highest proportional purchasing power loss, whereas asset owners benefit from nominal property and equity appreciation. Factoring this distributional reality into investment models highlights why preserving idle cash guarantees financial underperformance over multi-decade spans.</p>
+
+      
+
+<div class="oc2-verified-example-section" style="margin:1.75rem 0;">
+  <h3>Verified Worked Example: Inflation Calculator</h3>
+  <div class="gds-formula-dark">Future Cost = Present Cost × (1 + i)^n</div>
+  <ul>
+    <li><strong>Inputs:</strong> Present = $1,000 | Inflation i = 3%/yr | n = 10 years</li>
+    <li><strong>Calculation:</strong> 1,000 × (1.03)^10 = 1,000 × 1.343916</li>
+    <li><strong>Verified Result:</strong> $1,343.92 equivalent cost</li>
+  </ul>
+  <div class="gds-scenario-box"><strong>Interpretation:</strong> At 3% annual inflation, $1,343.92 in 10 years matches the purchasing power of $1,000 today.</div>
+</div>
+<h3>How to Interpret Results Step by Step</h3>
+    <p>To get the most reliable insights from the Inflation Calculator, follow a structured four-step workflow:</p>
+    <ul>
+      <li><strong>1. Verify Inputs:</strong> Double-check that every value is entered in the intended scale with no missing zeros or inverted signs.</li>
+      <li><strong>2. Select Parameters:</strong> Choose the exact units, rates, or intervals that reflect your real-world scenario.</li>
+      <li><strong>3. Review the Primary Output &amp; Breakdown:</strong> Inspect both the headline result and the supporting formula breakdown to understand how each input drives the final number.</li>
+      <li><strong>4. Compare Scenarios:</strong> Run at least two alternative configurations (such as conservative vs. optimistic inputs) to evaluate sensitivity before making a decision.</li>
+    </ul>
+
+</div>
+<!-- FAQ Section -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
+        <div class="space-y-4">
+          
+          
+
+          
+
+          
+
+          
+        </div>
+      </div>
+
+      <!-- Related Tools Grid -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg font-bold text-slate-900 mb-3">Related Calculators & Tools</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          
+          <a href="/investment-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Investment Calculator</a>
+
+          <a href="/compound-interest-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Compound Interest</a>
+
+          <a href="/salary-to-hourly" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Salary to Hourly</a>
+
+          <a href="/retirement-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Retirement Calculator</a>
+        </div>
+      </div>
+    </article>
+    <section class="oc-panel2-faq-section" style="margin-top: 2rem;">
+      <div class="oc-panel2-faq-header">
+        <span>Frequently Asked Questions</span>
+        <span style="font-size: 0.9375rem; color: #64748b;">&#9662;</span>
+      </div>
+      <div class="space-y-3"><div class="oc-faq-item">
+            <button type="button" class="oc-faq-question">
+              <span>What is the difference between future equivalent value and purchasing power?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-faq-answer">
+              Future equivalent value represents the larger dollar amount you will need in the future to purchase the exact same basket of goods. Purchasing power describes the declining real value of a fixed nominal cash amount as consumer prices rise.
+            </div>
+          </div>
+<div class="oc-faq-item">
+            <button type="button" class="oc-faq-question">
+              <span>What happens if the annual inflation rate is zero or negative?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-faq-answer">
+              If inflation is zero, price levels remain flat and future purchasing power equals starting purchasing power. If inflation is negative (deflation), prices decrease over time and future purchasing power expands, meaning money buys more goods in the future.
+            </div>
+          </div>
+<div class="oc-faq-item">
+            <button type="button" class="oc-faq-question">
+              <span>Why does our calculator rely on user-specified annual rates rather than an external CPI feed?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-faq-answer">
+              Providing a user-specified rate engine keeps the tool entirely private, client-side, and deterministic. It allows users to model custom economic scenarios, forward projections, and historical approximations without server latency or unverified API dependencies.
+            </div>
+          </div>
+<div class="oc-faq-item">
+            <button type="button" class="oc-faq-question">
+              <span>How can investors protect their capital against long-term inflation?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-faq-answer">
+              Investors typically defend their purchasing power by holding productive assets whose earnings grow alongside consumer prices, such as diversified equities, real estate holdings, infrastructure investments, and inflation-indexed government bonds (such as US TIPS or UK Index-Linked Gilts).
+            </div>
+          </div>
+      </div>
+    </section>
+
+
+  
+
+</main>
+
+  <!-- Footer -->
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    // FAQ Accordion Toggle Interaction
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.oc-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const answer = btn.nextElementSibling;
+          if (answer) {
+            const isVisible = answer.style.display === 'block';
+            answer.style.display = isVisible ? 'none' : 'block';
+          }
+        });
+      });
+    });
+  </script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

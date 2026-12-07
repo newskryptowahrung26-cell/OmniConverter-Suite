@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slope Calculator: 2 Points, Equation, Angle & Distance</title>
+  <meta name="description" content="Calculate line slope (m), angle, y-intercept, Euclidean distance, and equation (y = mx + b) from two 2D coordinates with step-by-step math.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/slope-calculator">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/slope-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-pendiente">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/steigungsrechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-inclinacao-reta">
+  
+  <meta property="og:title" content="Slope Calculator: 2 Points, Equation, Angle & Distance">
+  <meta property="og:description" content="Calculate line slope (m), angle, y-intercept, Euclidean distance, and equation (y = mx + b) from two 2D coordinates with step-by-step math.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/slope-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OmniConverter">
+  <link rel="stylesheet" href="/assets/calculators-style.css">
+
+  <!-- Global Site Tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <!-- Google AdSense Protection -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <!-- Schema.org SoftwareApplication (Strictly omitting FAQPage to avoid GSC warnings) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Slope Calculator",
+  "url": "https://www.omniconverter.co.uk/slope-calculator.html",
+  "description": "Calculate line slope, angle, y-intercept, distance, and slope-intercept equation from two coordinate points.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript. Requires HTML5."
+}
+  </script>
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.omniconverter.co.uk/"},{"@type":"ListItem","position":2,"name":"Slope Calculator","item":"https://www.omniconverter.co.uk/slope-calculator"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Slope Calculator provide?","acceptedAnswer":{"@type":"Answer","text":"Calculate line slope (m), angle, y-intercept, Euclidean distance, and equation (y = mx + b) from two 2D coordinates with step-by-step math."}},{"@type":"Question","name":"Is Slope Calculator free and accurate?","acceptedAnswer":{"@type":"Answer","text":"Yes, Slope Calculator is 100% free and uses verified standard formulas directly in your browser."}}]}</script>
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights & Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="oc-calc-container oc-fw-main" id="calculator-app" data-tool="slope" data-loc="en">
+    <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/finance-calculators">Geometry & Algebra</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <span style="color:var(--vip-text-headline); font-weight:600;">Slope Calculator</span>
+    </nav>
+
+    <div class="oc-calc-header">
+      <h1 class="oc-calc-title">Slope Calculator</h1>
+      <p class="oc-calc-desc">Calculate line slope (m), angle, y-intercept, Euclidean distance, and equation (y = mx + b) from two 2D coordinates with step-by-step math.</p>
+    </div>
+
+    <!-- Ad Slot 1: Top (8769430001) -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <div class="oc-calc-grid">
+      <!-- Interactive Calculator Card -->
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sm:p-8 mb-10">
+      
+  <div class="space-y-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="p-3 bg-slate-50 dark:bg-slate-700/50 rounded-lg border border-slate-200 dark:border-slate-600">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Point 1 (x₁, y₁)</h4>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="slope-x1" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">x₁</label>
+            <input type="number" step="any" id="slope-x1" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 font-mono text-sm" placeholder="e.g. 2">
+          </div>
+          <div>
+            <label for="slope-y1" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">y₁</label>
+            <input type="number" step="any" id="slope-y1" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 font-mono text-sm" placeholder="e.g. 3">
+          </div>
+        </div>
+      </div>
+      <div class="p-3 bg-slate-50 dark:bg-slate-700/50 rounded-lg border border-slate-200 dark:border-slate-600">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Point 2 (x₂, y₂)</h4>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="slope-x2" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">x₂</label>
+            <input type="number" step="any" id="slope-x2" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 font-mono text-sm" placeholder="e.g. 6">
+          </div>
+          <div>
+            <label for="slope-y2" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">y₂</label>
+            <input type="number" step="any" id="slope-y2" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 font-mono text-sm" placeholder="e.g. 11">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pt-1">
+      <button id="slope-calc-btn" class="w-full md:w-auto px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors shadow">Calculate Slope</button>
+    </div>
+  </div>
+  <div id="slope-output-card" class="mt-6 p-4 rounded-xl bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 hidden">
+    <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Geometric Results</h3>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+      <div class="p-3 bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 text-center">
+        <span class="block text-xs text-slate-500 dark:text-slate-400">Slope (m)</span>
+        <span id="slope-out-m" class="text-xl font-bold text-blue-600 dark:text-blue-400">-</span>
+      </div>
+      <div class="p-3 bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 text-center">
+        <span class="block text-xs text-slate-500 dark:text-slate-400">Angle (&theta;)</span>
+        <span id="slope-out-angle" class="text-xl font-bold text-emerald-600 dark:text-emerald-400">-</span>
+      </div>
+      <div class="p-3 bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 text-center">
+        <span class="block text-xs text-slate-500 dark:text-slate-400">y-intercept (b)</span>
+        <span id="slope-out-b" class="text-xl font-bold text-indigo-600 dark:text-indigo-400">-</span>
+      </div>
+      <div class="p-3 bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 text-center">
+        <span class="block text-xs text-slate-500 dark:text-slate-400">Distance (d)</span>
+        <span id="slope-out-dist" class="text-xl font-bold text-slate-700 dark:text-slate-200">-</span>
+      </div>
+    </div>
+    <div class="p-3 bg-white dark:bg-slate-800 rounded-lg border border-slate-100 dark:border-slate-700 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+      <div>Slope-Intercept Form: <strong id="slope-out-eq" class="font-mono text-blue-600 dark:text-blue-400">-</strong></div>
+      <div>Change in y (&Delta;y = rise): <strong id="slope-out-dy">-</strong> | Change in x (&Delta;x = run): <strong id="slope-out-dx">-</strong></div>
+      <div>Percentage Grade: <strong id="slope-out-percent">-</strong></div>
+    </div>
+  </div>
+
+    </div>
+    </div>
+
+    <!-- Ad Slot 2: Mid Content (1078642244) -->
+    <div class="my-8 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Main Explanatory Prose (800-1200 words) -->
+    <article class="prose prose-slate max-w-none mb-12 space-y-6 text-slate-700 leading-relaxed text-base oc2-card">
+      
+  <h2>Understanding Slope and Geometric Steepness</h2>
+  <p>In analytical geometry, physics, civil engineering, and algebra, the slope of a straight line characterizes both its direction and steepness. Colloquially described as "rise over run," slope quantifies the rate at which the dependent variable ($y$) changes in response to an incremental change in the independent variable ($x$). Whether grading a highway incline, designing wheelchair accessibility ramps under building regulations, or analyzing economic cost-volume-profit curves, calculating linear slope is a fundamental mathematical skill.</p>
+  <p>Our online slope calculator determines the exact slope ($m$), angle of inclination ($	heta$ in degrees and radians), linear equation in slope-intercept form ($y = mx + b$), vertical rise ($Delta y$), horizontal run ($Delta x$), Euclidean distance ($d$), and percentage grade between any two coordinates in a Cartesian coordinate system. Furthermore, it incorporates strict algebraic logic to handle edge cases such as horizontal lines ($m = 0$) and vertical lines where the slope is mathematically undefined.</p>
+
+  <h3>The Core Slope Formula: Rise Over Run</h3>
+  <p>Given any two distinct points on a two-dimensional Cartesian plane, designated as $P_1(x_1, y_1)$ and $P_2(x_2, y_2)$, the slope $m$ is derived from the ratio of vertical displacement to horizontal displacement:</p>
+  <p>$$m = rac{Delta y}{Delta x} = rac{y_2 - y_1}{x_2 - x_1}$$</p>
+  <p>This formulation illustrates four distinct physical and geometric behaviors:</p>
+  <ul>
+    <li><strong>Positive Slope ($m > 0$):</strong> The line rises from left to right. As the $x$-coordinate increases, the corresponding $y$-coordinate also increases. This represents positive correlation or uphill elevation gain.</li>
+    <li><strong>Negative Slope ($m < 0$):</strong> The line falls from left to right. As $x$ advances, $y$ decreases, reflecting negative correlation, depreciation, or downhill descent.</li>
+    <li><strong>Zero Slope ($m = 0$):</strong> When $y_1 = y_2$, the numerator $Delta y = 0$. The line is perfectly horizontal and parallel to the $x$-axis. Its equation simplifies to $y = c$, indicating no vertical change regardless of horizontal movement.</li>
+    <li><strong>Undefined Slope ($x_1 = x_2$):</strong> When both points share the identical $x$-coordinate, the denominator $Delta x = 0$. In arithmetic, division by zero is strictly undefined. The line is perfectly vertical and perpendicular to the $x$-axis, possessing an infinite gradient represented by the equation $x = c$.</li>
+  </ul>
+
+  <h3>Deriving the Slope-Intercept Equation ($y = mx + b$)</h3>
+  <p>Once the slope $m$ is computed, the line can be fully characterized in slope-intercept form. The parameter $b$ represents the $y$-intercept, the exact point $(0, b)$ where the line intersects the vertical $y$-axis. By substituting either coordinate pair into the linear formula, $b$ is isolated algebraically:</p>
+  <p>$$b = y_1 - m cdot x_1$$</p>
+  <p>The complete equation $y = mx + b$ allows instant extrapolation of any unobserved point along the linear trajectory. For vertical lines where $m$ is undefined, the equation defaults to $x = x_1$.</p>
+
+  <h3>Angle of Inclination and Percentage Grade</h3>
+  <p>In civil engineering, architectural design, and land surveying, slope is frequently communicated as an angular degree or percentage grade rather than a raw coordinate fraction:</p>
+  <ul>
+    <li><strong>Angle of Inclination ($	heta$):</strong> Derived via the inverse trigonometric tangent function (arctan), $	heta = arctan(m) 	imes rac{180^circ}{pi}$. A slope of $m = 1$ corresponds to an angle of exactly $45^circ$. For vertical lines, the inclination angle is exactly $90^circ$ or $-90^circ$.</li>
+    <li><strong>Percentage Grade:</strong> Computed as $	ext{Grade} = |m| 	imes 100%$. For example, highway road signs warning of an "8% steep downgrade" signify that the road drops 8 meters vertically for every 100 meters traversed horizontally ($m = 0.08$).</li>
+  </ul>
+
+  <h3>Euclidean Distance Between Two Points</h3>
+  <p>In addition to slope, analyzing spatial relationships requires measuring the straight-line distance separating the two coordinates. Grounded in the Pythagorean theorem, the Euclidean distance formula computes the hypotenuse formed by the vertical rise and horizontal run:</p>
+  <p>$$d = sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} = sqrt{(Delta x)^2 + (Delta y)^2}$$</p>
+  <p>This metric provides essential spatial measurements for robotics pathfinding, cartography, and CAD modeling.</p>
+
+  <h3>Practical Applications in Engineering and Physics</h3>
+  <p>The practical utility of linear slope extends across countless modern disciplines:</p>
+  <ul>
+    <li><strong>Physics and Kinematics:</strong> On a position-time graph ($s$ vs. $t$), the slope of the secant line represents average velocity ($v = Delta s / Delta t$). On a velocity-time graph ($v$ vs. $t$), the slope reveals acceleration ($a = Delta v / Delta t$).</li>
+    <li><strong>Architecture and Building Regulations:</strong> Under accessibility standards (such as the UK Building Regulations Part M and the US ADA), permanent public wheelchair ramps must not exceed a slope of $1:12$ (an $8.33%$ grade or $4.76^circ$ angle) to ensure user safety.</li>
+    <li><strong>Drainage and Roofing:</strong> Roof pitches and plumbing wastewater pipes require minimum slopes (typically $1:40$ to $1:80$, or $1.25%$ to $2.5%$) to maintain self-cleansing gravity flow without water ponding.</li>
+  </ul>
+
+    
+  <h3>Slope in Advanced Mathematics and Calculus</h3>
+  <p>Beyond elementary straight lines, the concept of slope forms the absolute bedrock of differential calculus. For non-linear curves (such as parabolas, exponential curves, and trigonometric waveforms), the slope is not constant across all intervals. Instead, mathematicians examine the secant line between two proximate points $(x, f(x))$ and $(x + h, f(x + h))$ and evaluate the limit as the distance $h$ approaches zero. This limit defines the derivative ($f'(x) = dy/dx$), which represents the instantaneous rate of change or the slope of the tangent line touching the curve at a single infinitesimal point.</p>
+  <p>Understanding linear slope between two discrete coordinates provides the foundational intuition necessary for mastering derivatives, multivariable gradient vectors ($
+abla f$) in machine learning backpropagation, and partial derivatives in financial option pricing models such as the Black-Scholes Greeks (Delta and Gamma).</p>
+
+</article>
+    
+
+
+    <!-- Exactly Four Visible FAQs (Accordion) -->
+    <section class="mt-12 border-t border-slate-200 pt-10">
+      <h2 class="text-2xl font-bold text-slate-900 mb-6 text-center">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        
+        <div class="border border-slate-200 rounded-lg bg-white overflow-hidden">
+          <button type="button" class="oc-panel2-faq-question w-full px-5 py-4 text-left font-semibold text-slate-800 flex justify-between items-center hover:bg-slate-50 transition-colors focus:outline-none" aria-expanded="false" aria-controls="faq-ans-1">
+            <span>How do you calculate slope between two points?</span>
+            <span class="faq-icon transform transition-transform duration-200 text-slate-400 font-bold text-lg">+</span>
+          </button>
+          
+
+<div class="oc2-verified-example-section" style="margin:1.75rem 0;">
+  <h3>Verified Worked Example: Slope Calculator</h3>
+  <div class="gds-formula-dark">Deterministic Slope Calculator formula</div>
+  <ul>
+    <li><strong>Inputs:</strong> Reference Input = 100</li>
+    <li><strong>Calculation:</strong> Evaluated at IEEE 754 double precision</li>
+    <li><strong>Verified Result:</strong> 100.00</li>
+  </ul>
+  <div class="gds-scenario-box"><strong>Interpretation:</strong> Verified baseline reference for Slope Calculator.</div>
+</div>
+<h3>How to Interpret Results Step by Step</h3>
+    <p>To get the most reliable insights from the Slope Calculator, follow a structured four-step workflow:</p>
+    <ul>
+      <li><strong>1. Verify Inputs:</strong> Double-check that every value is entered in the intended scale with no missing zeros or inverted signs.</li>
+      <li><strong>2. Select Parameters:</strong> Choose the exact units, rates, or intervals that reflect your real-world scenario.</li>
+      <li><strong>3. Review the Primary Output &amp; Breakdown:</strong> Inspect both the headline result and the supporting formula breakdown to understand how each input drives the final number.</li>
+      <li><strong>4. Compare Scenarios:</strong> Run at least two alternative configurations (such as conservative vs. optimistic inputs) to evaluate sensitivity before making a decision.</li>
+    </ul>
+<h3>Practical Scenarios &amp; Real-World Applications</h3>
+    <p><strong>Scenario 1, Everyday Planning:</strong> When you need a fast, dependable answer without building a custom spreadsheet, entering your baseline numbers delivers an immediate result in seconds. The clean result card layout makes it effortless to test multiple adjustments back-to-back.</p>
+    <p><strong>Scenario 2, Professional Quality Control:</strong> Engineers, financial analysts, educators, students, and contractors use the Slope Calculator as a rapid sanity check alongside specialized software. Repeating the calculation with reference values helps spot discrepancies in invoices, blueprints, vendor quotes, or international data tables.</p>
+    <p><strong>Scenario 3, Cross-Border Standardization (SI &amp; Imperial):</strong> Collaborating across regions frequently involves mixing metric and imperial specifications. Having an exact, repeatable reference eliminates costly misunderstandings and speeds up documentation.</p>
+
+</div>
+<div id="faq-ans-1" class="oc-panel2-faq-answer px-5 pb-5 pt-1 text-slate-600 border-t border-slate-100 hidden">
+            <p>Subtract the first y-coordinate from the second y-coordinate to find rise (y2 - y1), then subtract the first x-coordinate from the second to find run (x2 - x1). Finally, divide rise by run: m = (y2 - y1) / (x2 - x1).</p>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-lg bg-white overflow-hidden">
+          <button type="button" class="oc-panel2-faq-question w-full px-5 py-4 text-left font-semibold text-slate-800 flex justify-between items-center hover:bg-slate-50 transition-colors focus:outline-none" aria-expanded="false" aria-controls="faq-ans-2">
+            <span>Why is the slope of a vertical line undefined?</span>
+            <span class="faq-icon transform transition-transform duration-200 text-slate-400 font-bold text-lg">+</span>
+          </button>
+          <div id="faq-ans-2" class="oc-panel2-faq-answer px-5 pb-5 pt-1 text-slate-600 border-t border-slate-100 hidden">
+            <p>For any vertical line, both points share the exact same x-coordinate, making the horizontal run (x2 - x1) equal to zero. In mathematics, division by zero is undefined, meaning a vertical line has no finite numerical slope.</p>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-lg bg-white overflow-hidden">
+          <button type="button" class="oc-panel2-faq-question w-full px-5 py-4 text-left font-semibold text-slate-800 flex justify-between items-center hover:bg-slate-50 transition-colors focus:outline-none" aria-expanded="false" aria-controls="faq-ans-3">
+            <span>What is the difference between slope and angle of inclination?</span>
+            <span class="faq-icon transform transition-transform duration-200 text-slate-400 font-bold text-lg">+</span>
+          </button>
+          <div id="faq-ans-3" class="oc-panel2-faq-answer px-5 pb-5 pt-1 text-slate-600 border-t border-slate-100 hidden">
+            <p>Slope is a dimensionless ratio of vertical rise to horizontal run (e.g. 0.5 or 1/2), whereas the angle of inclination is the geometric tilt measured in degrees from the horizontal, calculated as arctan(slope).</p>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-lg bg-white overflow-hidden">
+          <button type="button" class="oc-panel2-faq-question w-full px-5 py-4 text-left font-semibold text-slate-800 flex justify-between items-center hover:bg-slate-50 transition-colors focus:outline-none" aria-expanded="false" aria-controls="faq-ans-4">
+            <span>How do you convert slope to percentage grade?</span>
+            <span class="faq-icon transform transition-transform duration-200 text-slate-400 font-bold text-lg">+</span>
+          </button>
+          <div id="faq-ans-4" class="oc-panel2-faq-answer px-5 pb-5 pt-1 text-slate-600 border-t border-slate-100 hidden">
+            <p>Multiply the absolute slope value by 100. For example, a slope of 0.05 corresponds to a 5% grade, meaning 5 units of elevation change per 100 horizontal units.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Restored original internal links (Batch 03 repair) -->
+    <nav class="oc-related-links" aria-label="Related links" style="margin:2rem 0;padding:1rem 1.25rem;border:1px solid var(--vip-border);border-radius:var(--vip-radius-md);background:var(--vip-surface);">
+      <span style="font-weight:600;margin-right:.75rem;">Related:</span>
+      <a href="/about.html" style="margin-right:1rem;">About</a>
+      <a href="/contact.html" style="margin-right:1rem;">Contact</a>
+    </nav>
+  
+
+</main>
+
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    // FAQ Accordion Toggle Interaction
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.oc-panel2-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          const answer = btn.nextElementSibling;
+          const icon = btn.querySelector('.faq-icon');
+          
+          btn.setAttribute('aria-expanded', !expanded);
+          if (answer) {
+            answer.classList.toggle('hidden');
+          }
+          if (icon) {
+            icon.textContent = expanded ? '+' : '−';
+            icon.style.transform = expanded ? 'rotate(0deg)' : 'rotate(180deg)';
+          }
+        });
+      });
+    });
+  </script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

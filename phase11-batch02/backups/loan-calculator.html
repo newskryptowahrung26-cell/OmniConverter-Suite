@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan Calculator: Monthly Payment, Total Interest & Amortization</title>
+  <meta name="description" content="Calculate monthly personal loan payments, total interest charges, and amortization schedules online with our free, instant personal loan calculator.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/loan-calculator">
+
+  <!-- App Icons & Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/logo.png">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.omniconverter.co.uk/loan-calculator#webpage",
+      "url": "https://www.omniconverter.co.uk/loan-calculator",
+      "name": "Loan Calculator: Monthly Payment, Total Interest & Amortization",
+      "isPartOf": {
+        "@id": "https://www.omniconverter.co.uk/#website"
+      },
+      "inLanguage": "en-GB",
+      "dateModified": "2026-11-26"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.omniconverter.co.uk/loan-calculator#app",
+      "name": "Loan Calculator",
+      "url": "https://www.omniconverter.co.uk/loan-calculator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Loan Calculator; instant calculations, zero server storage, complete privacy",
+      "publisher": {
+        "@id": "https://www.omniconverter.co.uk/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.omniconverter.co.uk/loan-calculator#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.omniconverter.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Loan Calculator"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  </head>
+<body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex flex-col justify-between">
+
+  <!-- Header & Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2">
+          <img src="/logo.png" alt="OmniConverter" class="h-8 w-8 object-contain">
+          <span class="font-bold text-lg text-slate-800">OmniConverter</span>
+        </a>
+      </div>
+      <nav class="hidden md:flex items-center gap-4 text-sm font-medium text-slate-600">
+        <a href="/" class="hover:text-indigo-600">Home</a>
+        <a href="/blog" class="hover:text-indigo-600">Blog</a>
+        <span class="text-indigo-600 font-semibold">Loan Calculator</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+    
+    <!-- Title Section -->
+    <div class="mb-6 text-center">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Loan Calculator</h1>
+      <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl mx-auto">Estimate monthly personal loan installments, interest expenses, and total payoff costs.</p>
+    </div>
+
+    <!-- AdSense Top Banner -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Interactive Calculator App -->
+    <div class="calc-container" id="calculator-app" data-tool="loan" data-loc="en">
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="oc-input-label">Loan Amount (Principal)</label>
+          <input type="number" id="loan-principal" class="oc-input-field" value="25000" step="any" min="100">
+        </div>
+        <div>
+          <label class="oc-input-label">Annual Interest Rate (%)</label>
+          <input type="number" id="loan-rate" class="oc-input-field" value="6.5" step="0.01" min="0">
+        </div>
+        <div>
+          <label class="oc-input-label">Loan Term (Months)</label>
+          <input type="number" id="loan-term" class="oc-input-field" value="36" step="1" min="1">
+        </div>
+        <div>
+          <label class="oc-input-label">Currency</label>
+          <select id="loan-currency" class="oc-input-field">
+            <option value="USD" selected>USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="CAD">CAD (C$)</option>
+            <option value="AUD">AUD (A$)</option>
+            <option value="BRL">BRL (R$)</option>
+            <option value="INR">INR (₹)</option>
+          </select>
+        </div>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button type="button" id="loan-calc-btn" class="oc-btn-primary">Calculate Payment</button>
+        <button type="button" id="loan-reset-btn" class="oc-btn-secondary">Reset</button>
+      </div>
+      <div class="mt-6 p-4 bg-slate-100 rounded-lg border border-slate-200">
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">Monthly Payment</span>
+        <div id="loan-result" class="text-2xl sm:text-3xl font-extrabold text-indigo-600">—</div>
+        <div id="loan-steps"></div>
+      </div>
+    </div>
+
+    <!-- AdSense Mid/Bottom Banner -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Rich Explanatory Content & FAQs -->
+    <article class="oc-prose mt-8">
+      
+      <h2>Understanding Personal Loan Amortization and Borrowing Costs</h2>
+      <p>Personal loans provide fixed-rate financing for major life events, debt consolidation, medical expenses, and home improvements. Understanding how lending institutions determine monthly payments allows borrowers to compare credit offers objectively and select terms that balance monthly affordability against lifetime interest expenses. This personal loan calculator computes exact monthly installments, total interest charges, and total repayment sums using standard mathematical amortization formulas.</p>
+      <p>When you borrow money through an amortizing consumer loan, each equal monthly installment is split into two distinct parts: principal reduction and interest charges. During the earliest stages of the repayment schedule, the outstanding loan balance is at its highest point, meaning interest charges absorb a significant fraction of each payment. As the principal diminishes through consistent payments, the monthly interest charge decreases proportionally, allowing an increasing share of your payment to extinguish the underlying balance.</p>
+      <p>Securing an unsecured personal loan requires evaluating the trade-off between monthly cash flow convenience and cumulative lifetime financing expenses. While choosing an extended repayment duration reduces the immediate strain on your monthly household budget, it inherently exposes your principal balance to compound interest over additional billing cycles. Consequently, borrower financial literacy involves examining not merely the monthly installment figure, but the comprehensive lifetime cost of borrowing.</p>
+
+      <h2>The Standard Loan Amortization Formula</h2>
+      <p>Lenders calculate fixed monthly payments using the standard annuity formula for loans. The mathematical relationship is expressed as:</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        M = P × [ r(1 + r)^n ] / [ (1 + r)^n - 1 ]
+      </div>
+      <p>Where the variables represent the following financial terms:</p>
+      <ul>
+        <li><strong>M:</strong> The total monthly installment due each period.</li>
+        <li><strong>P:</strong> The loan principal balance borrowed initially.</li>
+        <li><strong>r:</strong> The monthly interest rate, computed by dividing the annual nominal interest rate by 12 (and dividing by 100 to convert percentage to decimal form).</li>
+        <li><strong>n:</strong> The total number of monthly payments across the full term (for example, a 5-year loan equals 60 monthly payments).</li>
+        <li><a href="/amortization-calculator" style="color: #2563eb; text-decoration: none; font-weight: 500;">Amortization Calculator — Complete payment schedules with principal reduction breakdowns</a></li>
+</ul>
+      <p>If the loan carries a zero percent interest promotional rate (r = 0), the equation simplifies directly to dividing the principal evenly across all payment months: M = P / n. In all standard interest-bearing contracts, this exponential compounding relationship governs the distribution of payments throughout the entire lifecycle of the credit facility.</p>
+
+      <h2>Representative Loan Repayment Example and Amortization Breakdown</h2>
+      <p>To examine this formula in practice, consider a personal loan of $25,000 borrowed at an annual interest rate of 6.5% over a term of 36 months (3 years):</p>
+      <ul>
+        <li>Principal (P) = $25,000</li>
+        <li>Monthly interest rate (r) = 0.065 / 12 = 0.0054167</li>
+        <li>Term in months (n) = 36</li>
+      </ul>
+      <p>Applying the amortization formula yields an exact monthly payment of $766.23. Multiplying $766.23 by 36 months gives a total repayment amount of $27,584.28. Subtracting the original $25,000 borrowed reveals that total interest charges over three years equal $2,584.28. If the borrower selected a 60-month term instead, the monthly payment would decrease to $489.15, but total interest charges would climb to $4,349.00.</p>
+      <p>Examining the first monthly installment of the 36-month loan reveals the exact internal mechanics of amortization. During month one, interest is charged against the entire $25,000 balance: $25,000 multiplied by 0.0054167 equals $135.42 in pure interest. Subtracting $135.42 from the total payment of $766.23 leaves $630.81 applied directly to reduce the principal. For month two, interest is assessed only against the new principal of $24,369.19, yielding $132.00 in interest and increasing the principal reduction to $634.23. This progressive shift accelerates each month until the debt is extinguished.</p>
+
+      <h2>Factors That Influence Your Personal Loan Interest Rate</h2>
+      <p>Lenders evaluate multiple creditworthiness metrics before quoting interest rates. Understanding these criteria helps borrowers take concrete steps to secure favorable financing terms:</p>
+      <ul>
+        <li><strong>Credit Score and History:</strong> Borrowers with excellent credit scores (typically 740 and above) access the lowest APRs, whereas lower scores trigger higher risk premiums to compensate the lender for default exposure.</li>
+        <li><strong>Debt-to-Income (DTI) Ratio:</strong> Lenders compare existing monthly debt obligations against gross monthly income. Most financial institutions prefer a DTI ratio below 36% to ensure that unexpected expenses do not jeopardize repayment.</li>
+        <li><strong>Employment Stability and Income Verification:</strong> A verifiable history of consistent income provides underwriters with confidence that future monthly obligations will be satisfied without disruption.</li>
+        <li><strong>Loan Term Duration:</strong> Shorter loan terms often qualify for slightly lower interest rates because the lender's capital is exposed to market volatility and borrower default risk for a briefer window.</li>
+        <li><strong>Origination Fees and Ancillary Charges:</strong> Some lenders deduct an upfront origination fee (typically 1% to 6%) directly from the disbursed loan proceeds, which increases the effective APR above the nominal interest rate.</li>
+      </ul>
+
+      <h2>Key Strategies to Save Money on Personal Loans</h2>
+      <p>Implementing targeted repayment practices can substantially reduce borrowing costs. First, making bi-weekly payments rather than monthly payments produces 26 half-payments annually, translating into 13 full payments per year and shortening the payoff timeline without straining cash flow. Second, ensuring that additional payments are credited directly toward the loan principal accelerates balance reduction and curtails future compounding interest charges.</p>
+      <p>Third, comparing Annual Percentage Rates (APR) rather than simple nominal interest rates ensures that all origination fees, application costs, and administrative expenses are factored into your evaluation. Fourth, automated payment discounts are offered by numerous online lenders and traditional banks, providing an immediate 0.25% to 0.50% interest rate reduction simply for enrolling in automatic recurring bank transfers. Finally, refinancing personal debt when your credit profile improves or market interest rates decline provides an effective path toward restructuring remaining obligations on substantially more favorable terms.</p>
+
+      <!-- FAQ Section -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
+        <div class="space-y-4">
+          
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>How does the loan term length affect my total interest paid?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Longer loan terms reduce your required monthly payment by spreading the balance over more periods, but they significantly increase total interest charges because interest accrues on the outstanding balance for additional years. Shorter loan terms increase monthly payments but maximize total savings.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What is the difference between personal loan interest rate and APR?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              The interest rate reflects the basic borrowing fee expressed as an annual percentage. The Annual Percentage Rate (APR) includes both the interest rate and mandatory lender fees, such as origination or processing fees, giving a complete picture of borrowing costs.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Can I pay off my personal loan early to reduce interest?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Yes. Most modern personal loans do not carry prepayment penalties, allowing borrowers to make extra principal payments or settle the debt in full ahead of schedule. Always confirm with your lender that extra sums are applied directly to principal.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Is personal loan interest tax-deductible?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              In most tax jurisdictions, personal loan interest is not tax-deductible when funds are used for personal consumption, debt consolidation, or weddings. However, if funds are spent exclusively on qualified business operations, interest expenses may be deductible.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Tools Grid -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg font-bold text-slate-900 mb-3">Related Calculators & Tools</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          
+          <a href="/mortgage-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Mortgage Calculator</a>
+
+          <a href="/auto-loan-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Auto Loan Calculator</a>
+
+          <a href="/loan-payoff-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Loan Payoff Calculator</a>
+
+          <a href="/compound-interest-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Compound Interest</a>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4">
+      <p>&copy; 2026 OmniConverter. Accurate, free, high-precision tools and calculations online.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    // FAQ Accordion Toggle Interaction
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.oc-panel2-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const answer = btn.nextElementSibling;
+          if (answer) {
+            const isVisible = answer.style.display === 'block';
+            answer.style.display = isVisible ? 'none' : 'block';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

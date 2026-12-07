@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roth IRA Calculator, Tax-Free Retirement Growth Projection | OmniConverter</title>
+  <meta name="description" content="Calculate your Roth IRA retirement balance with compound interest, monthly or annual contributions, contribution growth, and inflation-adjusted purchasing power.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/roth-ira-calculator">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/roth-ira-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-roth-ira">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/roth-ira-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-roth-ira">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/roth-ira-calculator">
+  <meta property="og:title" content="Roth IRA Calculator — Tax-Free Retirement Growth Projection | OmniConverter">
+  <meta property="og:description" content="Calculate your Roth IRA retirement balance with compound interest, monthly or annual contributions, contribution growth, and inflation-adjusted purchasing power.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/roth-ira-calculator">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Roth IRA Calculator — Tax-Free Retirement Growth Projection | OmniConverter">
+  <meta name="twitter:description" content="Calculate your Roth IRA retirement balance with compound interest, monthly or annual contributions, contribution growth, and inflation-adjusted purchasing power.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-breadcrumb a:hover { text-decoration: underline; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.15rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.75rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-field input:focus, .oc-field select:focus { outline: 2px solid var(--oc-primary, #2563eb); outline-offset: 1px; }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; margin-bottom: 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-primary:hover { filter: brightness(1.06); }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.7rem 1.1rem; font-weight: 600; font-size: 0.93rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.95rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.8rem; color: var(--oc-muted, #475569); margin-bottom: 0.3rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.32rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-table-wrap { width: 100%; overflow-x: auto; margin-top: 1.25rem; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; }
+    .oc-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 520px; }
+    .oc-table th, .oc-table td { padding: 0.6rem 0.7rem; text-align: left; border-bottom: 1px solid var(--oc-border, #e2e8f0); }
+    .oc-table th { background: var(--oc-surface-alt, #f1f5f9); font-weight: 600; }
+    .oc-table input { width: 100%; min-width: 72px; box-sizing: border-box; padding: 0.45rem 0.5rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 8px; font-size: 0.9rem; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    .oc-row-del { background: transparent; border: 1px solid #fecaca; color: #b91c1c; border-radius: 6px; padding: 0.25rem 0.55rem; cursor: pointer; font-weight: 700; }
+    @media (max-width: 640px) {
+      .oc-calc-shell { padding: 1rem 0.75rem 2rem; }
+      .oc-tool-card { padding: 1rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Roth IRA Calculator",
+  "url": "https://www.omniconverter.co.uk/roth-ira-calculator",
+  "description": "Calculate your Roth IRA retirement balance with compound interest, monthly or annual contributions, contribution growth, and inflation-adjusted purchasing power.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.omniconverter.co.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Finance Calculators",
+      "item": "https://www.omniconverter.co.uk/retirement-calculator"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Roth IRA Calculator",
+      "item": "https://www.omniconverter.co.uk/roth-ira-calculator"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does this Roth IRA calculator compute compound growth?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It compounds your starting balance and each periodic contribution (monthly or annual) using the expected annual return rate, supporting both end-of-period and beginning-of-period timing, optional annual contribution growth, and inflation discounting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are Roth IRA withdrawals really 100% tax-free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your original contributions can always be withdrawn tax- and penalty-free. Investment earnings are 100% federal income tax-free once the withdrawal is qualified—typically after age 59½ and satisfying the 5-year account rule."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between nominal balance and inflation-adjusted balance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The nominal balance is the raw dollar figure projected at retirement. The inflation-adjusted (real) balance discounts that future figure back into today's purchasing power using your chosen inflation rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I choose monthly or annual contributions in the calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose Monthly if you automate contributions from each paycheck, or Annual if you deposit a lump sum once per year. Annual beginning-of-period deposits yield slightly higher projected totals because money is invested earlier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I enter 0% expected return?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 0% return, the calculator produces an exact linear sum of your starting balance plus all future contributions, with zero investment growth and no rounding or division errors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Annual Contribution Growth (%) represent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It models increasing your annual Roth IRA contribution over time—for example, by 2% to 3% per year—to reflect periodic IRS inflation adjustments to contribution limits or rising personal savings capacity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do Roth IRAs have Required Minimum Distributions (RMDs)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Original Roth IRA owners are not required to take RMDs during their lifetime, allowing funds to remain invested and compound tax-free indefinitely."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a reasonable expected annual return for a Roth IRA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Many long-term planners use 6% to 8% nominal annual return for diversified stock-heavy portfolios, paired with 2.5% to 3% inflation. Testing a conservative 5% to 6% scenario helps stress-test your plan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator enforce IRS income phase-outs or annual caps?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This tool is a flexible mathematical projection engine so you can model current limits, catch-up contributions, or spousal/combined scenarios. Always verify official IRS MAGI and contribution limits for the current tax year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the output of this Roth IRA calculator financial or tax advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All results are educational estimates based solely on your inputs and constant-rate compounding assumptions. Real market returns fluctuate year to year; consult a qualified financial or tax professional for personalized advice."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights & Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/finance-calculators">Finance Calculators</a>
+        <span>/</span>
+        <span>Roth IRA Calculator</span>
+      </nav>
+      <header class="oc-hero">
+        <h1>Roth IRA Calculator</h1>
+        <p>Project your tax-free retirement savings with compound growth, flexible contribution schedules, and inflation-adjusted purchasing power.</p>
+      </header>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <section class="oc-tool-card" aria-label="Roth IRA Calculator">
+      <div id="rothError" class="oc-error-banner" role="alert"></div>
+      <form id="rothForm" onsubmit="return false;">
+        <div class="oc-form-grid">
+          <div class="oc-field">
+            <label for="currentAge">Current Age (years)</label>
+            <input type="number" id="currentAge" value="30" min="1" max="119" step="1">
+          </div>
+          <div class="oc-field">
+            <label for="retireAge">Retirement Age (years)</label>
+            <input type="number" id="retireAge" value="65" min="2" max="120" step="1">
+          </div>
+          <div class="oc-field">
+            <label for="currentBalance">Current Roth IRA Balance ($)</label>
+            <input type="number" id="currentBalance" value="15000" min="0" step="100">
+          </div>
+          <div class="oc-field">
+            <label for="annualContribution">Annual Contribution ($)</label>
+            <input type="number" id="annualContribution" value="7000" min="0" step="100">
+          </div>
+          <div class="oc-field">
+            <label for="annualReturn">Expected Annual Return (%)</label>
+            <input type="number" id="annualReturn" value="7" min="-50" max="50" step="0.1">
+          </div>
+          <div class="oc-field">
+            <label for="frequency">Contribution Frequency</label>
+            <select id="frequency">
+              <option value="monthly" selected>Monthly</option>
+              <option value="annual">Annual</option>
+            </select>
+          </div>
+          <div class="oc-field">
+            <label for="timing">Contribution Timing</label>
+            <select id="timing">
+              <option value="end" selected>End of Period</option>
+              <option value="beginning">Beginning of Period</option>
+            </select>
+          </div>
+          <div class="oc-field">
+            <label for="contribGrowth">Annual Contribution Growth (%)</label>
+            <input type="number" id="contribGrowth" value="0" min="0" max="25" step="0.1">
+          </div>
+          <div class="oc-field">
+            <label for="inflationRate">Expected Inflation Rate (%)</label>
+            <input type="number" id="inflationRate" value="2.5" min="0" max="30" step="0.1">
+          </div>
+        </div>
+        <div class="oc-actions">
+          <button type="button" id="rothCalcBtn" class="oc-btn-primary">Calculate Projection</button>
+          <button type="button" id="rothResetBtn" class="oc-btn-secondary">Reset Defaults</button>
+        </div>
+      </form>
+
+      <div class="oc-results-grid" id="rothResults" aria-live="polite">
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Projected Balance at Retirement</div>
+          <div class="oc-result-value" id="resProjected" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Total Contributions (incl. Starting)</div>
+          <div class="oc-result-value" id="resTotalContrib" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Total Tax-Free Growth</div>
+          <div class="oc-result-value" id="resGrowth" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Inflation-Adjusted Balance (Today's $)</div>
+          <div class="oc-result-value" id="resRealBalance" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Investment Horizon</div>
+          <div class="oc-result-value" id="resYears" data-raw="0">35 years</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Growth Multiple</div>
+          <div class="oc-result-value" id="resMultiple" data-raw="0">0.00x</div>
+        </div>
+      </div>
+
+      <div class="oc-table-wrap">
+        <table class="oc-table" aria-label="Year-by-Year Roth IRA Growth Schedule">
+          <thead>
+            <tr>
+              <th>Age</th>
+              <th>Year</th>
+              <th>Annual Contrib.</th>
+              <th>Annual Growth</th>
+              <th>Ending Balance</th>
+              <th>Real Balance</th>
+            </tr>
+          </thead>
+          <tbody id="rothTableBody"></tbody>
+        </table>
+      </div>
+      <p class="oc-disclaimer">Educational estimate only, not tax, legal, or financial advice. IRS Roth IRA contribution limits, MAGI phase-out thresholds, and tax rules change periodically. Verify current rules with the IRS or a qualified advisor.</p>
+    </section>
+
+    <script>
+      (function () {
+        const MSG = {
+          errAge: "Retirement age must be greater than current age (and between 1 and 120).",
+          errNeg: "Starting balance and annual contribution cannot be negative.",
+          errRate: "Expected annual return must be between -50% and 50%, and inflation between 0% and 30%.",
+          yearsSuffix: "years"
+        };
+        const fmtMoney = (n) => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+        function calculateRoth() {
+          const errEl = document.getElementById('rothError');
+          errEl.classList.remove('visible');
+          errEl.textContent = '';
+
+          const currentAge = parseInt(document.getElementById('currentAge').value, 10);
+          const retireAge = parseInt(document.getElementById('retireAge').value, 10);
+          const startBal = parseFloat(document.getElementById('currentBalance').value);
+          const annualContrib = parseFloat(document.getElementById('annualContribution').value);
+          const annualReturn = parseFloat(document.getElementById('annualReturn').value);
+          const frequency = document.getElementById('frequency').value;
+          const timing = document.getElementById('timing').value;
+          const contribGrowth = parseFloat(document.getElementById('contribGrowth').value) || 0;
+          const inflationRate = parseFloat(document.getElementById('inflationRate').value) || 0;
+
+          if (!Number.isFinite(currentAge) || !Number.isFinite(retireAge) || currentAge < 1 || retireAge > 120 || retireAge <= currentAge) {
+            errEl.textContent = MSG.errAge;
+            errEl.classList.add('visible');
+            return;
+          }
+          if (!Number.isFinite(startBal) || !Number.isFinite(annualContrib) || startBal < 0 || annualContrib < 0) {
+            errEl.textContent = MSG.errNeg;
+            errEl.classList.add('visible');
+            return;
+          }
+          if (!Number.isFinite(annualReturn) || annualReturn < -50 || annualReturn > 50 || inflationRate < 0 || inflationRate > 30) {
+            errEl.textContent = MSG.errRate;
+            errEl.classList.add('visible');
+            return;
+          }
+
+          const years = retireAge - currentAge;
+          const periodsPerYear = frequency === 'monthly' ? 12 : 1;
+          const r = annualReturn / 100;
+          const i = r / periodsPerYear;
+          const g = contribGrowth / 100;
+          const inf = inflationRate / 100;
+
+          let balance = startBal;
+          let totalContributions = startBal;
+          const rows = [];
+
+          for (let y = 1; y <= years; y++) {
+            const yearContrib = annualContrib * Math.pow(1 + g, y - 1);
+            const periodContrib = yearContrib / periodsPerYear;
+            const startOfYearBal = balance;
+
+            for (let p = 0; p < periodsPerYear; p++) {
+              if (timing === 'beginning') {
+                balance = (balance + periodContrib) * (1 + i);
+              } else {
+                balance = balance * (1 + i) + periodContrib;
+              }
+            }
+            totalContributions += yearContrib;
+            const yearInterest = balance - startOfYearBal - yearContrib;
+            const realBalance = balance / Math.pow(1 + inf, y);
+            rows.push({
+              age: currentAge + y,
+              year: y,
+              contrib: yearContrib,
+              interest: yearInterest,
+              endBal: balance,
+              realBal: realBalance
+            });
+          }
+
+          const totalGrowth = balance - totalContributions;
+          const finalReal = balance / Math.pow(1 + inf, years);
+          const multiple = totalContributions > 0 ? (balance / totalContributions) : 0;
+
+          const setVal = (id, text, raw) => {
+            const el = document.getElementById(id);
+            el.textContent = text;
+            el.setAttribute('data-raw', Number(raw).toFixed(2));
+          };
+          setVal('resProjected', fmtMoney(balance), balance);
+          setVal('resTotalContrib', fmtMoney(totalContributions), totalContributions);
+          setVal('resGrowth', fmtMoney(totalGrowth), totalGrowth);
+          setVal('resRealBalance', fmtMoney(finalReal), finalReal);
+          setVal('resYears', years + ' ' + MSG.yearsSuffix, years);
+          setVal('resMultiple', multiple.toFixed(2) + 'x', multiple);
+
+          const tbody = document.getElementById('rothTableBody');
+          tbody.innerHTML = rows.map(row =>
+            '<tr>' +
+              '<td>' + row.age + '</td>' +
+              '<td>' + row.year + '</td>' +
+              '<td>' + fmtMoney(row.contrib) + '</td>' +
+              '<td>' + fmtMoney(row.interest) + '</td>' +
+              '<td><strong>' + fmtMoney(row.endBal) + '</strong></td>' +
+              '<td>' + fmtMoney(row.realBal) + '</td>' +
+            '</tr>'
+          ).join('');
+        }
+
+        document.getElementById('rothCalcBtn').addEventListener('click', calculateRoth);
+        document.getElementById('rothResetBtn').addEventListener('click', function () {
+          document.getElementById('currentAge').value = 30;
+          document.getElementById('retireAge').value = 65;
+          document.getElementById('currentBalance').value = 15000;
+          document.getElementById('annualContribution').value = 7000;
+          document.getElementById('annualReturn').value = 7;
+          document.getElementById('frequency').value = 'monthly';
+          document.getElementById('timing').value = 'end';
+          document.getElementById('contribGrowth').value = 0;
+          document.getElementById('inflationRate').value = 2.5;
+          calculateRoth();
+        });
+        ['currentAge','retireAge','currentBalance','annualContribution','annualReturn','frequency','timing','contribGrowth','inflationRate'].forEach(id => {
+          document.getElementById(id).addEventListener('change', calculateRoth);
+        });
+        calculateRoth();
+      })();
+    </script>
+      <article class="oc-main-editorial">
+
+      <section class="oc-content-section oc2-card oc-calc-grid">
+        <h2>How the Roth IRA Calculator Works</h2>
+        <p>A Roth Individual Retirement Account (Roth IRA) is one of the most powerful long-term wealth-building vehicles available to individual investors. Unlike a Traditional IRA or a standard 401(k), where contributions may be tax-deductible today and withdrawals are taxed as ordinary income in retirement, a Roth IRA flips the tax equation: you contribute after-tax dollars today, your investments compound free of annual dividend and capital gains taxes, and qualified withdrawals in retirement are completely federal income tax-free. This Roth IRA calculator models that long-term compounding trajectory so you can see how your current balance, recurring contributions, expected rate of return, contribution frequency, contribution timing, optional annual contribution increases, and expected inflation interact over decades.</p>
+        <p>Every assumption in this calculator is transparent and adjustable. You can test conservative, moderate, or aggressive return expectations, compare monthly dollar-cost averaging against lump-sum annual contributions, toggle between end-of-period and beginning-of-period deposits, and immediately inspect both nominal future dollars and inflation-adjusted real purchasing power. Because retirement planning spans 10 to 40+ years, viewing the year-by-year schedule alongside the summary metrics helps you understand when compounding begins to overtake your out-of-pocket contributions as the primary driver of account growth.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>The Compound Growth Formula Behind Roth IRA Projections</h2>
+        <p>When you model a Roth IRA with a starting balance, periodic contributions, and a constant expected annual rate of return, the calculation combines two standard financial formulas: the future value of a lump sum and the future value of an annuity. For an annual nominal return rate <em>r</em> compounded <em>m</em> times per year (where <em>m = 12</em> for monthly contributions and <em>m = 1</em> for annual contributions) over <em>n</em> years, the periodic growth rate is <em>i = r / m</em>.</p>
+        <p>For each compounding period, the calculator applies the following exact recurrence relation:</p>
+        <ul>
+          <li><strong>End-of-Period (Ordinary Annuity):</strong> The existing balance earns one period of return first, and then the periodic contribution is added: <code>Balance_new = Balance_old × (1 + i) + C</code>.</li>
+          <li><strong>Beginning-of-Period (Annuity Due):</strong> The periodic contribution is deposited at the start of the period and immediately earns return alongside the existing balance: <code>Balance_new = (Balance_old + C) × (1 + i)</code>.</li>
+          <li><strong>Zero-Return Edge Case (r = 0%):</strong> When the expected return is 0%, no compounding occurs, so the ending balance is simply the starting balance plus the exact sum of all contributions made over the investment horizon.</li>
+          <li><strong>Annual Contribution Growth:</strong> If you enter an annual contribution growth percentage <em>g</em> (for example, 2% to 3% to mirror periodic IRS inflation adjustments to contribution limits), each year's contribution scales by <code>(1 + g)</code> at the start of each new year.</li>
+        </ul>
+        <p>To translate the projected nominal balance into today's purchasing power, the calculator discounts the final balance by the cumulative inflation factor: <code>Real Balance = Nominal Balance / (1 + inflation)^years</code>. This distinction is critical. A nominal balance of $1,200,000 in 35 years sounds impressive, but at 2.5% annual inflation its real purchasing power in today's dollars is roughly $505,600. Evaluating both figures prevents overestimating your future retirement lifestyle.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Worked Example: Starting at Age 30 vs. Age 40</h2>
+        <p>Consider two savers who both plan to retire at age 65, expect an average 7% annual return compounded monthly, contribute $7,000 per year ($583.33 per month at the end of each month), start with a $15,000 balance, and assume 2.5% annual inflation with 0% contribution growth:</p>
+        <ul>
+          <li><strong>Investor A (Age 30 to 65, 35 Years):</strong> Over 35 years, Investor A contributes $245,000 in new money plus the $15,000 starting balance ($260,000 total). At 7% compounded monthly, the ending nominal balance reaches approximately $1,222,600, of which more than $962,600 is tax-free investment growth. In today's inflation-adjusted dollars (at 2.5% inflation), that equates to roughly $515,200 in tax-free purchasing power.</li>
+          <li><strong>Investor B (Age 40 to 65, 25 Years):</strong> Starting 10 years later with the same $15,000 balance and $7,000 annual contribution, Investor B contributes $190,000 total. The ending nominal balance reaches roughly $558,900, with about $368,900 in investment growth. That 10-year delay costs more than $663,000 in nominal tax-free wealth because the final decade of compounding is where the largest dollar gains occur.</li>
+        </ul>
+        <p>This comparison illustrates why time in the market matters far more than trying to time the market. Even modest early contributions benefit from multiple doubling cycles, and because Roth IRA gains are never taxed upon qualified withdrawal, every extra decade of compounding stays 100% in your pocket.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Key Roth IRA Rules, Limits, and Qualification Factors</h2>
+        <p>While this calculator focuses on mathematical growth projections, real-world Roth IRA planning requires understanding the core regulatory rules established by the U.S. Internal Revenue Service (IRS). Because Congress and the IRS periodically index dollar thresholds for inflation, always confirm the current tax year's official figures before making contributions:</p>
+        <ul>
+          <li><strong>Earned Income Requirement:</strong> To contribute to a Roth IRA, you (or your spouse, if filing jointly under the Spousal IRA rule) must have taxable compensation such as wages, salaries, tips, or net self-employment income. Passive income from dividends, rental properties, or pensions does not count as earned income.</li>
+          <li><strong>Annual Contribution Limits &amp; Catch-Up Contributions:</strong> The IRS caps total combined contributions across all Traditional and Roth IRAs each year. Savers age 50 and older are eligible for an additional annual catch-up contribution, allowing late-career savers to accelerate tax-free accumulation.</li>
+          <li><strong>MAGI Income Phase-Outs:</strong> Direct Roth IRA contributions are subject to Modified Adjusted Gross Income (MAGI) limits that depend on your tax filing status (Single, Married Filing Jointly, or Married Filing Separately). High earners above the phase-out range often evaluate a "Backdoor Roth IRA" strategy, making a non-deductible Traditional IRA contribution and converting it to a Roth IRA, while carefully accounting for the IRS pro-rata rule on existing pre-tax IRA balances.</li>
+          <li><strong>The 5-Year Rule and Qualified Withdrawals:</strong> You can withdraw your original Roth IRA contributions at any time, at any age, without tax or penalty. However, to withdraw <em>earnings</em> completely tax-free and penalty-free, you generally must be at least age 59½ and satisfy the 5-year aging rule (at least five tax years since your first Roth IRA contribution).</li>
+          <li><strong>No Required Minimum Distributions (RMDs):</strong> Unlike Traditional IRAs and 401(k)s, Roth IRAs have no Required Minimum Distributions during the original account owner's lifetime. Your money can continue compounding tax-free for as long as you live, making Roth IRAs valuable for both late-retirement spending and estate planning.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Monthly vs. Annual Contributions and Timing Impact</h2>
+        <p>Investors frequently ask whether it is better to invest a full annual Roth IRA contribution on January 2 (beginning-of-year lump sum) or spread it evenly across 12 monthly deposits. Mathematically, if expected returns are positive, investing earlier gives your money more time to compound. You can verify this directly in the calculator above: switching from End of Period to Beginning of Period, or from Monthly to Annual (Beginning of Period), increases the ending balance because each dollar enters the market sooner.</p>
+        <p>In practice, however, monthly automatic contributions (dollar-cost averaging) are often the most reliable strategy for salaried workers. Automating a monthly transfer aligns with your paycheck cycle, reduces the temptation to delay investing during market volatility, and ensures you consistently reach your annual savings target. The difference between monthly and annual lump-sum investing is secondary compared to the far larger impact of contributing consistently every year and maintaining a diversified, low-cost portfolio.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Choosing Realistic Return and Inflation Assumptions</h2>
+        <p>Long-term historical returns for diversified U.S. equities have averaged roughly 9% to 10% nominally before inflation, while balanced portfolios (such as 60% stocks and 40% bonds) have historically returned closer to 7% to 8% nominally. After accounting for investment fees and potential market cycles, many financial planners model conservative-to-moderate long-term nominal returns between 6% and 8% for equity-heavy retirement accounts, paired with 2.5% to 3.0% annual inflation.</p>
+        <p>Running multiple scenarios is a best practice. Try modeling a conservative case (e.g., 5.5% return, 3% inflation), a baseline case (7% return, 2.5% inflation), and an optimistic case (8.5% return, 2.5% inflation). If your retirement plan still meets your income needs under the conservative scenario, you have built a resilient margin of safety against sequence-of-returns risk and unexpected inflation spikes.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Tax Diversification: Roth IRA vs. Traditional IRA</h2>
+        <p>Choosing between a Roth IRA and a Traditional IRA comes down to comparing your marginal tax rate today against your expected marginal tax rate in retirement. If you are early in your career, in a relatively low tax bracket, or expect future tax rates to rise, locking in today's tax rate with a Roth IRA can save tens of thousands of dollars over your lifetime. Conversely, if you are in your peak earning years in a high marginal bracket and expect significantly lower taxable income in retirement, a pre-tax Traditional 401(k) or deductible Traditional IRA may provide greater immediate tax relief.</p>
+        <p>Many retirees benefit from holding both pre-tax accounts and a Roth IRA, a strategy known as tax diversification. In retirement, you can draw from pre-tax accounts up to the top of a lower tax bracket and then use tax-free Roth IRA withdrawals to cover additional expenses without pushing yourself into a higher bracket, triggering higher Medicare IRMAA surcharges, or increasing the taxable portion of Social Security benefits.</p>
+      </section>
+    
+
+      <section class="oc-content-section oc2-card">
+        <h2>Common Roth IRA Mistakes to Avoid</h2>
+        <p>Even disciplined savers occasionally leave substantial tax-free growth on the table due to avoidable operational mistakes. First, remember that transferring cash into a Roth IRA is only step one: until you actually invest that cash into diversified index funds, ETFs, mutual funds, or bonds, it sits in a low-yield settlement money-market fund and will not achieve long-term market returns. Second, track your Modified Adjusted Gross Income (MAGI) carefully if you receive year-end bonuses, equity grants, or capital gains; contributing directly above the IRS phase-out limit triggers an annual 6% excess-contribution penalty until corrected via a recharacterization or return of excess contributions. Finally, keep beneficiary designations up to date, IRA beneficiary forms supersede instructions in a will, ensuring your tax-free assets pass smoothly to your intended heirs.</p>
+      </section>
+    
+      </article>
+    
+
+
+    <section class="oc-faq-section" id="faq">
+      <h2>Frequently Asked Questions About Roth IRA Calculators</h2>
+      <div class="oc-faq-list">
+        <details class="oc-faq-item">
+          <summary>How does this Roth IRA calculator compute compound growth?</summary>
+          <p>It compounds your starting balance and each periodic contribution (monthly or annual) using the expected annual return rate, supporting both end-of-period and beginning-of-period timing, optional annual contribution growth, and inflation discounting.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Are Roth IRA withdrawals really 100% tax-free?</summary>
+          <p>Your original contributions can always be withdrawn tax- and penalty-free. Investment earnings are 100% federal income tax-free once the withdrawal is qualified, typically after age 59½ and satisfying the 5-year account rule.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>What is the difference between nominal balance and inflation-adjusted balance?</summary>
+          <p>The nominal balance is the raw dollar figure projected at retirement. The inflation-adjusted (real) balance discounts that future figure back into today's purchasing power using your chosen inflation rate.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Should I choose monthly or annual contributions in the calculator?</summary>
+          <p>Choose Monthly if you automate contributions from each paycheck, or Annual if you deposit a lump sum once per year. Annual beginning-of-period deposits yield slightly higher projected totals because money is invested earlier.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>What happens if I enter 0% expected return?</summary>
+          <p>At 0% return, the calculator produces an exact linear sum of your starting balance plus all future contributions, with zero investment growth and no rounding or division errors.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>What does Annual Contribution Growth (%) represent?</summary>
+          <p>It models increasing your annual Roth IRA contribution over time, for example, by 2% to 3% per year, to reflect periodic IRS inflation adjustments to contribution limits or rising personal savings capacity.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Do Roth IRAs have Required Minimum Distributions (RMDs)?</summary>
+          <p>No. Original Roth IRA owners are not required to take RMDs during their lifetime, allowing funds to remain invested and compound tax-free indefinitely.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>What is a reasonable expected annual return for a Roth IRA?</summary>
+          <p>Many long-term planners use 6% to 8% nominal annual return for diversified stock-heavy portfolios, paired with 2.5% to 3% inflation. Testing a conservative 5% to 6% scenario helps stress-test your plan.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Does this calculator enforce IRS income phase-outs or annual caps?</summary>
+          <p>No. This tool is a flexible mathematical projection engine so you can model current limits, catch-up contributions, or spousal/combined scenarios. Always verify official IRS MAGI and contribution limits for the current tax year.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Is the output of this Roth IRA calculator financial or tax advice?</summary>
+          <p>No. All results are educational estimates based solely on your inputs and constant-rate compounding assumptions. Real market returns fluctuate year to year; consult a qualified financial or tax professional for personalized advice.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="oc-related-section">
+      <h2>Related Financial Calculators</h2>
+      <div class="oc-related-grid">
+        <a class="oc-related-card" href="/retirement-calculator">
+          <h3>Retirement Calculator</h3>
+          <p>Plan your overall retirement nest egg and withdrawal horizon.</p>
+        </a>
+        <a class="oc-related-card" href="/compound-interest-calculator">
+          <h3>Compound Interest Calculator</h3>
+          <p>Model compounding frequency and long-term investment growth.</p>
+        </a>
+        <a class="oc-related-card" href="/investment-calculator">
+          <h3>Investment Calculator</h3>
+          <p>Estimate portfolio growth across different return assumptions.</p>
+        </a>
+        <a class="oc-related-card" href="/inflation-calculator">
+          <h3>Inflation Calculator</h3>
+          <p>Measure how inflation affects future purchasing power.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compound Interest Calculator: Savings Growth and Return</title>
+  <meta name="description" content="Calculate compound interest growth and investment returns easily with our free online calculator. See annual compounding and final balances.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/compound-interest-calculator">
+
+  <link rel="stylesheet" href="/assets/calculators-style.css">
+
+  <!-- Approved Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+</head>
+<body style="background: #f8fafc; color: #0f172a; margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+
+  <!-- Global Header (Panel 2 Matching Style) -->
+  <header style="background: #ffffff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 100;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0.875rem 1.5rem; display: flex; align-items: center; justify-content: space-between;">
+      
+      <!-- Brand Logo -->
+      <a href="/" class="oc-brand-logo" aria-label="OmniConverter Home">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="infinity-icon" style="color: #2563eb;">
+  <path d="M12 12c-2-2.5-4-4-6.5-4A4.5 4.5 0 1 0 1 12.5 4.5 4.5 0 0 0 5.5 17c2.5 0 4.5-1.5 6.5-4 2 2.5 4 4 6.5 4a4.5 4.5 0 1 0 4.5-4.5 4.5 4.5 0 0 0-4.5-4.5c-2.5 0-4.5 1.5-6.5 4z"></path>
+</svg>
+        <span>OmniConverter</span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/" class="oc-nav-link" style="color: #2563eb;">Calculators <span style="font-size: 0.75rem;">▾</span></a>
+        <a href="/temperature" class="oc-nav-link">Converters <span style="font-size: 0.75rem;">▾</span></a>
+        <a href="/blog" class="oc-nav-link">Blog <span style="font-size: 0.75rem;">▾</span></a>
+        <a href="/about" class="oc-nav-link">About</a>
+        <a href="/contact" class="oc-nav-link">Contact</a>
+      </nav>
+
+      <!-- Search Trigger & Language Switcher -->
+      <div style="display: flex; align-items: center; gap: 0.875rem;">
+        <button type="button" class="oc-header-search-btn oc-search-trigger" aria-label="Search dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        
+      </div>
+    </div>
+  </header>
+
+  <main style="max-width: 1000px; margin: 2.5rem auto; padding: 0 1.5rem;">
+    <!-- Title & Subtitle (Panel 2 Matching Style) -->
+    <div class="oc-panel2-header">
+      <h1 class="oc-panel2-title">Compound Interest Calculator</h1>
+      <p class="oc-panel2-subtitle">Calculate compound interest growth, annual compounding, and total returns</p>
+    </div>
+
+    <!-- Panel 2 Two-Column Workspace -->
+    <div id="calculator-app" class="oc-panel2-workspace" data-tool="compound" data-loc="en">
+      
+      <!-- Left Column: Inputs -->
+      <div class="oc-panel2-input-card">
+        <div>
+          <div class="oc-panel2-field-group">
+            <label class="oc-panel2-label" for="ci-principal">Initial Principal ($)</label>
+            <input type="number" id="ci-principal" class="oc-panel2-input" value="10000" placeholder="10000">
+          </div>
+
+          <div class="oc-panel2-field-group">
+            <label class="oc-panel2-label" for="ci-rate">Annual Interest Rate (%)</label>
+            <input type="number" step="0.1" id="ci-rate" class="oc-panel2-input" value="7.0" placeholder="7.0">
+          </div>
+
+          <div class="oc-panel2-field-group">
+            <label class="oc-panel2-label" for="ci-years">Investment Period (Years)</label>
+            <input type="number" id="ci-years" class="oc-panel2-input" value="10" placeholder="10">
+          </div>
+        </div>
+
+        <button type="button" id="ci-calc-btn" class="oc-panel2-btn-calculate">Calculate Growth</button>
+      </div>
+
+      <!-- Right Column: Result Card -->
+      <div class="oc-panel2-result-card">
+        <div class="oc-panel2-result-header">Future Value</div>
+        
+        <div class="oc-panel2-big-output">
+          <div id="ci-future-val" class="oc-panel2-main-val">$19,671.51</div>
+          <div id="ci-interest-val" class="oc-panel2-sub-val" style="color: #16a34a;">+$9,671.51 Total Interest</div>
+        </div>
+
+        <div class="oc-panel2-steps-box">
+          <div class="oc-panel2-steps-title">Formula & Growth Breakdown:</div>
+          <div id="ci-steps" class="oc-panel2-steps-content">A = 10,000 × (1 + 0.07/1)^(1×10) = $19,671.51</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Approved In-Content AdSense Slot (Non-Shifting buffer) -->
+    <div class="oc-panel2-ad-box">
+      <span class="oc-panel2-ad-label">Advertisement (In-Content - 728x90)</span>
+      <ins class="adsbygoogle"
+           style="display:block; min-width: 728px; min-height: 90px;"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="auto"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    
+    <!-- Comprehensive Educational Article -->
+    <article class="oc-panel2-educational-content" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem 2.25rem; margin-top: 2rem; color: #1e293b; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+      <h2 style="font-size: 1.375rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 1rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 0.75rem;">Comprehensive Guide to Compound Interest & Wealth Accumulation</h2>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">Compound interest represents the exponential generation of returns upon previously accumulated interest earnings alongside initial principal capital. Dubbed the eighth wonder of the world by economists, compounding accelerates long-term wealth growth, turning modest recurring savings into substantial capital reserves over extended multi-decade horizons.</p>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Compound Interest Formulas with Periodic Deposits</h3>
+      <div style="background: #0f172a; color: #f8fafc; padding: 1.25rem 1.5rem; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.875rem; line-height: 1.6; margin-bottom: 1rem; overflow-x: auto;">
+        <pre style="margin: 0; white-space: pre-wrap;">Without Deposits: A = P(1 + r/n)^(nt)
+With Regular Deposits (PMT): A = P(1 + r/n)^(nt) + PMT × [ ((1 + r/n)^(nt) - 1) ÷ (r/n) ]
+Total Interest Earned: Interest = A - P - (PMT × n × t)</pre>
+      </div>
+      <p style="font-size: 0.875rem; line-height: 1.6; color: #64748b; margin-bottom: 1.5rem;">In these equations: <strong>A</strong> is the final future investment value, <strong>P</strong> is the starting principal, <strong>r</strong> is the annual interest rate (in decimal format), <strong>n</strong> is the compounding frequency per year, <strong>t</strong> is the investment duration in years, and <strong>PMT</strong> represents the periodic contribution amount.</p>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Simulated Wealth Growth Scenarios</h3>
+      <div style="display: grid; gap: 0.875rem; margin-bottom: 1.5rem;">
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Lump Sum Growth (20 Years):</strong> An initial investment of £10,000 at 7% annual compounding with no extra deposits grows to <strong>£38,697</strong> after 20 years (earning £28,697 pure interest).</div>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>With Monthly Contributions:</strong> Starting with £10,000 and contributing £200 every month at 7% for 20 years yields <strong>£142,883</strong> (Total deposited: £58,000; Total compound interest generated: £84,883).</div>
+      </div>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Critical Principles for Maximizing Compound Returns</h3>
+      <ul style="padding-left: 1.25rem; color: #475569; font-size: 0.9375rem; margin-bottom: 1.5rem;">
+        <li style="margin-bottom: 0.5rem; line-height: 1.6;"><strong>Delaying Investment Horizons:</strong> Time is the most potent multiplier in compounding. Starting 10 years earlier frequently generates more final wealth than doubling monthly contributions later.</li>
+          <li style="margin-bottom: 0.5rem; line-height: 1.6;"><strong>Ignoring the Impact of Inflation:</strong> Real wealth growth equals nominal returns minus inflation. A 7% nominal return with 3% inflation yields a 4% real purchasing power gain.</li>
+      </ul>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Financial & Growth Calculators</h3>
+      <ul style="padding-left: 1.25rem; font-size: 0.9375rem; line-height: 1.8; margin-bottom: 0;">
+        <li><a href="/roi-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">ROI Calculator</a>
+          <a href="/mortgage-calculator" style="color: #2563eb; text-decoration: none; font-weight: 500;">Mortgage Calculator — Balance investment compounding against debt reduction</a></li>
+          <li><a href="/percentage-calculator" style="color: #2563eb; text-decoration: none; font-weight: 500;">Percentage Calculator — Calculate annual yields and capital gain ratios</a></li>
+          <li><a href="/age-calculator" style="color: #2563eb; text-decoration: none; font-weight: 500;">Age Calculator — Map investment horizons against retirement milestones</a></li>
+          <li><a href="/investment-calculator" style="color: #2563eb; text-decoration: none; font-weight: 500;">Investment Calculator — Model recurring portfolio contributions and asset growth</a></li>
+          <li><a href="/inflation-calculator" style="color: #2563eb; text-decoration: none; font-weight: 500;">Inflation Calculator — Adjust long-term portfolio growth for real purchasing power</a></li>
+      </ul>
+    
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Wealth Accumulation, Compounding Frequencies & Real Returns</h3>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">Albert Einstein famously characterized compound interest as the eighth wonder of the world: those who understand it earn it, while those who do not pay it. Compounding represents the exponential mathematical process where accrued investment earnings themselves generate additional earnings over time. When evaluating long-term retirement planning, index fund accumulation, or fixed-income bonds, the frequency of compounding (annual, semi-annual, monthly, or daily) combined with systematic periodic contributions transforms modest capital into substantial wealth.</p>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Multi-Year Growth Scenarios: The Exponential Horizon</h3>
+      <div style="display: grid; gap: 0.875rem; margin-bottom: 1.5rem;">
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Scenario A (Lump Sum Growth Over 30 Years):</strong> An initial investment of £10,000 compounding at 7.0% annually with zero additional deposits grows to £19,672 in 10 years, £38,697 in 20 years, and <strong>£76,123 after 30 years</strong>. The final decade generates more interest (£37,426) than the first two decades combined.</div>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Scenario B (Power of Regular Monthly Contributions):</strong> Starting with £5,000 and contributing £250 each month at 8.0% annual return for 25 years results in a total personal investment of £80,000 (£5,000 initial + £75,000 deposits). Compounding generates an astounding <strong>£157,750 in pure interest</strong>, culminating in a total portfolio value of £237,750.</div>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Scenario C (The Rule of 72 for Estimating Doubling Time):</strong> Divide 72 by your expected annual interest rate to quickly estimate how many years it takes an investment to double. At 6% return, doubling requires 72 ÷ 6 = 12 years; at 9% return, it requires only 8 years.</div>
+      </div>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Critical Investment Principles: Inflation and Asset Fees</h3>
+      <ul style="padding-left: 1.25rem; color: #475569; font-size: 0.9375rem; margin-bottom: 1.5rem;">
+        <li style="margin-bottom: 0.5rem; line-height: 1.6;"><strong>Nominal vs. Real Rate of Return:</strong> Always subtract the anticipated rate of inflation from your nominal investment yield to calculate your real purchasing power growth (Fisher Equation: Real Return ≈ Nominal Rate - Inflation Rate).</li>
+        <li style="margin-bottom: 0.5rem; line-height: 1.6;"><strong>The Erosion of Management Fees (TER / OCF):</strong> A seemingly minor 1.5% annual expense ratio in actively managed funds can reduce an investor's cumulative wealth by over 30% over a 30-year compounding horizon compared to low-cost broad market index funds.</li>
+        <li style="margin-bottom: 0.5rem; line-height: 1.6;"><strong>Tax-Efficient Compounding Vehicles:</strong> Reinvesting dividends within tax-advantaged accounts (such as UK ISAs, SIPPs, or US 401(k) / IRAs) prevents drag from capital gains taxes, maximizing exponential curve velocity.</li>
+      </ul>
+
+    
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Mathematical Proof & Continuous Compounding Limits</h3>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">The classic compound interest equation $A = P(1 + r/n)^{nt}$ models compounding across discrete intervals ($n$). As the compounding frequency approaches infinity ($n \to \infty$), the expression converges upon Euler's mathematical constant ($e \approx 2.71828$), yielding the continuous compounding formula $A = P e^{rt}$. In modern financial derivatives, options pricing (Black-Scholes-Merton model), and institutional bond yield curves, continuous compounding represents the theoretical maximum growth curve achievable for a given annual nominal percentage rate.</p>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Risk-Adjusted Compounding & Sequence of Returns Risk</h3>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">Investors must recognize that market investment returns do not compound in smooth, identical annual increments. Equity markets experience sequence of returns risk: severe negative returns during early investment or decumulation phases alter portfolio longevity compared to steady mathematical projections. Maintaining asset diversification across equities, fixed income, and cash reserves dampens drawdown volatility, allowing compounding to function effectively across full market cycles.</p>
+
+    
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Quality Assurance, Precision Standards & Algorithmic Verification</h3>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">To ensure dependable computational integrity across web and mobile platforms, all mathematical procedures on OmniConverter execute client-side using deterministic vanilla JavaScript algorithms. Results undergo IEEE 754 floating-point rounding safeguards, eliminating micro-rounding drift before displaying final outputs. Whether verifying scientific values, evaluating personal debts, or confirming commercial percentages, cross-verifying calculations against established baseline formulas ensures complete numerical certainty for professional, academic, and domestic applications.</p>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Methodological Transparency & Step-by-Step Educational Value</h3>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">Methodological clarity serves as the cornerstone of reliable quantitative web tooling. Rather than functioning as opaque "black box" calculators, accessible digital tools must empower users by revealing intermediate derivations and defining operative constraints. Unpacking the governing algebra enables learners, professionals, and consumers to independently audit their numbers, fostering deep mathematical literacy and confidence in everyday decisions.</p>
+
+          <p class="mt-4 text-sm text-slate-600">Planning long-term nest egg targets and future income? Try our dedicated <a href="/retirement-calculator" class="text-primary-600 hover:underline font-medium">Retirement Calculator</a> to model inflation-adjusted pension withdrawals and monthly contributions.</p>
+</article>
+
+
+    <!-- FAQ Accordion Section -->
+    <section class="oc-panel2-faq-section" style="margin-top: 2rem;">
+      <div class="oc-panel2-faq-header">
+        <span>Frequently Asked Questions</span>
+        <span style="font-size: 0.9375rem; color: #64748b;">▾</span>
+      </div>
+      <div class="space-y-3">
+        
+      <div class="oc-panel2-faq-item">
+        <button type="button" class="oc-panel2-faq-question">
+          <span>How does compound interest differ from simple interest?</span>
+          <span>▾</span>
+        </button>
+        <div class="oc-panel2-faq-answer">
+          Simple interest only pays on the initial principal, while compound interest pays on both principal and all previously accrued interest, creating exponential growth.
+        </div>
+      </div>
+      <div class="oc-panel2-faq-item">
+        <button type="button" class="oc-panel2-faq-question">
+          <span>What is the Rule of 72 in investing?</span>
+          <span>▾</span>
+        </button>
+        <div class="oc-panel2-faq-answer">
+          The Rule of 72 is a quick estimation shortcut: divide 72 by the annual interest rate to find roughly how many years it takes for your investment to double.
+        </div>
+      </div>
+      <div class="oc-panel2-faq-item">
+        <button type="button" class="oc-panel2-faq-question">
+          <span>How does compounding frequency affect returns?</span>
+          <span>▾</span>
+        </button>
+        <div class="oc-panel2-faq-answer">
+          The more frequently interest is compounded (daily vs. annually), the faster interest begins earning interest on itself, yielding slightly higher effective returns.
+        </div>
+      </div>
+      
+        <div class="oc-panel2-faq-item">
+          <button type="button" class="oc-panel2-faq-question">
+            <span>How does inflation affect the real purchasing power of compound returns?</span>
+            <span>▾</span>
+          </button>
+          <div class="oc-panel2-faq-answer">
+            Compound interest generates nominal growth, but inflation erodes future purchasing power. To find your real return rate, subtract the expected annual inflation rate from your nominal annual interest rate using the Fisher equation.
+          </div>
+        </div>
+</div>
+    </section>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer style="background: #ffffff; border-top: 1px solid #e2e8f0; margin-top: 4rem; padding: 3rem 1.5rem 2rem 1.5rem;">
+    <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.25rem; color: #0f172a; margin-bottom: 0.75rem;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="infinity-icon" style="color: #2563eb;">
+  <path d="M12 12c-2-2.5-4-4-6.5-4A4.5 4.5 0 1 0 1 12.5 4.5 4.5 0 0 0 5.5 17c2.5 0 4.5-1.5 6.5-4 2 2.5 4 4 6.5 4a4.5 4.5 0 1 0 4.5-4.5 4.5 4.5 0 0 0-4.5-4.5c-2.5 0-4.5 1.5-6.5 4z"></path>
+</svg>
+          <span>OmniConverter</span>
+        </div>
+        <p style="color: #64748b; font-size: 0.875rem; line-height: 1.6;">Precision calculators and measurement converters designed for fast, accurate mathematical computation worldwide.</p>
+      </div>
+      <div>
+        <h4 style="font-size: 0.875rem; text-transform: uppercase; color: #334155; font-weight: 700; margin-bottom: 0.75rem;">Calculators</h4>
+        <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+          <li><a href="/percentage-calculator" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Percentage Calculator</a></li>
+          <li><a href="/mortgage-calculator" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Mortgage Calculator</a></li>
+          <li><a href="/tdee-calculator" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">TDEE Calculator</a></li>
+          <li><a href="/fraction-calculator" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Fraction Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size: 0.875rem; text-transform: uppercase; color: #334155; font-weight: 700; margin-bottom: 0.75rem;">Converters</h4>
+        <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+          <li><a href="/temperature" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Temperature Converter</a></li>
+          <li><a href="/length" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Length Converter</a></li>
+          <li><a href="/weight-mass" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Weight & Mass</a></li>
+          <li><a href="/area" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Area Converter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size: 0.875rem; text-transform: uppercase; color: #334155; font-weight: 700; margin-bottom: 0.75rem;">Company</h4>
+        <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+          <li><a href="/about" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">About Us</a></li>
+          <li><a href="/contact" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Contact</a></li>
+          <li><a href="/privacy-policy" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Privacy Policy</a></li>
+          <li><a href="/terms" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="max-width: 1200px; margin: 2.5rem auto 0 auto; padding-top: 1.5rem; border-top: 1px solid #f1f5f9; text-align: center; color: #94a3b8; font-size: 0.8125rem;">
+      © 2026 OmniConverter. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Core Math Engine & UI Controllers -->
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+</body>
+</html>

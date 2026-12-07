@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Days Between Dates Calculator: Count Calendar & Business Days</title>
+  <meta name="description" content="Calculate the exact number of days, weeks, and working business days between two dates. Supports leap years and holiday exclusion.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/days-between-dates-calculator.html">
+  
+  <meta property="og:title" content="Days Between Dates Calculator: Count Calendar & Business Days">
+  <meta property="og:description" content="Calculate the exact number of days, weeks, and working business days between two dates. Supports leap years and holiday exclusion.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/days-between-dates-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OmniConverter">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/assets/calculators-style.css">
+
+  <!-- Global Site Tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <!-- Google AdSense Protection -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <!-- Schema.org SoftwareApplication (Strictly omitting FAQPage to avoid GSC warnings) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Days Between Dates Calculator",
+  "url": "https://www.omniconverter.co.uk/days-between-dates-calculator.html",
+  "description": "Calculate calendar days, business working days, and weeks between two dates with leap year handling.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript. Requires HTML5."
+}
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2">
+          <img src="/logo.png" alt="OmniConverter" class="h-8 w-8 object-contain">
+          <span class="font-bold text-lg text-slate-800">OmniConverter</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-4">
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+          <a href="/" class="hover:text-blue-600 transition-colors">Calculators</a>
+          <a href="/about.html" class="hover:text-blue-600 transition-colors">About</a>
+          <a href="/contact.html" class="hover:text-blue-600 transition-colors">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-grow max-w-4xl mx-auto px-4 py-8 w-full">
+    
+    <!-- Hero / Headline -->
+    <div class="text-center mb-8">
+      <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full uppercase tracking-wider mb-2">Calendar & Scheduling Tool</span>
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Days Between Dates Calculator</h1>
+      <p class="mt-2 text-base text-slate-600 max-w-2xl mx-auto">Count calendar days, working business days excluding weekends, and duration spans between any two Gregorian dates.</p>
+    </div>
+
+    <!-- Ad Slot 1: Top (8769430001) -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Interactive Calculator Card -->
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sm:p-8 mb-10">
+      
+    <div id="calculator-app" data-tool="days-between-dates" data-loc="en">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="oc-input-label">Start Date</label>
+          <input type="date" id="days-start" class="oc-input-field" value="2026-01-01">
+        </div>
+        <div>
+          <label class="oc-input-label">End Date</label>
+          <input type="date" id="days-end" class="oc-input-field" value="2026-12-31">
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-6 items-center">
+        <label class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-700">
+          <input type="checkbox" id="days-inclusive" class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+          <span>Include End Date in Total Count (+1 Day)</span>
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-700">
+          <input type="checkbox" id="days-weekends" class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+          <span>Calculate Working Business Days (Exclude Sat & Sun)</span>
+        </label>
+      </div>
+
+      <div class="mt-4">
+        <label class="oc-input-label">Custom Holidays to Exclude (Optional YYYY-MM-DD, comma-separated)</label>
+        <input type="text" id="days-holidays" class="oc-input-field" placeholder="e.g. 2026-01-01, 2026-12-25">
+        <span class="text-xs text-slate-500 mt-1 block">Only deducted from working business days when falling on weekdays.</span>
+      </div>
+
+      <div id="days-error" class="oc-error-message mt-4" style="display:none;"></div>
+
+      <div class="flex gap-3 mt-6">
+        <button type="button" id="days-calc-btn" class="oc-btn-primary flex-1">Calculate Duration</button>
+        <button type="button" id="days-reset-btn" class="oc-btn-secondary">Reset</button>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500 mb-4">Date Interval Results</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+            <span class="text-xs text-blue-700 font-medium block">Total Days</span>
+            <span id="days-res-total" class="text-2xl font-bold text-blue-800">364</span>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
+            <span class="text-xs text-slate-500 block">Weeks & Days</span>
+            <span id="days-res-weeks" class="text-xl font-bold text-slate-800">52w 0d</span>
+          </div>
+          <div class="bg-emerald-50 p-4 rounded-lg border border-emerald-100">
+            <span class="text-xs text-emerald-700 font-medium block">Working Business Days</span>
+            <span id="days-res-business" class="text-2xl font-bold text-emerald-800">260</span>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
+            <span class="text-xs text-slate-500 block">Weekend Days</span>
+            <span id="days-res-weekends" class="text-xl font-bold text-slate-800">104</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    </div>
+
+    <!-- Ad Slot 2: Mid Content (1078642244) -->
+    <div class="my-8 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Main Explanatory Prose (800-1200 words) -->
+    <article class="prose prose-slate max-w-none mb-12 space-y-6 text-slate-700 leading-relaxed text-base">
+      
+    <h2>Understanding Calendar Date Duration and Interval Measurement</h2>
+    <p>Calculating the precise number of days between two dates is a frequent requirement across civil law, project scheduling, payroll administration, international travel visa management, and event planning. While calendar arithmetic appears straightforward, calculating durations manually is notoriously susceptible to human error. Variations in month lengths (28, 29, 30, or 31 days), leap year quadrennial rules, daylight saving clock shifts, and differences between calendar days and business working days frequently lead to inaccurate project milestones or missed statutory deadlines.</p>
+
+    <p>Using a dedicated days between dates calculator eliminates ambiguity by providing exact calendar day totals, breakdown in weeks and remaining days, and automated filtering of weekend days and custom public holidays. Whether determining notice periods for tenancy contracts, tracking project schedules, or computing visa stay limits, algorithmic date counting guarantees precision.</p>
+
+    <h2>Inclusive vs. Exclusive Date Counting Explained</h2>
+    <p>A fundamental decision when measuring date intervals is whether to include or exclude the boundary dates. The mathematical convention chosen significantly affects the final count:</p>
+    <ul>
+      <li><strong>Exclusive Counting (Default Standard):</strong> Subtracts the start date from the end date. It measures elapsed duration (the number of full 24-hour periods that pass between two specific calendar points). For example, between Monday and Tuesday, exactly 1 day elapses.</li>
+      <li><strong>Inclusive Counting:</strong> Adds 1 day to the elapsed count so that both the starting date and the ending date are included as active days. If a rental contract or medical leave begins on Monday and concludes on Tuesday inclusive, it spans 2 active calendar days.</li>
+    </ul>
+
+    <div class="my-6 p-5 bg-slate-100 rounded-lg border border-slate-200">
+      <h3 class="text-base font-bold text-slate-900 mb-2">Calendar Calculation Mechanics</h3>
+      <p class="font-mono text-sm text-slate-800 mb-2">Elapsed Days = (End Date Timestamp - Start Date Timestamp) in Milliseconds / 86,400,000</p>
+      <p class="font-mono text-sm text-slate-800 mb-2">Inclusive Days = Elapsed Days + 1</p>
+      <p class="font-mono text-sm text-slate-800 mb-2">Full Weeks = Floor(Total Days / 7)</p>
+      <p class="font-mono text-sm text-slate-800">Business Working Days = Total Days - Weekend Days (Saturdays & Sundays) - Observed Weekday Holidays</p>
+    </div>
+
+    <h2>Step-by-Step Practical Duration Calculation</h2>
+    <p>Consider an enterprise project contract scheduled to commence on January 1, 2026, and conclude on June 30, 2026. The project management office requires both the gross calendar duration and the net working day capacity:</p>
+    <ol>
+      <li><strong>Establish Gregorian Calendar Bounds:</strong> Start Date = January 1, 2026; End Date = June 30, 2026.</li>
+      <li><strong>Account for Individual Month Durations:</strong> January (31), February (28 in non-leap 2026), March (31), April (30), May (31), and June (30). Summing these month totals: 31 + 28 + 31 + 30 + 31 + 30 = 181 elapsed days.</li>
+      <li><strong>Apply Inclusive Parameter if Required:</strong> If both the start and end dates involve full operational activity, the inclusive count becomes 181 + 1 = 182 calendar days.</li>
+      <li><strong>Decompose into Weeks:</strong> 181 days divided by 7 equals 25 full weeks plus 6 remaining days.</li>
+      <li><strong>Filter Weekend Days:</strong> Iterating through the calendar identifies 26 Saturdays and 26 Sundays (52 total weekend days), leaving 129 standard Monday-to-Friday business days.</li>
+      <li><strong>Deduct Official Weekday Holidays:</strong> If the client observes 3 statutory bank holidays falling on weekdays during this span, the net productive working window equals 129 - 3 = 126 business days.</li>
+    </ol>
+    <p>This systematic decomposition ensures that delivery contracts and labor budgets are grounded in realistic productive hours rather than theoretical calendar spans.</p>
+
+    <h2>Gregorian Leap Year Rules and Century Boundaries</h2>
+    <p>The Gregorian calendar, established in 1582 by Pope Gregory XIII, introduces a leap day (February 29) every four years to realign human calendars with Earth's solar tropical orbit (which lasts approximately 365.2422 days). However, to prevent a gradual seasonal drift over centuries, the calendar enforces a tripartite leap year rule:</p>
+    <ul>
+      <li>Every year divisible by 4 is a leap year (e.g., 2020, 2024, 2028).</li>
+      <li>However, years divisible by 100 are <em>not</em> leap years (e.g., 1800, 1900, 2100).</li>
+      <li>Exception: Years divisible by 400 <em>are</em> leap years (e.g., 1600, 2000, 2400).</li>
+    </ul>
+    <p>Our calculator executes exact UTC midnight Gregorian algorithms, ensuring that date durations crossing February in leap years (such as 2024 or 2028) correctly register 29 days in February without manual intervention.</p>
+
+    <h2>Working Business Days and Custom Holiday Exclusions</h2>
+    <p>In legal proceedings, construction contracts, and commercial logistics, deadlines are almost universally defined in terms of business days or working days rather than raw calendar time. For example, a legal response window of "14 business days" spanning a holiday season can encompass nearly three full calendar weeks.</p>
+    <p>Because statutory public holidays vary widely between nations, states, and cantons, automated holiday databases often introduce compliance errors. Our tool allows users to enter their exact regional holidays or company shutdowns as comma-separated dates (YYYY-MM-DD). If an entered holiday falls on a Saturday or Sunday, the tool avoids double-counting the deduction, ensuring robust scheduling fidelity.</p>
+
+    <h2>Critical Practical Use Cases Across Industries</h2>
+    <p>Reliable date counting underpins mission-critical operations across multiple disciplines:</p>
+    <ul>
+      <li><strong>Legal and Statutory Compliance:</strong> Filing limitation periods, court response deadlines, and contractual grace periods rely on exact day counts under civil procedure rules.</li>
+      <li><strong>Immigration and Visa Regulations:</strong> Schengen zone 90/180-day short-stay rules and B-1/B-2 visitor visas require tracking cumulative presence down to individual days to avoid overstay penalties.</li>
+      <li><strong>Human Resources and Payroll:</strong> Calculating probationary employment periods, accrued annual leave allocations, parental leave durations, and shift allowances.</li>
+      <li><strong>Financial Accrual and Bond Yields:</strong> Inter-bank lending and Treasury bill interest settlements depend on exact day counts (act/365 and act/360 conventions) between settlement dates.</li>
+    </ul>
+  
+    </article>
+
+    <!-- Exactly Four Visible FAQs (Accordion) -->
+    <section class="mt-12 border-t border-slate-200 pt-10">
+      <h2 class="text-2xl font-bold text-slate-900 mb-6 text-center">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        
+        <div class="border border-slate-200 rounded-lg bg-white overflow-hidden">
+          <button type="button" class="oc-panel2-faq-question w-full px-5 py-4 text-left font-semibold text-slate-800 flex justify-between items-center hover:bg-slate-50 transition-colors focus:outline-none" aria-expanded="false" aria-controls="faq-ans-1">
+            <span>Does the calculator include both the start date and the end date in the total?</span>
+            <span class="faq-icon transform transition-transform duration-200 text-slate-400 font-bold text-lg">+</span>
+          </button>
+          <div id="faq-ans-1" class="oc-panel2-faq-answer px-5 pb-5 pt-1 text-slate-600 border-t border-slate-100 hidden">
+            <p>By default, the calculator uses standard exclusive counting, measuring elapsed duration between the two dates (End Date minus Start Date). Check the "Include End Date" box to add 1 day so that both the first and last days are fully counted.</p>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-lg bg-white overflow-hidden">
+          <button type="button" class="oc-panel2-faq-question w-full px-5 py-4 text-left font-semibold text-slate-800 flex justify-between items-center hover:bg-slate-50 transition-colors focus:outline-none" aria-expanded="false" aria-controls="faq-ans-2">
+            <span>How does the calculator handle leap years?</span>
+            <span class="faq-icon transform transition-transform duration-200 text-slate-400 font-bold text-lg">+</span>
+          </button>
+          <div id="faq-ans-2" class="oc-panel2-faq-answer px-5 pb-5 pt-1 text-slate-600 border-t border-slate-100 hidden">
+            <p>The engine uses the official astronomical Gregorian calendar rules. Leap years (such as 2024 and 2028) automatically include 29 days for February, ensuring 100% mathematical precision across leap days.</p>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-lg bg-white overflow-hidden">
+          <button type="button" class="oc-panel2-faq-question w-full px-5 py-4 text-left font-semibold text-slate-800 flex justify-between items-center hover:bg-slate-50 transition-colors focus:outline-none" aria-expanded="false" aria-controls="faq-ans-3">
+            <span>How are working business days calculated?</span>
+            <span class="faq-icon transform transition-transform duration-200 text-slate-400 font-bold text-lg">+</span>
+          </button>
+          <div id="faq-ans-3" class="oc-panel2-faq-answer px-5 pb-5 pt-1 text-slate-600 border-t border-slate-100 hidden">
+            <p>The tool loops through every day in the selected span, counting only Mondays through Fridays as business days. Saturdays and Sundays are excluded. If you enter specific holiday dates, those falling on weekdays are also deducted.</p>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-lg bg-white overflow-hidden">
+          <button type="button" class="oc-panel2-faq-question w-full px-5 py-4 text-left font-semibold text-slate-800 flex justify-between items-center hover:bg-slate-50 transition-colors focus:outline-none" aria-expanded="false" aria-controls="faq-ans-4">
+            <span>What happens if the start date is after the end date?</span>
+            <span class="faq-icon transform transition-transform duration-200 text-slate-400 font-bold text-lg">+</span>
+          </button>
+          <div id="faq-ans-4" class="oc-panel2-faq-answer px-5 pb-5 pt-1 text-slate-600 border-t border-slate-100 hidden">
+            <p>The calculator automatically detects reversed dates, swaps them to compute the chronological interval, and flags the output, displaying the duration between the dates accurately without errors.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4">
+      <p>&copy; 2026 OmniConverter. Accurate, free, high-precision tools and calculations online.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    // FAQ Accordion Toggle Interaction
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.oc-panel2-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          const answer = btn.nextElementSibling;
+          const icon = btn.querySelector('.faq-icon');
+          
+          btn.setAttribute('aria-expanded', !expanded);
+          if (answer) {
+            answer.classList.toggle('hidden');
+          }
+          if (icon) {
+            icon.textContent = expanded ? '+' : '−';
+            icon.style.transform = expanded ? 'rotate(0deg)' : 'rotate(180deg)';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

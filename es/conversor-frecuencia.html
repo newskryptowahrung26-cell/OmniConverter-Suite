@@ -1,0 +1,501 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversor de Frecuencia, Hz, kHz, MHz, GHz, THz, RPM y CPM | OmniConverter</title>
+  <meta name="description" content="Convierte frecuencias con precisión entre Hercios (Hz), kHz, MHz, GHz, THz, mHz, µHz, ciclos por minuto (cpm) y revoluciones por minuto (rpm).">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/es/conversor-frecuencia">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/frequency-converter">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/conversor-frecuencia">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/frequenz-umrechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/conversor-frequencia">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/frequency-converter">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Conversor de Frecuencia — Hz, kHz, MHz, GHz, THz, RPM y CPM | OmniConverter">
+  <meta property="og:description" content="Convierte frecuencias con precisión entre Hercios (Hz), kHz, MHz, GHz, THz, mHz, µHz, ciclos por minuto (cpm) y revoluciones por minuto (rpm).">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/es/conversor-frecuencia">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Conversor de Frecuencia — Hz, kHz, MHz, GHz, THz, RPM y CPM | OmniConverter">
+  <meta name="twitter:description" content="Convierte frecuencias con precisión entre Hercios (Hz), kHz, MHz, GHz, THz, mHz, µHz, ciclos por minuto (cpm) y revoluciones por minuto (rpm).">
+  <link rel="stylesheet" href="../assets/omni-platform.css">
+  <style>
+  .tool-shell { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .breadcrumb { font-size: 0.9rem; color: #52606d; margin-bottom: 0.75rem; }
+  .breadcrumb a { color: #0f4c81; text-decoration: none; }
+  .tool-hero { margin-bottom: 1.5rem; }
+  .tool-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); margin: 0 0 0.5rem; color: #102a43; line-height: 1.2; }
+  .tool-intro { font-size: 1.05rem; color: #334e68; line-height: 1.6; max-width: 78ch; margin: 0; }
+  .calc-card { background: #ffffff; border: 1px solid #d9e2ec; border-radius: 14px; padding: 1.5rem; box-shadow: 0 6px 20px rgba(16,42,67,0.06); margin: 1.5rem 0; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 0.5rem 0 1rem; }
+  .field-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .field-group label { font-size: 0.9rem; font-weight: 600; color: #334e68; }
+  .calc-select, .calc-input { border: 1px solid #bcccdc; border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 1rem; color: #102a43; background: #fff; width: 100%; box-sizing: border-box; }
+  .calc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+  .btn-primary { background: #0f4c81; color: #fff; border: none; border-radius: 8px; padding: 0.6rem 1.2rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+  .btn-primary:hover { background: #0b3a63; }
+  .btn-secondary { background: #f0f4f8; color: #243b53; border: 1px solid #bcccdc; border-radius: 8px; padding: 0.6rem 1.1rem; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+  .calc-error { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 8px; background: #fff5f5; border: 1px solid #feb2b2; color: #9b2c2c; font-weight: 600; }
+  .results-panel { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #e2e8f0; }
+  .sub-heading { font-size: 1rem; color: #243b53; margin: 1.1rem 0 0.65rem; }
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.85rem; }
+  .res-box { background: #f8fafc; border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  .res-box.res-primary { background: #eef6ff; border-color: #93c5fd; }
+  .res-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; color: #486581; font-weight: 600; }
+  .res-val { font-size: 1.18rem; color: #102a43; word-break: break-word; }
+  .calc-note { margin-top: 0.85rem; font-size: 0.88rem; color: #486581; }
+  .editorial-section { margin: 2rem 0; line-height: 1.7; color: #243b53; }
+  .editorial-section h2 { font-size: 1.45rem; color: #102a43; margin-bottom: 0.75rem; }
+  .editorial-section h3 { font-size: 1.15rem; color: #102a43; margin: 1.2rem 0 0.4rem; }
+  .editorial-section p { margin: 0 0 0.9rem; }
+  .editorial-section ul { margin: 0 0 1rem 1.25rem; }
+  .editorial-section table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.93rem; display: block; overflow-x: auto; }
+  .editorial-section th, .editorial-section td { border: 1px solid #d9e2ec; padding: 0.6rem 0.75rem; text-align: left; }
+  .editorial-section th { background: #f0f4f8; color: #102a43; }
+  .faq-list { display: flex; flex-direction: column; gap: 0.65rem; }
+  .faq-item { border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.85rem 1rem; background: #fff; }
+  .faq-item summary { font-weight: 600; color: #102a43; cursor: pointer; }
+  .faq-answer { margin-top: 0.55rem; color: #334e68; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+  .related-card { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1rem; border: 1px solid #d9e2ec; border-radius: 10px; background: #fff; color: #0f4c81; text-decoration: none; font-weight: 600; }
+  .related-card:hover { background: #f0f4f8; }
+  .oc-ad-buffer { margin: 1.5rem 0; text-align: center; min-height: 90px; overflow: hidden; }
+  @media (max-width: 640px) { .calc-card { padding: 1rem; } }
+</style>
+  
+  <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Conversor de Frecuencia","url":"https://www.omniconverter.co.uk/es/conversor-frecuencia","description":"Convierte frecuencias con precisión entre Hercios (Hz), kHz, MHz, GHz, THz, mHz, µHz, ciclos por minuto (cpm) y revoluciones por minuto (rpm).","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.omniconverter.co.uk/es/"},{"@type":"ListItem","position":2,"name":"Conversor de Frecuencia","item":"https://www.omniconverter.co.uk/es/conversor-frecuencia"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué es 1 Hercio (Hz)?","acceptedAnswer":{"@type":"Answer","text":"Un Hercio equivale exactamente a 1 ciclo por segundo (1 s⁻¹). Una red eléctrica de 50 Hz completa 50 ciclos cada segundo."}},{"@type":"Question","name":"¿Cómo convierto Hz a RPM y RPM a Hz?","acceptedAnswer":{"@type":"Answer","text":"Multiplica Hz por 60 para obtener rpm (1 Hz = 60 rpm) y divide rpm entre 60 para obtener Hz (60 rpm = 1 Hz; 120 rpm = 2 Hz)."}},{"@type":"Question","name":"¿Cuál es la diferencia entre Hz, cpm y rpm?","acceptedAnswer":{"@type":"Answer","text":"Hz mide ciclos por segundo, cpm mide ciclos por minuto y rpm mide revoluciones mecánicas por minuto. Aunque 1 Hz = 60 rpm numéricamente, no toda oscilación es un giro mecánico."}},{"@type":"Question","name":"¿Cómo se relacionan frecuencia y período (T)?","acceptedAnswer":{"@type":"Answer","text":"El período es el inverso de la frecuencia: T = 1 / f. Para 50 Hz, el período es 0,02 s (20 ms)."}},{"@type":"Question","name":"¿Por qué la frecuencia no puede ser negativa?","acceptedAnswer":{"@type":"Answer","text":"La frecuencia cuenta ciclos por unidad de tiempo, por lo que es una magnitud no negativa (f ≥ 0)."}},{"@type":"Question","name":"¿Cuántos Hz hay en 1 kHz, 1 MHz, 1 GHz y 1 THz?","acceptedAnswer":{"@type":"Answer","text":"1 kHz = 10³ Hz, 1 MHz = 10⁶ Hz, 1 GHz = 10⁹ Hz y 1 THz = 10¹² Hz."}},{"@type":"Question","name":"¿Para qué se usan mHz y µHz?","acceptedAnswer":{"@type":"Answer","text":"1 mHz = 0,001 Hz y 1 µHz = 0,000001 Hz; se emplean en sismología, mareas y ciclos astronómicos lentos."}},{"@type":"Question","name":"¿Qué ocurre al introducir 0 Hz?","acceptedAnswer":{"@type":"Answer","text":"0 Hz equivale exactamente a 0 en todas las unidades de frecuencia y su período queda indefinido (—)."}},{"@type":"Question","name":"¿Qué frecuencias usan el audio y el Wi-Fi?","acceptedAnswer":{"@type":"Answer","text":"El oído humano percibe aprox. 20 Hz–20 kHz, la radio FM opera en 88–108 MHz y el Wi-Fi en 2,4, 5 y 6 GHz."}},{"@type":"Question","name":"¿Cómo maneja el conversor valores muy grandes o pequeños?","acceptedAnswer":{"@type":"Answer","text":"Usa Hercios como base en doble precisión IEEE-754 y notación científica automática en magnitudes extremas."}}]}</script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/es/" class="oc-brand" aria-label="OmniConverter Inicio">
+        <img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegación Principal">
+        <a href="/es/calculadora-hipoteca" class="oc-nav-item">Finanzas</a>
+        <a href="/es/calculadora-imc" class="oc-nav-item">Salud</a>
+        <a href="/es/calculadora-porcentajes" class="oc-nav-item">Matemáticas</a>
+        <a href="/es/calculadora-metros-cuadrados" class="oc-nav-item">Construcción</a>
+        <a href="/es/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/es/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar herramientas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar herramientas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegación móvil" hidden="">
+      <div class="oc-mobile-nav-list">
+        <a href="/es/" class="oc-mobile-nav-link">Inicio</a>
+        <a href="/es/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/es/blog" class="oc-mobile-nav-link">Guías y Blog</a>
+        <a href="/es/sitemap.html" class="oc-mobile-nav-link">Directorio de Herramientas</a>
+      </div>
+    </nav>
+  </header>
+<main class="tool-shell oc-calc-container oc-fw-main" id="main-content" style="height: auto !important;">
+<nav class="breadcrumb oc-breadcrumb" aria-label="Breadcrumb">
+    <a href="https://www.omniconverter.co.uk/es/">Inicio</a> › <span>Conversor de Frecuencia</span>
+  </nav>
+<div class="oc-calc-header">
+  <h1>Conversor de Frecuencia</h1>
+    <p class="tool-intro">Convierte frecuencias y velocidades de rotación con exactitud entre Hercios (Hz), kilohercios (kHz), megahercios (MHz), gigahercios (GHz), terahercios (THz), milihercios (mHz), microhercios (µHz), ciclos por minuto (cpm) y revoluciones por minuto (rpm).</p>
+</div>
+<div class="oc-calc-grid" style="height: auto !important;">
+  <div class="oc-panel-inputs" style="height: auto !important;">
+<div class="tool-hero">
+    
+  </div>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1040px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block; overflow: visible;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:1040px;height:280px;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" width="1040" height="280" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-4766868021895107&amp;output=html&amp;h=280&amp;slotname=8769430001&amp;adk=1249940960&amp;adf=2244756779&amp;pi=t.ma~as.8769430001&amp;abgtt=6&amp;w=1040&amp;fwrn=4&amp;fwrnh=100&amp;lmt=1796373207&amp;rafmt=1&amp;format=1040x280&amp;url=about%3Ablank&amp;fwr=0&amp;fwrattr=true&amp;rpe=1&amp;resp_fmts=3&amp;aiof=14&amp;asro=0&amp;aimartd=4&amp;aieuf=1&amp;aicrs=1&amp;dt=1796373207423&amp;bpp=2&amp;bdt=3667&amp;idt=2&amp;shv=r20261203&amp;mjsv=m202612020101&amp;ptt=9&amp;saldr=aa&amp;abxe=1&amp;prev_fmts=0x0%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1118x280%2C1150x280%2C1200x280%2C1200x280%2C1080x280%2C1200x280%2C1080x280%2C1200x280%2C1200x280%2C1040x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1200x280%2C1200x280%2C1200x280%2C1150x280%2C1094x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280&amp;nras=1&amp;correlator=6698174728426&amp;frm=20&amp;pv=1&amp;u_tz=300&amp;u_his=1&amp;u_h=720&amp;u_w=1280&amp;u_ah=720&amp;u_aw=1280&amp;u_cd=24&amp;u_sd=1&amp;adx=120&amp;ady=329&amp;biw=1280&amp;bih=720&amp;scr_x=0&amp;scr_y=0&amp;eid=95404669%2C95409688%2C95409938%2C122881369%2C122882387&amp;oid=2&amp;pvsid=2550689236516655&amp;tmod=1182836495&amp;uas=3&amp;nvt=7&amp;fc=1920&amp;brdim=0%2C0%2C0%2C0%2C1280%2C0%2C1280%2C720%2C1280%2C720&amp;vis=1&amp;rsz=%7C%7CoeE%7C&amp;abl=CS&amp;pfx=0&amp;fu=128&amp;bc=23&amp;bz=1&amp;ifi=44&amp;uci=a!18&amp;fsb=1&amp;dtd=20" data-google-container-id="a!18" tabindex="0" title="Advertisement" aria-label="Advertisement"></iframe></div></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+<section class="calc-card" aria-label="Conversor de Frecuencia">
+  <div class="calc-grid ">
+    <div class="field-group">
+      <label for="frq-val">Valor de Frecuencia</label>
+      <input id="frq-val" type="text" inputmode="decimal" class="calc-input" value="60">
+    </div>
+    <div class="field-group">
+      <label for="frq-from">Unidad de Origen</label>
+      <select id="frq-from" class="calc-select">
+    <option value="Hz">Hercios (Hz)</option>
+    <option value="kHz">Kilohercios (kHz)</option>
+    <option value="MHz">Megahercios (MHz)</option>
+    <option value="GHz">Gigahercios (GHz)</option>
+    <option value="THz">Terahercios (THz)</option>
+    <option value="mHz">Milihercios (mHz)</option>
+    <option value="uHz">Microhercios (µHz)</option>
+    <option value="cpm">Ciclos por minuto (cpm)</option>
+    <option value="rpm">Revoluciones por minuto (rpm)</option></select>
+    </div>
+    <div class="field-group">
+      <label for="frq-to">Unidad de Destino</label>
+      <select id="frq-to" class="calc-select">
+    <option value="Hz">Hercios (Hz)</option>
+    <option value="kHz">Kilohercios (kHz)</option>
+    <option value="MHz">Megahercios (MHz)</option>
+    <option value="GHz">Gigahercios (GHz)</option>
+    <option value="THz">Terahercios (THz)</option>
+    <option value="mHz">Milihercios (mHz)</option>
+    <option value="uHz">Microhercios (µHz)</option>
+    <option value="cpm">Ciclos por minuto (cpm)</option>
+    <option value="rpm" selected="">Revoluciones por minuto (rpm)</option></select>
+    </div>
+  </div>
+  <div class="calc-actions">
+    <button type="button" id="frq-calc-btn" class="btn-primary">Convertir Frecuencia</button>
+    <button type="button" id="frq-swap-btn" class="btn-secondary">Intercambiar</button>
+    <button type="button" id="frq-reset-btn" class="btn-secondary">Restablecer</button>
+  </div>
+  <div id="frq-error" class="calc-error" role="alert" style="display:none;"></div>
+  <div id="frq-results" class="results-panel" aria-live="polite" style="opacity: 1;">
+    <div class="results-grid">
+      <div class="res-box res-primary"><span class="res-label">Frecuencia Convertida</span><strong id="frq-out-main" class="res-val">3600 rpm</strong></div>
+      <div class="res-box"><span class="res-label">Período (T = 1 / f)</span><strong id="frq-out-period" class="res-val">16,666667 ms</strong></div>
+      <div class="res-box"><span class="res-label">Fórmula Aplicada</span><strong id="frq-out-formula" class="res-val" style="font-size:0.95rem;">60 Hz → 3600 rpm</strong></div>
+    </div>
+    <h3 class="sub-heading">Todas las Unidades Equivalentes</h3>
+    <div class="results-grid">
+      <div class="res-box"><span class="res-label">Hz</span><strong id="frq-out-Hz" class="res-val">60 Hz</strong></div>
+      <div class="res-box"><span class="res-label">kHz</span><strong id="frq-out-kHz" class="res-val">0,06 kHz</strong></div>
+      <div class="res-box"><span class="res-label">MHz</span><strong id="frq-out-MHz" class="res-val">0,00006 MHz</strong></div>
+      <div class="res-box"><span class="res-label">GHz</span><strong id="frq-out-GHz" class="res-val">6.000000e-8 GHz</strong></div>
+      <div class="res-box"><span class="res-label">THz</span><strong id="frq-out-THz" class="res-val">6.000000e-11 THz</strong></div>
+      <div class="res-box"><span class="res-label">mHz</span><strong id="frq-out-mHz" class="res-val">60.000 mHz</strong></div>
+      <div class="res-box"><span class="res-label">µHz</span><strong id="frq-out-uHz" class="res-val">60.000.000 µHz</strong></div>
+      <div class="res-box"><span class="res-label">cpm</span><strong id="frq-out-cpm" class="res-val">3600 cpm</strong></div>
+      <div class="res-box"><span class="res-label">rpm</span><strong id="frq-out-rpm" class="res-val">3600 rpm</strong></div>
+    </div>
+    <p class="calc-note">Base interna en Hercios (1 Hz = 1 ciclo/s = 60 cpm = 60 rpm). Nota: rpm describe velocidad de rotación mecánica, mientras que Hz mide ciclos por segundo.</p>
+  </div>
+</section>
+  
+<section class="editorial-section">
+  <h2>Qué Es la Frecuencia: Ciclos por Segundo y Período</h2>
+  <p>La <strong>frecuencia (f)</strong> indica cuántos ciclos completos de un fenómeno periódico ocurren por unidad de tiempo. Su unidad en el Sistema Internacional es el <strong>Hercio (Hz)</strong> (<code>1 Hz = 1 ciclo/s</code>). El <strong>período (T)</strong> es su inverso exacto: <code>T = 1 / f</code>.</p>
+</section>
+<section class="editorial-section">
+  <h2>Relación Exacta entre Hz, Prefijos SI, CPM y RPM</h2>
+  <p>Todas las conversiones se ejecutan sobre Hercios como base exacta: <code>1 kHz = 1.000 Hz</code>, <code>1 MHz = 10⁶ Hz</code>, <code>1 GHz = 10⁹ Hz</code>, <code>1 THz = 10¹² Hz</code>, <code>1 mHz = 0,001 Hz</code>, <code>1 µHz = 10⁻⁶ Hz</code> y <code>1 Hz = 60 cpm = 60 rpm</code>. Recuerda que <strong>rpm</strong> describe velocidad angular mecánica (motores, turbinas), mientras que <strong>Hz</strong> describe cualquier oscilación periódica (sonido, radio, electricidad).</p>
+  <p><strong>Ejemplo práctico:</strong> Un motor a <code>3.000 rpm</code> gira a <code>3.000 / 60 = 50 Hz</code> (período de 20 ms). Una señal Wi-Fi de <code>2,4 GHz</code> equivale a <code>2.400 MHz</code>.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Escalas de Frecuencia en Audio, Electrónica, Telecomunicaciones y Mecánica</h2>
+  <p>La frecuencia abarca más de dieciocho órdenes de magnitud en la ciencia y la ingeniería: desde oscilaciones geofísicas y astronómicas muy lentas en <strong>microhercios (µHz)</strong> y <strong>milihercios (mHz)</strong> hasta la espectroscopía infrarroja en <strong>terahercios (THz)</strong>. Como cada prefijo del Sistema Internacional corresponde a una potencia exacta de diez respecto al Hercio, las conversiones entre <code>µHz</code>, <code>mHz</code>, <code>Hz</code>, <code>kHz</code>, <code>MHz</code>, <code>GHz</code> y <code>THz</code> son exactas.</p>
+  <h3>Audio y Acústica (Hz y kHz)</h3>
+  <p>El oído humano percibe sonidos entre 20 Hz y 20 kHz (20.000 Hz). La nota musical La4 se afina a 440 Hz, el audio de CD se muestrea a 44,1 kHz y el audio profesional a 48 kHz o 96 kHz. Calcular el período <code>T = 1 / f</code> muestra la duración exacta de cada ciclo: a 1 kHz, un ciclo dura exactamente 1 milisegundo.</p>
+  <h3>Radio, Informática y Comunicaciones (MHz, GHz, THz)</h3>
+  <p>La radio FM emite entre 88 MHz y 108 MHz; las redes Wi-Fi operan en 2,4 GHz, 5 GHz y 6 GHz; y los procesadores modernos trabajan entre 2 GHz y 6 GHz (miles de millones de ciclos por segundo). Por encima de 1.000 GHz comienza la banda de terahercios (THz), empleada en sensores y espectroscopía avanzada.</p>
+  <h3>Maquinaria Rotativa y Sistemas Industriales (RPM y CPM)</h3>
+  <p>En mecánica industrial, motores, turbinas, ventiladores y centrífugas se miden en <strong>revoluciones por minuto (rpm)</strong>, mientras que en mantenimiento predictivo y medicina es común usar <strong>ciclos por minuto (cpm)</strong>. Como un minuto tiene exactamente 60 segundos, <code>1 Hz = 60 rpm = 60 cpm</code> y <code>1 rpm = 1/60 Hz</code>. Es fundamental recordar que <code>rpm</code> describe un giro mecánico físico, mientras que <code>Hz</code> describe cualquier oscilación periódica (acústica, eléctrica o electromagnética).</p>
+</section>
+<section class="editorial-section">
+  <h2>Período, Manejo del Cero y Política de Precisión</h2>
+  <p>Para cualquier frecuencia positiva (<code>f &gt; 0</code>), el conversor calcula automáticamente el período <code>T = 1 / f</code> en segundos (o submúltiplos legibles). Si se introduce <code>0</code>, todas las unidades devuelven 0 y el período queda indefinido (, ). Las frecuencias negativas se rechazan con un aviso claro, ya que la frecuencia física es siempre no negativa.</p>
+  <p>Todas las operaciones pasan por Hercios como base interna en doble precisión IEEE-754 sin redondeos intermedios, garantizando paridad exacta en conversiones directas e inversas, tanto en valores diminutos (<code>1 µHz</code>) como gigantescos (<code>1 THz</code>). Además, el panel inferior muestra las nueve unidades equivalentes a la vez para comparar frecuencias de laboratorio, audio y motores en una sola pantalla.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Casos Prácticos de Conversión de Frecuencia en Industria, Audio y Electrónica</h2>
+  <p>Desde la red eléctrica doméstica hasta motores industriales, equipos de sonido y procesadores de varios gigahercios, convertir frecuencias con precisión entre prefijos SI, cpm y rpm es una tarea diaria en ciencia e ingeniería.</p>
+  <h3>Caso 1: Red Eléctrica (50 Hz y 60 Hz) y Velocidad de Motores</h3>
+  <p>La corriente alterna opera a <code>50 Hz</code> en Europa y gran parte de Sudamérica, y a <code>60 Hz</code> en Norteamérica y Centroamérica. <code>50 Hz</code> equivalen a <code>3.000 cpm</code>, <code>3.000 rpm</code> (en un motor síncrono de 2 polos), <code>0,05 kHz</code> y un período de <code>20 ms</code>. <code>60 Hz</code> equivalen a <code>3.600 rpm</code> y un período de <code>16,6667 ms</code>.</p>
+  <h3>Caso 2: Audio Digital y Afinación Musical</h3>
+  <p>El audio profesional se muestrea a <code>48 kHz</code> (<code>48.000 Hz</code> o <code>0,048 MHz</code>), con un intervalo de muestreo de <code>20,8333 microsegundos</code>. La nota musical La4 de <code>440 Hz</code> equivale a <code>0,44 kHz</code>, <code>26.400 cpm</code> y un período de <code>2,2727 ms</code>.</p>
+  <h3>Caso 3: Radio, Wi-Fi y Procesadores</h3>
+  <p>Una red Wi-Fi de <code>5 GHz</code> equivale a <code>5.000 MHz</code> y <code>5 × 10⁹ Hz</code> (período de <code>0,2 nanosegundos</code>). Un procesador de <code>3,2 GHz</code> ejecuta 3.200 millones de ciclos por segundo. En el extremo superior, <code>1 THz</code> equivale a <code>1.000 GHz</code> y <code>10¹² Hz</code> (período de <code>1 picosegundo</code>).</p>
+  <h3>Caso 4: Ciclos Lentos en Geofísica y Medicina</h3>
+  <p>Una frecuencia cardíaca de <code>60 cpm</code> equivale exactamente a <code>1 Hz</code> (período de <code>1 s</code>). Una onda sísmica de <code>10 mHz</code> equivale a <code>0,01 Hz</code> (período de <code>100 s</code>), y <code>1 µHz</code> tiene un período de <code>1.000.000 s</code> (unos 11,57 días).</p>
+</section>
+<section class="editorial-section">
+  <h2>Errores Comunes al Convertir Frecuencias y Buenas Prácticas</h2>
+  <ul>
+    <li><strong>Confundir milihercios (mHz) con megahercios (MHz):</strong> Las mayúsculas son cruciales en el SI: <code>mHz</code> es <code>10⁻³ Hz</code> y <code>MHz</code> es <code>10⁶ Hz</code> (nueve órdenes de magnitud de diferencia).</li>
+    <li><strong>Invertir el factor 60 entre RPM y Hz:</strong> Como <code>1 Hz = 60 rpm</code>, el número en rpm siempre es 60 veces mayor que en Hz (<code>120 rpm = 2 Hz</code>).</li>
+    <li><strong>Confundir oscilación con giro mecánico:</strong> Aunque <code>1 Hz = 60 rpm</code> numéricamente, una onda de radio o de sonido no implica un eje girando físicamente.</li>
+    <li><strong>Introducir valores negativos:</strong> La frecuencia física siempre es <code>≥ 0</code>; el valor <code>0 Hz</code> es válido y devuelve 0 en todas las unidades.</li>
+  </ul>
+  <p>Gracias a la base interna en Hercios con doble precisión IEEE-754, al cálculo automático del período <code>T = 1 / f</code> y al panel con las nueve unidades simultáneas, este conversor te permite comprobar cualquier frecuencia científica, electrónica o industrial con exactitud inmediata y sin errores de escala.</p>
+  <p>Utiliza el botón de intercambio para verificar la conversión inversa en un clic y evitar equivocaciones al pasar de tacómetros en rpm a analizadores de espectro en Hz, kHz o MHz.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Referencias Rápidas de Frecuencia y Lista de Verificación Técnica</h2>
+  <p>Tener presentes unos pocos valores de referencia cotidianos permite validar cualquier cálculo al instante: <code>1 Hz = 60 rpm = 60 cpm</code> (período <code>1 s</code>); <code>50 Hz = 3.000 rpm</code> (red eléctrica europea, período <code>20 ms</code>); <code>60 Hz = 3.600 rpm</code> (red eléctrica americana, período <code>16,67 ms</code>); <code>1 kHz = 1.000 Hz</code> (período <code>1 ms</code>); <code>1 MHz = 10⁶ Hz</code> (período <code>1 µs</code>); y <code>1 GHz = 10⁹ Hz</code> (período <code>1 ns</code>).</p>
+  <p>Antes de trasladar una frecuencia convertida a un esquema electrónico, una hoja de datos de motor o un informe de laboratorio, conviene realizar tres comprobaciones rápidas: revisar las mayúsculas de los prefijos SI (en especial <code>mHz</code> frente a <code>MHz</code>), confirmar si el sistema físico describe una rotación mecánica (<code>rpm</code>) o una oscilación electromagnética o acústica (<code>Hz</code>), y pulsar el botón de intercambio para validar la conversión inversa.</p>
+  <p>Al trabajar con frecuencias extremas, como ciclos geofísicos en microhercios o señales ópticas en terahercios, la base exacta en Hercios con doble precisión IEEE-754 y el formato científico automático garantizan resultados limpios, legibles y libres de errores de exponente en todos los dispositivos.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Referencia Práctica de Frecuencia en Sistemas Cotidianos e Industriales</h2>
+  <p>Dado que la frecuencia rige tanto las ondas electromagnéticas como el movimiento mecánico, los técnicos contrastan constantemente valores en distintos órdenes de magnitud. En instalaciones eléctricas, distinguir <code>50 Hz</code> frente a <code>60 Hz</code> determina directamente la velocidad síncrona de motores (<code>3.000 rpm</code> frente a <code>3.600 rpm</code> en máquinas de 2 polos). En audio digital, convertir frecuencias de muestreo como <code>44,1 kHz</code>, <code>48 kHz</code> o <code>96 kHz</code> a Hercios y período (<code>T = 1 / f</code>) permite calcular latencias de búfer y límites de Nyquist con exactitud.</p>
+  <p>En telecomunicaciones y radiofrecuencia, traducir entre <code>MHz</code> y <code>GHz</code> (por ejemplo, <code>2.450 MHz = 2,45 GHz</code>) es habitual al ajustar antenas, filtros y analizadores de espectro. Por su parte, en geofísica, oceanografía y monitoreo estructural, las frecuencias ultrabajas en <code>mHz</code> y <code>µHz</code> describen mareas, ondas sísmicas y ciclos lentos. Contar con las nueve unidades y el período exacto en pantalla elimina errores de potencias de diez.</p>
+  <p>Para verificaciones rápidas en taller o laboratorio, recuerda siempre la relación exacta entre frecuencia, período y velocidad de giro: <code>1 Hz = 60 rpm = 60 cpm</code>, <code>1 kHz = 1.000 Hz</code> (período de 1 ms), <code>1 MHz = 10⁶ Hz</code> (período de 1 µs) y <code>1 GHz = 10⁹ Hz</code> (período de 1 ns). Con doble precisión interna en Hercios y validación clara contra valores negativos o inválidos, cada conversión queda lista para documentación técnica y análisis de ingeniería. Así puedes pasar de una red de 50 Hz a 3.000 rpm, de una portadora Wi-Fi de 5 GHz a megahercios o de un ciclo sísmico en milihercios a su período exacto en segundos sin esfuerzo.</p>
+</section>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_1_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1040px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"></div></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+  <section class="editorial-section related-section"><h2>Herramientas de Ingeniería y Ciencia Relacionadas</h2><div class="related-grid">
+    <a class="related-card" href="/es/conversor-angulos">
+      <span class="related-title">Conversor de Ángulos</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/es/calculadora-cientifica">
+      <span class="related-title">Calculadora Científica</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/es/convertidor-base-numerica">
+      <span class="related-title">Convertidor de Base Numérica</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/es/conversor-consumo-combustible">
+      <span class="related-title">Conversor de Consumo de Combustible</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/es/calculadora-triangulos">
+      <span class="related-title">Calculadora de Triángulos</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/es/calculadora-volumen">
+      <span class="related-title">Calculadora de Volumen</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a></div></section>
+  </div>
+  <div class="oc-panel-result">
+<div class="oc-result-fallback"><h3>Resultado Convertido</h3><p>Ingresa un valor a la izquierda para ver la conversión.</p></div>
+  </div>
+</div>
+<article class="oc-panel2-educational-content oc2-card"><h2>Conversion Guide &amp; Formula</h2><p>Use the converter above to calculate accurate values between supported units.</p></article>
+<section class="editorial-section faq-section oc-panel2-faq-section" id="faq"><h2>Preguntas Frecuentes</h2><div class="faq-list">
+    <details class="faq-item" open="">
+      <summary>¿Qué es 1 Hercio (Hz)?</summary>
+      <div class="faq-answer"><p>Un Hercio equivale exactamente a 1 ciclo por segundo (1 s⁻¹). Una red eléctrica de 50 Hz completa 50 ciclos cada segundo.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Cómo convierto Hz a RPM y RPM a Hz?</summary>
+      <div class="faq-answer"><p>Multiplica Hz por 60 para obtener rpm (1 Hz = 60 rpm) y divide rpm entre 60 para obtener Hz (60 rpm = 1 Hz; 120 rpm = 2 Hz).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Cuál es la diferencia entre Hz, cpm y rpm?</summary>
+      <div class="faq-answer"><p>Hz mide ciclos por segundo, cpm mide ciclos por minuto y rpm mide revoluciones mecánicas por minuto. Aunque 1 Hz = 60 rpm numéricamente, no toda oscilación es un giro mecánico.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Cómo se relacionan frecuencia y período (T)?</summary>
+      <div class="faq-answer"><p>El período es el inverso de la frecuencia: T = 1 / f. Para 50 Hz, el período es 0,02 s (20 ms).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Por qué la frecuencia no puede ser negativa?</summary>
+      <div class="faq-answer"><p>La frecuencia cuenta ciclos por unidad de tiempo, por lo que es una magnitud no negativa (f ≥ 0).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Cuántos Hz hay en 1 kHz, 1 MHz, 1 GHz y 1 THz?</summary>
+      <div class="faq-answer"><p>1 kHz = 10³ Hz, 1 MHz = 10⁶ Hz, 1 GHz = 10⁹ Hz y 1 THz = 10¹² Hz.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Para qué se usan mHz y µHz?</summary>
+      <div class="faq-answer"><p>1 mHz = 0,001 Hz y 1 µHz = 0,000001 Hz; se emplean en sismología, mareas y ciclos astronómicos lentos.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Qué ocurre al introducir 0 Hz?</summary>
+      <div class="faq-answer"><p>0 Hz equivale exactamente a 0 en todas las unidades de frecuencia y su período queda indefinido (, ).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Qué frecuencias usan el audio y el Wi-Fi?</summary>
+      <div class="faq-answer"><p>El oído humano percibe aprox. 20 Hz–20 kHz, la radio FM opera en 88–108 MHz y el Wi-Fi en 2,4, 5 y 6 GHz.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Cómo maneja el conversor valores muy grandes o pequeños?</summary>
+      <div class="faq-answer"><p>Usa Hercios como base en doble precisión IEEE-754 y notación científica automática en magnitudes extremas.</p></div>
+    </details></div></section>
+<nav class="oc-related-links" aria-label="Relacionados:">
+  <span><strong>Relacionados:</strong></span> <a href="/es/calculadora-imc">Calculadora IMC</a> <a href="/es/length">Conversor de Longitud</a> <a href="/es/weight-mass">Conversor de Peso</a> <a href="/es/temperature">Conversor de Temperatura</a>
+</nav>
+</main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/es/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Herramientas y calculadoras precisas, gratuitas y de alta precisión en línea. Cada fórmula está verificada matemáticamente y orientada a la privacidad.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Destacadas</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/es/calculadora-amortizacion">Tabla de Amortización</a></li>
+            <li><a href="/es/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/es/calculadora-porcentajes">Calculadora de Porcentajes</a></li>
+            <li><a href="/es/calculadora-margen">Calculadora de Margen</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/temperature">Convertidor de Temperatura</a></li>
+            <li><a href="/es/currency">Convertidor de Divisas</a></li>
+            <li><a href="/es/length">Convertidor de Longitud</a></li>
+            <li><a href="/es/weight-mass">Peso y Masa</a></li>
+            <li><a href="/es/volume-capacity">Volumen y Capacidad</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Información y Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/about">Acerca de OmniConverter</a></li>
+            <li><a href="/es/contact">Contacto y Soporte</a></li>
+            <li><a href="/es/privacy-policy">Política de Privacidad</a></li>
+            <li><a href="/es/terms">Términos de Servicio</a></li>
+            <li><a href="/es/sitemap">Mapa del Sitio</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>© 2026 OmniConverter. Todos los derechos reservados. Cálculos con fines informativos.</span>
+        <span>Plataforma independiente de utilidades digitales de precisión.</span>
+      </div>
+    </div>
+  </footer>
+<script src="../assets/omni-search.js" defer=""></script>
+<script>
+(function(){
+  const CFG = {"lang":"es","err":"Introduce un número finito no negativo (≥ 0). No se permiten valores negativos, vacíos ni no numéricos."};
+  const TO_HZ = {
+    Hz: 1, kHz: 1e3, MHz: 1e6, GHz: 1e9, THz: 1e12,
+    mHz: 1e-3, uHz: 1e-6, cpm: 1 / 60, rpm: 1 / 60
+  };
+  const SYM = { Hz: ' Hz', kHz: ' kHz', MHz: ' MHz', GHz: ' GHz', THz: ' THz', mHz: ' mHz', uHz: ' µHz', cpm: ' cpm', rpm: ' rpm' };
+  const valEl = document.getElementById('frq-val');
+  const fromEl = document.getElementById('frq-from');
+  const toEl = document.getElementById('frq-to');
+  const errEl = document.getElementById('frq-error');
+  const resEl = document.getElementById('frq-results');
+
+  function parseInput(raw) {
+    const s = String(raw || '').trim().replace(/\s+/g, '');
+    if (!s) return NaN;
+    if (/^-?\d+,\d+$/.test(s)) return Number(s.replace(',', '.'));
+    if (/^-?\d+(\.\d+)?(e[+-]?\d+)?$/i.test(s)) return Number(s);
+    return NaN;
+  }
+
+  function fmt(n) {
+    if (!Number.isFinite(n)) return '—';
+    const r = Math.abs(n) < 1e-18 ? 0 : n;
+    if (r !== 0 && (Math.abs(r) >= 1e9 || Math.abs(r) < 1e-5)) return r.toExponential(6);
+    return Number(r.toFixed(6)).toLocaleString(CFG.lang, { maximumFractionDigits: 6 });
+  }
+
+  function fmtPeriod(hz) {
+    if (hz <= 0) return '—';
+    const s = 1 / hz;
+    if (s >= 1) return fmt(s) + ' s';
+    if (s >= 1e-3) return fmt(s * 1e3) + ' ms';
+    if (s >= 1e-6) return fmt(s * 1e6) + ' µs';
+    if (s >= 1e-9) return fmt(s * 1e9) + ' ns';
+    return fmt(s * 1e12) + ' ps';
+  }
+
+  function calculate() {
+    errEl.style.display = 'none';
+    resEl.style.opacity = '1';
+    const v = parseInput(valEl.value);
+    if (!Number.isFinite(v) || v < 0) {
+      errEl.textContent = CFG.err;
+      errEl.style.display = 'block';
+      resEl.style.opacity = '0.45';
+      return;
+    }
+    const f = fromEl.value, t = toEl.value;
+    const hz = v * TO_HZ[f];
+    const out = hz / TO_HZ[t];
+    document.getElementById('frq-out-main').textContent = fmt(out) + SYM[t];
+    document.getElementById('frq-out-period').textContent = fmtPeriod(hz);
+    document.getElementById('frq-out-formula').textContent = fmt(v) + SYM[f] + ' → ' + fmt(out) + SYM[t];
+    for (const k of Object.keys(TO_HZ)) {
+      document.getElementById('frq-out-' + k).textContent = fmt(hz / TO_HZ[k]) + SYM[k];
+    }
+  }
+
+  valEl.addEventListener('input', calculate);
+  fromEl.addEventListener('change', calculate);
+  toEl.addEventListener('change', calculate);
+  document.getElementById('frq-calc-btn').addEventListener('click', calculate);
+  document.getElementById('frq-swap-btn').addEventListener('click', () => {
+    const tmp = fromEl.value; fromEl.value = toEl.value; toEl.value = tmp; calculate();
+  });
+  document.getElementById('frq-reset-btn').addEventListener('click', () => {
+    valEl.value = '60'; fromEl.value = 'Hz'; toEl.value = 'rpm'; calculate();
+  });
+  calculate();
+})();
+</script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menú de navegación";
+    const closeLbl = "Cerrar menú de navegación";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+
+
+</body><iframe id="google_esf" name="google_esf" src="https://googleads.g.doubleclick.net/pagead/html/r20261203/r20190131/zrt_lookup.html" style="display: none;"></iframe></html>

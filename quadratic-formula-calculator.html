@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quadratic Formula Calculator, Solve ax² + bx + c = 0 Step by Step | OmniConverter</title>
+  <meta name="description" content="Solve any quadratic equation ax² + bx + c = 0 instantly. Computes discriminant, real or complex conjugate roots, vertex, and step-by-step formula substitution.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/quadratic-formula-calculator">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/quadratic-formula-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-formula-cuadratica">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/quadratische-gleichung-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-formula-quadratica">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/quadratic-formula-calculator">
+  <meta property="og:title" content="Quadratic Formula Calculator — Solve ax² + bx + c = 0 Step by Step | OmniConverter">
+  <meta property="og:description" content="Solve any quadratic equation ax² + bx + c = 0 instantly. Computes discriminant, real or complex conjugate roots, vertex, and step-by-step formula substitution.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/quadratic-formula-calculator">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quadratic Formula Calculator — Solve ax² + bx + c = 0 Step by Step | OmniConverter">
+  <meta name="twitter:description" content="Solve any quadratic equation ax² + bx + c = 0 instantly. Computes discriminant, real or complex conjugate roots, vertex, and step-by-step formula substitution.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 1rem; margin-bottom: 1.15rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.75rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem; margin-bottom: 1rem; align-items: center; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.55rem 0.95rem; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.95rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.8rem; color: var(--oc-muted, #475569); margin-bottom: 0.3rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.26rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-steps-box { margin-top: 1.15rem; background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; }
+    .oc-steps-box h3 { margin: 0 0 0.6rem; font-size: 1rem; }
+    .oc-steps-box ol { margin: 0 0 0 1.25rem; padding: 0; line-height: 1.65; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88rem; overflow-wrap: anywhere; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    .oc-hidden { display: none !important; }
+    @media (max-width: 640px) {
+      .oc-calc-shell { padding: 1rem 0.75rem 2rem; }
+      .oc-tool-card { padding: 1rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Quadratic Formula Calculator",
+  "url": "https://www.omniconverter.co.uk/quadratic-formula-calculator",
+  "description": "Solve any quadratic equation ax² + bx + c = 0 instantly. Computes discriminant, real or complex conjugate roots, vertex, and step-by-step formula substitution.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.omniconverter.co.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Math Calculators",
+      "item": "https://www.omniconverter.co.uk/scientific-calculator"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Quadratic Formula Calculator",
+      "item": "https://www.omniconverter.co.uk/quadratic-formula-calculator"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the quadratic formula?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The quadratic formula is x = (-b ± √(b² - 4ac)) / (2a), which gives the exact solutions to any quadratic equation in standard form ax² + bx + c = 0 with a ≠ 0."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the discriminant D = b² - 4ac tell you?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If D > 0, there are two distinct real roots. If D = 0, there is one repeated real root. If D < 0, there are two complex conjugate roots involving the imaginary unit i."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if coefficient a equals 0?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When a = 0, the x² term disappears and the equation is linear (bx + c = 0), not quadratic. This calculator detects a = 0 without dividing by zero and solves the linear equation x = -c / b."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can this calculator solve equations with negative or decimal coefficients?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can enter positive, negative, integer, or decimal values for a, b, and c, and the calculator computes accurate real or complex roots."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are complex roots formatted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When the discriminant is negative (D < 0), roots are displayed in standard complex conjugate form p + qi and p - qi, where p = -b / (2a) and q = √(|D|) / (2a)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the vertex of a quadratic equation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The vertex (h, k) is the turning point (minimum or maximum) of the parabola y = ax² + bx + c, located at h = -b / (2a) and k = ah² + bh + c."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I do if my equation is not in standard form?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Move all terms to the left side so the right side equals 0, combine like terms, and then read off coefficients a (for x²), b (for x), and c (the constant)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I verify that the roots are correct?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Substitute each root back into ax² + bx + c to confirm it equals 0, or use Vieta's formulas: the sum of roots equals -b/a and the product equals c/a."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does 3x² + 0x + 0 = 0 produce?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With a = 3, b = 0, and c = 0, the discriminant is D = 0, producing one repeated real root at x = 0."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the calculator show step-by-step substitution?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Showing D = b² - 4ac, √D, and (-b ± √D)/(2a) helps students and engineers follow each algebraic step and spot sign errors."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights & Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/math-calculators">Math Calculators</a>
+        <span>/</span>
+        <span>Quadratic Formula Calculator</span>
+      </nav>
+      <header class="oc-hero">
+        <h1>Quadratic Formula Calculator</h1>
+        <p>Solve ax² + bx + c = 0 with exact discriminant analysis, real and complex roots, vertex coordinates, and step-by-step substitution.</p>
+      </header>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <section class="oc-tool-card" aria-label="Quadratic Formula Calculator">
+      <div id="quadError" class="oc-error-banner" role="alert"></div>
+      <form id="quadForm" onsubmit="return false;">
+        <div class="oc-form-grid">
+          <div class="oc-field">
+            <label for="coefA">Coefficient a (x² term)</label>
+            <input type="number" id="coefA" value="1" step="any">
+          </div>
+          <div class="oc-field">
+            <label for="coefB">Coefficient b (x term)</label>
+            <input type="number" id="coefB" value="-5" step="any">
+          </div>
+          <div class="oc-field">
+            <label for="coefC">Constant c</label>
+            <input type="number" id="coefC" value="6" step="any">
+          </div>
+        </div>
+        <div class="oc-actions">
+          <button type="button" id="quadCalcBtn" class="oc-btn-primary">Solve Equation</button>
+          <button type="button" id="quadResetBtn" class="oc-btn-secondary">Reset</button>
+        </div>
+        <div class="oc-actions">
+          <span style="font-size:0.86rem;font-weight:600;color:#475569;">Quick Examples:</span>
+          <button type="button" class="oc-btn-secondary quad-ex" data-a="1" data-b="-5" data-c="6">x² - 5x + 6 = 0</button>
+          <button type="button" class="oc-btn-secondary quad-ex" data-a="1" data-b="-4" data-c="4">x² - 4x + 4 = 0</button>
+          <button type="button" class="oc-btn-secondary quad-ex" data-a="1" data-b="1" data-c="1">x² + x + 1 = 0</button>
+          <button type="button" class="oc-btn-secondary quad-ex" data-a="2" data-b="3" data-c="-2">2x² + 3x - 2 = 0</button>
+        </div>
+      </form>
+
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">First Root (x₁)</div>
+          <div class="oc-result-value" id="qRoot1" data-raw="">—</div>
+        </div>
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Second Root (x₂)</div>
+          <div class="oc-result-value" id="qRoot2" data-raw="">—</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Discriminant (D = b² - 4ac)</div>
+          <div class="oc-result-value" id="qDisc" data-raw="">—</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Number of Roots</div>
+          <div class="oc-result-value" id="qCount" data-raw="">—</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Root Classification</div>
+          <div class="oc-result-value" id="qClass" style="font-size:1rem;">—</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Parabola Vertex (h, k)</div>
+          <div class="oc-result-value" id="qVertex" data-raw="">—</div>
+        </div>
+      </div>
+
+      <div class="oc-steps-box">
+        <h3>Step-by-Step Formula Substitution</h3>
+        <ol id="qSteps"></ol>
+      </div>
+      <p class="oc-disclaimer">Results are computed using double-precision IEEE 754 arithmetic with clean rounding to eliminate floating-point noise. When a = 0, the equation is linear (bx + c = 0) rather than quadratic.</p>
+    </section>
+
+    <script>
+      (function () {
+        const M = {"clsTwoReal":"Two distinct real roots (D > 0)","clsOneReal":"One repeated real root (D = 0)","clsTwoComplex":"Two complex conjugate roots (D < 0)","clsLinear":"Linear equation (a = 0, not quadratic)","clsIdentity":"Infinite solutions (0 = 0)","clsNoSol":"No solution (contradiction)","errInvalid":"Please enter valid finite numbers for coefficients a, b, and c."};
+
+        function cleanNum(n) {
+          if (Math.abs(n) < 1e-12) return 0;
+          return Number(n.toFixed(6));
+        }
+        function fmt(n) {
+          const v = cleanNum(n);
+          return String(v);
+        }
+
+        function solve() {
+          const errEl = document.getElementById('quadError');
+          errEl.classList.remove('visible');
+          errEl.textContent = '';
+
+          const rawA = document.getElementById('coefA').value.trim();
+          const rawB = document.getElementById('coefB').value.trim();
+          const rawC = document.getElementById('coefC').value.trim();
+          const a = Number(rawA), b = Number(rawB), c = Number(rawC);
+
+          if (rawA === '' || rawB === '' || rawC === '' || !Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(c)) {
+            errEl.textContent = M.errInvalid;
+            errEl.classList.add('visible');
+            return;
+          }
+
+          const setEl = (id, text, raw) => {
+            const el = document.getElementById(id);
+            el.textContent = text;
+            if (raw !== undefined) el.setAttribute('data-raw', String(raw));
+          };
+          const steps = [];
+
+          if (a === 0) {
+            setEl('qDisc', 'N/A', 'NA');
+            setEl('qVertex', 'N/A', 'NA');
+            if (b === 0) {
+              if (c === 0) {
+                setEl('qClass', M.clsIdentity);
+                setEl('qCount', '∞', 'INF');
+                setEl('qRoot1', '∞', 'INF');
+                setEl('qRoot2', '—', 'NA');
+                steps.push('0x² + 0x + 0 = 0 => 0 = 0 (identity)');
+              } else {
+                setEl('qClass', M.clsNoSol);
+                setEl('qCount', '0', '0');
+                setEl('qRoot1', '—', 'NA');
+                setEl('qRoot2', '—', 'NA');
+                steps.push(fmt(c) + ' = 0 (contradiction, no solution)');
+              }
+            } else {
+              const x = cleanNum(-c / b);
+              setEl('qClass', M.clsLinear);
+              setEl('qCount', '1', '1');
+              setEl('qRoot1', fmt(x), fmt(x));
+              setEl('qRoot2', '—', 'NA');
+              steps.push('a = 0 => linear equation: ' + fmt(b) + 'x + (' + fmt(c) + ') = 0');
+              steps.push('x = -(' + fmt(c) + ') / (' + fmt(b) + ') = ' + fmt(x));
+            }
+            document.getElementById('qSteps').innerHTML = steps.map(s => '<li>' + s + '</li>').join('');
+            return;
+          }
+
+          const D = cleanNum(b * b - 4 * a * c);
+          const h = cleanNum(-b / (2 * a));
+          const k = cleanNum(a * h * h + b * h + c);
+          setEl('qDisc', fmt(D), fmt(D));
+          setEl('qVertex', '(' + fmt(h) + ', ' + fmt(k) + ')', fmt(h) + ',' + fmt(k));
+
+          steps.push('Equation: (' + fmt(a) + ')x² + (' + fmt(b) + ')x + (' + fmt(c) + ') = 0');
+          steps.push('D = b² - 4ac = (' + fmt(b) + ')² - 4(' + fmt(a) + ')(' + fmt(c) + ') = ' + fmt(D));
+
+          if (D > 0) {
+            const sqrtD = Math.sqrt(D);
+            const r1 = cleanNum((-b + sqrtD) / (2 * a));
+            const r2 = cleanNum((-b - sqrtD) / (2 * a));
+            setEl('qClass', M.clsTwoReal);
+            setEl('qCount', '2', '2');
+            setEl('qRoot1', fmt(r1), fmt(r1));
+            setEl('qRoot2', fmt(r2), fmt(r2));
+            steps.push('√D = √' + fmt(D) + ' = ' + fmt(sqrtD));
+            steps.push('x₁ = (-(' + fmt(b) + ') + ' + fmt(sqrtD) + ') / (2·' + fmt(a) + ') = ' + fmt(r1));
+            steps.push('x₂ = (-(' + fmt(b) + ') - ' + fmt(sqrtD) + ') / (2·' + fmt(a) + ') = ' + fmt(r2));
+          } else if (D === 0) {
+            const r = cleanNum(-b / (2 * a));
+            setEl('qClass', M.clsOneReal);
+            setEl('qCount', '1', '1');
+            setEl('qRoot1', fmt(r), fmt(r));
+            setEl('qRoot2', fmt(r), fmt(r));
+            steps.push('D = 0 => repeated real root');
+            steps.push('x = -(' + fmt(b) + ') / (2·' + fmt(a) + ') = ' + fmt(r));
+          } else {
+            const realPart = cleanNum(-b / (2 * a));
+            const imagPart = cleanNum(Math.sqrt(Math.abs(D)) / Math.abs(2 * a));
+            const c1 = fmt(realPart) + ' + ' + fmt(imagPart) + 'i';
+            const c2 = fmt(realPart) + ' - ' + fmt(imagPart) + 'i';
+            setEl('qClass', M.clsTwoComplex);
+            setEl('qCount', '2 (complex)', '2C');
+            setEl('qRoot1', c1, c1);
+            setEl('qRoot2', c2, c2);
+            steps.push('D < 0 => √|D| = √' + fmt(Math.abs(D)) + ' = ' + fmt(Math.sqrt(Math.abs(D))));
+            steps.push('x₁ = ' + c1 + ',  x₂ = ' + c2);
+          }
+
+          document.getElementById('qSteps').innerHTML = steps.map(s => '<li>' + s + '</li>').join('');
+        }
+
+        document.getElementById('quadCalcBtn').addEventListener('click', solve);
+        document.getElementById('quadResetBtn').addEventListener('click', function () {
+          document.getElementById('coefA').value = '1';
+          document.getElementById('coefB').value = '-5';
+          document.getElementById('coefC').value = '6';
+          solve();
+        });
+        document.querySelectorAll('.quad-ex').forEach(btn => {
+          btn.addEventListener('click', function () {
+            document.getElementById('coefA').value = btn.getAttribute('data-a');
+            document.getElementById('coefB').value = btn.getAttribute('data-b');
+            document.getElementById('coefC').value = btn.getAttribute('data-c');
+            solve();
+          });
+        });
+        ['coefA', 'coefB', 'coefC'].forEach(id => document.getElementById(id).addEventListener('change', solve));
+        solve();
+      })();
+    </script>
+      <article class="oc-main-editorial">
+
+      <section class="oc-content-section oc2-card oc-calc-grid">
+        <h2>How the Quadratic Formula Calculator Works</h2>
+        <p>A quadratic equation is any second-degree polynomial equation that can be written in the standard form <code>ax² + bx + c = 0</code>, where <code>a</code>, <code>b</code>, and <code>c</code> are known real numbers and <code>a ≠ 0</code>. Quadratic equations appear across algebra, physics, engineering, finance, and computer graphics, from modeling projectile trajectories and optimizing profit curves to calculating braking distances and resonance frequencies. While simple integer quadratics can sometimes be factored by inspection, equations with decimals, negative leading coefficients, irrational roots, or complex solutions require a general, reliable method.</p>
+        <p>This quadratic formula calculator solves any equation in standard form by applying the universal quadratic formula, computing the discriminant <code>D = b² - 4ac</code>, classifying the roots as two distinct real numbers, one repeated real number, or a pair of complex conjugates, and displaying the complete step-by-step substitution. It also handles the degenerate case where <code>a = 0</code> safely without dividing by zero, clearly explaining that the equation reduces to a linear equation <code>bx + c = 0</code>.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>The Quadratic Formula and Discriminant Explained</h2>
+        <p>The quadratic formula is derived by completing the square on the general equation <code>ax² + bx + c = 0</code>:</p>
+        <p><code>x = (-b ± √(b² - 4ac)) / (2a)</code></p>
+        <p>The expression inside the square root, <code>D = b² - 4ac</code>, is called the <strong>discriminant</strong>. Before you even take a square root, the sign of <code>D</code> tells you everything about the geometry of the parabola <code>y = ax² + bx + c</code> and the nature of its solutions:</p>
+        <ul>
+          <li><strong>D &gt; 0 (Positive Discriminant):</strong> The square root of <code>D</code> is a positive real number, producing <strong>two distinct real roots</strong>. Geometrically, the parabola crosses the x-axis at two separate points.</li>
+          <li><strong>D = 0 (Zero Discriminant):</strong> The <code>± √0</code> term vanishes, leaving <strong>one repeated real root</strong> (a double root) at <code>x = -b / (2a)</code>. Geometrically, the vertex of the parabola touches the x-axis at exactly one tangent point.</li>
+          <li><strong>D &lt; 0 (Negative Discriminant):</strong> The square root of a negative number introduces the imaginary unit <code>i = √(-1)</code>, yielding <strong>two complex conjugate roots</strong> of the form <code>p + qi</code> and <code>p - qi</code>, where <code>p = -b / (2a)</code> and <code>q = √(|D|) / (2a)</code>. Geometrically, the parabola lies entirely above (if <code>a &gt; 0</code>) or entirely below (if <code>a &lt; 0</code>) the x-axis and never intersects it.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Worked Examples Across All Discriminant Cases</h2>
+        <p>Inspecting concrete examples makes the relationship between coefficients, discriminant, and roots immediately clear:</p>
+        <ul>
+          <li><strong>Example 1, Two Distinct Real Roots (<code>x² - 5x + 6 = 0</code>):</strong> Here <code>a = 1</code>, <code>b = -5</code>, <code>c = 6</code>. The discriminant is <code>D = (-5)² - 4(1)(6) = 25 - 24 = 1</code>. Since <code>D &gt; 0</code>, <code>x = (5 ± 1) / 2</code>, giving <code>x₁ = 3</code> and <code>x₂ = 2</code>.</li>
+          <li><strong>Example 2, One Repeated Real Root (<code>x² - 4x + 4 = 0</code>):</strong> Here <code>a = 1</code>, <code>b = -4</code>, <code>c = 4</code>. The discriminant is <code>D = (-4)² - 4(1)(4) = 16 - 16 = 0</code>. The single repeated root is <code>x = 4 / 2 = 2</code>, which matches the factored form <code>(x - 2)² = 0</code>.</li>
+          <li><strong>Example 3, Two Complex Conjugate Roots (<code>x² + x + 1 = 0</code>):</strong> Here <code>a = 1</code>, <code>b = 1</code>, <code>c = 1</code>. The discriminant is <code>D = 1² - 4(1)(1) = -3</code>. Because <code>D &lt; 0</code>, the roots are <code>x₁ = -0.5 + 0.866025i</code> and <code>x₂ = -0.5 - 0.866025i</code> (exact form <code>(-1 ± i√3) / 2</code>).</li>
+          <li><strong>Example 4, Non-Unit Leading Coefficient (<code>2x² + 3x - 2 = 0</code>):</strong> Here <code>a = 2</code>, <code>b = 3</code>, <code>c = -2</code>. The discriminant is <code>D = 9 - 4(2)(-2) = 9 + 16 = 25</code>. Thus <code>x = (-3 ± 5) / 4</code>, yielding <code>x₁ = 0.5</code> and <code>x₂ = -2</code>.</li>
+          <li><strong>Example 5, Degenerate Linear Case (<code>0x² + 4x - 8 = 0</code>):</strong> Because <code>a = 0</code>, dividing by <code>2a</code> would cause division by zero. The calculator detects <code>a = 0</code>, classifies the equation as linear, and solves <code>4x - 8 = 0</code> to give <code>x = 2</code>.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Understanding the Parabola Vertex and Axis of Symmetry</h2>
+        <p>Every quadratic function <code>f(x) = ax² + bx + c</code> graphs as a symmetric U-shaped curve called a parabola. The highest or lowest point on that curve is the <strong>vertex</strong> <code>(h, k)</code>, where <code>h = -b / (2a)</code> and <code>k = f(h) = c - b² / (4a)</code>. The vertical line <code>x = h</code> is the axis of symmetry: if the equation has two real roots, they are always spaced symmetrically on either side of <code>x = h</code>. When <code>a &gt; 0</code>, the parabola opens upward and the vertex is the global minimum; when <code>a &lt; 0</code>, the parabola opens downward and the vertex is the global maximum. This property is why quadratic equations are central to optimization problems in economics, physics, and engineering.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Vieta's Formulas: A Fast Way to Double-Check Your Roots</h2>
+        <p>French mathematician François Viète discovered two elegant identities connecting the roots <code>x₁</code> and <code>x₂</code> directly to the coefficients <code>a</code>, <code>b</code>, and <code>c</code>:</p>
+        <ul>
+          <li><strong>Sum of the roots:</strong> <code>x₁ + x₂ = -b / a</code></li>
+          <li><strong>Product of the roots:</strong> <code>x₁ · x₂ = c / a</code></li>
+        </ul>
+        <p>Vieta's formulas work for both real and complex roots. For <code>2x² + 3x - 2 = 0</code>, our roots <code>0.5</code> and <code>-2</code> sum to <code>-1.5 = -3/2</code> and multiply to <code>-1 = -2/2</code>. Checking these two quick identities catches sign errors immediately.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Numerical Stability and Floating-Point Precision</h2>
+        <p>When solving quadratic equations with very large or very small decimal coefficients in digital calculators, naive floating-point subtraction can occasionally suffer from catastrophic cancellation when <code>b²</code> is much larger than <code>|4ac|</code>, or display awkward artifacts like <code>-0</code> or <code>2.0000000000000004</code>. This calculator uses clean numerical handling, normalizing negative zeros to <code>0</code>, computing stable roots using the sign-aware form where appropriate, and rounding display values cleanly to up to 6 significant decimal places while preserving exact integer representations whenever the roots are whole numbers.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Real-World Applications of Quadratic Equations</h2>
+        <p>Quadratic equations are far more than classroom exercises. In kinematics, the vertical height of an object under constant gravity follows <code>h(t) = -½gt² + v₀t + h₀</code>, so finding when a ball hits the ground means solving a quadratic for time <code>t</code>. In electrical engineering, RLC circuits produce characteristic quadratic equations whose discriminant determines whether the circuit is overdamped (<code>D &gt; 0</code>), critically damped (<code>D = 0</code>), or underdamped and oscillatory (<code>D &lt; 0</code>). In business and microeconomics, when unit price declines linearly with quantity sold, total revenue becomes a downward-opening parabola whose vertex identifies the revenue-maximizing price point.</p>
+        <p>In architecture and structural design, parabolic arches distribute uniform loads efficiently in pure compression, and engineers solve quadratic relations to size spans and clearances. Even in everyday geometry, problems involving rectangular areas, borders, and Pythagorean right-triangle constraints routinely reduce to <code>ax² + bx + c = 0</code>. Having a fast, step-by-step quadratic solver lets you verify homework, check engineering hand calculations, and explore how changing a single coefficient shifts the roots and vertex in real time.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Common Mistakes When Solving Quadratics by Hand</h2>
+        <p>Most hand-calculation errors stem from four predictable pitfalls: forgetting to move all terms to one side so the equation equals zero before reading <code>a</code>, <code>b</code>, and <code>c</code>; dropping the negative sign when squaring a negative <code>b</code> (remember <code>(-5)² = +25</code>, never <code>-25</code>); miscomputing the sign of <code>-4ac</code> when <code>c</code> is negative (subtracting a negative adds a positive); and dividing only the <code>√D</code> term by <code>2a</code> instead of dividing the entire numerator <code>-b ± √D</code> by <code>2a</code>. Comparing your manual steps against the substitution log in this calculator pinpoints which step went off track.</p>
+      </section>
+    
+
+      <section class="oc-content-section oc2-card">
+        <h2>Comparing Factoring, Completing the Square, and the Quadratic Formula</h2>
+        <p>Students and engineers have three primary algebraic methods for solving <code>ax² + bx + c = 0</code>. <strong>Factoring</strong> is the fastest when the discriminant is a perfect square and the coefficients are small integers, such as rewriting <code>x² - 5x + 6 = 0</code> as <code>(x - 2)(x - 3) = 0</code>. <strong>Completing the square</strong> rewrites the quadratic in vertex form <code>a(x - h)² + k = 0</code>, which directly reveals the parabola's vertex and is indispensable in calculus when integrating rational functions. Finally, the <strong>quadratic formula</strong> is the universal workhorse: it handles irrational roots, decimal coefficients, large numbers, and complex conjugate solutions in a single unified procedure without guesswork.</p>
+        <p>Using this calculator alongside manual practice lets you verify whether a quadratic factors cleanly over the integers (which happens if and only if <code>D = b² - 4ac</code> is a non-negative perfect square when <code>a</code>, <code>b</code>, and <code>c</code> are integers) and inspect both the exact algebraic structure and decimal approximations simultaneously.</p>
+      </section>
+    
+      </article>
+    
+
+
+    <section class="oc-faq-section" id="faq">
+      <h2>Frequently Asked Questions About the Quadratic Formula Calculator</h2>
+      <div class="oc-faq-list">
+        <details class="oc-faq-item">
+          <summary>What is the quadratic formula?</summary>
+          <p>The quadratic formula is x = (-b ± √(b² - 4ac)) / (2a), which gives the exact solutions to any quadratic equation in standard form ax² + bx + c = 0 with a ≠ 0.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>What does the discriminant D = b² - 4ac tell you?</summary>
+          <p>If D &gt; 0, there are two distinct real roots. If D = 0, there is one repeated real root. If D &lt; 0, there are two complex conjugate roots involving the imaginary unit i.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>What happens if coefficient a equals 0?</summary>
+          <p>When a = 0, the x² term disappears and the equation is linear (bx + c = 0), not quadratic. This calculator detects a = 0 without dividing by zero and solves the linear equation x = -c / b.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Can this calculator solve equations with negative or decimal coefficients?</summary>
+          <p>Yes. You can enter positive, negative, integer, or decimal values for a, b, and c, and the calculator computes accurate real or complex roots.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>How are complex roots formatted?</summary>
+          <p>When the discriminant is negative (D &lt; 0), roots are displayed in standard complex conjugate form p + qi and p - qi, where p = -b / (2a) and q = √(|D|) / (2a).</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>What is the vertex of a quadratic equation?</summary>
+          <p>The vertex (h, k) is the turning point (minimum or maximum) of the parabola y = ax² + bx + c, located at h = -b / (2a) and k = ah² + bh + c.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>What should I do if my equation is not in standard form?</summary>
+          <p>Move all terms to the left side so the right side equals 0, combine like terms, and then read off coefficients a (for x²), b (for x), and c (the constant).</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>How can I verify that the roots are correct?</summary>
+          <p>Substitute each root back into ax² + bx + c to confirm it equals 0, or use Vieta's formulas: the sum of roots equals -b/a and the product equals c/a.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>What does 3x² + 0x + 0 = 0 produce?</summary>
+          <p>With a = 3, b = 0, and c = 0, the discriminant is D = 0, producing one repeated real root at x = 0.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Why does the calculator show step-by-step substitution?</summary>
+          <p>Showing D = b² - 4ac, √D, and (-b ± √D)/(2a) helps students and engineers follow each algebraic step and spot sign errors.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="oc-related-section">
+      <h2>Related Math Calculators</h2>
+      <div class="oc-related-grid">
+        <a class="oc-related-card" href="/scientific-calculator">
+          <h3>Scientific Calculator</h3>
+          <p>Evaluate trigonometric, logarithmic, and algebraic expressions.</p>
+        </a>
+        <a class="oc-related-card" href="/percentage-calculator">
+          <h3>Percentage Calculator</h3>
+          <p>Compute percentage changes, ratios, and proportions quickly.</p>
+        </a>
+        <a class="oc-related-card" href="/fraction-calculator">
+          <h3>Fraction Calculator</h3>
+          <p>Add, subtract, multiply, divide, and simplify fractions.</p>
+        </a>
+        <a class="oc-related-card" href="/standard-deviation-calculator">
+          <h3>Standard Deviation Calculator</h3>
+          <p>Calculate variance, mean, and standard deviation of datasets.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

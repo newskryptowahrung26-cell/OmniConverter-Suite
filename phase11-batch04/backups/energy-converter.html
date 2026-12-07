@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Energy Converter: Joules, Calories, kWh, BTU & Electronvolts</title>
+  <meta name="description" content="Convert energy units instantly online: Joules, Kilojoules, Calories, Kilocalories, Watt-hours, kWh, BTU, Foot-pounds, and Electronvolts. Free scientific converter.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/energy-converter">
+
+  <!-- App Icons & Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/logo.png">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.omniconverter.co.uk/energy-converter#webpage",
+      "url": "https://www.omniconverter.co.uk/energy-converter",
+      "name": "Energy Converter: Joules, Calories, kWh, BTU & Electronvolts",
+      "isPartOf": {
+        "@id": "https://www.omniconverter.co.uk/#website"
+      },
+      "inLanguage": "en-GB",
+      "dateModified": "2026-11-26"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.omniconverter.co.uk/energy-converter#app",
+      "name": "Energy Converter",
+      "url": "https://www.omniconverter.co.uk/energy-converter",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Energy Converter; Joules, Kilojoules, Calories, Kilocalories, Watt-hours, Kilowatt-hours, BTU, Foot-pounds, Electronvolts; instant scientific conversions",
+      "publisher": {
+        "@id": "https://www.omniconverter.co.uk/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.omniconverter.co.uk/energy-converter#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.omniconverter.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Energy Converter"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  </head>
+<body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex flex-col justify-between">
+
+  <!-- Header & Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2">
+          <img src="/logo.png" alt="OmniConverter" class="h-8 w-8 object-contain">
+          <span class="font-bold text-lg text-slate-800">OmniConverter</span>
+        </a>
+      </div>
+      <nav class="hidden md:flex items-center gap-4 text-sm font-medium text-slate-600">
+        <a href="/" class="hover:text-indigo-600">Home</a>
+        <a href="/blog" class="hover:text-indigo-600">Blog</a>
+        <span class="text-indigo-600 font-semibold">Energy Converter</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+    
+    <!-- Title Section -->
+    <div class="mb-6 text-center">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Energy Converter</h1>
+      <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl mx-auto">Convert between Joules, Kilowatt-hours, Calories, BTU, Foot-pounds, and Electronvolts.</p>
+    </div>
+
+    <!-- AdSense Top Banner -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Interactive Energy Converter App -->
+    <div class="calc-container" id="converter-app">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="oc-input-label" for="energyInput">Value to Convert</label>
+          <input type="number" id="energyInput" class="oc-input-field" value="1000" step="any">
+        </div>
+        <div>
+          <label class="oc-input-label" for="energyFromSelect">From (Source Unit)</label>
+          <select id="energyFromSelect" class="oc-input-field"></select>
+        </div>
+        <div class="sm:col-span-2 flex items-center justify-center my-1">
+          <button type="button" id="energySwapBtn" class="p-2 border border-slate-300 rounded-full hover:bg-slate-100 transition-colors" title="Swap Units">
+            <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+            </svg>
+          </button>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="oc-input-label" for="energyToSelect">To (Target Unit)</label>
+          <select id="energyToSelect" class="oc-input-field"></select>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button type="button" id="energyConvertBtn" class="oc-btn-primary">Convert</button>
+        <button type="button" id="energyClearBtn" class="oc-btn-secondary">Clear</button>
+      </div>
+
+      <!-- Result Container -->
+      <div id="energyResultContainer" class="mt-6 p-4 bg-slate-100 rounded-lg border border-slate-200">
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">Conversion Result</span>
+        <div id="energyResultValue" class="text-2xl sm:text-3xl font-extrabold text-indigo-600">—</div>
+        <div id="energyFormulaText" class="text-xs text-slate-500 font-mono mt-1"></div>
+        <div id="energyExplanationText" class="text-sm text-slate-700 mt-2"></div>
+        <div class="mt-4">
+          <button type="button" id="energyCopyBtn" class="text-xs text-indigo-600 hover:text-indigo-800 font-medium">Copy Result</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AdSense Mid/Bottom Banner -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Rich Explanatory Content & FAQs -->
+    <article class="oc-prose mt-8">
+      
+      <h2>The Physical Dimensions and Units of Energy Measurement</h2>
+      <p>In classical physics, thermodynamics, and industrial engineering, energy represents the quantitative capacity of a physical system to perform work. Energy exists in diverse interchangeable forms—including mechanical kinetic and potential energy, thermal heat, electromagnetic radiation, chemical bond energy, nuclear energy, and electrical potential. Because scientific disciplines and regional industries developed independent measurement conventions over centuries, modern engineers and researchers routinely convert between International System (SI) metric units, imperial thermal units, electrical power-time units, dietary caloric units, and subatomic particle measurements. This energy converter provides instant, high-precision conversions across all standard international physical energy scales.</p>
+      <p>The International System of Units (SI) establishes the Joule (symbol: J) as the coherent derived unit of energy, work, and heat. Formally defined under ISO 80000-5, one joule equals the mechanical work expended by a force of one newton acting over a displacement of one meter in the direction of the force (1 J = 1 N·m = 1 kg·m²·s⁻²). One joule also corresponds to the electrical work dissipated by an electric current of one ampere flowing through a resistance of one ohm for one second (1 J = 1 W·s).</p>
+
+      <h2>Core Energy Units and Their Physical Definitions</h2>
+      <p>Different technological and scientific fields rely on specialized energy units tailored to their operational magnitudes:</p>
+      <ul>
+        <li><strong>Joule (J) and Kilojoule (kJ):</strong> The fundamental SI unit. Used universally in physics, mechanical engineering, and modern international food nutritional labeling (where 1 kJ = 1,000 J).</li>
+        <li><strong>Megajoule (MJ) and Gigajoule (GJ):</strong> Used in bulk industrial thermodynamics, natural gas pipeline metering, and national power grid energy balancing (1 MJ = 1,000,000 J; 1 GJ = 1,000,000,000 J).</li>
+        <li><strong>Watt-Hour (Wh) and Kilowatt-Hour (kWh):</strong> The standard commercial billing units for electrical energy consumption. Because one watt equals one joule per second, one watt-hour equals 3,600 joules. Consequently, one kilowatt-hour represents exactly 3.6 megajoules (1 kWh = 3,600,000 J).</li>
+        <li><strong>Thermochemical Calorie (cal) and Kilocalorie (kcal):</strong> Historically defined as the heat required to raise the temperature of one gram of liquid water by one degree Celsius. Under modern international thermochemical standardization, 1 calorie is defined as exactly 4.184 joules. The dietary 'Calorie' (capitalized) used on food packaging is actually a kilocalorie (1 kcal = 1,000 cal = 4,184 J).</li>
+        <li><strong>British Thermal Unit (BTU):</strong> The traditional imperial unit of thermal energy, defined as the quantity of heat required to raise the temperature of one pound of liquid water by one degree Fahrenheit at standard atmospheric pressure. Under the International Steam Table standard, 1 BTU equals approximately 1055.056 joules. Used extensively in HVAC heating and air conditioning capacity ratings.</li>
+        <li><strong>Foot-Pound Force (ft·lb):</strong> The imperial gravitational unit of mechanical work, defined as the work done by a force of one pound-force acting through a distance of one foot. One foot-pound equals approximately 1.355818 joules.</li>
+        <li><strong>Electronvolt (eV):</strong> The standard atomic and quantum physics unit, defined as the kinetic energy acquired by an unbound electron passing through an electrostatic potential difference of one volt. Under CODATA 2018 fundamental constants, 1 eV equals exactly 1.602176634 × 10⁻¹⁹ joules.</li>
+      </ul>
+
+      <h2>Conversion Multipliers Relative to the Joule (SI Base Pivot)</h2>
+      <p>To convert any quantity from a source unit to a target unit, this converter transforms the input into base joules (J) and divides by the target unit's physical conversion factor:</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        Value_target = [ Value_source × Factor_source_in_Joules ] / Factor_target_in_Joules
+      </div>
+      <p>Representative physical equivalents for 1,000 Joules (1 kJ) illustrate these cross-dimensional ratios:</p>
+      <ul>
+        <li>1,000 J = 0.277778 Watt-hours (Wh)</li>
+        <li>1,000 J = 0.000277778 Kilowatt-hours (kWh)</li>
+        <li>1,000 J = 239.006 Thermochemical Calories (cal)</li>
+        <li>1,000 J = 0.239006 Dietary Kilocalories (kcal)</li>
+        <li>1,000 J = 0.947817 British Thermal Units (BTU)</li>
+        <li>1,000 J = 737.562 Foot-pounds (ft·lb)</li>
+        <li>1,000 J = 6.241509 × 10²¹ Electronvolts (eV)</li>
+      </ul>
+
+      <h2>Thermodynamic Laws and Energy Conservation</h2>
+      <p>The First Law of Thermodynamics, also known as the Law of Conservation of Energy, dictates that energy cannot be created or destroyed in an isolated physical system; it can only be transformed from one physical modality into another. In internal combustion engines, chemical energy stored in hydrocarbon molecular bonds converts into high-temperature thermal energy, which expands against mechanical pistons to produce kinetic drive work, with residual energy dissipated into the environment as ambient heat.</p>
+      <p>The Second Law of Thermodynamics introduces entropy, demonstrating that while the total quantity of energy is conserved during transformations, the thermal quality or exergy of that energy decreases. Whenever energy conversions occur, a portion of the energy degrades into low-grade ambient heat that cannot perform useful mechanical work, establishing the theoretical efficiency boundaries for thermal power plants and heat pumps.</p>
+
+      <h2>Practical Industrial and Household Applications</h2>
+      <p>Energy conversion calculations arise in routine domestic planning and industrial operations. When evaluating residential solar panel installations, homeowners convert expected photovoltaic generation in kilowatt-hours (kWh) into megajoules or equivalent grid utility bill savings. When assessing air conditioning heating and cooling efficiency (SEER and EER ratings), heating engineers convert cooling capacities measured in BTU per hour into electrical input watts. In athletic training and metabolic conditioning, nutritionists convert mechanical exercise energy measured in kilojoules into dietary food calories (kcal) to structure targeted nutrition regimens.</p>
+
+      <!-- FAQ Section -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
+        <div class="space-y-4">
+          
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What is the difference between a dietary calorie and a scientific calorie?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              A small scientific calorie (cal) is the energy needed to warm 1 gram of water by 1°C, equal to 4.184 joules. A dietary Calorie (often capitalized) is actually a kilocalorie (kcal), equaling 1,000 scientific calories or 4,184 joules.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>How many Joules are in one Kilowatt-hour (kWh)?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              One kilowatt-hour equals exactly 3,600,000 joules (3.6 megajoules). This is derived from multiplying 1,000 watts by 3,600 seconds in an hour.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What is a British Thermal Unit (BTU) and where is it used?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              A BTU is an imperial unit of thermal heat equal to approximately 1055.06 joules. It is widely used in heating, ventilation, and air conditioning (HVAC) systems to rate cooling and heating capacities.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What is the relationship between power (Watts) and energy (Joules)?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Energy measures the total capacity to perform work (in Joules), while power measures the rate at which energy is transferred or consumed per unit of time (in Watts). One Watt equals one Joule per second (1 W = 1 J/s).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Tools Grid -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg font-bold text-slate-900 mb-3">Related Converters & Tools</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          
+          <a href="/pressure" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Pressure Converter</a>
+
+          <a href="/speed" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Speed Converter</a>
+
+          <a href="/length" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Length Converter</a>
+
+          <a href="/tdee-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">TDEE Calculator</a>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4">
+      <p>&copy; 2026 OmniConverter. Accurate, free, high-precision tools and calculations online.</p>
+    </div>
+  </footer>
+
+  <!-- Module Script for Converter Logic -->
+  <script type="module">
+    import { convertEnergy, ENERGY_UNITS } from '/energy-converter.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const input = document.getElementById('energyInput');
+      const fromSel = document.getElementById('energyFromSelect');
+      const toSel = document.getElementById('energyToSelect');
+      const swapBtn = document.getElementById('energySwapBtn');
+      const convertBtn = document.getElementById('energyConvertBtn');
+      const clearBtn = document.getElementById('energyClearBtn');
+      const resultContainer = document.getElementById('energyResultContainer');
+      const resultValue = document.getElementById('energyResultValue');
+      const formulaText = document.getElementById('energyFormulaText');
+      const explanationText = document.getElementById('energyExplanationText');
+      const copyBtn = document.getElementById('energyCopyBtn');
+      let lastResult = '';
+
+      if (!input || !fromSel || !toSel) return;
+
+      // Populate dropdowns
+      Object.keys(ENERGY_UNITS).forEach(key => {
+        const u = ENERGY_UNITS[key];
+        [fromSel, toSel].forEach(sel => {
+          const opt = document.createElement('option');
+          opt.value = key;
+          opt.textContent = `${u.name} (${u.symbol})`;
+          sel.appendChild(opt);
+        });
+      });
+      fromSel.value = 'j';
+      toSel.value = 'cal';
+
+      function doConvert() {
+        const val = input.value.trim();
+        if (val === '') { resultContainer.style.display = 'none'; return; }
+        const res = convertEnergy(val, fromSel.value, toSel.value);
+        if (res && !res.error) {
+          resultValue.textContent = res.formattedResult;
+          formulaText.textContent = res.formula;
+          explanationText.textContent = res.explanation;
+          resultContainer.style.display = 'block';
+          lastResult = `${res.formattedInput} = ${res.formattedResult}`;
+        } else {
+          resultContainer.style.display = 'none';
+        }
+      }
+
+      input.addEventListener('input', doConvert);
+      fromSel.addEventListener('change', doConvert);
+      toSel.addEventListener('change', doConvert);
+      if (convertBtn) convertBtn.addEventListener('click', doConvert);
+
+      if (swapBtn) {
+        swapBtn.addEventListener('click', () => {
+          const tmp = fromSel.value;
+          fromSel.value = toSel.value;
+          toSel.value = tmp;
+          doConvert();
+        });
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          input.value = '';
+          resultContainer.style.display = 'none';
+          input.focus();
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          if (!lastResult) return;
+          try {
+            await navigator.clipboard.writeText(lastResult);
+            const toast = document.createElement('div');
+            toast.textContent = 'Copied!';
+            toast.style.cssText = 'position:fixed;bottom:20px;right:20px;background:#1e293b;color:#fff;padding:8px 16px;border-radius:4px;font-size:12px;z-index:9999;';
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
+          } catch(e) {}
+        });
+      }
+
+      // Initial calculation
+      doConvert();
+    });
+  </script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    // FAQ Accordion Toggle Interaction
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.oc-panel2-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const answer = btn.nextElementSibling;
+          if (answer) {
+            const isVisible = answer.style.display === 'block';
+            answer.style.display = isVisible ? 'none' : 'block';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eigenkapital-Rechner, Anzahlung, Darlehensbetrag &amp; Gesamtaufwand | OmniConverter</title>
+  <meta name="description" content="Berechnen Sie Eigenkapital bzw. Anzahlung nach Prozent oder Betrag, verbleibenden Darlehensbetrag (Beleihungsauslauf) und optionale Kaufnebenkosten getrennt.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/eigenkapital-rechner">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/down-payment-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-pago-inicial">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/eigenkapital-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-entrada-imovel">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/down-payment-calculator">
+  <meta property="og:title" content="Eigenkapital-Rechner — Anzahlung, Darlehensbetrag &amp; Gesamtaufwand | OmniConverter">
+  <meta property="og:description" content="Berechnen Sie Eigenkapital bzw. Anzahlung nach Prozent oder Betrag, verbleibenden Darlehensbetrag (Beleihungsauslauf) und optionale Kaufnebenkosten getrennt.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/de/eigenkapital-rechner">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Eigenkapital-Rechner — Anzahlung, Darlehensbetrag &amp; Gesamtaufwand | OmniConverter">
+  <meta name="twitter:description" content="Berechnen Sie Eigenkapital bzw. Anzahlung nach Prozent oder Betrag, verbleibenden Darlehensbetrag (Beleihungsauslauf) und optionale Kaufnebenkosten getrennt.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.15rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.75rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-field input:disabled { background: #f1f5f9; color: #64748b; }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem; margin-bottom: 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.05rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.95rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.8rem; color: var(--oc-muted, #475569); margin-bottom: 0.3rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.26rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-table-wrap { width: 100%; overflow-x: auto; margin-top: 1.25rem; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; }
+    .oc-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 480px; }
+    .oc-table th, .oc-table td { padding: 0.6rem 0.7rem; text-align: left; border-bottom: 1px solid var(--oc-border, #e2e8f0); }
+    .oc-table th { background: var(--oc-surface-alt, #f1f5f9); font-weight: 600; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) {
+      .oc-calc-shell { padding: 1rem 0.75rem 2rem; }
+      .oc-tool-card { padding: 1rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Eigenkapital-Rechner (Anzahlung)",
+  "url": "https://www.omniconverter.co.uk/de/eigenkapital-rechner",
+  "description": "Berechnen Sie Eigenkapital bzw. Anzahlung nach Prozent oder Betrag, verbleibenden Darlehensbetrag (Beleihungsauslauf) und optionale Kaufnebenkosten getrennt.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "de",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://www.omniconverter.co.uk/de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Immobilien- & Finanzrechner",
+      "item": "https://www.omniconverter.co.uk/de/hypothekenrechner"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Eigenkapital-Rechner",
+      "item": "https://www.omniconverter.co.uk/de/eigenkapital-rechner"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie berechne ich die Anzahlung aus einem Prozentsatz?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiplizieren Sie den Kaufpreis mit dem Prozentsatz geteilt durch 100: Anzahlung = Kaufpreis × (Prozentsatz / 100)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie finde ich heraus, welchem Prozentsatz mein vorhandener Betrag entspricht?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wählen Sie als Eingabemodus \"Anzahlung als Betrag eingeben\". Der Rechner teilt den Betrag durch den Kaufpreis und multipliziert mit 100."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie wird der verbleibende Darlehensbetrag berechnet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Darlehensbetrag = Kaufpreis minus Anzahlungsbetrag. Optionale Nebenkosten werden dem Darlehen nicht hinzugefügt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was bedeutet der Beleihungsauslauf (LTV)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LTV zeigt den finanzierten Anteil am Kaufpreis: (Darlehen ÷ Kaufpreis) × 100. 20% Eigenkapital entsprechen 80% LTV."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Sind 20% Eigenkapital gesetzlich vorgeschrieben?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Mindestanforderungen unterscheiden sich je nach Land, Bank und Finanzierungsart. Der Rechner unterstützt jeden Wert von 0% bis 100%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was passiert bei 0% oder 100% Anzahlung?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bei 0% beträgt die Anzahlung 0 und der Kredit deckt 100% des Kaufpreises. Bei 100% liegt der Kreditbetrag bei 0 (Barkauf)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Sind Zinsen, Steuern oder Versicherungen im Ergebnis enthalten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Der Rechner ermittelt reine Anzahlung, Darlehenssumme und Ihre optional eingegebenen Nebenkosten ohne versteckte Zusatzposten."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was passiert, wenn der Betrag höher als der Kaufpreis ist?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Der Rechner prüft die Eingabe und meldet einen klaren Fehler, da die Anzahlung 100% des Kaufpreises nicht überschreiten darf."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie werden optionale Kaufnebenkosten berücksichtigt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sie erscheinen getrennt und werden ausschließlich im \"Geschätzten Gesamteigenbedarf\" zur Anzahlung addiert."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Verändert die Auswahl der Währung die Berechnung?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Alle Formeln sind währungsneutral; $, €, £ oder R$ steuern nur das angezeigte Symbol."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter-Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/hypothekenrechner" class="oc-nav-item">Finanzen</a>
+        <a href="/de/bmi-rechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/prozentrechner" class="oc-nav-item">Mathematik</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bauwesen</a>
+        <a href="/de/temperature" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/wissenschaftlicher-rechner" class="oc-mobile-nav-link">Wissenschaftlicher Rechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Ratgeber & Blog</a>
+        <a href="/de/sitemap.html" class="oc-mobile-nav-link">Alle Werkzeuge</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/de/">Startseite</a>
+        <span>/</span>
+        <a href="/de/finanzrechner">Finanzrechner</a>
+        <span>/</span>
+        <span>Eigenkapital-Rechner</span>
+      </nav>
+      <header class="oc-hero">
+        <h1>Eigenkapital-Rechner (Anzahlung)</h1>
+        <p>Berechnen Sie Ihre Immobilien-Anzahlung nach Prozentsatz oder Betrag, den verbleibenden Darlehensbetrag (LTV) und optionale separate Kaufnebenkosten.</p>
+      </header>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <section class="oc-tool-card" aria-label="Eigenkapital-Rechner (Anzahlung)">
+      <div id="dpError" class="oc-error-banner" role="alert"></div>
+      <form id="dpForm" onsubmit="return false;">
+        <div class="oc-form-grid">
+          <div class="oc-field">
+            <label for="propertyPrice">Immobilien-Kaufpreis</label>
+            <input type="number" id="propertyPrice" value="350000" min="1" step="any">
+          </div>
+          <div class="oc-field">
+            <label for="inputMode">Aktiver Eingabemodus</label>
+            <select id="inputMode">
+              <option value="percent" selected>Anzahlung in Prozent (%) eingeben</option>
+              <option value="amount">Anzahlung als Betrag eingeben</option>
+            </select>
+          </div>
+          <div class="oc-field">
+            <label for="downPercent">Anzahlung / Eigenkapital (%)</label>
+            <input type="number" id="downPercent" value="20" min="0" max="100" step="any">
+          </div>
+          <div class="oc-field">
+            <label for="downAmount">Anzahlung / Eigenkapital (Betrag)</label>
+            <input type="number" id="downAmount" value="70000" min="0" step="any" disabled>
+          </div>
+          <div class="oc-field">
+            <label for="closingCosts">Optionale Kaufnebenkosten (eigene Schätzung)</label>
+            <input type="number" id="closingCosts" value="0" min="0" step="any">
+          </div>
+          <div class="oc-field">
+            <label for="otherUpfront">Sonstige Anfangskosten (eigene Schätzung)</label>
+            <input type="number" id="otherUpfront" value="0" min="0" step="any">
+          </div>
+          <div class="oc-field">
+            <label for="dpCurrency">Anzeigewährung</label>
+            <select id="dpCurrency">
+              <option value="$" selected>$ (USD)</option>
+              <option value="€">€ (EUR)</option>
+              <option value="£">£ (GBP)</option>
+              <option value="R$">R$ (BRL)</option>
+            </select>
+          </div>
+        </div>
+        <div class="oc-actions">
+          <button type="button" id="dpCalcBtn" class="oc-btn-primary">Anzahlung berechnen</button>
+          <button type="button" id="dpResetBtn" class="oc-btn-secondary">Zurücksetzen</button>
+        </div>
+      </form>
+
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Anzahlungsbetrag (Eigenkapital)</div>
+          <div class="oc-result-value" id="dDownAmt" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Eigenkapitalanteil (%)</div>
+          <div class="oc-result-value" id="dDownPct" data-raw="0">0.00%</div>
+        </div>
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Verbleibender Darlehensbetrag</div>
+          <div class="oc-result-value" id="dLoan" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Beleihungsauslauf (LTV)</div>
+          <div class="oc-result-value" id="dLtv" data-raw="0">0.00%</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Optionale Nebenkosten (getrennt)</div>
+          <div class="oc-result-value" id="dOptTotal" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Geschätzter Gesamteigenbedarf</div>
+          <div class="oc-result-value" id="dTotalCash" data-raw="0">$0.00</div>
+        </div>
+      </div>
+      <p class="oc-disclaimer">Nur zu Informations- und Planungszwecken. Erforderliche Eigenkapitalquoten sind nicht weltweit einheitlich und hängen von Land, Bank und Finanzierungsprogramm ab. Optionale Kaufnebenkosten sind reine Nutzerschätzungen und bleiben vom Darlehensbetrag getrennt.</p>
+    </section>
+
+    <script>
+      (function () {
+        const M = {"errPrice":"Der Kaufpreis muss eine positive endliche Zahl sein.","errPct":"Der Prozentsatz der Anzahlung muss zwischen 0% und 100% liegen.","errAmt":"Der Anzahlungsbetrag darf nicht negativ oder größer als der Kaufpreis sein.","errOpt":"Optionale Kaufnebenkosten und sonstige Anfangskosten dürfen nicht negativ sein."};
+        function fmtMoney(sym, n) {
+          return sym + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function syncMode() {
+          const mode = document.getElementById('inputMode').value;
+          document.getElementById('downPercent').disabled = (mode !== 'percent');
+          document.getElementById('downAmount').disabled = (mode !== 'amount');
+        }
+        function calcDp() {
+          const errEl = document.getElementById('dpError');
+          errEl.classList.remove('visible');
+          errEl.textContent = '';
+
+          const rawPrice = document.getElementById('propertyPrice').value.trim();
+          const price = Number(rawPrice);
+          const mode = document.getElementById('inputMode').value;
+          const closing = Number(document.getElementById('closingCosts').value.trim() || '0');
+          const other = Number(document.getElementById('otherUpfront').value.trim() || '0');
+          const sym = document.getElementById('dpCurrency').value;
+
+          if (rawPrice === '' || !Number.isFinite(price) || price <= 0) {
+            errEl.textContent = M.errPrice; errEl.classList.add('visible'); return;
+          }
+          if (!Number.isFinite(closing) || !Number.isFinite(other) || closing < 0 || other < 0) {
+            errEl.textContent = M.errOpt; errEl.classList.add('visible'); return;
+          }
+
+          let downAmt, downPct;
+          if (mode === 'percent') {
+            const rawPct = document.getElementById('downPercent').value.trim();
+            downPct = Number(rawPct);
+            if (rawPct === '' || !Number.isFinite(downPct) || downPct < 0 || downPct > 100) {
+              errEl.textContent = M.errPct; errEl.classList.add('visible'); return;
+            }
+            downAmt = price * (downPct / 100);
+            document.getElementById('downAmount').value = downAmt.toFixed(2);
+          } else {
+            const rawAmt = document.getElementById('downAmount').value.trim();
+            downAmt = Number(rawAmt);
+            if (rawAmt === '' || !Number.isFinite(downAmt) || downAmt < 0 || downAmt > price) {
+              errEl.textContent = M.errAmt; errEl.classList.add('visible'); return;
+            }
+            downPct = (downAmt / price) * 100;
+            document.getElementById('downPercent').value = downPct.toFixed(2);
+          }
+
+          const loan = price - downAmt;
+          const ltv = (loan / price) * 100;
+          const optTotal = closing + other;
+          const totalCash = downAmt + optTotal;
+
+          const setVal = (id, text, raw) => {
+            const el = document.getElementById(id);
+            el.textContent = text;
+            el.setAttribute('data-raw', Number(raw).toFixed(2));
+          };
+          setVal('dDownAmt', fmtMoney(sym, downAmt), downAmt);
+          setVal('dDownPct', downPct.toFixed(2) + '%', downPct);
+          setVal('dLoan', fmtMoney(sym, loan), loan);
+          setVal('dLtv', ltv.toFixed(2) + '%', ltv);
+          setVal('dOptTotal', fmtMoney(sym, optTotal), optTotal);
+          setVal('dTotalCash', fmtMoney(sym, totalCash), totalCash);
+        }
+
+        document.getElementById('inputMode').addEventListener('change', function () { syncMode(); calcDp(); });
+        document.getElementById('dpCalcBtn').addEventListener('click', calcDp);
+        document.getElementById('dpResetBtn').addEventListener('click', function () {
+          document.getElementById('propertyPrice').value = '350000';
+          document.getElementById('inputMode').value = 'percent';
+          document.getElementById('downPercent').value = '20';
+          document.getElementById('downAmount').value = '70000';
+          document.getElementById('closingCosts').value = '0';
+          document.getElementById('otherUpfront').value = '0';
+          document.getElementById('dpCurrency').value = '$';
+          syncMode();
+          calcDp();
+        });
+        ['propertyPrice', 'downPercent', 'downAmount', 'closingCosts', 'otherUpfront', 'dpCurrency'].forEach(id => {
+          document.getElementById(id).addEventListener('change', calcDp);
+        });
+        syncMode();
+        calcDp();
+      })();
+    </script>
+      <article class="oc-main-editorial oc2-card">
+
+      <section class="oc-content-section">
+        <h2>Wie der Eigenkapital-Rechner (Anzahlung) funktioniert</h2>
+        <p>Beim Kauf einer Immobilie ist die Anzahlung, im deutschsprachigen Raum meist als Eigenkapitalanteil am Kaufpreis bezeichnet, jener Teil des Kaufpreises, den Sie direkt aus eigenen Mitteln bezahlen statt ihn über ein Darlehen zu finanzieren. Die Höhe Ihres Eigenkapitals bestimmt unmittelbar die verbleibende Kreditsumme, den Beleihungsauslauf (Loan-to-Value, LTV) sowie den gesamten anfänglichen Liquiditätsbedarf beim Kaufabschluss.</p>
+        <p>Dieser global nutzbare Rechner bietet zwei klar getrennte Eingabemodi ohne widersprüchliche Rückkopplungen: Entweder geben Sie einen <strong>Prozentsatz (%)</strong> ein und erhalten den exakten Anzahlungsbetrag, oder Sie wählen den <strong>Betragsmodus</strong> und erfahren sofort, welchem Kaufpreisanteil Ihr vorhandenes Eigenkapital entspricht. Optionale Kaufnebenkosten (wie Notar, Grundbuch oder Grunderwerbsteuer) lassen sich transparent getrennt erfassen, ohne den Darlehensbetrag stillschweigend zu verändern.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Exakte Formeln für Anzahlung, Darlehen und Beleihungsauslauf</h2>
+        <p>Alle Ergebnisse basieren auf klarer, währungsneutraler Arithmetik ohne versteckte Zinsen, Steuern oder Gebühren:</p>
+        <ul>
+          <li><strong>Prozent zu Betrag:</strong> <code>Anzahlung = Kaufpreis × (Prozentsatz / 100)</code></li>
+          <li><strong>Betrag zu Prozent:</strong> <code>Prozentsatz = (Anzahlung ÷ Kaufpreis) × 100</code></li>
+          <li><strong>Verbleibender Darlehensbetrag:</strong> <code>Darlehen = Kaufpreis − Anzahlung</code></li>
+          <li><strong>Beleihungsauslauf (LTV):</strong> <code>LTV % = (Darlehen ÷ Kaufpreis) × 100 = 100% − Anzahlung %</code></li>
+          <li><strong>Gesamter Eigenbedarf (mit optionalen Kosten):</strong> <code>Gesamtbedarf = Anzahlung + Kaufnebenkosten + sonstige Anfangskosten</code></li>
+        </ul>
+        <p>Grenzfälle werden sauber abgebildet: <code>0%</code> Anzahlung entspricht einer Vollfinanzierung (100% LTV); <code>100%</code> Anzahlung ergibt ein Darlehen von <code>0</code> (reiner Barkauf).</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Praxisbeispiele: 20%, 10% und Betrags-zu-Prozent-Umrechnung</h2>
+        <p>Bei einem Immobilienkaufpreis von <code>350.000 $</code> zeigen drei typische Szenarien den direkten Unterschied:</p>
+        <ul>
+          <li><strong>Beispiel 1, 20% Anzahlung:</strong> <code>350.000 × 0,20 = 70.000,00 $</code> Eigenkapital, verbleibendes Darlehen <code>280.000,00 $</code> (<code>80,00%</code> LTV). Mit optionalen <code>10.500 $</code> Kaufnebenkosten und <code>2.500 $</code> Umzugs-/Prüfkosten beträgt der gesamte Anfangsbedarf <code>83.000,00 $</code> bei unverändertem Darlehen von <code>280.000,00 $</code>.</li>
+          <li><strong>Beispiel 2, 10% Anzahlung:</strong> <code>35.000,00 $</code> Anzahlung und <code>315.000,00 $</code> Darlehen (<code>90,00%</code> LTV).</li>
+          <li><strong>Beispiel 3, Festes Budget (52.500 $):</strong> Im Betragsmodus entsprechen <code>52.500 $</code> exakt <code>15,00%</code> des Kaufpreises; das Darlehen liegt bei <code>297.500,00 $</code> (<code>85,00%</code> LTV).</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Warum kein einzelner Prozentsatz überall vorgeschrieben ist</h2>
+        <p>Mindestanforderungen an Eigenkapital variieren weltweit stark nach Land, Bank, Förderprogramm und Objektart. Während manche Erstkäuferprogramme niedrige Quoten ermöglichen, orientieren sich klassische Immobilienfinanzierungen häufig an 10% bis 20% oder mehr, und Kapitalanlageobjekte verlangen oft noch höhere Anteile. Deshalb erlaubt dieser Rechner beliebige Werte zwischen 0% und 100%.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Eigenkapital sauber von Kaufnebenkosten und Rücklagen trennen</h2>
+        <p>Ein häufiger Planungsfehler besteht darin, sämtliche Ersparnisse in die Anzahlung zu stecken und dabei Grunderwerbsteuer, Notar-, Grundbuch-, Makler- oder Umzugskosten sowie eine eiserne Liquiditätsreserve zu vergessen. Durch die getrennten optionalen Felder sehen Sie klar, wie viel Geld direkt den Kaufpreis mindert und wie viel Gesamtkapital tatsächlich bereitstehen muss.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Einfluss auf Beleihungsauslauf (LTV) und Finanzierungskonditionen</h2>
+        <p>Ein höheres Eigenkapital senkt den Beleihungsauslauf (LTV) und reduziert das Risiko für Kreditgeber, was häufig günstigere Zinskonditionen und niedrigere monatliche Raten ermöglicht. Gleichzeitig sollte stets genügend Sicherheitsreserve nach dem Kauf verbleiben. Der Vergleich von 10%, 15%, 20% und 25% schafft eine fundierte Entscheidungsgrundlage.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Typische Fehler bei der Anzahlungsplanung vermeiden</h2>
+        <p>Vermeiden Sie vier häufige Stolperfallen: verfügbares Gesamtvermögen mit maximaler Anzahlung gleichzusetzen; Nebenkosten, Steuern oder Zinsen stillschweigend einzurechnen; nur einen einzigen Kaufpreis statt einer Preisspanne zu prüfen; und den berechneten Darlehensbetrag nicht anschließend im Hypothekenrechner auf tragbare Monatsraten zu testen. In Kombination liefern beide Rechner ein vollständiges Bild Ihrer Finanzierbarkeit.</p>
+        <p>Gerade bei längerfristiger Sparplanung empfiehlt es sich zudem, verschiedene Kaufpreisszenarien regelmäßig neu durchzurechnen, um Sparraten und zeitliche Meilensteine realistisch an Marktpreise und persönliche Einkommensentwicklungen anzupassen.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Zeitplan für den Eigenkapitalaufbau realistisch planen</h2>
+        <p>Sobald Sie Ihren gewünschten Anzahlungsbetrag und die geschätzten Kaufnebenkosten ermittelt haben, folgt der konkrete Sparplan. Ziehen Sie Ihr bereits vorhandenes, zweckgebundenes Eigenkapital vom gesamten Anfangsbedarf ab und teilen Sie die verbleibende Lücke durch Ihre monatliche Sparrate. Beispiel: Liegt der gesamte Anfangsbedarf bei <code>83.000 $</code>, sind bereits <code>35.000 $</code> angespart und fließen monatlich <code>1.500 $</code> aufs Sparkonto, fehlen noch <code>48.000 $</code>, das entspricht <code>32 Monaten</code> vor Berücksichtigung eventueller Guthabenzinsen.</p>
+        <p>Da Zeiträume von ein bis drei Jahren bis zum Immobilienkauf vergleichsweise kurz sind, parken viele Käufer ihr Eigenkapital bevorzugt in liquiden, schwankungsarmen Anlagen wie Tagesgeld, Geldmarktfonds oder kurzfristigem Festgeld statt in stark schwankenden Aktien. So bleibt das benötigte Kapital zum Notartermin verlässlich verfügbar.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Typische separate Kaufnebenkosten im Überblick</h2>
+        <p>Da die Höhe der Nebenkosten je nach Land, Bundesland und Gemeinde stark variiert, hilft diese Checkliste beim Ausfüllen der getrennten optionalen Felder:</p>
+        <ul>
+          <li><strong>Grunderwerbsteuer / Verkehrssteuern:</strong> Staatliche oder regionale Steuern auf den Eigentumsübergang, die je nach Region erheblich variieren können.</li>
+          <li><strong>Notar-, Grundbuch- und Rechtskosten:</strong> Beurkundung des Kaufvertrags, Grundbucheintragung, Grundschuldbestellung und rechtliche Prüfung.</li>
+          <li><strong>Gutachten und Objektprüfung:</strong> Unabhängige Bausubstanzprüfung, Wertermittlung und technische Inspektion vor Vertragsunterzeichnung.</li>
+          <li><strong>Umzug, Erstausstattung und Notgroschen:</strong> Umzugskosten, kleinere Renovierungen sowie eine separate Liquiditätsreserve für unvorhergesehene Reparaturen nach dem Einzug.</li>
+        </ul>
+        <p>Indem Sie Ihre regionalen Schätzwerte sauber in die getrennten Felder eintragen, sehen Sie sowohl den reinen Eigenkapitalanteil am Kaufpreis als auch den vollständigen Liquiditätsbedarf beim Kaufabschluss, ohne die Darlehenssumme zu verfälschen.</p>
+        <p>Vergleichen Sie zudem ruhig mehrere Preis- und Quotenkombinationen direkt hintereinander, etwa 10%, 15%, 20% und 25% Eigenkapital bei verschiedenen Kaufpreisen. So erkennen Sie unmittelbar, wie stark jeder zusätzliche Prozentpunkt Eigenkapital Ihren Beleihungsauslauf (LTV) senkt, Ihre künftige Kreditsumme verkleinert und Ihnen in Bankgesprächen mehr Verhandlungsspielraum verschafft, während gleichzeitig genügend Sicherheitsrücklage auf dem Konto verbleibt.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Mehrere Eigenkapital-Szenarien direkt miteinander vergleichen</h2>
+        <p>Bevor Sie sich auf einen maximalen Kaufpreis festlegen, lohnt sich ein dreistufiger Schnellvergleich im Rechner oben bei unverändertem Immobilienpreis: testen Sie zunächst ein Szenario mit geringerem Eigenkapital (etwa 10%), danach ein klassisches Mittelfeld-Szenario (15% oder 20%) und schließlich ein eigenkapitalstarkes Szenario (25% oder 30%). Notieren Sie jeweils den <strong>verbleibenden Darlehensbetrag</strong>, den <strong>Beleihungsauslauf (LTV)</strong> sowie den <strong>geschätzten Gesamteigenbedarf</strong> inklusive Ihrer realistisch geschätzten Kaufnebenkosten.</p>
+        <p>Dabei wird sofort deutlich: Jede Erhöhung der Anzahlung um 5 Prozentpunkte senkt die benötigte Kreditsumme um exakt 5% des Kaufpreises, erhöht aber zugleich den unmittelbaren Liquiditätsbedarf zum Notartermin um denselben Betrag. Dieser direkte Vergleich macht den zentralen Zielkonflikt der Immobilienfinanzierung greifbar, Liquidität heute gegen geringere Zinslast morgen. Wer unmittelbar nach dem Kauf Renovierungen, Möbelkäufe oder schwankende Einkünfte einplanen muss, profitiert oft davon, eine solide Barreserve zurückzuhalten statt jeden letzten Euro in die Anzahlung zu stecken.</p>
+        <p>Wer hingegen über komfortable Rücklagen und ein stabiles Einkommen verfügt, reduziert mit einer höheren Eigenkapitalquote sowohl die monatliche Belastung als auch das langfristige Zinsänderungsrisiko bei Ablauf der Sollzinsbindung. Durch die strikte Trennung zwischen reinem Anzahlungsbetrag, Darlehenssumme und frei eingebbaren Nebenkosten erhalten Sie eine verlässliche, leicht überprüfbare Basis für Gespräche mit Banken, Finanzierungsvermittlern und Verkäufern, ganz ohne versteckte Annahmen oder künstliche Pauschalen.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Praktische Checkliste vor dem Bankgespräch und Notartermin</h2>
+        <p>Sobald eine konkrete Immobilie in die engere Auswahl kommt, empfiehlt sich eine kurze strukturierte Vorbereitung Ihrer Finanzierungszahlen. Stellen Sie zunächst sicher, dass Ihr geplantes Eigenkapital sowie die geschätzten Kaufnebenkosten rechtzeitig auf einem täglich verfügbaren Konto liegen, damit Nachweise für Bank und Verkäufer problemlos erbracht werden können. Prüfen Sie im zweiten Schritt, ob neben Kaufpreis und Nebenkosten noch Ausgaben für Renovierung, Küche, Möbel oder Umzug anfallen, und tragen Sie diese transparent im Feld für sonstige Anfangskosten ein.</p>
+        <p>Übernehmen Sie im dritten Schritt den hier ermittelten <strong>verbleibenden Darlehensbetrag</strong> direkt in einen Hypotheken- oder Kreditrechner, um verschiedene Zinssätze und Tilgungsraten (beispielsweise 2% bis 4% Anfangstilgung) zu vergleichen. Prüfen Sie dabei auch, wie sich ein um ein Prozentpunkt höherer Zinssatz auf die monatliche Rate auswirken würde. So stellen Sie sicher, dass nicht nur die Anzahlung am Kauftag passt, sondern auch die laufende Finanzierung über viele Jahre hinweg komfortabel tragbar bleibt.</p>
+        <p>Schließlich sollten Sie nach dem Kauf stets eine separate Instandhaltungs- und Notfallreserve einplanen. Immobilienbesitzer profitieren enorm davon, wenn unvorhergesehene Reparaturen an Heizung, Dach oder Haushaltsgeräten jederzeit aus liquiden Mitteln bezahlt werden können, ohne teure Konsumentenkredite aufnehmen zu müssen. Mit dieser klaren Trennung von Eigenkapital, Darlehen, Kaufnebenkosten und Liquiditätspuffer treffen Sie eine nachhaltige, rundum durchdachte Immobilienentscheidung.</p>
+        <p>Ein weiterer Vorteil der klaren Trennung zeigt sich beim Vergleich mehrerer Finanzierungsangebote verschiedener Banken oder Kreditvermittler: Da Sie überall exakt denselben verbleibenden Darlehensbetrag und denselben Beleihungsauslauf (LTV) zugrunde legen, werden Zinssätze, Sollzinsbindungen, Sondertilgungsrechte und Gesamtkosten unmittelbar vergleichbar. Wenn Sie zusätzlich prüfen, wie sich eine um 5% höhere oder niedrigere Anzahlung auf den Beleihungsauslauf auswirkt, erkennen Sie sofort mögliche Zinsstufen-Vorteile. Viele Kreditinstitute staffeln ihre Konditionen entlang typischer Schwellenwerte wie 90%, 80% oder 60% Beleihungsauslauf, sodass schon ein überschaubarer zusätzlicher Eigenkapitalanteil spürbare Zinsersparnisse über die gesamte Laufzeit bewirken kann. Gleichzeitig behalten Sie durch den separaten Ausweis der optionalen Kaufnebenkosten und sonstigen Anfangskosten immer die volle Kontrolle über Ihr tatsächlich verfügbares Bankguthaben. So verbinden Sie mathematische Genauigkeit mit einer realistischen, stressfreien Liquiditätsplanung vor, während und nach dem Immobilienkauf, unabhängig von Land, Währung oder individuellem Finanzierungsmodell. Nutzen Sie den Rechner gerne wiederholt, sobald sich Kaufpreis, Ersparnisse oder Nebenkostenschätzungen konkretisieren, damit Ihre Zahlen bis zum Abschluss stets aktuell, belastbar und vollständig nachvollziehbar bleiben. Ob Sie Ihre erste Eigentumswohnung kaufen, ein Einfamilienhaus planen oder eine Kapitalanlage prüfen: Die klare Aufschlüsselung von Kaufpreis, Eigenkapital, Beleihungsauslauf, Restdarlehen und separaten Nebenkosten schützt zuverlässig vor unerwarteten Finanzierungslücken, erleichtert die Abstimmung mit Beratern und Banken und sorgt dafür, dass Ihr Immobilienprojekt vom ersten Entwurf bis zum Einzug auf einem soliden, transparenten Fundament steht. Probieren Sie verschiedene Prozentwerte und Beträge aus, um die ideale Balance zwischen Eigenkapitalquote, monatlicher Belastbarkeit und verfügbarer Sicherheitsreserve für Ihr persönliches Immobilienvorhaben langfristig zu finden und jede Finanzierungsentscheidung ruhig, objektiv und auf einer verlässlichen Zahlenbasis zu treffen.</p>
+      </section>
+    
+      </article>
+    
+
+
+    <section class="oc-faq-section" id="faq">
+      <h2>Häufig gestellte Fragen zum Eigenkapital-Rechner</h2>
+      <div class="oc-faq-list">
+        <details class="oc-faq-item">
+          <summary>Wie berechne ich die Anzahlung aus einem Prozentsatz?</summary>
+          <p>Multiplizieren Sie den Kaufpreis mit dem Prozentsatz geteilt durch 100: Anzahlung = Kaufpreis × (Prozentsatz / 100).</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Wie finde ich heraus, welchem Prozentsatz mein vorhandener Betrag entspricht?</summary>
+          <p>Wählen Sie als Eingabemodus &quot;Anzahlung als Betrag eingeben&quot;. Der Rechner teilt den Betrag durch den Kaufpreis und multipliziert mit 100.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Wie wird der verbleibende Darlehensbetrag berechnet?</summary>
+          <p>Darlehensbetrag = Kaufpreis minus Anzahlungsbetrag. Optionale Nebenkosten werden dem Darlehen nicht hinzugefügt.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Was bedeutet der Beleihungsauslauf (LTV)?</summary>
+          <p>LTV zeigt den finanzierten Anteil am Kaufpreis: (Darlehen ÷ Kaufpreis) × 100. 20% Eigenkapital entsprechen 80% LTV.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Sind 20% Eigenkapital gesetzlich vorgeschrieben?</summary>
+          <p>Nein. Mindestanforderungen unterscheiden sich je nach Land, Bank und Finanzierungsart. Der Rechner unterstützt jeden Wert von 0% bis 100%.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Was passiert bei 0% oder 100% Anzahlung?</summary>
+          <p>Bei 0% beträgt die Anzahlung 0 und der Kredit deckt 100% des Kaufpreises. Bei 100% liegt der Kreditbetrag bei 0 (Barkauf).</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Sind Zinsen, Steuern oder Versicherungen im Ergebnis enthalten?</summary>
+          <p>Nein. Der Rechner ermittelt reine Anzahlung, Darlehenssumme und Ihre optional eingegebenen Nebenkosten ohne versteckte Zusatzposten.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Was passiert, wenn der Betrag höher als der Kaufpreis ist?</summary>
+          <p>Der Rechner prüft die Eingabe und meldet einen klaren Fehler, da die Anzahlung 100% des Kaufpreises nicht überschreiten darf.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Wie werden optionale Kaufnebenkosten berücksichtigt?</summary>
+          <p>Sie erscheinen getrennt und werden ausschließlich im &quot;Geschätzten Gesamteigenbedarf&quot; zur Anzahlung addiert.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Verändert die Auswahl der Währung die Berechnung?</summary>
+          <p>Nein. Alle Formeln sind währungsneutral; $, €, £ oder R$ steuern nur das angezeigte Symbol.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="oc-related-section">
+      <h2>Verwandte Immobilien- &amp; Finanzrechner</h2>
+      <div class="oc-related-grid">
+        <a class="oc-related-card" href="/de/hypothekenrechner">
+          <h3>Hypothekenrechner</h3>
+          <p>Berechnen Sie monatliche Raten, Zinsen und Tilgungspläne.</p>
+        </a>
+        <a class="oc-related-card" href="/de/kreditrechner">
+          <h3>Kreditrechner</h3>
+          <p>Vergleichen Sie Darlehenskonditionen und Gesamtkosten.</p>
+        </a>
+        <a class="oc-related-card" href="/de/prozentrechner">
+          <h3>Prozentrechner</h3>
+          <p>Berechnen Sie Prozentsätze, Quoten und Preisvergleiche.</p>
+        </a>
+        <a class="oc-related-card" href="/de/zinseszins-rechner">
+          <h3>Sparrechner</h3>
+          <p>Planen Sie den Vermögensaufbau bis zu Ihrem Eigenkapitalziel.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter-Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Jede Formel ist mathematisch geprüft und datenschutzfreundlich.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/tilgungsrechner">Tilgungsrechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Gewinnspannen-Rechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Einheitenumrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+            <li><a href="/de/volume-capacity">Volumen &amp; Kapazität</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Info &amp; Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über OmniConverter</a></li>
+            <li><a href="/de/contact">Kontakt &amp; Support</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Alle Rechte vorbehalten. Berechnungen dienen Informationszwecken.</span>
+        <span>Unabhängige Plattform für präzise digitale Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Navigationsmenü öffnen";
+    const closeLbl = "Navigationsmenü schließen";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

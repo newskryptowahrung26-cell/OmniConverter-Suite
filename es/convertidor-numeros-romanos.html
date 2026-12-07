@@ -1,0 +1,521 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convertidor de Números Romanos, Número a Romano y Romano a Número | OmniConverter</title>
+  <meta name="description" content="Convertidor bidireccional gratuito de números romanos (1–3999). Convierte enteros a romanos y valida formas canónicas de romanos a decimales con desglose.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/es/convertidor-numeros-romanos">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/roman-numeral-converter">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/convertidor-numeros-romanos">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/roemische-zahlen-umrechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/conversor-numeros-romanos">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/roman-numeral-converter">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Convertidor de Números Romanos",
+  "url": "https://www.omniconverter.co.uk/es/convertidor-numeros-romanos",
+  "description": "Convertidor bidireccional gratuito de números romanos (1–3999). Convierte enteros a romanos y valida formas canónicas de romanos a decimales con desglose.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "es",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://www.omniconverter.co.uk/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Convertidores Matemáticos",
+      "item": "https://www.omniconverter.co.uk/es/calculadora-cientifica"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Convertidor de Números Romanos",
+      "item": "https://www.omniconverter.co.uk/es/convertidor-numeros-romanos"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cuáles son los siete símbolos romanos estándar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Son I (1), V (5), X (10), L (50), C (100), D (500) y M (1.000)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuál es el número máximo en notación romana estándar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "3.999, escrito MMMCMXCIX. Valores de 4.000 o más requieren notación extendida con barra superior (vinculum)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué no existe el cero en números romanos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El sistema romano surgió para contar y comerciar antes de que el cero posicional se adoptara en Europa; comienza en 1 (I)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo funciona la notación sustractiva?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Existen seis pares válidos: IV (4), IX (9), XL (40), XC (90), CD (400) y CM (900)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué se rechazan formas como IIII, VV, IC o IL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Porque infringen las reglas canónicas de repetición y sustracción estándar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo valida este convertidor un numeral romano?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Analiza el texto normalizado, calcula el entero y lo reconvierte a romano canónico; solo lo acepta si coincide exactamente."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Se aceptan letras minúsculas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, las entradas en minúsculas o mixtas se normalizan automáticamente a mayúsculas antes de validar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo se escriben 2024 y 1984 en números romanos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2024 es MMXXIV y 1984 es MCMLXXXIV."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo se tratan los ceros a la izquierda en modo número?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ceros iniciales en enteros positivos válidos (como 0042) se interpretan como 42 (XLII), mientras que 0 se rechaza."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Dónde se usan hoy en día los números romanos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En relojes, siglos, capítulos de libros, años de películas, monarcas y eventos deportivos."
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .oc-calc-shell { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .oc-breadcrumb { font-size: 0.88rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero-h1 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); margin: 0 0 0.6rem; line-height: 1.2; color: var(--oc-text, #0f172a); }
+    .oc-hero-intro { font-size: 1.03rem; color: var(--oc-muted, #334155); margin: 0 0 1.4rem; max-width: 78ch; line-height: 1.6; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.4rem; box-shadow: 0 8px 24px rgba(15,23,42,0.06); margin-bottom: 1.5rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.86rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.78rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-input-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1rem 0; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.68rem 1.35rem; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+    .oc-btn-secondary { background: transparent; color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.1rem; font-weight: 600; font-size: 0.92rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.9rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.79rem; color: var(--oc-muted, #475569); margin-bottom: 0.28rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.12rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-all; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section h3 { font-size: 1.1rem; margin: 1.1rem 0 0.45rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul, .oc-content-section ol { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/es/" class="oc-brand" aria-label="OmniConverter Inicio">
+        <img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegación Principal">
+        <a href="/es/calculadora-hipoteca" class="oc-nav-item">Finanzas</a>
+        <a href="/es/calculadora-imc" class="oc-nav-item">Salud</a>
+        <a href="/es/calculadora-porcentajes" class="oc-nav-item">Matemáticas</a>
+        <a href="/es/calculadora-metros-cuadrados" class="oc-nav-item">Construcción</a>
+        <a href="/es/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/es/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar herramientas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar herramientas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegación móvil" hidden="">
+      <div class="oc-mobile-nav-list">
+        <a href="/es/" class="oc-mobile-nav-link">Inicio</a>
+        <a href="/es/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/es/blog" class="oc-mobile-nav-link">Guías y Blog</a>
+        <a href="/es/sitemap.html" class="oc-mobile-nav-link">Directorio de Herramientas</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-container oc-fw-main" style="height: auto !important;">
+<nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/es/">Inicio</a><span>/</span>
+        <a href="/es/calculadoras-matematicas">Calculadoras Matemáticas</a><span>/</span>
+        <span aria-current="page">Convertidor de Números Romanos</span>
+      </nav>
+<div class="oc-calc-header">
+  <h1 class="oc-hero-h1">Convertidor de Números Romanos</h1>
+      <p class="oc-hero-intro">Convierte enteros positivos (1 a 3.999) en números romanos estándar y convierte números romanos canónicos de vuelta a enteros decimales con validación estricta y desglose posicional.</p>
+</div>
+<div class="oc-calc-grid" style="height: auto !important;">
+  <div class="oc-panel-inputs" style="height: auto !important;">
+<div class="oc-calc-shell" style="height: auto !important;">
+      
+      
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1080px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block; overflow: visible;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:1080px;height:280px;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" width="1080" height="280" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-4766868021895107&amp;output=html&amp;h=280&amp;slotname=8769430001&amp;adk=3255845148&amp;adf=2171244301&amp;pi=t.ma~as.8769430001&amp;abgtt=6&amp;w=1080&amp;fwrn=4&amp;fwrnh=100&amp;lmt=1796373208&amp;rafmt=1&amp;format=1080x280&amp;url=about%3Ablank&amp;fwr=0&amp;fwrattr=true&amp;rpe=1&amp;resp_fmts=3&amp;aiof=14&amp;asro=0&amp;aimartd=4&amp;aieuf=1&amp;aicrs=1&amp;dt=1796373208102&amp;bpp=4&amp;bdt=4347&amp;idt=4&amp;shv=r20261203&amp;mjsv=m202612020101&amp;ptt=9&amp;saldr=aa&amp;abxe=1&amp;prev_fmts=0x0%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1118x280%2C1150x280%2C1200x280%2C1200x280%2C1080x280%2C1200x280%2C1080x280%2C1200x280%2C1200x280%2C1040x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1200x280%2C1200x280%2C1200x280%2C1150x280%2C1094x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1080x280%2C1100x280%2C1100x280%2C1100x280&amp;nras=1&amp;correlator=6698174728426&amp;frm=20&amp;pv=1&amp;u_tz=300&amp;u_his=1&amp;u_h=720&amp;u_w=1280&amp;u_ah=720&amp;u_aw=1280&amp;u_cd=24&amp;u_sd=1&amp;adx=100&amp;ady=310&amp;biw=1280&amp;bih=720&amp;scr_x=0&amp;scr_y=0&amp;eid=95404669%2C95409688%2C95409938%2C122881369%2C122882387&amp;oid=2&amp;pvsid=2550689236516655&amp;tmod=1182836495&amp;uas=3&amp;nvt=7&amp;fc=1920&amp;brdim=0%2C0%2C0%2C0%2C1280%2C0%2C1280%2C720%2C1280%2C720&amp;vis=1&amp;rsz=%7C%7CeE%7C&amp;abl=CS&amp;pfx=0&amp;fu=128&amp;bc=23&amp;bz=1&amp;ifi=56&amp;uci=a!1k&amp;fsb=1&amp;dtd=70" data-google-container-id="a!1k" tabindex="0" title="Advertisement" aria-label="Advertisement"></iframe></div></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <section class="oc-tool-card" aria-label="Convertidor de Números Romanos">
+      <div id="romanError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field"><label for="romanMode">Dirección de conversión</label>
+          <select id="romanMode">
+            <option value="toRoman" selected="">Número → Romano (1–3999)</option>
+            <option value="toNum">Romano → Número (Canónico)</option>
+          </select>
+        </div>
+        <div class="oc-field"><label for="romanInput">Introduce un número o numeral romano</label><input type="text" id="romanInput" value="2024" autocomplete="off"></div>
+      </div>
+      <div class="oc-actions">
+        <button type="button" id="romanCalcBtn" class="oc-btn-primary">Convertir</button>
+        <button type="button" id="romanCopyBtn" class="oc-btn-secondary">Copiar resultado</button>
+        <button type="button" id="romanResetBtn" class="oc-btn-secondary">Restablecer</button>
+      </div>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-value" id="rResRoman">MMXXIV</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Entero decimal</div><div class="oc-result-value" id="rResDec" data-raw="2024">2024</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Desglose de valores</div><div class="oc-result-value" id="rResBreak" style="font-size:0.92rem;">1000 (M) + 1000 (M) + 10 (X) + 10 (X) + 4 (IV)</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Estado de validación</div><div class="oc-result-value" id="rResStatus" style="font-size:0.92rem;">Forma canónica válida</div></div>
+      </section></div>
+      <p class="oc-disclaimer">Admite números romanos estándar del 1 (I) al 3.999 (MMMCMXCIX) mediante validación canónica estricta de ida y vuelta.</p>
+    
+    <script>
+      (function () {
+        const MSG = {"errNum":"Introduce un número entero entre 1 y 3.999 (los números romanos estándar no representan 0, negativos, decimales ni valores mayores a 3.999).","errRoman":"Numeral romano inválido o no canónico. Solo se aceptan formas canónicas estándar desde I (1) hasta MMMCMXCIX (3.999).","statusValid":"Forma canónica válida"};
+        const TABLE = [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+        const VALS = { I:1, V:5, X:10, L:50, C:100, D:500, M:1000 };
+        function intToRoman(n) {
+          let rem = n, out = '', parts = [];
+          for (const [v, sym] of TABLE) {
+            while (rem >= v) { out += sym; parts.push(v + ' (' + sym + ')'); rem -= v; }
+          }
+          return { roman: out, breakdown: parts.join(' + ') };
+        }
+        function parseCanonicalRoman(str) {
+          const norm = str.trim().toUpperCase();
+          if (!norm || !/^[IVXLCDM]+$/.test(norm)) return null;
+          let total = 0;
+          for (let i = 0; i < norm.length; i++) {
+            const cur = VALS[norm[i]], nxt = VALS[norm[i + 1]] || 0;
+            if (cur < nxt) total -= cur; else total += cur;
+          }
+          if (total < 1 || total > 3999) return null;
+          const canon = intToRoman(total);
+          if (canon.roman !== norm) return null;
+          return { num: total, roman: canon.roman, breakdown: canon.breakdown };
+        }
+        function calc() {
+          const errEl = document.getElementById('romanError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const mode = document.getElementById('romanMode').value;
+          const raw = document.getElementById('romanInput').value.trim();
+          if (mode === 'toRoman') {
+            if (!/^\d+$/.test(raw)) { errEl.textContent = MSG.errNum; errEl.classList.add('visible'); return; }
+            const n = Number(raw);
+            if (!Number.isSafeInteger(n) || n < 1 || n > 3999) { errEl.textContent = MSG.errNum; errEl.classList.add('visible'); return; }
+            const res = intToRoman(n);
+            document.getElementById('rResRoman').textContent = res.roman;
+            const decEl = document.getElementById('rResDec'); decEl.textContent = String(n); decEl.dataset.raw = String(n);
+            document.getElementById('rResBreak').textContent = res.breakdown;
+            document.getElementById('rResStatus').textContent = MSG.statusValid;
+          } else {
+            const res = parseCanonicalRoman(raw);
+            if (!res) { errEl.textContent = MSG.errRoman; errEl.classList.add('visible'); return; }
+            document.getElementById('rResRoman').textContent = res.roman;
+            const decEl = document.getElementById('rResDec'); decEl.textContent = String(res.num); decEl.dataset.raw = String(res.num);
+            document.getElementById('rResBreak').textContent = res.breakdown;
+            document.getElementById('rResStatus').textContent = MSG.statusValid;
+          }
+        }
+        document.getElementById('romanCalcBtn').addEventListener('click', calc);
+        document.getElementById('romanCopyBtn').addEventListener('click', () => {
+          const mode = document.getElementById('romanMode').value;
+          const txt = mode === 'toRoman' ? document.getElementById('rResRoman').textContent : document.getElementById('rResDec').textContent;
+          if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        });
+        document.getElementById('romanResetBtn').addEventListener('click', () => {
+          document.getElementById('romanMode').value = 'toRoman';
+          document.getElementById('romanInput').value = '2024';
+          calc();
+        });
+        calc();
+      })();
+    </script>
+      <article class="oc2-card">
+
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Notación aditiva, sustractiva y validación canónica estricta</h2>
+  <p>Además de sumar símbolos en orden descendente, el sistema estándar emplea exactamente seis pares sustractivos: IV (4), IX (9), XL (40), XC (90), CD (400) y CM (900). Para evitar falsos positivos como IIII, VV, IC o MCMC, este convertidor aplica <strong>validación canónica de ida y vuelta</strong>: convierte el valor analizado de nuevo a romano estándar y solo acepta la entrada si coincide exactamente.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Reglas completas de conversión, ejemplos resueltos y desglose por valor</h2>
+  <p>Para convertir cualquier entero entre 1 y 3.999 a números romanos estándar basta descomponerlo en millares, centenas, decenas y unidades utilizando la tabla canónica (1000=M, 900=CM, 500=D, 400=CD, 100=C, 90=XC, 50=L, 40=XL, 10=X, 9=IX, 5=V, 4=IV, 1=I):</p>
+  <ul>
+    <li><strong>14 → XIV:</strong> 10 (X) + 4 (IV).</li>
+    <li><strong>39 → XXXIX:</strong> 30 (XXX) + 9 (IX).</li>
+    <li><strong>49 → XLIX:</strong> 40 (XL) + 9 (IX), nunca <code>IL</code>.</li>
+    <li><strong>99 → XCIX:</strong> 90 (XC) + 9 (IX), nunca <code>IC</code>.</li>
+    <li><strong>944 → CMXLIV:</strong> 900 (CM) + 40 (XL) + 4 (IV).</li>
+    <li><strong>1984 → MCMLXXXIV:</strong> 1000 (M) + 900 (CM) + 80 (LXXX) + 4 (IV).</li>
+    <li><strong>2024 → MMXXIV:</strong> 2000 (MM) + 20 (XX) + 4 (IV).</li>
+    <li><strong>3999 → MMMCMXCIX:</strong> 3000 (MMM) + 900 (CM) + 90 (XC) + 9 (IX).</li>
+  </ul>
+  <h3>Formas inválidas rechazadas por la validación canónica</h3>
+  <p>La gramática romana estándar impone tres reglas estrictas: (1) los símbolos <strong>I, X, C y M</strong> pueden repetirse como máximo tres veces consecutivas; (2) los símbolos <strong>V, L y D</strong> nunca se repiten ni restan; y (3) solo existen seis pares sustractivos legales (IV, IX, XL, XC, CD y CM). Por ello, cadenas como <code>IIII</code>, <code>VV</code>, <code>XXXX</code>, <code>IC</code>, <code>IL</code>, <code>XM</code>, <code>VX</code> o <code>MCMC</code> son rechazadas automáticamente por nuestra comprobación de ida y vuelta.</p>
+  <h3>Rango admitido (1–3.999), el cero y limitaciones históricas</h3>
+  <p>La notación romana estándar abarca exactamente del <strong>1 (I) al 3.999 (MMMCMXCIX)</strong> porque escribir 4.000 exigiría cuatro letras M seguidas. Aunque en la Edad Media se usó ocasionalmente una barra superior (<em>vinculum</em>) para multiplicar por mil, no forma parte de la notación estándar moderna. Tampoco existe un símbolo romano para el cero posicional, ya que el sistema nació para contar objetos y fechas antes de adoptarse el cero en Europa. Por eso este convertidor rechaza el cero, los números negativos, los decimales y cualquier valor superior a 3.999.</p>
+  <h3>Usos actuales de los números romanos</h3>
+  <p>Hoy en día los números romanos siguen siendo habituales en esferas de relojes, siglos históricos, capítulos y prólogos de libros, créditos de películas, numeración de monarcas y papas, estados de oxidación en química, análisis armónico en música y grandes eventos deportivos. Contar con un convertidor bidireccional que normaliza mayúsculas y minúsculas y valida estrictamente cada forma evita errores frecuentes al leer o escribir fechas y títulos formales.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Guía paso a paso para leer y escribir cualquier número romano (1–3999)</h2>
+  <p>Leer un número romano largo como <code>MCMLXXXIV</code> o <code>MMMCMXCIX</code> resulta muy sencillo cuando se examina de izquierda a derecha identificando primero los pares sustractivos. Cada vez que un símbolo menor precede inmediatamente a uno mayor dentro de los seis pares legales (<code>IV</code>, <code>IX</code>, <code>XL</code>, <code>XC</code>, <code>CD</code> o <code>CM</code>), ambos caracteres se agrupan como un único bloque restado. Todos los demás símbolos se suman directamente. Así, <code>MCMLXXXIV</code> se divide de inmediato en <code>M</code> (1.000) + <code>CM</code> (900) + <code>L</code> (50) + <code>XXX</code> (30) + <code>IV</code> (4) = <strong>1.984</strong>.</p>
+  <p>Para escribir un número romano a partir de un entero decimal, basta descomponer el número en millares (0–3000), centenas (0–900), decenas (0–90) y unidades (0–9), traducir cada bloque por separado y unir los resultados. Como cada cifra decimal tiene una única equivalencia romana estándar, existe exactamente una forma canónica para cada entero del 1 al 3.999. Esta unicidad es la base de nuestra validación canónica de ida y vuelta.</p>
+  <h3>Errores habituales al trabajar con números romanos</h3>
+  <ul>
+    <li><strong>Atajos sustractivos inválidos:</strong> Escribir <code>IC</code> para 99, <code>IL</code> para 49 o <code>XM</code> para 990 es incorrecto; siempre deben convertirse decenas y unidades por separado (<code>XCIX</code>, <code>XLIX</code>, <code>CMXC</code>).</li>
+    <li><strong>Repetir V, L o D:</strong> Escribir <code>VV</code>, <code>LL</code> o <code>DD</code> no está permitido porque ya existen <code>X</code>, <code>C</code> y <code>M</code>.</li>
+    <li><strong>Cuatro símbolos iguales seguidos:</strong> Aunque algunos relojes clásicos usan <code>IIII</code> por simetría estética frente a <code>VIII</code>, la norma canónica exige <code>IV</code> y rechaza <code>IIII</code>, <code>XXXX</code>, <code>CCCC</code> y <code>MMMM</code>.</li>
+    <li><strong>Introducir cero, negativos o decimales:</strong> Los números romanos estándar solo representan enteros positivos del 1 al 3.999. Los ceros iniciales en enteros válidos como <code>0042</code> se resuelven como 42 (<code>XLII</code>), mientras que <code>0</code>, <code>-10</code>, <code>3.5</code> y <code>4000</code> son rechazados con mensajes claros.</li>
+  </ul>
+  <p>Tanto si necesitas comprobar el año de una película, leer una inscripción histórica, numerar capítulos de un libro o estudiar sistemas numéricos antiguos, este Convertidor de Números Romanos ofrece resultados bidireccionales exactos, normalización automática de mayúsculas y minúsculas, y validación canónica estricta en todo el rango estándar de <code>I</code> (1) a <code>MMMCMXCIX</code> (3.999).</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Tabla de referencia completa, siglos históricos y validación profesional</h2>
+  <p>Uno de los usos más frecuentes de los números romanos en español es la escritura de siglos, congresos, capítulos, tomos y fechas históricas. Recuerda que el siglo I abarca los años 1 a 100, el siglo XIX los años 1801 a 1900, el siglo XX los años 1901 a 2000 y el siglo XXI los años 2001 a 2100. Del mismo modo, años célebres siguen patrones canónicos claros: 1492 se escribe <code>MCDXCII</code>, 1776 es <code>MDCCLXXVI</code>, 1900 es <code>MCM</code>, 1999 es <code>MCMXCIX</code>, 2000 es <code>MM</code> y 2026 es <code>MMXXVI</code>.</p>
+  <h3>Bloques constructivos por valor posicional</h3>
+  <ul>
+    <li><strong>Unidades (1–9):</strong> I, II, III, IV, V, VI, VII, VIII, IX.</li>
+    <li><strong>Decenas (10–90):</strong> X, XX, XXX, XL, L, LX, LXX, LXXX, XC.</li>
+    <li><strong>Centenas (100–900):</strong> C, CC, CCC, CD, D, DC, DCC, DCCC, CM.</li>
+    <li><strong>Millares (1.000–3.000):</strong> M, MM, MMM.</li>
+  </ul>
+  <h3>Por qué fallan los algoritmos simples y cómo garantiza exactitud nuestra comprobación</h3>
+  <p>Muchos convertidores básicos recorren los caracteres de izquierda a derecha sumando o restando según el símbolo siguiente sin verificar la gramática. Con ese método ingenuo, cadenas claramente inválidas como <code>IL</code>, <code>IC</code>, <code>VX</code>, <code>IIII</code>, <code>XXXX</code>, <code>VV</code> o <code>MCMC</code> producen un número engañoso sin avisar al usuario. Nuestro Convertidor de Números Romanos aplica una comprobación estricta en dos fases: tras limpiar espacios y normalizar a mayúsculas, analiza el valor entero, reconstruye el numeral romano canónico a partir de ese entero y solo acepta la entrada si la cadena reconstruida coincide exactamente carácter por carácter con la entrada normalizada.</p>
+  <h3>Consejos prácticos para evitar confusiones frecuentes</h3>
+  <p>Al convertir números a romanos, recuerda que el rango estándar abarca exactamente del 1 al 3.999. Si introduces ceros a la izquierda en un entero positivo válido (como <code>0042</code>), la herramienta lo interpreta limpiamente como 42 (<code>XLII</code>) mostrando el entero normalizado. En cambio, el cero, los números negativos, los decimales y cualquier cifra igual o superior a 4.000 se rechazan con un mensaje explicativo, porque la notación romana estándar no los representa sin símbolos extendidos especiales.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Historia breve y lista de comprobación para números romanos</h2>
+  <p>El sistema de numeración romano evolucionó a partir de marcas de conteo etruscas y se consolidó durante la República y el Imperio Romano para registrar fechas, censos, monumentos y cuentas comerciales. Aunque fue sustituido progresivamente en Europa por la numeración indoarábiga durante la Baja Edad Media debido a la comodidad del valor posicional y del cero para multiplicar y dividir, los números romanos conservaron un enorme valor cultural y ceremonial que perdura hasta hoy.</p>
+  <h3>Lista rápida de verificación antes de usar un número romano</h3>
+  <ul>
+    <li><strong>Rango estándar 1–3.999:</strong> Comprueba que el valor sea un entero positivo dentro del límite estándar.</li>
+    <li><strong>Solo siete letras válidas:</strong> I, V, X, L, C, D y M (normalizadas a mayúsculas).</li>
+    <li><strong>Regla de repetición:</strong> I, X, C y M pueden aparecer hasta tres veces seguidas; V, L y D nunca se repiten.</li>
+    <li><strong>Seis pares sustractivos únicos:</strong> IV, IX, XL, XC, CD y CM; cualquier otra resta como IC, IL o XM es inválida.</li>
+    <li><strong>Validación de ida y vuelta:</strong> Verifica siempre que al reconvertir el entero obtenido a romano se reproduzca exactamente la misma cadena original.</li>
+  </ul>
+  <p>Al aplicar estas cinco comprobaciones automáticamente en ambos sentidos, este Convertidor de Números Romanos garantiza resultados fiables, claros y completamente ajustados a la norma canónica internacional.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Verificación práctica en documentos históricos y educativos</h2>
+  <p>Cuando necesites transcribir inscripciones antiguas, numerar apéndices académicos o comprobar el año de estreno de una obra clásica, introduce el texto directamente en el modo Romano → Número sin preocuparte por mayúsculas, minúsculas o espacios sobrantes. La validación canónica te confirmará al instante si la grafía respeta el estándar oficial del 1 al 3.999 y te mostrará el desglose exacto por millares, centenas, decenas y unidades para facilitar el aprendizaje.</p>
+</section>
+      </article>
+
+<section class="oc-related-section"><h2>Convertidores y Calculadoras Relacionadas</h2><div class="oc-related-grid"><a class="oc-related-card" href="/es/convertidor-base-numerica"><h3>Convertidor de Base Numérica</h3><p>Convierte enteros exactos BigInt entre binario, octal, decimal, hexadecimal y base 2–36.</p></a>
+<a class="oc-related-card" href="/es/calculadora-fracciones"><h3>Calculadora de Fracciones</h3><p>Simplifica y opera fracciones exactas.</p></a>
+<a class="oc-related-card" href="/es/calculadora-cientifica"><h3>Calculadora Científica</h3><p>Evalúa expresiones algebraicas y científicas.</p></a>
+<a class="oc-related-card" href="/es/calculadora-circulo"><h3>Calculadora de Círculo</h3><p>Calcula radio, diámetro, circunferencia y área.</p></a></div></section>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_1_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1200px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"></div></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </div>
+  <div class="oc-panel-result"></div></div>
+  <div class="oc-panel-result">
+<div class="oc-result-box primary"><div class="oc-result-label">Número romano</div>
+  </div>
+</div>
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>¿Qué son los números romanos y cómo funciona su sistema?</h2>
+  <p>Los números romanos forman un sistema numérico aditivo y sustractivo originado en la antigua Roma que combina siete letras latinas (I, V, X, L, C, D y M) para representar enteros estándar del <strong>1 al 3.999</strong>. Aunque hoy usamos el sistema decimal posicional, los números romanos siguen presentes en relojes, siglos, capítulos, títulos reales y fechas formales.</p>
+</section>
+<section class="oc-faq-section oc-panel2-faq-section" id="faq"><h2>Preguntas Frecuentes</h2><div class="oc-faq-list"><details class="oc-faq-item"><summary>¿Cuáles son los siete símbolos romanos estándar?</summary><p>Son I (1), V (5), X (10), L (50), C (100), D (500) y M (1.000).</p></details>
+<details class="oc-faq-item"><summary>¿Cuál es el número máximo en notación romana estándar?</summary><p>3.999, escrito MMMCMXCIX. Valores de 4.000 o más requieren notación extendida con barra superior (vinculum).</p></details>
+<details class="oc-faq-item"><summary>¿Por qué no existe el cero en números romanos?</summary><p>El sistema romano surgió para contar y comerciar antes de que el cero posicional se adoptara en Europa; comienza en 1 (I).</p></details>
+<details class="oc-faq-item"><summary>¿Cómo funciona la notación sustractiva?</summary><p>Existen seis pares válidos: IV (4), IX (9), XL (40), XC (90), CD (400) y CM (900).</p></details>
+<details class="oc-faq-item"><summary>¿Por qué se rechazan formas como IIII, VV, IC o IL?</summary><p>Porque infringen las reglas canónicas de repetición y sustracción estándar.</p></details>
+<details class="oc-faq-item"><summary>¿Cómo valida este convertidor un numeral romano?</summary><p>Analiza el texto normalizado, calcula el entero y lo reconvierte a romano canónico; solo lo acepta si coincide exactamente.</p></details>
+<details class="oc-faq-item"><summary>¿Se aceptan letras minúsculas?</summary><p>Sí, las entradas en minúsculas o mixtas se normalizan automáticamente a mayúsculas antes de validar.</p></details>
+<details class="oc-faq-item"><summary>¿Cómo se escriben 2024 y 1984 en números romanos?</summary><p>2024 es MMXXIV y 1984 es MCMLXXXIV.</p></details>
+<details class="oc-faq-item"><summary>¿Cómo se tratan los ceros a la izquierda en modo número?</summary><p>Ceros iniciales en enteros positivos válidos (como 0042) se interpretan como 42 (XLII), mientras que 0 se rechaza.</p></details>
+<details class="oc-faq-item"><summary>¿Dónde se usan hoy en día los números romanos?</summary><p>En relojes, siglos, capítulos de libros, años de películas, monarcas y eventos deportivos.</p></details></div></section>
+<nav class="oc-related-links" aria-label="Relacionados:">
+  <span><strong>Relacionados:</strong></span> <a href="/es/calculadora-imc">Calculadora IMC</a> <a href="/es/length">Conversor de Longitud</a> <a href="/es/weight-mass">Conversor de Peso</a> <a href="/es/temperature">Conversor de Temperatura</a>
+</nav>
+</main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/es/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Herramientas y calculadoras precisas, gratuitas y de alta precisión en línea. Cada fórmula está verificada matemáticamente y orientada a la privacidad.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Destacadas</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/es/calculadora-amortizacion">Tabla de Amortización</a></li>
+            <li><a href="/es/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/es/calculadora-porcentajes">Calculadora de Porcentajes</a></li>
+            <li><a href="/es/calculadora-margen">Calculadora de Margen</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/temperature">Convertidor de Temperatura</a></li>
+            <li><a href="/es/currency">Convertidor de Divisas</a></li>
+            <li><a href="/es/length">Convertidor de Longitud</a></li>
+            <li><a href="/es/weight-mass">Peso y Masa</a></li>
+            <li><a href="/es/volume-capacity">Volumen y Capacidad</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Información y Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/about">Acerca de OmniConverter</a></li>
+            <li><a href="/es/contact">Contacto y Soporte</a></li>
+            <li><a href="/es/privacy-policy">Política de Privacidad</a></li>
+            <li><a href="/es/terms">Términos de Servicio</a></li>
+            <li><a href="/es/sitemap">Mapa del Sitio</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>© 2026 OmniConverter. Todos los derechos reservados. Cálculos con fines informativos.</span>
+        <span>Plataforma independiente de utilidades digitales de precisión.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer=""></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menú de navegación";
+    const closeLbl = "Cerrar menú de navegación";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+
+
+</body><iframe id="google_esf" name="google_esf" src="https://googleads.g.doubleclick.net/pagead/html/r20261203/r20190131/zrt_lookup.html" style="display: none;"></iframe></html>

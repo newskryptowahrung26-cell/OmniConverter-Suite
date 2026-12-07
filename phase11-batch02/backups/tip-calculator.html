@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tip Calculator: Gratuity, Bill Splitting & Total Per Person</title>
+  <meta name="description" content="Calculate restaurant tips, custom gratuity percentages, and split bills evenly per person online. Free, instant, mobile-friendly tip calculator.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/tip-calculator">
+
+  <!-- App Icons & Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/logo.png">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.omniconverter.co.uk/tip-calculator#webpage",
+      "url": "https://www.omniconverter.co.uk/tip-calculator",
+      "name": "Tip Calculator: Gratuity, Bill Splitting & Total Per Person",
+      "isPartOf": {
+        "@id": "https://www.omniconverter.co.uk/#website"
+      },
+      "inLanguage": "en-GB",
+      "dateModified": "2026-11-26"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.omniconverter.co.uk/tip-calculator#app",
+      "name": "Tip Calculator",
+      "url": "https://www.omniconverter.co.uk/tip-calculator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Tip Calculator; instant calculations, zero server storage, complete privacy",
+      "publisher": {
+        "@id": "https://www.omniconverter.co.uk/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.omniconverter.co.uk/tip-calculator#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.omniconverter.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tip Calculator"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  </head>
+<body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex flex-col justify-between">
+
+  <!-- Header & Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2">
+          <img src="/logo.png" alt="OmniConverter" class="h-8 w-8 object-contain">
+          <span class="font-bold text-lg text-slate-800">OmniConverter</span>
+        </a>
+      </div>
+      <nav class="hidden md:flex items-center gap-4 text-sm font-medium text-slate-600">
+        <a href="/" class="hover:text-indigo-600">Home</a>
+        <a href="/blog" class="hover:text-indigo-600">Blog</a>
+        <span class="text-indigo-600 font-semibold">Tip Calculator</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+    
+    <!-- Title Section -->
+    <div class="mb-6 text-center">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Tip Calculator</h1>
+      <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl mx-auto">Calculate restaurant gratuity, custom tip percentages, and split checks evenly.</p>
+    </div>
+
+    <!-- AdSense Top Banner -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Interactive Calculator App -->
+    <div class="calc-container" id="calculator-app" data-tool="tip" data-loc="en">
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="oc-input-label">Bill Amount</label>
+          <input type="number" id="tip-bill" class="oc-input-field" value="100" min="0" step="any">
+        </div>
+        <div>
+          <label class="oc-input-label">Tip Percentage (%)</label>
+          <input type="number" id="tip-percentage" class="oc-input-field" value="18" min="0" max="100" step="0.5">
+        </div>
+        <div>
+          <label class="oc-input-label">Split Between (People)</label>
+          <input type="number" id="tip-split" class="oc-input-field" value="2" min="1" max="100" step="1">
+        </div>
+        <div>
+          <label class="oc-input-label">Currency</label>
+          <select id="tip-currency" class="oc-input-field">
+            <option value="USD" selected>USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="BRL">BRL (R$)</option>
+            <option value="CAD">CAD (C$)</option>
+            <option value="AUD">AUD (A$)</option>
+          </select>
+        </div>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button type="button" id="tip-calc-btn" class="oc-btn-primary">Calculate Tip</button>
+        <button type="button" id="tip-reset-btn" class="oc-btn-secondary">Reset</button>
+      </div>
+      <div class="mt-6 p-4 bg-slate-100 rounded-lg border border-slate-200">
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">Total Per Person</span>
+        <div id="tip-result" class="text-2xl sm:text-3xl font-extrabold text-indigo-600">—</div>
+        <div id="tip-steps"></div>
+      </div>
+    </div>
+
+    <!-- AdSense Mid/Bottom Banner -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Rich Explanatory Content & FAQs -->
+    <article class="oc-prose mt-8">
+      
+      <h2>The Mathematics and Social Etiquette of Tipping</h2>
+      <p>Tipping is a widespread financial convention across dining, hospitality, personal grooming, and delivery services. While customs vary considerably around the world, computing gratuities quickly and dividing restaurant bills fairly among dining companions is a practical daily requirement. This tip calculator processes bill subtotals, applies custom or benchmark tip percentages, and splits both gratuity and total charges evenly across any party size with mathematical precision.</p>
+      <p>In service-based industries, particularly within North America and certain hospitality sectors globally, gratuities represent a substantial portion of service workers' take-home earnings. Understanding how gratuity percentages scale with bill sizes prevents awkward dining math, ensures fair compensation for attentive service, and guarantees that every participant in a shared meal contributes their exact equitable share.</p>
+
+      <h2>Mathematical Mechanics of Gratuity Calculations</h2>
+      <p>Calculating a tip involves straightforward linear percentage arithmetic. To determine the gratuity amount from a base bill total:</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        Total Tip = Bill Amount × (Tip Percentage / 100)
+      </div>
+      <p>Adding the calculated tip to the original bill yields the final payment amount:</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        Total Bill with Tip = Bill Amount + Total Tip
+      </div>
+      <p>When dining in a group, dividing the combined expense among diners requires dividing both the gratuity and final total by the number of contributing participants:</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        Share Per Person = Total Bill with Tip / Number of People
+      </div>
+      <p>For example, if four colleagues share a $120.00 dinner bill and decide on an 18% gratuity: the tip equals $120.00 × 0.18 = $21.60. The total bill becomes $141.60. Dividing $141.60 by four people gives an exact individual share of $35.40 (comprising $30.00 of base bill and $5.40 of tip per person).</p>
+
+      <h2>Standard Tipping Benchmarks Across Common Services</h2>
+      <p>Tipping percentages differ depending on the quality of service, venue type, and geographical region. In the United States and Canada, standard conventions include:</p>
+      <ul>
+        <li><strong>Sit-down Restaurant Dining:</strong> 15% for acceptable service, 18% for good service, and 20% to 25% for exceptional service. For large parties (often six or more diners), restaurants frequently add an automatic gratuity of 18% to 20% directly to the bill.</li>
+        <li><strong>Food Delivery and Couriers:</strong> $3.00 to $5.00 minimum for small orders, or 15% to 20% for larger or long-distance orders, particularly in adverse weather conditions.</li>
+        <li><strong>Bartenders:</strong> $1.00 to $2.00 per standard beer or wine pour, or 15% to 20% of the total bar tab for complex crafted cocktails.</li>
+        <li><strong>Taxi and Rideshare Services:</strong> 10% to 15% for safe, direct journeys, increasing to 20% when the driver assists with heavy luggage or navigates severe traffic.</li>
+        <li><strong>Hairdressers, Barbers, and Personal Care:</strong> 15% to 20% of the total service cost is customary for dedicated personal attention.</li>
+      </ul>
+
+      <h2>Should You Tip on Pre-Tax or Post-Tax Totals?</h2>
+      <p>A frequent debate among diners is whether gratuities should be calculated on the pre-tax food subtotal or the post-tax final total. Traditional etiquette guidelines state that tips should be computed strictly on the subtotal of food and beverages consumed, excluding government sales taxes or local surcharges. Because sales tax is a government levy rather than a service provided by waitstaff, calculating gratuities on pre-tax figures represents the standard etiquette practice.</p>
+      <p>However, many point-of-sale terminal presets automatically calculate recommended tip percentages on the post-tax total. While the financial difference is modest on small checks (typically a few dollars), conscious diners often check the itemized receipt to ensure their tip aligns with their intended pre-tax percentage.</p>
+
+      <h2>Global Tipping Norms: A Cross-Cultural Comparison</h2>
+      <p>Tipping customs reflect varied legal, labor, and economic structures across different continents:</p>
+      <ul>
+        <li><strong>United States and Canada:</strong> Tipping is culturally expected and economically institutionalized, as minimum wage laws often permit lower base wages for tipped employees.</li>
+        <li><strong>United Kingdom and Europe:</strong> Service charges (typically 10% to 12.5%) are frequently included directly in the bill. Where no charge is included, rounding up the bill or leaving a modest 5% to 10% cash tip for good service is appreciated but voluntary.</li>
+        <li><strong>Japan and South Korea:</strong> Tipping is not customary and can even be perceived as confusing or disrespectful, as excellent service is considered a standard professional duty included in the price.</li>
+        <li><strong>Australia and New Zealand:</strong> Hospitality workers receive higher base award wages under national labor regulations. Tipping is entirely discretionary and reserved for genuinely outstanding service.</li>
+        <li><strong>Latin America:</strong> In countries such as Mexico and Brazil, a discretionary tip (la propina or taxa de serviço of 10%) is customary and frequently listed as a separate suggestion on the check.</li>
+      </ul>
+
+      <h2>Practical Etiquette for Bill Splitting</h2>
+      <p>When sharing meals among friends or coworkers, establishing payment expectations early prevents misunderstandings. If dining companions order substantially different meals (for instance, one guest orders multiple cocktails while another drinks water), an itemized split is fairer than an even split. However, for casual gatherings with comparable dishes, an even split calculated via this tool offers the smoothest and fastest resolution.</p>
+
+      
+      <h2>Digital Payment Terminals and Prompt Fatigue</h2>
+      <p>The proliferation of handheld tablet POS systems has introduced tip prompts into transactions that previously never involved gratuities, including self-service bakeries, convenience kiosks, and retail checkout lanes. This widespread phenomenon, often described as prompt fatigue, creates social pressure for consumers.</p>
+      <p>Etiquette experts emphasize that tipping on counter service remains strictly optional. While leaving spare change or a modest dollar token is a gracious gesture for friendly baristas or counter staff, selecting 'No Tip' on purely automated or grab-and-go transactions is entirely reasonable and socially acceptable.</p>
+
+      <!-- FAQ Section -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
+        <div class="space-y-4">
+          
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Is it customary to tip on the pre-tax or post-tax bill amount?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Standard dining etiquette recommends calculating tips on the pre-tax subtotal of food and drinks, because sales tax is a mandatory government fee rather than part of the service provided by the staff.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What is an automatic gratuity and can it be adjusted?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              An automatic gratuity is a mandatory service charge (often 18% to 20%) added by restaurants for large dining parties. If service is demonstrably substandard, diners can speak with a manager to request an adjustment.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>How much should I tip for takeout food orders?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Tipping on takeout is generally optional. However, leaving 10% or a few dollars in the tip jar is customary appreciation for back-of-house staff who package orders, verify condiments, and prepare food.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>How do I split a restaurant tip evenly among friends?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Divide the total bill (including the calculated gratuity) by the number of people in the dining party. This calculator automatically computes both the total payment and the tip amount per person.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Tools Grid -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg font-bold text-slate-900 mb-3">Related Calculators & Tools</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          
+          <a href="/percentage-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Percentage Calculator</a>
+
+          <a href="/sales-tax-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Sales Tax Calculator</a>
+
+          <a href="/loan-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Loan Calculator</a>
+
+          <a href="/roi-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">ROI Calculator</a>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4">
+      <p>&copy; 2026 OmniConverter. Accurate, free, high-precision tools and calculations online.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    // FAQ Accordion Toggle Interaction
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.oc-panel2-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const answer = btn.nextElementSibling;
+          if (answer) {
+            const isVisible = answer.style.display === 'block';
+            answer.style.display = isVisible ? 'none' : 'block';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

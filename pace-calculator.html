@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pace Calculator: Running Pace, Splits & Race Finish Time</title>
+  <meta name="description" content="Calculate running pace per kilometer and mile, convert treadmill speed, and project race split times online. Free, instant running pace calculator.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/pace-calculator">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/pace-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-ritmo">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/tempolaufrechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-ritmo">
+
+  <!-- App Icons & Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/logo.png">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Core Stylesheet -->
+
+  <!-- Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.omniconverter.co.uk/pace-calculator#webpage",
+      "url": "https://www.omniconverter.co.uk/pace-calculator",
+      "name": "Pace Calculator: Running Pace, Splits & Race Finish Time",
+      "isPartOf": {
+        "@id": "https://www.omniconverter.co.uk/#website"
+      },
+      "inLanguage": "en-GB",
+      "dateModified": "2026-11-26"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.omniconverter.co.uk/pace-calculator#app",
+      "name": "Pace Calculator",
+      "url": "https://www.omniconverter.co.uk/pace-calculator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Pace Calculator; instant calculations, zero server storage, complete privacy",
+      "publisher": {
+        "@id": "https://www.omniconverter.co.uk/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.omniconverter.co.uk/pace-calculator#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.omniconverter.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pace Calculator"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Pace Calculator provide?","acceptedAnswer":{"@type":"Answer","text":"Calculate running pace per kilometer and mile, convert treadmill speed, and project race split times online. Free, instant running pace calculator."}},{"@type":"Question","name":"Is Pace Calculator free and accurate?","acceptedAnswer":{"@type":"Answer","text":"Yes, Pace Calculator is 100% free and uses verified standard formulas directly in your browser."}}]}</script>
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights & Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="oc-calc-container oc-fw-main oc2-card">
+    <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/finance-calculators">Fitness & Running</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <span style="color:var(--vip-text-headline); font-weight:600;">Pace Calculator</span>
+    </nav>
+
+    <div class="oc-calc-header">
+      <h1 class="oc-calc-title">Pace Calculator</h1>
+      <p class="oc-calc-desc">Calculate running pace per kilometer and mile, convert treadmill speed, and project race split times online. Free, instant running pace calculator.</p>
+    </div>
+
+    <!-- AdSense Top Banner -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <div class="oc-calc-grid">
+      <!-- Interactive Calculator App -->
+    <div class="calc-container oc2-card" id="calculator-app" data-tool="pace" data-loc="en">
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="oc-input-label">Distance</label>
+          <input type="number" id="pace-dist" class="oc-input-field" value="10" min="0.01" step="any" aria-label="Distance">
+        </div>
+        <div>
+          <label class="oc-input-label">Distance Unit</label>
+          <select id="pace-unit" class="oc-input-field" aria-label="Distance Unit">
+            <option value="km" selected>Kilometres (km)</option>
+            <option value="miles">Miles (mi)</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="oc-input-label">Time (Hours : Min : Sec)</label>
+          <div class="grid grid-cols-3 gap-2">
+            <input type="number" id="pace-hours" class="oc-input-field" value="0" min="0" max="99" placeholder="h" aria-label="Time (Hours : Min : Sec)">
+            <input type="number" id="pace-min" class="oc-input-field" value="50" min="0" max="59" placeholder="m" aria-label="m">
+            <input type="number" id="pace-sec" class="oc-input-field" value="0" min="0" max="59" placeholder="s" aria-label="s">
+          </div>
+        </div>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button type="button" id="pace-calc-btn" class="oc-btn-primary">Calculate Pace</button>
+        <button type="button" id="pace-reset-btn" class="oc-btn-secondary">Reset</button>
+      </div>
+      <div class="mt-6 p-4 bg-slate-100 rounded-lg border border-slate-200">
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">Average Pace</span>
+        <div id="pace-result" class="text-2xl sm:text-3xl font-extrabold text-indigo-600">—</div>
+        <div id="pace-steps"></div>
+      </div>
+    </div>
+    </div>
+
+    <!-- AdSense Mid/Bottom Banner -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Rich Explanatory Content & FAQs -->
+    <article class="oc-prose mt-8">
+      
+      <h2>The Biomechanics and Mathematics of Running Pace</h2>
+      <p>In endurance athletics, running, cycling, and competitive racewalking, pace represents the rate of activity measured as time per unit of distance (typically expressed in minutes per kilometer or minutes per mile). While motorized vehicle speed is traditionally expressed as distance over time (miles per hour or kilometers per hour), endurance athletes prefer pace because it directly quantifies the elapsed time required to complete designated training splits and race distances. This running pace calculator converts elapsed time and distance into exact pace per kilometer, pace per mile, and equivalent velocity metrics.</p>
+      <p>Whether you are training for your first 5K fun run, preparing a training plan for a half marathon, aiming for a Boston Marathon qualifying time, or managing interval splits during track workouts, maintaining an accurate understanding of your target running pace is essential. Proper pace calibration prevents the common pitfall of starting races too aggressively, which depletes glycogen stores prematurely and induces severe physiological fatigue.</p>
+
+      <h2>Mathematical Mechanics of Pace Calculation</h2>
+      <p>Computing running pace requires converting compound clock time (hours, minutes, seconds) into a uniform base metric (total elapsed seconds), dividing by distance, and formatting the quotient back into standard sexagesimal running notation.</p>
+
+      <h3>1. Calculating Pace Per Unit Distance</h3>
+      <p>First, calculate total elapsed seconds (T_seconds):</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        T_seconds = (Hours × 3600) + (Minutes × 60) + Seconds
+      </div>
+      <p>Next, divide total seconds by the distance in kilometers or miles to determine seconds required per unit:</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        Seconds Per Unit = T_seconds / Distance
+      </div>
+      <p>Finally, convert seconds per unit into minutes and seconds format:</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        Pace Minutes = ⌊Seconds Per Unit / 60⌋  &nbsp;|&nbsp;  Pace Seconds = Seconds Per Unit mod 60
+      </div>
+      <p>For example, if a runner finishes a 10-kilometer road race in 50 minutes flat (3,000 total seconds): dividing 3,000 seconds by 10 kilometers yields exactly 300 seconds per kilometer. Dividing 300 by 60 gives 5 minutes and 0 seconds, or a pace of 5:00 min/km. Converting to imperial units (10 km ≈ 6.2137 miles), dividing 3,000 seconds by 6.2137 miles gives 482.8 seconds per mile, which translates into an average pace of 8:03 min/mile.</p>
+
+      <h2>Converting Between Running Pace and Speed (km/h & mph)</h2>
+      <p>Athletes frequently need to translate treadmill speed dial settings (which display kilometers per hour or miles per hour) into equivalent running pace. The inverse relationship between speed and pace is expressed by:</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        Speed (km/h) = 60 / Pace (min/km)  &nbsp;|&nbsp;  Speed (mph) = 60 / Pace (min/mile)
+      </div>
+      <p>Conversely, converting treadmill speed to pace divides 60 by the displayed speed setting. For instance, running at a treadmill setting of 12.0 km/h corresponds directly to 60 / 12 = 5.0 minutes per kilometer (5:00 min/km). A treadmill setting of 7.5 mph translates to 60 / 7.5 = 8.0 minutes per mile (8:00 min/mile).</p>
+
+      <h2>Standard Benchmark Race Distances</h2>
+      <p>Competitive endurance running categorizes road and track events into standardized distances worldwide:</p>
+      <ul>
+        <li><strong>5K (5.00 km / 3.107 miles):</strong> The most popular community road racing distance, requiring high aerobic capacity and lactate threshold efficiency. A 25-minute finish demands a 5:00 min/km (8:03 min/mi) pace.</li>
+        <li><strong>10K (10.00 km / 6.214 miles):</strong> A classic endurance benchmark balancing speed and stamina. Finishing under 45 minutes requires a sustained pace of 4:30 min/km (7:15 min/mi).</li>
+        <li><strong>Half Marathon (21.0975 km / 13.1094 miles):</strong> Demands extensive aerobic base training and fueling strategies. Breaking the coveted 2-hour barrier requires maintaining a consistent 5:41 min/km (9:09 min/mi) pace.</li>
+        <li><strong>Marathon (42.195 km / 26.2188 miles):</strong> The premier distance in endurance athletics. Achieving a sub-4-hour marathon finish requires an average pace of 5:41 min/km (9:09 min/mi), while a Boston Qualifying (BQ) standard often demands maintaining paces between 4:15 and 4:55 min/km depending on age and gender brackets.</li>
+      </ul>
+
+      <h2>Pacing Strategies: Negative Splits vs. Even Splits</h2>
+      <p>Sports science research across major international marathons consistently demonstrates that the most successful distance runners employ an even pacing or negative split strategy. A negative split occurs when an athlete completes the second half of a race slightly faster than the first half. By conserving muscular glycogen and preventing premature lactic acidosis during the initial miles, athletes preserve cardiovascular stamina for a strong finishing kick.</p>
+      <p>Conversely, positive splitting (starting too fast and slowing down substantially in the closing stages) produces severe performance decay known colloquially as 'hitting the wall' (bonking), caused by glycogen depletion and neuromuscular fatigue.</p>
+
+      
+      <h2>Heart Rate Zones and Pacing Calibration</h2>
+      <p>Modern distance running pairs pace metrics with cardiovascular heart rate training zones. Aerobic base building (Zone 2, typically 60% to 70% of maximum heart rate) develops mitochondrial density, capillarization, and fat oxidation efficiency. While interval tempo sessions push into lactate threshold (Zone 4), over 80% of weekly training volume should remain at a conversational, easy aerobic pace.</p>
+      <p>Environmental factors like ambient temperature, humidity, wind resistance, and elevation changes also alter physical effort. On hot summer afternoons or steep trail inclines, adjusting your target pace by 15 to 30 seconds per kilometer prevents heat exhaustion and cardiac drift, ensuring consistent training adaptations.</p>
+
+      
+
+<div class="oc2-verified-example-section" style="margin:1.75rem 0;">
+  <h3>Verified Worked Example: Pace Calculator</h3>
+  <div class="gds-formula-dark">Pace = Total Time / Distance</div>
+  <ul>
+    <li><strong>Inputs:</strong> Distance = 10 km | Time = 50:00 (50 minutes)</li>
+    <li><strong>Calculation:</strong> 50 min / 10 km = 5.00 min/km</li>
+    <li><strong>Verified Result:</strong> 5:00 min/km (8:03 min/mile | 12.0 km/h)</li>
+  </ul>
+  <div class="gds-scenario-box"><strong>Interpretation:</strong> Running 10 km in 50 minutes requires a steady 5:00 min/km pace.</div>
+</div>
+<h3>How to Interpret Results Step by Step</h3>
+    <p>To get the most reliable insights from the Pace Calculator, follow a structured four-step workflow:</p>
+    <ul>
+      <li><strong>1. Verify Inputs:</strong> Double-check that every value is entered in the intended scale with no missing zeros or inverted signs.</li>
+      <li><strong>2. Select Parameters:</strong> Choose the exact units, rates, or intervals that reflect your real-world scenario.</li>
+      <li><strong>3. Review the Primary Output &amp; Breakdown:</strong> Inspect both the headline result and the supporting formula breakdown to understand how each input drives the final number.</li>
+      <li><strong>4. Compare Scenarios:</strong> Run at least two alternative configurations (such as conservative vs. optimistic inputs) to evaluate sensitivity before making a decision.</li>
+    </ul>
+<h3>Practical Scenarios &amp; Real-World Applications</h3>
+    <p><strong>Scenario 1, Everyday Planning:</strong> When you need a fast, dependable answer without building a custom spreadsheet, entering your baseline numbers delivers an immediate result in seconds. The clean result card layout makes it effortless to test multiple adjustments back-to-back.</p>
+    <p><strong>Scenario 2, Professional Quality Control:</strong> Engineers, financial analysts, educators, students, and contractors use the Pace Calculator as a rapid sanity check alongside specialized software. Repeating the calculation with reference values helps spot discrepancies in invoices, blueprints, vendor quotes, or international data tables.</p>
+    <p><strong>Scenario 3, Cross-Border Standardization (SI &amp; Imperial):</strong> Collaborating across regions frequently involves mixing metric and imperial specifications. Having an exact, repeatable reference eliminates costly misunderstandings and speeds up documentation.</p>
+<h3>Common Mistakes &amp; How to Avoid Them</h3>
+    <p>Even with automated tools, most discrepancies stem from input errors. Frequent mistakes include mixing incompatible units inside a single calculation, rounding intermediate figures too early, confusing nominal and effective rates, or entering values outside physically valid bounds.</p>
+    <p>To prevent these errors, review each field label before clicking calculate, perform a quick order-of-magnitude sanity check, and keep full decimal precision whenever a result feeds into a downstream step.</p>
+
+</div>
+<!-- FAQ Section -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
+        <div class="space-y-4">
+          
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What is the difference between pace and speed?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Speed measures distance traveled per unit of time (such as km/h or mph). Pace measures the time required to travel a fixed unit of distance (such as minutes per kilometer or minutes per mile), which runners prefer for tracking split times.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>How do I calculate what pace I need to run a sub-4-hour marathon?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              A marathon is 42.195 km (26.22 miles). To finish in under 4 hours (3:59:59), you must maintain an average pace of 5 minutes 41 seconds per kilometer (5:41 min/km) or 9 minutes 9 seconds per mile (9:09 min/mi).
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>How does treadmill speed convert to running pace?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              To convert treadmill speed to pace, divide 60 by the speed. For example, 10 km/h on a treadmill equals 60 / 10 = 6:00 min/km pace. Similarly, 6.0 mph equals 60 / 6 = 10:00 min/mile pace.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What is a negative split in distance running?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              A negative split means running the second half of a race faster than the first half. It is widely regarded by running coaches as the most physiologically optimal strategy for setting personal records in endurance racing.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Tools Grid -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg font-bold text-slate-900 mb-3">Related Calculators & Tools</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          
+          <a href="/speed" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Speed Converter</a>
+
+          <a href="/length" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Length Converter</a>
+
+          <a href="/calorie-deficit-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Calorie Deficit</a>
+
+          <a href="/tdee-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">TDEE Calculator</a>
+        </div>
+      </div>
+    </article>
+    
+
+    
+  
+
+</main>
+
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    // FAQ Accordion Toggle Interaction
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.oc-panel2-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const answer = btn.nextElementSibling;
+          if (answer) {
+            const isVisible = answer.style.display === 'block';
+            answer.style.display = isVisible ? 'none' : 'block';
+          }
+        });
+      });
+    });
+  </script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

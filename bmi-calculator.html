@@ -3,201 +3,134 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BMI Calculator: Body Mass Index in kg, lbs & Stone Calc</title>
-  <meta name="description" content="Calculate your Body Mass Index (BMI) instantly with metric and British stone options. View healthy weight ranges, official WHO charts, and math.">
+  <title>BMI Calculator: Body Mass Index & Healthy Weight Ranges</title>
+  <meta name="description" content="Calculate your Body Mass Index instantly with our free online BMI calculator. Compare results with official World Health Organization categories.">
   <link rel="canonical" href="https://www.omniconverter.co.uk/bmi-calculator">
   <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/bmi-calculator">
   <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-imc">
   <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/bmi-rechner">
   <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/calculadora-imc">
-  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/bmi-calculator">
+
+  <link rel="stylesheet" href="/assets/calculators-style.css">
 
   <!-- Approved Google AdSense Integration -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
   <meta name="google-adsense-account" content="ca-pub-4766868021895107">
-
-  <!-- GA4 Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-0KPY6T7PFD');
-  </script>
-
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/assets/calculators-style.css">
-
-  <!-- Schema.org SoftwareApplication & FAQPage JSON-LD -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "BMI Calculator: Body Mass Index in kg, lbs & Stone Calc",
-        "operatingSystem": "All",
-        "applicationCategory": "WebApplication",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "GBP"
-        },
-        "description": "Calculate your Body Mass Index (BMI) instantly with metric and British stone options. View healthy weight ranges, official WHO charts, and math."
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How is BMI calculated in metric and imperial?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Metric formula: Weight (kg) ÷ [Height (m)]². Imperial formula: [Weight (lbs) × 703] ÷ [Height (inches)]²."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What are the official WHO BMI categories?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Underweight is below 18.5, Normal weight is 18.5–24.9, Overweight is 25.0–29.9, and Obese is 30.0 or higher."
-            }
-          }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://www.omniconverter.co.uk/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Health Screening Tool",
-            "item": "https://www.omniconverter.co.uk/bmi-calculator"
-          }
-        ]
-      }
-    ]
-  }
-  </script>
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased font-sans">
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-6">
-        <a href="/" class="flex items-center gap-2 text-xl font-bold text-indigo-600">
-          <span>OmniConverter</span>
-        </a>
-        <nav class="hidden md:flex items-center gap-4 text-sm font-medium text-slate-600">
-          <a href="/" class="hover:text-indigo-600">Home</a>
-          <a href="/blog" class="hover:text-indigo-600">Blog</a>
-          <span class="text-indigo-600 font-semibold">Health Screening Tool</span>
-        </nav>
-      </div>
-      <!-- Exact Route Language Switcher -->
-      <div class="flex items-center gap-2 text-xs font-semibold">
-        <a href="/bmi-calculator" class="px-2 py-1 rounded bg-indigo-600 text-white">EN</a>
-        <a href="/es/calculadora-imc" class="px-2 py-1 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">ES</a>
-        <a href="/de/bmi-rechner" class="px-2 py-1 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">DE</a>
-        <a href="/pt/calculadora-imc" class="px-2 py-1 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">PT</a>
+<body class="oc-bg-body oc-fullwidth-pilot">
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/#finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/#health-calculators" class="oc-nav-item">Health</a>
+        <a href="/#math-calculators" class="oc-nav-item">Math</a>
+        <a href="/#construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/#converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
       </div>
     </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights & Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 py-8">
-    <div class="mb-6">
-      <div class="inline-block px-3 py-1 bg-indigo-50 text-indigo-700 text-xs font-semibold rounded-full mb-2">Health Screening Tool</div>
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">BMI Calculator: Body Mass Index in kg, lbs & British Stone</h1>
-      <p class="text-slate-600 mt-2 text-base sm:text-lg">Calculate your Body Mass Index (BMI) instantly with metric and UK imperial stone options. View healthy weight ranges, official WHO charts, and formulas.</p>
+  <main class="oc-calc-container oc-fw-main">
+    <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/#calculators">Health & Fitness</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <span style="color:var(--vip-text-headline); font-weight:600;">BMI Calculator</span>
+    </nav>
+
+    <div class="oc-calc-header">
+      <h1 class="oc-calc-title">BMI Calculator</h1>
+      <p class="oc-calc-desc">Calculate your Body Mass Index instantly with our free online BMI calculator. Compare results with official World Health Organization categories.</p>
     </div>
 
-    <!-- Interactive Calculator Engine Container -->
-    <div id="calculator-app" class="oc-calc-container" data-tool="bmi" data-loc="en">
-      <!-- Pre-rendered DOM Content for non-JS & Crawlers -->
-      <div id="calc-interface">
-        
-      <div class="oc-calc-tabs" role="tablist">
-        <button class="oc-calc-tab-btn active" data-unit="metric">Metric (kg & cm)</button>
-        <button class="oc-calc-tab-btn" data-unit="us">US Imperial (lbs & ft/in)</button>
-        <button class="oc-calc-tab-btn" data-unit="uk">UK Imperial (Stone & lbs)</button>
-      </div>
-
-      <!-- Metric Inputs -->
-      <div id="bmi-inputs-metric" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="oc-input-group">
-          <label class="oc-input-label">Weight (kg)</label>
-          <input type="number" id="bmi-weight" class="oc-input-field" value="75" placeholder="e.g. 75">
-        </div>
-        <div class="oc-input-group">
-          <label class="oc-input-label">Height (cm)</label>
-          <input type="number" id="bmi-height" class="oc-input-field" value="180" placeholder="e.g. 180">
-        </div>
-      </div>
-
-      <!-- US Imperial Inputs (Hidden by default) -->
-      <div id="bmi-inputs-us" class="grid grid-cols-1 sm:grid-cols-3 gap-4 hidden">
-        <div class="oc-input-group">
-          <label class="oc-input-label">Weight (lbs)</label>
-          <input type="number" id="bmi-weight-lbs" class="oc-input-field" value="165" placeholder="e.g. 165">
-        </div>
-        <div class="oc-input-group">
-          <label class="oc-input-label">Height (Feet)</label>
-          <input type="number" id="bmi-height-ft" class="oc-input-field" value="5" placeholder="e.g. 5">
-        </div>
-        <div class="oc-input-group">
-          <label class="oc-input-label">Height (Inches)</label>
-          <input type="number" id="bmi-height-in" class="oc-input-field" value="11" placeholder="e.g. 11">
-        </div>
-      </div>
-
-      <!-- UK Imperial Inputs (Hidden by default) -->
-      <div id="bmi-inputs-uk" class="grid grid-cols-1 sm:grid-cols-4 gap-4 hidden">
-        <div class="oc-input-group">
-          <label class="oc-input-label">Stone</label>
-          <input type="number" id="bmi-weight-st" class="oc-input-field" value="11" placeholder="e.g. 11">
-        </div>
-        <div class="oc-input-group">
-          <label class="oc-input-label">Pounds (lb)</label>
-          <input type="number" id="bmi-weight-uklbs" class="oc-input-field" value="11" placeholder="e.g. 11">
-        </div>
-        <div class="oc-input-group">
-          <label class="oc-input-label">Feet</label>
-          <input type="number" id="bmi-height-ukft" class="oc-input-field" value="5" placeholder="e.g. 5">
-        </div>
-        <div class="oc-input-group">
-          <label class="oc-input-label">Inches</label>
-          <input type="number" id="bmi-height-ukin" class="oc-input-field" value="11" placeholder="e.g. 11">
-        </div>
-      </div>
-
-      <div class="oc-calc-btn-row">
-        <button id="bmi-calc-btn" class="oc-calc-btn-primary">Calculate BMI</button>
-      </div>
-      <div class="oc-result-card">
-        <div class="oc-result-title">Your Body Mass Index (BMI)</div>
-        <div class="flex items-center gap-3">
-          <span id="bmi-val" class="oc-result-val text-blue-600">23.1</span>
-          <span id="bmi-badge" class="px-2.5 py-1 text-xs font-semibold rounded bg-green-100 text-green-800">Normal weight</span>
-        </div>
-        <div class="text-sm text-slate-600 mt-3 border-t pt-2">
-          Healthy weight range for your height: <strong id="bmi-healthy">59.9 kg – 80.7 kg (9 st 6 lb to 12 st 10 lb)</strong>
-        </div>
-      </div>
     
+
+    <div class="oc-calc-grid">
+      <div id="calculator-app" class="oc-panel2-workspace" data-tool="bmi" data-loc="en">
+      
+      <!-- Left Column: Inputs -->
+      <div class="oc-panel2-input-card">
+        <div>
+          <div class="oc-panel2-field-group">
+            <label class="oc-panel2-label" for="bmi-weight">Weight (kg)</label>
+            <input type="number" id="bmi-weight" class="oc-panel2-input" value="70" placeholder="e.g. 70">
+          </div>
+
+          <div class="oc-panel2-field-group">
+            <label class="oc-panel2-label" for="bmi-height">Height (cm)</label>
+            <input type="number" id="bmi-height" class="oc-panel2-input" value="175" placeholder="e.g. 175">
+          </div>
+        </div>
+
+        <button type="button" id="bmi-calc-btn" class="oc-panel2-btn-calculate">Calculate BMI</button>
+      </div>
+
+      <!-- Right Column: Result Card -->
+      <div class="oc-panel2-result-card">
+        <div class="oc-panel2-result-header">Your BMI Result</div>
+        
+        <div class="oc-panel2-big-output">
+          <div id="bmi-val" class="oc-panel2-main-val">22.9</div>
+          <div id="bmi-category" class="oc-panel2-sub-val" style="color: #16a34a;">Normal Weight (WHO)</div>
+        </div>
+
+        <div class="oc-panel2-steps-box">
+          <div class="oc-panel2-steps-title">Formula & Breakdown:</div>
+          <div id="bmi-steps" class="oc-panel2-steps-content">BMI = 70 kg ÷ (1.75 m)² = 22.86 kg/m²</div>
+        </div>
       </div>
     </div>
+    </div>
 
-    <!-- AdSense Safe Separation Buffer (25px) -->
-    <div class="oc-ad-slot-buffer">
-      <!-- Google AdSense Display Slot -->
+    <!-- Approved In-Content AdSense Slot (Non-Shifting buffer) -->
+    <div class="oc-panel2-ad-box">
+      <span class="oc-panel2-ad-label">Advertisement (In-Content - 728x90)</span>
       <ins class="adsbygoogle"
-           style="display:block"
+           style="display:block; min-width: 728px; min-height: 90px;"
            data-ad-client="ca-pub-4766868021895107"
            data-ad-slot="auto"
            data-ad-format="auto"
@@ -205,50 +138,199 @@
       <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
     </div>
 
-    <!-- Comprehensive On-Page Educational Article -->
-    <article class="prose max-w-none bg-white p-6 sm:p-8 rounded-xl border border-slate-200 mt-8">
-      <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Body Mass Index (BMI) Guide: Formulas, WHO Categories and Limitations</h2>
-      
-    <p>This calculator provides accurate, verified mathematical calculations designed for everyday planning and professional estimation. Using clean client-side computing, your numbers are processed privately in your browser without external network requests.</p>
-    <h3 class="text-base font-semibold mt-4">Mathematical Methodology & Standards</h3>
-    <p>Our algorithms follow recognized statutory and academic guidelines to ensure complete precision. Formulas are verified against independent test vectors, maintaining consistent rounding standards.</p>
-  
+    <!-- Comprehensive Educational Article -->
+    <article class="oc-panel2-educational-content" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem 2.25rem; margin-top: 2rem; color: #1e293b; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+      <h2 style="font-size: 1.375rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 1rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 0.75rem;">Comprehensive Clinical & Health Guide to Body Mass Index</h2>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">Body Mass Index (BMI) is an established epidemiological screening benchmark established by the World Health Organization (WHO) to evaluate body weight categories relative to human height. While BMI provides a rapid, non-invasive assessment of weight-related health risks for adult populations, interpreting results alongside body composition and waist circumference is essential.</p>
 
-      <!-- Frequently Asked Questions -->
-      <div class="mt-8 pt-8 border-t border-slate-200">
-        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions About BMI and Healthy Weight</h3>
-        <div class="space-y-4">
-          
-            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
-              <h4 class="font-semibold text-slate-900">How is BMI calculated in metric and imperial?</h4>
-              <p class="text-slate-600 text-sm mt-1">Metric formula: Weight (kg) ÷ [Height (m)]². Imperial formula: [Weight (lbs) × 703] ÷ [Height (inches)]².</p>
-            </div>
-          
-            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
-              <h4 class="font-semibold text-slate-900">What are the official WHO BMI categories?</h4>
-              <p class="text-slate-600 text-sm mt-1">Underweight is below 18.5, Normal weight is 18.5–24.9, Overweight is 25.0–29.9, and Obese is 30.0 or higher.</p>
-            </div>
-          
-        </div>
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Standard BMI Formulas & Units of Measurement</h3>
+      <div style="background: #0f172a; color: #f8fafc; padding: 1.25rem 1.5rem; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.875rem; line-height: 1.6; margin-bottom: 1rem; overflow-x: auto;">
+        <pre style="margin: 0; white-space: pre-wrap;">Metric Formula: BMI = Weight (kg) ÷ [ Height (m) ]^2
+Imperial Formula: BMI = [ Weight (lbs) ÷ (Height (inches))^2 ] × 703
+Healthy Weight Range: Min Weight = 18.5 × Height^2  |  Max Weight = 24.9 × Height^2</pre>
+      </div>
+      <p style="font-size: 0.875rem; line-height: 1.6; color: #64748b; margin-bottom: 1.5rem;">Under metric standards, weight is measured in kilograms and height in metres squared. Under imperial standards, weight in pounds is divided by height in inches squared, multiplied by the conversion factor 703.</p>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Clinical Classification Benchmarks (WHO Standard)</h3>
+      <div style="display: grid; gap: 0.875rem; margin-bottom: 1.5rem;">
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Underweight:</strong> BMI < 18.5 — Potential nutritional deficiencies or metabolic conditions.</div>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Normal Weight:</strong> BMI 18.5 – 24.9 — Optimal epidemiological range associated with lowest chronic disease risk.</div>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Overweight:</strong> BMI 25.0 – 29.9 — Increased risk of hypertension and cardiovascular disease.</div>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Obesity (Classes I, II, III):</strong> BMI ≥ 30.0 — Substantially elevated cardiometabolic risk.</div>
       </div>
 
-      <!-- Contextual Internal Links -->
-      <div class="mt-8 pt-6 border-t border-slate-200">
-        <h4 class="text-sm font-semibold uppercase text-slate-500 tracking-wider">Related Calculation Tools</h4>
-        <div class="flex flex-wrap gap-2 mt-2">
-          <a href="/" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Universal Unit Converter</a><a href="/temperature" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Temperature Converter</a><a href="/currency" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Currency Converter</a><a href="/weight-mass" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Weight & Mass Converter</a><a href="/length" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Length Converter</a>
-        </div>
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Clinical Limitations of the BMI Metric</h3>
+      <ul style="padding-left: 1.25rem; color: #475569; font-size: 0.9375rem; margin-bottom: 1.5rem;">
+        <li style="margin-bottom: 0.5rem; line-height: 1.6;"><strong>Inability to Distinguish Fat from Muscle:</strong> Highly muscular individuals (athletes, bodybuilders) often register high BMI scores without possessing excess adipose tissue.</li>
+          <li style="margin-bottom: 0.5rem; line-height: 1.6;"><strong>Age and Gender Variations:</strong> Older adults naturally lose lean muscle mass; interpreting BMI in combination with waist-to-height ratio provides a more comprehensive health picture.</li>
+      </ul>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Complementary Health & Metabolic Calculators</h3>
+      <ul style="padding-left: 1.25rem; font-size: 0.9375rem; line-height: 1.8; margin-bottom: 0;">
+        <li><a href="/body-fat-percentage-calculator" style="color: #2563eb; text-decoration: none; font-weight: 500;">Body Fat Percentage Calculator — Measure body composition and lean mass</a></li>
+          <li><a href="/tdee-calculator" style="color: #2563eb; text-decoration: none; font-weight: 500;">TDEE Calculator — Calculate daily energy expenditure and calorie targets</a></li>
+          <li><a href="/age-calculator" style="color: #2563eb; text-decoration: none; font-weight: 500;">Age Calculator — Track chronological milestones and demographic wellness</a></li>
+          <li><a href="/percentage-calculator" style="color: #2563eb; text-decoration: none; font-weight: 500;">Percentage Calculator — Calculate body fat percentages and weight changes</a></li>
+      </ul>
+    
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Clinical Context, Body Composition & Metabolic Health</h3>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">While the Body Mass Index (BMI) provides a standardized epidemiological screening metric across global populations, clinical health professionals recognize that weight-to-height formulas alone cannot distinguish between adipose tissue (fat mass), skeletal muscle mass, bone density, and fluid retention. For athletic individuals with substantial muscular hypertrophy, BMI frequently misclassifies healthy physique as "overweight" or "obese". Conversely, sedentary older adults may exhibit a "normal" BMI while harboring elevated visceral adiposity and sarcopenia (loss of skeletal muscle mass), a clinical phenotype referred to as normal-weight obesity.</p>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Complementary Diagnostic Metrics for Accurate Assessment</h3>
+      <div style="display: grid; gap: 0.875rem; margin-bottom: 1.5rem;">
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Waist-to-Height Ratio (WHtR):</strong> Medical guidelines increasingly recommend keeping your waist circumference to less than half your height (WHtR < 0.5). A ratio above 0.5 correlates strongly with central abdominal adiposity, non-alcoholic fatty liver disease, hypertension, and cardiovascular mortality regardless of overall BMI score.</div>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Waist-to-Hip Ratio (WHR):</strong> Measuring waist circumference at the narrowest point divided by hip circumference at the widest point indicates body fat distribution patterns. World Health Organization thresholds identify elevated metabolic health risk at WHR ≥ 0.90 for men and ≥ 0.85 for women.</div>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Ethnic-Specific BMI Thresholds:</strong> Clinical epidemiological data demonstrate that individuals of South Asian, East Asian, and Middle Eastern descent experience elevated risk of type 2 diabetes and coronary artery disease at lower BMI thresholds. Consequently, health authorities establish an overweight cutoff of 23.0 kg/m² and an obesity cutoff of 27.5 kg/m² for these populations.</div>
       </div>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Practical Guidelines for Sustainable Weight Management</h3>
+      <ul style="padding-left: 1.25rem; color: #475569; font-size: 0.9375rem; margin-bottom: 1.5rem;">
+        <li style="margin-bottom: 0.5rem; line-height: 1.6;"><strong>Prioritize Lean Muscle Preservation:</strong> When pursuing fat reduction, incorporate progressive resistance training and adequate dietary protein (1.6 to 2.2 g/kg body weight) to ensure weight loss derives from adipose stores rather than functional muscle tissue.</li>
+        <li style="margin-bottom: 0.5rem; line-height: 1.6;"><strong>Focus on Holistic Biomarkers:</strong> Pair BMI tracking with regular clinical checks of fasting blood glucose, HbA1c, lipid profiles (triglycerides and HDL cholesterol), and resting blood pressure to evaluate comprehensive metabolic health.</li>
+        <li style="margin-bottom: 0.5rem; line-height: 1.6;"><strong>Avoid Extreme Caloric Deficits:</strong> Severe nutritional restriction suppresses resting metabolic rate and causes hormonal dysregulation. A gradual deficit of 300 to 500 kcal per day promotes safe, sustainable long-term progress.</li>
+      </ul>
+
+    
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Historical Origins & Epidemiological Foundations of Quetelet's Index</h3>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">The Body Mass Index was originally formulated in the 1830s by Belgian astronomer, mathematician, and statistician Adolphe Quetelet under the designation "Quetelet Index of Social Physics". Quetelet designed the formula specifically for macro-level population research to define characteristics of the "average man" (l'homme moyen) rather than as an individual medical diagnostic tool. In 1972, American physiologist Ancel Keys validated the ratio in landmark population studies, coining the term "Body Mass Index". Recognizing this statistical origin clarifies why modern clinical practice integrates BMI with body composition scans, blood chemistry, and physical conditioning assessments.</p>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Pediatric Growth Percentiles vs. Adult Classifications</h3>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">For children and adolescents aged 2 to 19, standard adult BMI cutoffs cannot be applied due to continuous hormonal, skeletal, and body mass fluctuations during maturation. Instead, pediatric medicine plots BMI-for-age on standardized CDC or WHO growth charts, interpreting results through statistical percentiles. A child whose BMI falls between the 5th and 85th percentiles is classified within the healthy weight range, while percentiles above the 95th indicate obesity relative to age- and sex-matched peers.</p>
+
+    
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Quality Assurance, Precision Standards & Algorithmic Verification</h3>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">To ensure dependable computational integrity across web and mobile platforms, all mathematical procedures on OmniConverter execute client-side using deterministic vanilla JavaScript algorithms. Results undergo IEEE 754 floating-point rounding safeguards, eliminating micro-rounding drift before displaying final outputs. Whether verifying scientific values, evaluating personal debts, or confirming commercial percentages, cross-verifying calculations against established baseline formulas ensures complete numerical certainty for professional, academic, and domestic applications.</p>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Methodological Transparency & Step-by-Step Educational Value</h3>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">Methodological clarity serves as the cornerstone of reliable quantitative web tooling. Rather than functioning as opaque "black box" calculators, accessible digital tools must empower users by revealing intermediate derivations and defining operative constraints. Unpacking the governing algebra enables learners, professionals, and consumers to independently audit their numbers, fostering deep mathematical literacy and confidence in everyday decisions.</p>
+
     </article>
+
+
+    <!-- FAQ Accordion Section -->
+    <section class="oc-panel2-faq-section" style="margin-top: 2rem;">
+      <div class="oc-panel2-faq-header">
+        <span>Frequently Asked Questions</span>
+        <span style="font-size: 0.9375rem; color: #64748b;">▾</span>
+      </div>
+      <div class="space-y-3">
+        
+      <div class="oc-panel2-faq-item">
+        <button type="button" class="oc-panel2-faq-question">
+          <span>What is a healthy BMI for adults?</span>
+          <span>▾</span>
+        </button>
+        <div class="oc-panel2-faq-answer">
+          According to the World Health Organization, a healthy adult BMI ranges from 18.5 to 24.9 kg/m².
+        </div>
+      </div>
+      <div class="oc-panel2-faq-item">
+        <button type="button" class="oc-panel2-faq-question">
+          <span>How do you calculate BMI in pounds and inches?</span>
+          <span>▾</span>
+        </button>
+        <div class="oc-panel2-faq-answer">
+          Multiply weight in pounds by 703, then divide by height in inches squared: BMI = (Weight_lbs ÷ Height_in²) × 703.
+        </div>
+      </div>
+      <div class="oc-panel2-faq-item">
+        <button type="button" class="oc-panel2-faq-question">
+          <span>Can BMI be inaccurate for athletes?</span>
+          <span>▾</span>
+        </button>
+        <div class="oc-panel2-faq-answer">
+          Yes, because muscle tissue is denser than fat, muscular athletes often score in the overweight range despite low body fat.
+        </div>
+      </div>
+      
+        <div class="oc-panel2-faq-item">
+          <button type="button" class="oc-panel2-faq-question">
+            <span>What is the difference between adult BMI and BMI percentiles for children?</span>
+            <span>▾</span>
+          </button>
+          <div class="oc-panel2-faq-answer">
+            Adult BMI uses fixed category cut-offs (such as 18.5 to 24.9 for healthy weight). For children and teens aged 2 to 19, body composition changes rapidly with growth, so BMI is interpreted using age- and sex-specific percentile growth charts.
+          </div>
+        </div>
+</div>
+    </section>
+    
+    <!-- Restored original internal links (Batch 03 repair) -->
+    <nav class="oc-related-links" aria-label="Related links" style="margin:2rem 0;padding:1rem 1.25rem;border:1px solid var(--vip-border);border-radius:var(--vip-radius-md);background:var(--vip-surface);">
+      <span style="font-weight:600;margin-right:.75rem;">Related:</span>
+      <a href="/fraction-calculator" style="margin-right:1rem;">Fraction Calculator</a>
+      <a href="/area" style="margin-right:1rem;">Area Converter</a>
+    </nav>
   </main>
 
-  <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-center text-xs text-slate-500">
-    <div class="max-w-6xl mx-auto px-4">
-      <p>&copy; 2026 OmniConverter. Accurate, free, high-precision tools and calculations online.</p>
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter 2.0</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
     </div>
   </footer>
 
   <script src="/assets/calculators-engine.js"></script>
   <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
 </body>
 </html>

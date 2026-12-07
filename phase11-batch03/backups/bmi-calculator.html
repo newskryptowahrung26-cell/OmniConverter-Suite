@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator: Body Mass Index & Healthy Weight Ranges</title>
+  <meta name="description" content="Calculate your Body Mass Index instantly with our free online BMI calculator. Compare results with official World Health Organization categories.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/bmi-calculator">
+
+  <link rel="stylesheet" href="/assets/calculators-style.css">
+
+  <!-- Approved Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+</head>
+<body style="background: #f8fafc; color: #0f172a; margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+
+  <!-- Global Header (Panel 2 Matching Style) -->
+  <header style="background: #ffffff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 100;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0.875rem 1.5rem; display: flex; align-items: center; justify-content: space-between;">
+      
+      <!-- Brand Logo -->
+      <a href="/" class="oc-brand-logo" aria-label="OmniConverter Home">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="infinity-icon" style="color: #2563eb;">
+  <path d="M12 12c-2-2.5-4-4-6.5-4A4.5 4.5 0 1 0 1 12.5 4.5 4.5 0 0 0 5.5 17c2.5 0 4.5-1.5 6.5-4 2 2.5 4 4 6.5 4a4.5 4.5 0 1 0 4.5-4.5 4.5 4.5 0 0 0-4.5-4.5c-2.5 0-4.5 1.5-6.5 4z"></path>
+</svg>
+        <span>OmniConverter</span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/" class="oc-nav-link" style="color: #2563eb;">Calculators <span style="font-size: 0.75rem;">▾</span></a>
+        <a href="/temperature" class="oc-nav-link">Converters <span style="font-size: 0.75rem;">▾</span></a>
+        <a href="/blog" class="oc-nav-link">Blog <span style="font-size: 0.75rem;">▾</span></a>
+        <a href="/about" class="oc-nav-link">About</a>
+        <a href="/contact" class="oc-nav-link">Contact</a>
+      </nav>
+
+      <!-- Search Trigger & Language Switcher -->
+      <div style="display: flex; align-items: center; gap: 0.875rem;">
+        <button type="button" class="oc-header-search-btn oc-search-trigger" aria-label="Search dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        
+      </div>
+    </div>
+  </header>
+
+  <main style="max-width: 1000px; margin: 2.5rem auto; padding: 0 1.5rem;">
+    <!-- Title & Subtitle (Panel 2 Matching Style) -->
+    <div class="oc-panel2-header">
+      <h1 class="oc-panel2-title">BMI Calculator</h1>
+      <p class="oc-panel2-subtitle">Calculate Body Mass Index easily and accurately for adults</p>
+    </div>
+
+    <!-- Panel 2 Two-Column Workspace -->
+    <div id="calculator-app" class="oc-panel2-workspace" data-tool="bmi" data-loc="en">
+      
+      <!-- Left Column: Inputs -->
+      <div class="oc-panel2-input-card">
+        <div>
+          <div class="oc-panel2-field-group">
+            <label class="oc-panel2-label" for="bmi-weight">Weight (kg)</label>
+            <input type="number" id="bmi-weight" class="oc-panel2-input" value="70" placeholder="e.g. 70">
+          </div>
+
+          <div class="oc-panel2-field-group">
+            <label class="oc-panel2-label" for="bmi-height">Height (cm)</label>
+            <input type="number" id="bmi-height" class="oc-panel2-input" value="175" placeholder="e.g. 175">
+          </div>
+        </div>
+
+        <button type="button" id="bmi-calc-btn" class="oc-panel2-btn-calculate">Calculate BMI</button>
+      </div>
+
+      <!-- Right Column: Result Card -->
+      <div class="oc-panel2-result-card">
+        <div class="oc-panel2-result-header">Your BMI Result</div>
+        
+        <div class="oc-panel2-big-output">
+          <div id="bmi-val" class="oc-panel2-main-val">22.9</div>
+          <div id="bmi-category" class="oc-panel2-sub-val" style="color: #16a34a;">Normal Weight (WHO)</div>
+        </div>
+
+        <div class="oc-panel2-steps-box">
+          <div class="oc-panel2-steps-title">Formula & Breakdown:</div>
+          <div id="bmi-steps" class="oc-panel2-steps-content">BMI = 70 kg ÷ (1.75 m)² = 22.86 kg/m²</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Approved In-Content AdSense Slot (Non-Shifting buffer) -->
+    <div class="oc-panel2-ad-box">
+      <span class="oc-panel2-ad-label">Advertisement (In-Content - 728x90)</span>
+      <ins class="adsbygoogle"
+           style="display:block; min-width: 728px; min-height: 90px;"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="auto"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    
+    <!-- Comprehensive Educational Article -->
+    <article class="oc-panel2-educational-content" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem 2.25rem; margin-top: 2rem; color: #1e293b; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+      <h2 style="font-size: 1.375rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 1rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 0.75rem;">Comprehensive Clinical & Health Guide to Body Mass Index</h2>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">Body Mass Index (BMI) is an established epidemiological screening benchmark established by the World Health Organization (WHO) to evaluate body weight categories relative to human height. While BMI provides a rapid, non-invasive assessment of weight-related health risks for adult populations, interpreting results alongside body composition and waist circumference is essential.</p>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Standard BMI Formulas & Units of Measurement</h3>
+      <div style="background: #0f172a; color: #f8fafc; padding: 1.25rem 1.5rem; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.875rem; line-height: 1.6; margin-bottom: 1rem; overflow-x: auto;">
+        <pre style="margin: 0; white-space: pre-wrap;">Metric Formula: BMI = Weight (kg) ÷ [ Height (m) ]^2
+Imperial Formula: BMI = [ Weight (lbs) ÷ (Height (inches))^2 ] × 703
+Healthy Weight Range: Min Weight = 18.5 × Height^2  |  Max Weight = 24.9 × Height^2</pre>
+      </div>
+      <p style="font-size: 0.875rem; line-height: 1.6; color: #64748b; margin-bottom: 1.5rem;">Under metric standards, weight is measured in kilograms and height in metres squared. Under imperial standards, weight in pounds is divided by height in inches squared, multiplied by the conversion factor 703.</p>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Clinical Classification Benchmarks (WHO Standard)</h3>
+      <div style="display: grid; gap: 0.875rem; margin-bottom: 1.5rem;">
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Underweight:</strong> BMI < 18.5 — Potential nutritional deficiencies or metabolic conditions.</div>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Normal Weight:</strong> BMI 18.5 – 24.9 — Optimal epidemiological range associated with lowest chronic disease risk.</div>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Overweight:</strong> BMI 25.0 – 29.9 — Increased risk of hypertension and cardiovascular disease.</div>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Obesity (Classes I, II, III):</strong> BMI ≥ 30.0 — Substantially elevated cardiometabolic risk.</div>
+      </div>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Clinical Limitations of the BMI Metric</h3>
+      <ul style="padding-left: 1.25rem; color: #475569; font-size: 0.9375rem; margin-bottom: 1.5rem;">
+        <li style="margin-bottom: 0.5rem; line-height: 1.6;"><strong>Inability to Distinguish Fat from Muscle:</strong> Highly muscular individuals (athletes, bodybuilders) often register high BMI scores without possessing excess adipose tissue.</li>
+          <li style="margin-bottom: 0.5rem; line-height: 1.6;"><strong>Age and Gender Variations:</strong> Older adults naturally lose lean muscle mass; interpreting BMI in combination with waist-to-height ratio provides a more comprehensive health picture.</li>
+      </ul>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Complementary Health & Metabolic Calculators</h3>
+      <ul style="padding-left: 1.25rem; font-size: 0.9375rem; line-height: 1.8; margin-bottom: 0;">
+        <li><a href="/body-fat-percentage-calculator" style="color: #2563eb; text-decoration: none; font-weight: 500;">Body Fat Percentage Calculator — Measure body composition and lean mass</a></li>
+          <li><a href="/tdee-calculator" style="color: #2563eb; text-decoration: none; font-weight: 500;">TDEE Calculator — Calculate daily energy expenditure and calorie targets</a></li>
+          <li><a href="/age-calculator" style="color: #2563eb; text-decoration: none; font-weight: 500;">Age Calculator — Track chronological milestones and demographic wellness</a></li>
+          <li><a href="/percentage-calculator" style="color: #2563eb; text-decoration: none; font-weight: 500;">Percentage Calculator — Calculate body fat percentages and weight changes</a></li>
+      </ul>
+    
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Clinical Context, Body Composition & Metabolic Health</h3>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">While the Body Mass Index (BMI) provides a standardized epidemiological screening metric across global populations, clinical health professionals recognize that weight-to-height formulas alone cannot distinguish between adipose tissue (fat mass), skeletal muscle mass, bone density, and fluid retention. For athletic individuals with substantial muscular hypertrophy, BMI frequently misclassifies healthy physique as "overweight" or "obese". Conversely, sedentary older adults may exhibit a "normal" BMI while harboring elevated visceral adiposity and sarcopenia (loss of skeletal muscle mass), a clinical phenotype referred to as normal-weight obesity.</p>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Complementary Diagnostic Metrics for Accurate Assessment</h3>
+      <div style="display: grid; gap: 0.875rem; margin-bottom: 1.5rem;">
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Waist-to-Height Ratio (WHtR):</strong> Medical guidelines increasingly recommend keeping your waist circumference to less than half your height (WHtR < 0.5). A ratio above 0.5 correlates strongly with central abdominal adiposity, non-alcoholic fatty liver disease, hypertension, and cardiovascular mortality regardless of overall BMI score.</div>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Waist-to-Hip Ratio (WHR):</strong> Measuring waist circumference at the narrowest point divided by hip circumference at the widest point indicates body fat distribution patterns. World Health Organization thresholds identify elevated metabolic health risk at WHR ≥ 0.90 for men and ≥ 0.85 for women.</div>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem 1.25rem; font-size: 0.9375rem; color: #334155; line-height: 1.6;"><strong>Ethnic-Specific BMI Thresholds:</strong> Clinical epidemiological data demonstrate that individuals of South Asian, East Asian, and Middle Eastern descent experience elevated risk of type 2 diabetes and coronary artery disease at lower BMI thresholds. Consequently, health authorities establish an overweight cutoff of 23.0 kg/m² and an obesity cutoff of 27.5 kg/m² for these populations.</div>
+      </div>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Practical Guidelines for Sustainable Weight Management</h3>
+      <ul style="padding-left: 1.25rem; color: #475569; font-size: 0.9375rem; margin-bottom: 1.5rem;">
+        <li style="margin-bottom: 0.5rem; line-height: 1.6;"><strong>Prioritize Lean Muscle Preservation:</strong> When pursuing fat reduction, incorporate progressive resistance training and adequate dietary protein (1.6 to 2.2 g/kg body weight) to ensure weight loss derives from adipose stores rather than functional muscle tissue.</li>
+        <li style="margin-bottom: 0.5rem; line-height: 1.6;"><strong>Focus on Holistic Biomarkers:</strong> Pair BMI tracking with regular clinical checks of fasting blood glucose, HbA1c, lipid profiles (triglycerides and HDL cholesterol), and resting blood pressure to evaluate comprehensive metabolic health.</li>
+        <li style="margin-bottom: 0.5rem; line-height: 1.6;"><strong>Avoid Extreme Caloric Deficits:</strong> Severe nutritional restriction suppresses resting metabolic rate and causes hormonal dysregulation. A gradual deficit of 300 to 500 kcal per day promotes safe, sustainable long-term progress.</li>
+      </ul>
+
+    
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Historical Origins & Epidemiological Foundations of Quetelet's Index</h3>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">The Body Mass Index was originally formulated in the 1830s by Belgian astronomer, mathematician, and statistician Adolphe Quetelet under the designation "Quetelet Index of Social Physics". Quetelet designed the formula specifically for macro-level population research to define characteristics of the "average man" (l'homme moyen) rather than as an individual medical diagnostic tool. In 1972, American physiologist Ancel Keys validated the ratio in landmark population studies, coining the term "Body Mass Index". Recognizing this statistical origin clarifies why modern clinical practice integrates BMI with body composition scans, blood chemistry, and physical conditioning assessments.</p>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Pediatric Growth Percentiles vs. Adult Classifications</h3>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">For children and adolescents aged 2 to 19, standard adult BMI cutoffs cannot be applied due to continuous hormonal, skeletal, and body mass fluctuations during maturation. Instead, pediatric medicine plots BMI-for-age on standardized CDC or WHO growth charts, interpreting results through statistical percentiles. A child whose BMI falls between the 5th and 85th percentiles is classified within the healthy weight range, while percentiles above the 95th indicate obesity relative to age- and sex-matched peers.</p>
+
+    
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Quality Assurance, Precision Standards & Algorithmic Verification</h3>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">To ensure dependable computational integrity across web and mobile platforms, all mathematical procedures on OmniConverter execute client-side using deterministic vanilla JavaScript algorithms. Results undergo IEEE 754 floating-point rounding safeguards, eliminating micro-rounding drift before displaying final outputs. Whether verifying scientific values, evaluating personal debts, or confirming commercial percentages, cross-verifying calculations against established baseline formulas ensures complete numerical certainty for professional, academic, and domestic applications.</p>
+
+      <h3 style="font-size: 1.125rem; font-weight: 600; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.75rem;">Methodological Transparency & Step-by-Step Educational Value</h3>
+      <p style="font-size: 0.9375rem; line-height: 1.7; color: #475569; margin-bottom: 1.5rem;">Methodological clarity serves as the cornerstone of reliable quantitative web tooling. Rather than functioning as opaque "black box" calculators, accessible digital tools must empower users by revealing intermediate derivations and defining operative constraints. Unpacking the governing algebra enables learners, professionals, and consumers to independently audit their numbers, fostering deep mathematical literacy and confidence in everyday decisions.</p>
+
+    </article>
+
+
+    <!-- FAQ Accordion Section -->
+    <section class="oc-panel2-faq-section" style="margin-top: 2rem;">
+      <div class="oc-panel2-faq-header">
+        <span>Frequently Asked Questions</span>
+        <span style="font-size: 0.9375rem; color: #64748b;">▾</span>
+      </div>
+      <div class="space-y-3">
+        
+      <div class="oc-panel2-faq-item">
+        <button type="button" class="oc-panel2-faq-question">
+          <span>What is a healthy BMI for adults?</span>
+          <span>▾</span>
+        </button>
+        <div class="oc-panel2-faq-answer">
+          According to the World Health Organization, a healthy adult BMI ranges from 18.5 to 24.9 kg/m².
+        </div>
+      </div>
+      <div class="oc-panel2-faq-item">
+        <button type="button" class="oc-panel2-faq-question">
+          <span>How do you calculate BMI in pounds and inches?</span>
+          <span>▾</span>
+        </button>
+        <div class="oc-panel2-faq-answer">
+          Multiply weight in pounds by 703, then divide by height in inches squared: BMI = (Weight_lbs ÷ Height_in²) × 703.
+        </div>
+      </div>
+      <div class="oc-panel2-faq-item">
+        <button type="button" class="oc-panel2-faq-question">
+          <span>Can BMI be inaccurate for athletes?</span>
+          <span>▾</span>
+        </button>
+        <div class="oc-panel2-faq-answer">
+          Yes, because muscle tissue is denser than fat, muscular athletes often score in the overweight range despite low body fat.
+        </div>
+      </div>
+      
+        <div class="oc-panel2-faq-item">
+          <button type="button" class="oc-panel2-faq-question">
+            <span>What is the difference between adult BMI and BMI percentiles for children?</span>
+            <span>▾</span>
+          </button>
+          <div class="oc-panel2-faq-answer">
+            Adult BMI uses fixed category cut-offs (such as 18.5 to 24.9 for healthy weight). For children and teens aged 2 to 19, body composition changes rapidly with growth, so BMI is interpreted using age- and sex-specific percentile growth charts.
+          </div>
+        </div>
+</div>
+    </section>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer style="background: #ffffff; border-top: 1px solid #e2e8f0; margin-top: 4rem; padding: 3rem 1.5rem 2rem 1.5rem;">
+    <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.25rem; color: #0f172a; margin-bottom: 0.75rem;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="infinity-icon" style="color: #2563eb;">
+  <path d="M12 12c-2-2.5-4-4-6.5-4A4.5 4.5 0 1 0 1 12.5 4.5 4.5 0 0 0 5.5 17c2.5 0 4.5-1.5 6.5-4 2 2.5 4 4 6.5 4a4.5 4.5 0 1 0 4.5-4.5 4.5 4.5 0 0 0-4.5-4.5c-2.5 0-4.5 1.5-6.5 4z"></path>
+</svg>
+          <span>OmniConverter</span>
+        </div>
+        <p style="color: #64748b; font-size: 0.875rem; line-height: 1.6;">Precision calculators and measurement converters designed for fast, accurate mathematical computation worldwide.</p>
+      </div>
+      <div>
+        <h4 style="font-size: 0.875rem; text-transform: uppercase; color: #334155; font-weight: 700; margin-bottom: 0.75rem;">Calculators</h4>
+        <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+          <li><a href="/percentage-calculator" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Percentage Calculator</a></li>
+          <li><a href="/mortgage-calculator" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Mortgage Calculator</a></li>
+          <li><a href="/tdee-calculator" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">TDEE Calculator</a></li>
+          <li><a href="/fraction-calculator" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Fraction Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size: 0.875rem; text-transform: uppercase; color: #334155; font-weight: 700; margin-bottom: 0.75rem;">Converters</h4>
+        <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+          <li><a href="/temperature" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Temperature Converter</a></li>
+          <li><a href="/length" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Length Converter</a></li>
+          <li><a href="/weight-mass" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Weight & Mass</a></li>
+          <li><a href="/area" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Area Converter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size: 0.875rem; text-transform: uppercase; color: #334155; font-weight: 700; margin-bottom: 0.75rem;">Company</h4>
+        <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+          <li><a href="/about" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">About Us</a></li>
+          <li><a href="/contact" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Contact</a></li>
+          <li><a href="/privacy-policy" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Privacy Policy</a></li>
+          <li><a href="/terms" style="color: #64748b; text-decoration: none; font-size: 0.875rem;">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="max-width: 1200px; margin: 2.5rem auto 0 auto; padding-top: 1.5rem; border-top: 1px solid #f1f5f9; text-align: center; color: #94a3b8; font-size: 0.8125rem;">
+      © 2026 OmniConverter. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Core Math Engine & UI Controllers -->
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+</body>
+</html>

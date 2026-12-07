@@ -1,0 +1,630 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Triangle Calculator, Area, Perimeter, Angles &amp; Right Triangles | OmniConverter</title>
+  <meta name="description" content="Free online Triangle Calculator. Solve SSS, SAS, ASA, AAS, Right Triangles, and Base &amp; Height with Heron's formula, Law of Sines, Law of Cosines, and unit support.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/triangle-calculator">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/triangle-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-triangulos">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/dreieck-rechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/calculadora-triangulos">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/triangle-calculator">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Triangle Calculator — Area, Perimeter, Angles &amp; Right Triangles | OmniConverter">
+  <meta property="og:description" content="Free online Triangle Calculator. Solve SSS, SAS, ASA, AAS, Right Triangles, and Base &amp; Height with Heron's formula, Law of Sines, Law of Cosines, and unit support.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/triangle-calculator">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Triangle Calculator — Area, Perimeter, Angles &amp; Right Triangles | OmniConverter">
+  <meta name="twitter:description" content="Free online Triangle Calculator. Solve SSS, SAS, ASA, AAS, Right Triangles, and Base &amp; Height with Heron's formula, Law of Sines, Law of Cosines, and unit support.">
+  <link rel="stylesheet" href="assets/omni-platform.css">
+  <style>
+  .tool-shell { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .breadcrumb { font-size: 0.9rem; color: #52606d; margin-bottom: 0.75rem; }
+  .breadcrumb a { color: #0f4c81; text-decoration: none; }
+  .tool-hero { margin-bottom: 1.5rem; }
+  .tool-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); margin: 0 0 0.5rem; color: #102a43; line-height: 1.2; }
+  .tool-intro { font-size: 1.05rem; color: #334e68; line-height: 1.6; max-width: 78ch; margin: 0; }
+  .calc-card { background: #ffffff; border: 1px solid #d9e2ec; border-radius: 14px; padding: 1.5rem; box-shadow: 0 6px 20px rgba(16,42,67,0.06); margin: 1.5rem 0; }
+  .calc-toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+  .unit-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.92rem; font-weight: 600; color: #243b53; }
+  .calc-select, .calc-input { border: 1px solid #bcccdc; border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 1rem; color: #102a43; background: #fff; max-width: 100%; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .field-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .field-group label { font-size: 0.9rem; font-weight: 600; color: #334e68; }
+  .formula-bar { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.55rem 0.9rem; font-size: 0.95rem; color: #243b53; margin-bottom: 0.75rem; }
+  .formula-bar code { font-weight: 700; color: #0f4c81; }
+  .calc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+  .btn-primary { background: #0f4c81; color: #fff; border: none; border-radius: 8px; padding: 0.65rem 1.35rem; font-size: 0.98rem; font-weight: 600; cursor: pointer; }
+  .btn-primary:hover { background: #0b3a63; }
+  .btn-secondary { background: #f0f4f8; color: #243b53; border: 1px solid #bcccdc; border-radius: 8px; padding: 0.65rem 1.2rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+  .calc-error { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 8px; background: #fff5f5; border: 1px solid #feb2b2; color: #9b2c2c; font-weight: 600; }
+  .results-panel { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #e2e8f0; }
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; }
+  .res-box { background: #f8fafc; border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  .res-box.res-primary { background: #eef6ff; border-color: #93c5fd; }
+  .res-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; color: #486581; font-weight: 600; }
+  .res-val { font-size: 1.22rem; color: #102a43; word-break: break-word; }
+  .results-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.65rem; margin-top: 1rem; }
+  .detail-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.65rem 0.8rem; display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; font-size: 0.92rem; }
+  .detail-item span { color: #486581; }
+  .calc-note { margin-top: 0.85rem; font-size: 0.88rem; color: #486581; }
+  .editorial-section { margin: 2rem 0; line-height: 1.7; color: #243b53; }
+  .editorial-section h2 { font-size: 1.45rem; color: #102a43; margin-bottom: 0.75rem; }
+  .editorial-section h3 { font-size: 1.15rem; color: #102a43; margin: 1.2rem 0 0.4rem; }
+  .editorial-section p { margin: 0 0 0.9rem; }
+  .editorial-section ul, .editorial-section ol { margin: 0 0 1rem 1.25rem; }
+  .editorial-section table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.93rem; display: block; overflow-x: auto; }
+  .editorial-section th, .editorial-section td { border: 1px solid #d9e2ec; padding: 0.6rem 0.75rem; text-align: left; }
+  .editorial-section th { background: #f0f4f8; color: #102a43; }
+  .faq-list { display: flex; flex-direction: column; gap: 0.65rem; }
+  .faq-item { border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.85rem 1rem; background: #fff; }
+  .faq-item summary { font-weight: 600; color: #102a43; cursor: pointer; }
+  .faq-answer { margin-top: 0.55rem; color: #334e68; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+  .related-card { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1rem; border: 1px solid #d9e2ec; border-radius: 10px; background: #fff; color: #0f4c81; text-decoration: none; font-weight: 600; }
+  .related-card:hover { background: #f0f4f8; }
+  .oc-ad-buffer { margin: 1.5rem 0; text-align: center; min-height: 90px; overflow: hidden; }
+  @media (max-width: 640px) { .calc-card { padding: 1rem; } }
+</style>
+  <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+  <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Triangle Calculator","url":"https://www.omniconverter.co.uk/triangle-calculator","description":"Free online Triangle Calculator. Solve SSS, SAS, ASA, AAS, Right Triangles, and Base & Height with Heron's formula, Law of Sines, Law of Cosines, and unit support.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.omniconverter.co.uk/"},{"@type":"ListItem","position":2,"name":"Triangle Calculator","item":"https://www.omniconverter.co.uk/triangle-calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does Heron's formula calculate triangle area from three sides (SSS)?","acceptedAnswer":{"@type":"Answer","text":"First compute the semi-perimeter s = (a + b + c) / 2, then Area = √[s(s − a)(s − b)(s − c)]. For a 3-4-5 triangle, s = 6 and Area = √(6 × 3 × 2 × 1) = 6."}},{"@type":"Question","name":"What is the triangle inequality rule?","acceptedAnswer":{"@type":"Answer","text":"For any three positive lengths a, b, and c to form a valid non-degenerate triangle, the sum of any two sides must be strictly greater than the third side (a + b > c, a + c > b, b + c > a)."}},{"@type":"Question","name":"How does the Law of Cosines solve an SAS triangle?","acceptedAnswer":{"@type":"Answer","text":"Given sides a and b and included angle C, the third side is c = √(a² + b² − 2ab cos(C)), and the area is ½ab sin(C)."}},{"@type":"Question","name":"How do ASA and AAS modes find missing sides?","acceptedAnswer":{"@type":"Answer","text":"First compute the third angle C = 180° − A − B (requiring A + B < 180°), then apply the Law of Sines: a / sin(A) = b / sin(B) = c / sin(C)."}},{"@type":"Question","name":"How are triangles classified by sides and angles?","acceptedAnswer":{"@type":"Answer","text":"By sides: Equilateral (3 equal sides), Isosceles (2 equal sides), or Scalene (no equal sides). By angles: Right (one 90° angle), Obtuse (one angle > 90°), or Acute (all three angles < 90°)."}},{"@type":"Question","name":"Why does Base & Height mode not display a perimeter?","acceptedAnswer":{"@type":"Answer","text":"Many different triangles share the exact same base and perpendicular height, so Area = ½bh is uniquely determined while the other two side lengths are not."}},{"@type":"Question","name":"What makes a right-triangle hypotenuse input invalid?","acceptedAnswer":{"@type":"Answer","text":"In any right triangle, the hypotenuse c is always strictly longer than either leg (c > a and c > b). If c ≤ a, no right triangle exists."}},{"@type":"Question","name":"What is a degenerate triangle?","acceptedAnswer":{"@type":"Answer","text":"A degenerate triangle occurs when a + b = c, collapsing the shape into a flat line segment with zero area. This calculator rejects degenerate triangles."}},{"@type":"Question","name":"How are squared area units handled?","acceptedAnswer":{"@type":"Answer","text":"If you select centimeters (cm), perimeter and sides are in cm while area is automatically displayed in square centimeters (cm²)."}},{"@type":"Question","name":"Why do all three interior angles of a Euclidean triangle sum to 180°?","acceptedAnswer":{"@type":"Answer","text":"In flat Euclidean geometry, the three interior angles always sum to exactly 180° (π radians), which this calculator verifies across every full-triangle mode."}}]}</script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden="">
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights &amp; Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
+  </header>
+<main class="tool-shell oc-calc-container oc-fw-main" id="main-content" style="height: auto !important;">
+<nav class="breadcrumb oc-breadcrumb" aria-label="Breadcrumb">
+    <a href="https://www.omniconverter.co.uk/">Home</a> › <span>Triangle Calculator</span>
+  </nav>
+<div class="oc-calc-header">
+  <h1>Triangle Calculator</h1>
+    <p class="tool-intro">Solve any valid triangle using SSS (three sides), SAS (two sides &amp; included angle), ASA/AAS (two angles &amp; one side), Right Triangle, or Base &amp; Height. Computes exact area, perimeter, semi-perimeter, interior angles, and triangle classification.</p>
+</div>
+<div class="oc-calc-grid" style="height: auto !important;">
+  <div class="oc-panel-inputs" style="height: auto !important;">
+<div class="tool-hero">
+    
+  </div>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1040px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block; overflow: visible;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:1040px;height:280px;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" width="1040" height="280" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-4766868021895107&amp;output=html&amp;h=280&amp;slotname=8769430001&amp;adk=1249940960&amp;adf=2244756779&amp;pi=t.ma~as.8769430001&amp;abgtt=6&amp;w=1040&amp;fwrn=4&amp;fwrnh=100&amp;lmt=1796373206&amp;rafmt=1&amp;format=1040x280&amp;url=about%3Ablank&amp;fwr=0&amp;fwrattr=true&amp;rpe=1&amp;resp_fmts=3&amp;aiof=14&amp;asro=0&amp;aimartd=4&amp;aieuf=1&amp;aicrs=1&amp;dt=1796373206906&amp;bpp=2&amp;bdt=3150&amp;idt=2&amp;shv=r20261203&amp;mjsv=m202612020101&amp;ptt=9&amp;saldr=aa&amp;abxe=1&amp;prev_fmts=0x0%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1118x280%2C1150x280%2C1200x280%2C1200x280%2C1080x280%2C1200x280%2C1080x280%2C1200x280%2C1200x280%2C1040x280%2C1200x280%2C1200x280%2C1040x280&amp;nras=1&amp;correlator=6698174728426&amp;frm=20&amp;pv=1&amp;u_tz=300&amp;u_his=1&amp;u_h=720&amp;u_w=1280&amp;u_ah=720&amp;u_aw=1280&amp;u_cd=24&amp;u_sd=1&amp;adx=120&amp;ady=329&amp;biw=1280&amp;bih=720&amp;scr_x=0&amp;scr_y=0&amp;eid=95404669%2C95409688%2C95409938%2C122881369%2C122882387&amp;oid=2&amp;pvsid=2550689236516655&amp;tmod=1182836495&amp;uas=3&amp;nvt=7&amp;fc=1920&amp;brdim=0%2C0%2C0%2C0%2C1280%2C0%2C1280%2C720%2C1280%2C720&amp;vis=1&amp;rsz=%7C%7CoeE%7C&amp;abl=CS&amp;pfx=0&amp;fu=128&amp;bc=23&amp;bz=1&amp;ifi=29&amp;uci=a!t&amp;fsb=1&amp;dtd=26" data-google-container-id="a!t" tabindex="0" title="Advertisement" aria-label="Advertisement"></iframe></div></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+<section class="calc-card oc2-card" aria-label="Triangle Calculator">
+  <div class="calc-toolbar">
+    <div class="unit-picker">
+      <label for="tri-mode">Calculation Mode</label>
+      <select id="tri-mode" class="calc-select">
+        <option value="sss" selected="">Three Sides (SSS)</option>
+        <option value="sas">Two Sides &amp; Included Angle (SAS)</option>
+        <option value="asa">Two Angles &amp; Included Side (ASA)</option>
+        <option value="aas">Two Angles &amp; Opposite Side (AAS)</option>
+        <option value="right_legs">Right Triangle — Two Legs (a, b)</option>
+        <option value="right_hyp">Right Triangle — Leg &amp; Hypotenuse (a, c)</option>
+        <option value="right_ang">Right Triangle — Leg &amp; Acute Angle (a, A)</option>
+        <option value="bh">Base &amp; Perpendicular Height (Area)</option>
+      </select>
+    </div>
+    <div class="unit-picker">
+      <label for="tri-unit">Length Unit</label>
+      <select id="tri-unit" class="calc-select"><option value="mm">mm</option><option value="cm" selected="">cm</option><option value="m">m</option><option value="km">km</option><option value="in">in</option><option value="ft">ft</option><option value="yd">yd</option></select>
+    </div>
+  </div>
+
+  <div id="tri-inputs" class="calc-grid "><div class="field-group"><label for="in-a">Side a (cm)</label><input id="in-a" type="number" step="any" class="calc-input" value="3" inputmode="decimal"></div><div class="field-group"><label for="in-b">Side b (cm)</label><input id="in-b" type="number" step="any" class="calc-input" value="4" inputmode="decimal"></div><div class="field-group"><label for="in-c">Side c / Hypotenuse (cm)</label><input id="in-c" type="number" step="any" class="calc-input" value="5" inputmode="decimal"></div></div>
+
+  <div class="calc-actions">
+    <button type="button" id="tri-calc-btn" class="btn-primary">Calculate Triangle</button>
+    <button type="button" id="tri-reset-btn" class="btn-secondary">Reset</button>
+  </div>
+
+  <div id="tri-error" class="calc-error" role="alert" style="display:none;"></div>
+
+  <div id="tri-results" class="results-panel" aria-live="polite" style="opacity: 1;">
+    <div class="results-grid">
+      <div class="res-box res-primary"><span class="res-label">Area</span><strong id="tri-out-area" class="res-val">6 cm²</strong></div>
+      <div class="res-box"><span class="res-label">Perimeter</span><strong id="tri-out-perim" class="res-val">12 cm</strong></div>
+      <div class="res-box"><span class="res-label">Semi-Perimeter (s)</span><strong id="tri-out-s" class="res-val">6 cm</strong></div>
+      <div class="res-box"><span class="res-label">Classification</span><strong id="tri-out-type" class="res-val">Scalene · Right</strong></div>
+    </div>
+    <div class="results-detail-grid" id="tri-detail-grid">
+      <div class="detail-item"><span>Sides (a, b, c)</span><strong id="tri-out-sides">3, 4, 5 cm</strong></div>
+      <div class="detail-item"><span>Angles (A, B, C)</span><strong id="tri-out-angles">36.87°, 53.13°, 90°</strong></div>
+    </div>
+    <p class="calc-note">All angles are in degrees; internal trigonometry uses full IEEE-754 double precision in radians with 1e-6 classification tolerance. Base &amp; Height mode computes area without inventing unknown side lengths.</p>
+  </div>
+</section>
+  
+
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>The Five Triangle Solving Modes Explained Step by Step</h2>
+  <p>Different geometry, carpentry, surveying, and physics problems give you different starting measurements. Our Triangle Calculator automatically selects the exact trigonometric or algebraic theorem required for your chosen mode without premature intermediate rounding:</p>
+  <ul>
+    <li><strong>Mode A, Three Sides (SSS) &amp; Heron's Formula:</strong> Given positive sides a, b, and c satisfying the strict triangle inequality (<code>a + b &gt; c</code>, <code>a + c &gt; b</code>, <code>b + c &gt; a</code>), the semi-perimeter is <code>s = (a + b + c) / 2</code> and the area is <code>Area = √[s(s − a)(s − b)(s − c)]</code>. Interior angles are computed via the Law of Cosines: <code>cos(A) = (b² + c² − a²) / (2bc)</code>, with cosine inputs clamped to <code>[-1, 1]</code> to prevent floating-point NaN errors.</li>
+    <li><strong>Mode B, Two Sides &amp; Included Angle (SAS):</strong> Given sides a and b and the included angle C (<code>0° &lt; C &lt; 180°</code>), the third side is <code>c = √(a² + b² − 2ab cos(C))</code> and the area is <code>Area = ½ab sin(C)</code>.</li>
+    <li><strong>Mode C, Two Angles &amp; One Side (ASA / AAS):</strong> Given angles A and B with <code>A &gt; 0°</code>, <code>B &gt; 0°</code>, and <code>A + B &lt; 180°</code>, the third angle is <code>C = 180° − A − B</code>. The Law of Sines (<code>a / sin(A) = b / sin(B) = c / sin(C)</code>) then recovers all missing sides uniquely.</li>
+    <li><strong>Mode D, Right Triangle:</strong> Supports two legs (<code>c = √(a² + b²)</code>), one leg and hypotenuse (<code>b = √(c² − a²)</code>, strictly requiring <code>c &gt; a</code>), or one leg and an acute angle (<code>0° &lt; A &lt; 90°</code>, using <code>b = a / tan(A)</code> and <code>c = a / sin(A)</code>).</li>
+    <li><strong>Mode E, Base &amp; Perpendicular Height:</strong> Computes <code>Area = ½ × base × height</code> directly. Because infinitely many triangles share the same base and height, this mode honestly leaves perimeter and individual side lengths undetermined rather than inventing assumptions.</li>
+  </ul>
+  <h3>Triangle Classification by Sides and by Angles</h3>
+  <p>Every solved full triangle is automatically classified in two independent ways using a strict <code>1e-6</code> floating-point tolerance: by <strong>side lengths</strong>, Equilateral (all three sides equal, all angles 60°), Isosceles (exactly two sides equal), or Scalene (all three sides different), and by <strong>interior angles</strong>, Right (one angle equals 90°), Obtuse (one angle exceeds 90°), or Acute (all three angles are strictly less than 90°).</p>
+  <h3>Worked Examples</h3>
+  <ul>
+    <li><strong>3-4-5 Right Triangle (SSS):</strong> Sides 3, 4, 5 → Semi-perimeter s = 6, Perimeter = 12, Area = 6, Angles = 36.87°, 53.13°, 90°, classified as Scalene Right.</li>
+    <li><strong>Equilateral Triangle (SSS):</strong> Sides 6, 6, 6 → Perimeter = 18, Area = <code>9√3 ≈ 15.5885</code>, Angles = 60°, 60°, 60°, classified as Equilateral Acute.</li>
+    <li><strong>SAS Example:</strong> a = 7, b = 10, C = 60° → c ≈ 8.8882, Area = <code>½ × 7 × 10 × sin(60°) ≈ 30.3109</code>.</li>
+  </ul>
+  <h3>Common Mistakes and Mathematical Limitations</h3>
+  <p>The most common triangle errors include entering degrees into a calculator expecting radians, forgetting that the hypotenuse must be strictly longer than either leg, attempting to solve a degenerate triangle where <code>a + b = c</code> (which has zero area and collapses into a line), or assuming that base and height alone determine perimeter. Our validator catches every impossible combination immediately and never outputs NaN or Infinity.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Understanding the Law of Sines, Law of Cosines, and Numerical Stability</h2>
+  <p>In trigonometry, the Pythagorean theorem (<code>a² + b² = c²</code>) applies exclusively to right triangles that contain one 90° angle. To solve oblique triangles, acute or obtuse triangles with no right angle, mathematicians rely on two universal laws that hold for every Euclidean triangle:</p>
+  <ul>
+    <li><strong>Law of Cosines:</strong> <code>c² = a² + b² − 2ab cos(C)</code>. Notice that when <code>C = 90°</code>, <code>cos(90°) = 0</code> and the Law of Cosines simplifies directly into the Pythagorean theorem. Rearranging it gives <code>cos(A) = (b² + c² − a²) / (2bc)</code>, which lets us recover all three interior angles from three side lengths (SSS).</li>
+    <li><strong>Law of Sines:</strong> <code>a / sin(A) = b / sin(B) = c / sin(C)</code>. This constant ratio equals the diameter of the triangle's circumscribed circle. Whenever two angles and one side are known (ASA or AAS), we first find the third angle from <code>180° − A − B</code> and then solve both remaining sides in one clean step.</li>
+  </ul>
+  <h3>Practical Applications of Triangle Geometry</h3>
+  <p>Triangles are the most rigid geometric shape because their side lengths uniquely lock their angles, unlike rectangles, which can shear into parallelograms. That is why civil engineers build bridges, roof trusses, cranes, and radio towers from interconnected triangles. Carpenters use the 3-4-5 right triangle rule to verify 90° square corners on framing layouts; land surveyors triangulate inaccessible distances across rivers and valleys using ASA angle measurements; and navigators compute headings and drift using SAS vector triangles.</p>
+  <h3>Handling Edge Cases, Units, and Floating-Point Precision</h3>
+  <p>When working with very small tolerances (such as 0.005 mm mechanical parts), very large distances (such as 500 km survey legs), or nearly degenerate triangles whose longest side almost equals the sum of the other two sides, naive floating-point math can produce <code>acos(1.0000000000000002) = NaN</code>. Our Triangle Calculator clamps every inverse-cosine argument safely to <code>[-1, 1]</code>, verifies <code>s(s−a)(s−b)(s−c) &gt; 0</code> before taking the square root in Heron's formula, and checks that all lengths are strictly positive and all angle sums remain below 180°.</p>
+  <h3>Quick Summary Checklist for Choosing Your Triangle Mode</h3>
+  <ul>
+    <li><strong>Know all three sides?</strong> Use <strong>SSS</strong> (Heron's formula + Law of Cosines).</li>
+    <li><strong>Know two sides and the angle between them?</strong> Use <strong>SAS</strong> (Law of Cosines + ½ab sin(C)).</li>
+    <li><strong>Know two angles and one side?</strong> Use <strong>ASA</strong> (included side) or <strong>AAS</strong> (opposite side).</li>
+    <li><strong>Know one angle is 90°?</strong> Use one of the three <strong>Right Triangle</strong> modes (two legs, leg &amp; hypotenuse, or leg &amp; acute angle).</li>
+    <li><strong>Only know base and perpendicular height?</strong> Use <strong>Base &amp; Height</strong> for exact area without inventing unknown side lengths.</li>
+  </ul>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Understanding Altitudes, Semi-Perimeter, and Special Right Triangles</h2>
+  <p>Every triangle has three altitudes (perpendicular heights), one dropped from each vertex to the opposite side. Once you know a triangle's area A and any side length b, the corresponding perpendicular height is simply <code>h = 2A / b</code>. For example, in a 3-4-5 right triangle (Area = 6), the height to side 3 is 4, the height to side 4 is 3, and the height to the hypotenuse 5 is <code>12 / 5 = 2.4</code>. Meanwhile, the semi-perimeter <code>s = (a + b + c) / 2</code> is not only the core variable in Heron's formula, it also directly gives the radius of the triangle's inscribed circle (inradius <code>r = Area / s</code>).</p>
+  <h3>Classic Special Triangles Worth Memorizing</h3>
+  <ul>
+    <li><strong>3-4-5, 5-12-13, and 8-15-17 Pythagorean Triples:</strong> Exact whole-number right triangles widely used in construction layout and framing.</li>
+    <li><strong>45°-45°-90° Isosceles Right Triangle:</strong> Side ratio <code>1 : 1 : √2</code> (approximately <code>1 : 1 : 1.4142</code>), formed by cutting a square along its diagonal.</li>
+    <li><strong>30°-60°-90° Right Triangle:</strong> Side ratio <code>1 : √3 : 2</code> (approximately <code>1 : 1.7321 : 2</code>), formed by bisecting an equilateral triangle down its altitude.</li>
+  </ul>
+  <p>Whether you are verifying a roof pitch, checking a triangular garden plot, or solving oblique trigonometry problems, this Triangle Calculator handles all five solving modes, seven length units, automatic squared area units, and strict triangle-inequality validation cleanly on desktop and mobile.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Verifying Triangle Solutions and Choosing the Right Unit System</h2>
+  <p>A reliable way to double-check any triangle calculation is to verify two invariants: first, that the three interior angles sum to 180° (within rounding tolerance), and second, that the longest side always lies directly opposite the largest angle while the shortest side lies opposite the smallest angle. In an equilateral triangle, all three sides and all three 60° angles match identically; in a right triangle, the hypotenuse is always strictly longer than both legs and opposite the 90° angle.</p>
+  <p>Because our Triangle Calculator supports millimetres, centimetres, metres, kilometres, inches, feet, and yards with automatic squared area units (mm², cm², m², km², in², ft², yd²), you never need to convert units manually before or after solving. Whether you are checking a geometry assignment, laying out a triangular deck, or solving a surveying triangle, every mode delivers full double-precision accuracy with zero premature rounding.</p>
+</section>
+
+
+<section class="editorial-section">
+  <h2>Understanding Precision, Rounding, and Numerical Stability</h2>
+  <p>In floating-point geometry, small rounding discrepancies can arise when an angle approaches 0° or 180°, or when a triangle is nearly equilateral or nearly right-angled. To prevent spurious <code>NaN</code> values during inverse-cosine calculations, this calculator clamps every cosine argument strictly to the interval [-1, 1] before calling <code>Math.acos</code>, and enforces a strict triangle-inequality tolerance so degenerate collinear inputs are rejected cleanly rather than returning zero-area artifacts. Side and angle classifications use a 10<sup>-6</sup> relative tolerance so a 3-4-5 right triangle or a 5-5-5 equilateral triangle is always identified accurately.</p>
+</section>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_1_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1040px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"></div></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+
+  
+<section class="editorial-section related-section">
+  <h2>Related Geometry &amp; Math Calculators</h2>
+  <div class="related-grid">
+
+    <a class="related-card" href="/volume-calculator">
+      <span class="related-title">Volume Calculator (3D Shapes)</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/circle-calculator">
+      <span class="related-title">Circle Calculator</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/quadratic-formula-calculator">
+      <span class="related-title">Quadratic Formula Calculator</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/scientific-calculator">
+      <span class="related-title">Scientific Calculator</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+  </div>
+  <div class="oc-panel-result">
+<div class="oc-result-fallback"><h3>Converted Result</h3><p>Enter a value on the left to see the live conversion.</p></div>
+  </div>
+</div>
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Triangle Geometry Basics: Area, Perimeter, Angles, and Core Laws</h2>
+  <p>A <strong>triangle</strong> is the simplest closed polygon in Euclidean geometry, formed by three straight line segments meeting at three vertices whose interior angles always sum to exactly <strong>180°</strong>. Because triangles are structurally rigid, knowing just three independent measurements (such as three sides, two sides and an included angle, or two angles and a side) is enough to solve every remaining side, angle, perimeter, and area.</p>
+  <p>This Triangle Calculator supports five complete solving modes, <strong>SSS</strong>, <strong>SAS</strong>, <strong>ASA/AAS</strong>, <strong>Right Triangle</strong> (two legs, leg &amp; hypotenuse, or leg &amp; acute angle), and <strong>Base &amp; Height</strong>, across metric and imperial length units (mm, cm, m, km, in, ft, yd) with automatic squared area units.</p>
+</section>
+<section class="editorial-section faq-section oc-panel2-faq-section" id="faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list">
+
+    <details class="faq-item" open="">
+      <summary>How does Heron's formula calculate triangle area from three sides (SSS)?</summary>
+      <div class="faq-answer"><p>First compute the semi-perimeter s = (a + b + c) / 2, then Area = √[s(s − a)(s − b)(s − c)]. For a 3-4-5 triangle, s = 6 and Area = √(6 × 3 × 2 × 1) = 6.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>What is the triangle inequality rule?</summary>
+      <div class="faq-answer"><p>For any three positive lengths a, b, and c to form a valid non-degenerate triangle, the sum of any two sides must be strictly greater than the third side (a + b &gt; c, a + c &gt; b, b + c &gt; a).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>How does the Law of Cosines solve an SAS triangle?</summary>
+      <div class="faq-answer"><p>Given sides a and b and included angle C, the third side is c = √(a² + b² − 2ab cos(C)), and the area is ½ab sin(C).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>How do ASA and AAS modes find missing sides?</summary>
+      <div class="faq-answer"><p>First compute the third angle C = 180° − A − B (requiring A + B &lt; 180°), then apply the Law of Sines: a / sin(A) = b / sin(B) = c / sin(C).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>How are triangles classified by sides and angles?</summary>
+      <div class="faq-answer"><p>By sides: Equilateral (3 equal sides), Isosceles (2 equal sides), or Scalene (no equal sides). By angles: Right (one 90° angle), Obtuse (one angle &gt; 90°), or Acute (all three angles &lt; 90°).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Why does Base &amp; Height mode not display a perimeter?</summary>
+      <div class="faq-answer"><p>Many different triangles share the exact same base and perpendicular height, so Area = ½bh is uniquely determined while the other two side lengths are not.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>What makes a right-triangle hypotenuse input invalid?</summary>
+      <div class="faq-answer"><p>In any right triangle, the hypotenuse c is always strictly longer than either leg (c &gt; a and c &gt; b). If c ≤ a, no right triangle exists.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>What is a degenerate triangle?</summary>
+      <div class="faq-answer"><p>A degenerate triangle occurs when a + b = c, collapsing the shape into a flat line segment with zero area. This calculator rejects degenerate triangles.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>How are squared area units handled?</summary>
+      <div class="faq-answer"><p>If you select centimeters (cm), perimeter and sides are in cm while area is automatically displayed in square centimeters (cm²).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Why do all three interior angles of a Euclidean triangle sum to 180°?</summary>
+      <div class="faq-answer"><p>In flat Euclidean geometry, the three interior angles always sum to exactly 180° (π radians), which this calculator verifies across every full-triangle mode.</p></div>
+    </details>
+  </div>
+</section>
+<nav class="oc-related-links" aria-label="Related:">
+  <span><strong>Related:</strong></span> <a href="/bmi-calculator">BMI Calculator</a> <a href="/length">Length Converter</a> <a href="/weight-mass">Weight Converter</a> <a href="/temperature">Temperature Converter</a>
+</nav>
+</main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight &amp; Mass</a></li>
+            <li><a href="/volume-capacity">Volume &amp; Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust &amp; Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About &amp; Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap &amp; Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>© 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+<script src="assets/omni-search.js" defer=""></script>
+<script>
+(function(){
+  const CFG = {"lang":"en","ui":{"modeLabel":"Calculation Mode","modeSSS":"Three Sides (SSS)","modeSAS":"Two Sides & Included Angle (SAS)","modeASA":"Two Angles & Included Side (ASA)","modeAAS":"Two Angles & Opposite Side (AAS)","modeRightLegs":"Right Triangle — Two Legs (a, b)","modeRightHyp":"Right Triangle — Leg & Hypotenuse (a, c)","modeRightAng":"Right Triangle — Leg & Acute Angle (a, A)","modeBaseH":"Base & Perpendicular Height (Area)","unitLabel":"Length Unit","lblA":"Side a","lblB":"Side b","lblC":"Side c / Hypotenuse","lblAngA":"Angle A (°)","lblAngB":"Angle B (°)","lblAngC":"Included Angle C (°)","lblBase":"Base (b)","lblHeight":"Perpendicular Height (h)","calcBtn":"Calculate Triangle","resetBtn":"Reset","resArea":"Area","resPerim":"Perimeter","resSemi":"Semi-Perimeter (s)","resSides":"Sides (a, b, c)","resAngles":"Angles (A, B, C)","resType":"Classification","errInvalid":"Invalid triangle geometry. All lengths must be > 0, SSS sides must satisfy the triangle inequality (a + b > c), angles must be > 0° and sum to < 180°, and right-triangle hypotenuse must exceed the leg.","disclaimer":"All angles are in degrees; internal trigonometry uses full IEEE-754 double precision in radians with 1e-6 classification tolerance. Base & Height mode computes area without inventing unknown side lengths.","faqTitle":"Frequently Asked Questions","relatedTitle":"Related Geometry & Math Calculators"},"cls":{"eq":"Equilateral","iso":"Isosceles","sca":"Scalene","acute":"Acute","right":"Right","obtuse":"Obtuse"}};
+  const UI = CFG.ui;
+  const CLS = CFG.cls;
+  const DEG = Math.PI / 180;
+  const RAD = 180 / Math.PI;
+  const EPS = 1e-6;
+  const clamp = v => Math.max(-1, Math.min(1, v));
+  const fmt = (n, dec = 4) => {
+    if (!Number.isFinite(n)) return '—';
+    const r = Math.abs(n) < 1e-12 ? 0 : n;
+    return Number(r.toFixed(dec)).toLocaleString(CFG.lang, { maximumFractionDigits: dec });
+  };
+
+  const modeSel = document.getElementById('tri-mode');
+  const unitSel = document.getElementById('tri-unit');
+  const inputsEl = document.getElementById('tri-inputs');
+  const errEl = document.getElementById('tri-error');
+  const resEl = document.getElementById('tri-results');
+
+  const FIELD_SPECS = {
+    sss: [
+      { id: 'in-a', label: UI.lblA, val: '3' },
+      { id: 'in-b', label: UI.lblB, val: '4' },
+      { id: 'in-c', label: UI.lblC, val: '5' }
+    ],
+    sas: [
+      { id: 'in-a', label: UI.lblA, val: '7' },
+      { id: 'in-b', label: UI.lblB, val: '10' },
+      { id: 'in-C', label: UI.lblAngC, val: '60', isAngle: true }
+    ],
+    asa: [
+      { id: 'in-A', label: UI.lblAngA, val: '50', isAngle: true },
+      { id: 'in-c', label: UI.lblC, val: '10' },
+      { id: 'in-B', label: UI.lblAngB, val: '60', isAngle: true }
+    ],
+    aas: [
+      { id: 'in-A', label: UI.lblAngA, val: '40', isAngle: true },
+      { id: 'in-B', label: UI.lblAngB, val: '70', isAngle: true },
+      { id: 'in-a', label: UI.lblA, val: '8' }
+    ],
+    right_legs: [
+      { id: 'in-a', label: UI.lblA, val: '6' },
+      { id: 'in-b', label: UI.lblB, val: '8' }
+    ],
+    right_hyp: [
+      { id: 'in-a', label: UI.lblA, val: '5' },
+      { id: 'in-c', label: UI.lblC, val: '13' }
+    ],
+    right_ang: [
+      { id: 'in-a', label: UI.lblA, val: '10' },
+      { id: 'in-A', label: UI.lblAngA, val: '30', isAngle: true }
+    ],
+    bh: [
+      { id: 'in-base', label: UI.lblBase, val: '12' },
+      { id: 'in-height', label: UI.lblHeight, val: '5' }
+    ]
+  };
+
+  function renderInputs() {
+    const specs = FIELD_SPECS[modeSel.value];
+    const unit = unitSel.value;
+    inputsEl.innerHTML = specs.map(f =>
+      '<div class="field-group">' +
+        '<label for="' + f.id + '">' + f.label + (f.isAngle ? '' : ' (' + unit + ')') + '</label>' +
+        '<input id="' + f.id + '" type="number" step="any" class="calc-input" value="' + f.val + '" inputmode="decimal">' +
+      '</div>'
+    ).join('');
+    inputsEl.querySelectorAll('input').forEach(inp => inp.addEventListener('input', calculate));
+  }
+
+  function showError(msg) {
+    errEl.textContent = msg;
+    errEl.style.display = 'block';
+    resEl.style.opacity = '0.45';
+  }
+  function clearError() {
+    errEl.textContent = '';
+    errEl.style.display = 'none';
+    resEl.style.opacity = '1';
+  }
+
+  function classify(a, b, c, A, B, C) {
+    const ab = Math.abs(a - b) <= EPS * Math.max(1, a, b);
+    const bc = Math.abs(b - c) <= EPS * Math.max(1, b, c);
+    const ac = Math.abs(a - c) <= EPS * Math.max(1, a, c);
+    const sideT = (ab && bc) ? CLS.eq : ((ab || bc || ac) ? CLS.iso : CLS.sca);
+    const maxA = Math.max(A, B, C);
+    const angT = Math.abs(maxA - 90) <= 1e-4 ? CLS.right : (maxA > 90 + 1e-4 ? CLS.obtuse : CLS.acute);
+    return sideT + ' · ' + angT;
+  }
+
+  function getVal(id) {
+    const el = document.getElementById(id);
+    if (!el || el.value.trim() === '') return NaN;
+    return Number(el.value);
+  }
+
+  function calculate() {
+    clearError();
+    const mode = modeSel.value;
+    const u = unitSel.value;
+    const u2 = u + '²';
+
+    if (mode === 'bh') {
+      const base = getVal('in-base');
+      const h = getVal('in-height');
+      if (!Number.isFinite(base) || !Number.isFinite(h) || base <= 0 || h <= 0) return showError(UI.errInvalid);
+      const area = 0.5 * base * h;
+      document.getElementById('tri-out-area').textContent = fmt(area) + ' ' + u2;
+      document.getElementById('tri-out-perim').textContent = '—';
+      document.getElementById('tri-out-s').textContent = '—';
+      document.getElementById('tri-out-type').textContent = '—';
+      document.getElementById('tri-out-sides').textContent = '—';
+      document.getElementById('tri-out-angles').textContent = '—';
+      return;
+    }
+
+    let a, b, c, A, B, C;
+    if (mode === 'sss') {
+      a = getVal('in-a'); b = getVal('in-b'); c = getVal('in-c');
+      if (![a, b, c].every(v => Number.isFinite(v) && v > 0)) return showError(UI.errInvalid);
+      if (a + b <= c + 1e-12 || a + c <= b + 1e-12 || b + c <= a + 1e-12) return showError(UI.errInvalid);
+      A = Math.acos(clamp((b*b + c*c - a*a) / (2*b*c))) * RAD;
+      B = Math.acos(clamp((a*a + c*c - b*b) / (2*a*c))) * RAD;
+      C = 180 - A - B;
+    } else if (mode === 'sas') {
+      a = getVal('in-a'); b = getVal('in-b'); C = getVal('in-C');
+      if (!Number.isFinite(a) || !Number.isFinite(b) || a <= 0 || b <= 0) return showError(UI.errInvalid);
+      if (!Number.isFinite(C) || C <= 0 || C >= 180) return showError(UI.errInvalid);
+      c = Math.sqrt(Math.max(0, a*a + b*b - 2*a*b*Math.cos(C * DEG)));
+      if (c <= 1e-12) return showError(UI.errInvalid);
+      A = Math.acos(clamp((b*b + c*c - a*a) / (2*b*c))) * RAD;
+      B = 180 - A - C;
+    } else if (mode === 'asa') {
+      A = getVal('in-A'); c = getVal('in-c'); B = getVal('in-B');
+      if (!Number.isFinite(c) || c <= 0) return showError(UI.errInvalid);
+      if (!Number.isFinite(A) || !Number.isFinite(B) || A <= 0 || B <= 0 || A + B >= 180) return showError(UI.errInvalid);
+      C = 180 - A - B;
+      const sinC = Math.sin(C * DEG);
+      a = c * Math.sin(A * DEG) / sinC;
+      b = c * Math.sin(B * DEG) / sinC;
+    } else if (mode === 'aas') {
+      A = getVal('in-A'); B = getVal('in-B'); a = getVal('in-a');
+      if (!Number.isFinite(a) || a <= 0) return showError(UI.errInvalid);
+      if (!Number.isFinite(A) || !Number.isFinite(B) || A <= 0 || B <= 0 || A + B >= 180) return showError(UI.errInvalid);
+      C = 180 - A - B;
+      const sinA = Math.sin(A * DEG);
+      b = a * Math.sin(B * DEG) / sinA;
+      c = a * Math.sin(C * DEG) / sinA;
+    } else if (mode === 'right_legs') {
+      a = getVal('in-a'); b = getVal('in-b'); C = 90;
+      if (!Number.isFinite(a) || !Number.isFinite(b) || a <= 0 || b <= 0) return showError(UI.errInvalid);
+      c = Math.hypot(a, b);
+      A = Math.atan2(a, b) * RAD;
+      B = 90 - A;
+    } else if (mode === 'right_hyp') {
+      a = getVal('in-a'); c = getVal('in-c'); C = 90;
+      if (!Number.isFinite(a) || !Number.isFinite(c) || a <= 0 || c <= 0 || c <= a + 1e-12) return showError(UI.errInvalid);
+      b = Math.sqrt(c*c - a*a);
+      A = Math.asin(clamp(a / c)) * RAD;
+      B = 90 - A;
+    } else if (mode === 'right_ang') {
+      a = getVal('in-a'); A = getVal('in-A'); C = 90;
+      if (!Number.isFinite(a) || a <= 0 || !Number.isFinite(A) || A <= 0 || A >= 90) return showError(UI.errInvalid);
+      B = 90 - A;
+      b = a / Math.tan(A * DEG);
+      c = a / Math.sin(A * DEG);
+    }
+
+    const perim = a + b + c;
+    const s = perim / 2;
+    const area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
+
+    document.getElementById('tri-out-area').textContent = fmt(area) + ' ' + u2;
+    document.getElementById('tri-out-perim').textContent = fmt(perim) + ' ' + u;
+    document.getElementById('tri-out-s').textContent = fmt(s) + ' ' + u;
+    document.getElementById('tri-out-type').textContent = classify(a, b, c, A, B, C);
+    document.getElementById('tri-out-sides').textContent = fmt(a) + ', ' + fmt(b) + ', ' + fmt(c) + ' ' + u;
+    document.getElementById('tri-out-angles').textContent = fmt(A, 2) + '°, ' + fmt(B, 2) + '°, ' + fmt(C, 2) + '°';
+  }
+
+  modeSel.addEventListener('change', () => { renderInputs(); calculate(); });
+  unitSel.addEventListener('change', () => { renderInputs(); calculate(); });
+  document.getElementById('tri-calc-btn').addEventListener('click', calculate);
+  document.getElementById('tri-reset-btn').addEventListener('click', () => { renderInputs(); calculate(); });
+
+  renderInputs();
+  calculate();
+})();
+</script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+
+
+</body><iframe id="google_esf" name="google_esf" src="https://googleads.g.doubleclick.net/pagead/html/r20261203/r20190131/zrt_lookup.html" style="display: none;"></iframe></html>

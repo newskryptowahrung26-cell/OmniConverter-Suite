@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pregnancy Calculator: Due Date, Conception & Gestational Age</title>
+  <meta name="description" content="Calculate your estimated due date, current gestational age in weeks and days, and trimester schedule online. Free, private, client-side pregnancy calculator.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/pregnancy-calculator">
+
+  <!-- App Icons & Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/logo.png">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.omniconverter.co.uk/pregnancy-calculator#webpage",
+      "url": "https://www.omniconverter.co.uk/pregnancy-calculator",
+      "name": "Pregnancy Calculator: Due Date, Conception & Gestational Age",
+      "isPartOf": {
+        "@id": "https://www.omniconverter.co.uk/#website"
+      },
+      "inLanguage": "en-GB",
+      "dateModified": "2026-11-26"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.omniconverter.co.uk/pregnancy-calculator#app",
+      "name": "Pregnancy Due Date Calculator",
+      "url": "https://www.omniconverter.co.uk/pregnancy-calculator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": "Pregnancy Due Date Calculator; instant calculations, zero server storage, complete privacy",
+      "publisher": {
+        "@id": "https://www.omniconverter.co.uk/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.omniconverter.co.uk/pregnancy-calculator#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.omniconverter.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pregnancy Due Date Calculator"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  </head>
+<body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex flex-col justify-between">
+
+  <!-- Header & Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2">
+          <img src="/logo.png" alt="OmniConverter" class="h-8 w-8 object-contain">
+          <span class="font-bold text-lg text-slate-800">OmniConverter</span>
+        </a>
+      </div>
+      <nav class="hidden md:flex items-center gap-4 text-sm font-medium text-slate-600">
+        <a href="/" class="hover:text-indigo-600">Home</a>
+        <a href="/blog" class="hover:text-indigo-600">Blog</a>
+        <span class="text-indigo-600 font-semibold">Pregnancy Due Date Calculator</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+    
+    <!-- Title Section -->
+    <div class="mb-6 text-center">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Pregnancy Due Date Calculator</h1>
+      <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl mx-auto">Estimate delivery dates, gestational age in weeks and days, and developmental trimesters.</p>
+    </div>
+
+    <!-- AdSense Top Banner -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Interactive Calculator App -->
+    <div class="calc-container" id="calculator-app" data-tool="pregnancy" data-loc="en">
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="oc-input-label">Calculation Method</label>
+          <select id="preg-method" class="oc-input-field">
+            <option value="lmp" selected>First Day of Last Period (LMP)</option>
+            <option value="conception">Conception Date</option>
+            <option value="ivf">IVF Embryo Transfer</option>
+          </select>
+        </div>
+        <div>
+          <label class="oc-input-label">Relevant Date</label>
+          <input type="date" id="preg-date" class="oc-input-field" value="2026-01-01">
+        </div>
+        <div>
+          <label class="oc-input-label">Average Cycle Length (Days)</label>
+          <input type="number" id="preg-cycle" class="oc-input-field" value="28" min="20" max="45" step="1">
+        </div>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button type="button" id="preg-calc-btn" class="oc-btn-primary">Calculate Due Date</button>
+        <button type="button" id="preg-reset-btn" class="oc-btn-secondary">Reset</button>
+      </div>
+      <div class="mt-6 p-4 bg-slate-100 rounded-lg border border-slate-200">
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">Estimated Due Date (EDD)</span>
+        <div id="preg-result" class="text-2xl sm:text-3xl font-extrabold text-indigo-600">—</div>
+        <div id="preg-steps"></div>
+      </div>
+    </div>
+
+    <!-- AdSense Mid/Bottom Banner -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Rich Explanatory Content & FAQs -->
+    <article class="oc-prose mt-8">
+      
+      <div class="p-4 bg-amber-50 border-l-4 border-amber-500 rounded text-amber-900 text-sm mb-6">
+        <strong>Important Clinical Notice:</strong> This pregnancy calculator provides educational estimates based on mathematical models (Naegele's rule). It does not constitute medical advice or obstetric diagnosis. Obstetricians and certified midwives establish official gestational dating using clinical crown-rump length (CRL) ultrasound measurements. All inputs remain strictly inside your web browser with zero server transmission.
+      </div>
+
+      <h2>How Due Dates and Gestational Age Are Calculated</h2>
+      <p>Estimating an expected date of delivery (EDD) is one of the earliest milestones in prenatal planning. While human gestation averages approximately 280 days (40 completed weeks) from the first day of the last menstrual period (LMP), clinical evidence shows that only about 4% to 5% of spontaneous deliveries occur on the exact predicted calendar date. Instead, human birth represents a normal biological window spanning from 37 weeks to 42 weeks of gestation. This calculator employs validated clinical rules to project delivery timelines, determine current gestational age in completed weeks and days, and identify developmental trimester milestones.</p>
+      <p>Gestational dating differs fundamentally from conceptual age. Because the exact timing of coitus, follicular rupture, and fertilization is rarely observed directly, obstetric medicine standardizes pregnancy dating from the onset of the menstrual cycle preceding conception. This means that during the first approximately two weeks of a clinical 40-week pregnancy, conception has not yet taken place; rather, the ovarian follicle is maturing prior to ovulation.</p>
+
+      <h2>Naegele's Rule and Cycle Length Adjustments</h2>
+      <p>The standard clinical benchmark for estimating delivery dates from LMP is Naegele's rule, formulated by German obstetrician Franz Karl Naegele in the 19th century. In its traditional textbook form assuming a standard 28-day menstrual cycle, the formula is stated as:</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        Estimated Due Date = LMP + 1 Year - 3 Calendar Months + 7 Days
+      </div>
+      <p>Mathematically, adding one year, subtracting three months, and adding seven days is equivalent to adding exactly 280 days (40 weeks) to the LMP calendar date. However, significant biological variation exists in menstrual cycle lengths. While the post-ovulatory luteal phase remains relatively stable at approximately 14 days, the pre-ovulatory follicular phase varies widely among individuals.</p>
+      <p>To maintain clinical precision, our calculation engine incorporates an automatic cycle length adjustment formula:</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        Adjusted EDD = LMP + 280 Days + (Cycle Length - 28 Days)
+      </div>
+      <p>For example, if an expectant mother experiences an average menstrual cycle of 32 days, ovulation typically occurs around cycle day 18 rather than day 14. Adding four days to the standard calculation prevents premature post-term labor interventions and reflects biological reality accurately.</p>
+
+      <h2>Alternative Dating Methodologies: Conception Date and Assisted Reproduction (IVF)</h2>
+      <p>When the precise date of conception or ovulation is documented through basal temperature tracking, luteinizing hormone (LH) surge detection, or intrauterine insemination (IUI), dating does not require menstrual estimation. Human gestation spans 266 days (38 weeks) from the biological moment of fertilization. Thus:</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        EDD by Conception = Date of Conception + 266 Days
+      </div>
+      <p>In In Vitro Fertilization (IVF) pregnancies, developmental timing is known with absolute laboratory certainty. The calculation engine dates IVF pregnancies according to the developmental stage of the transferred embryo:</p>
+      <ul>
+        <li><strong>Day 3 Cleavage Embryo Transfer:</strong> EDD = Transfer Date + 266 Days - 3 Days = Transfer Date + 263 Days.</li>
+        <li><strong>Day 5 Blastocyst Transfer:</strong> EDD = Transfer Date + 266 Days - 5 Days = Transfer Date + 261 Days.</li>
+      </ul>
+
+      <h2>Pregnancy Trimester Progression and Fetal Development</h2>
+      <p>Obstetric care categorizes the 40 weeks of gestation into three distinct developmental trimesters, each marked by specific physiological transitions for both the mother and developing fetus:</p>
+      <ul>
+        <li><strong>First Trimester (Week 1 to Week 13):</strong> The embryonic stage encompasses organogenesis, during which the neural tube closes, cardiac activity initiates, and limb buds form. Major maternal symptoms include elevated hCG levels, morning sickness, and profound metabolic adaptations.</li>
+        <li><strong>Second Trimester (Week 14 to Week 27):</strong> Often characterized by renewed maternal vitality, this phase witnesses rapid skeletal ossification, the development of functional fetal reflexes, audible fetal heart tones, and initial perception of fetal movements (quickening).</li>
+        <li><strong>Third Trimester (Week 28 to Week 40+):</strong> The final stretch focuses on substantial fetal weight accumulation, surfactant synthesis in pulmonary alveoli, immunological transfer of maternal antibodies, and cervical preparation for active labor.</li>
+      </ul>
+
+      <h2>Clinical Ultrasound Correlation and Privacy Architecture</h2>
+      <p>While calendar calculations provide an immediate roadmap, clinical guidelines established by the American College of Obstetricians and Gynecologists (ACOG) and the UK National Institute for Health and Care Excellence (NICE) recommend a first-trimester dating ultrasound (between 11 and 14 weeks). When ultrasound crown-rump length (CRL) measurements differ from LMP estimates by more than five to seven days, clinicians routinely recalibrate the official due date to match biometric data.</p>
+      <p>Respecting reproductive health privacy is a paramount ethical priority. This application operates entirely through deterministic client-side JavaScript execution. None of your dates, menstrual cycle records, or calculated medical profiles are ever transmitted across networks, stored in cookies, retained in browser local databases, or logged in analytics services.</p>
+
+      
+      <h2>Preparing for Labor and Delivery Milestones</h2>
+      <p>As pregnancy approaches the final weeks of the third trimester, physical preparations for childbirth accelerate. Expectant parents typically pack hospital bags by week 36, finalize birth plans, and review pain management preferences with their healthcare team. Understanding the distinction between Braxton Hicks practice contractions and true labor contractions is helpful: true labor contractions increase progressively in frequency, duration, and intensity regardless of maternal position or rest.</p>
+      <p>Healthcare providers establish specific guidelines for contacting maternity wards, commonly following the 5-1-1 rule: contractions occurring every 5 minutes, lasting at least 1 minute each, consistently over 1 hour. Always communicate promptly with your obstetric team if experiencing vaginal bleeding, sudden swelling, or decreased fetal movements.</p>
+
+      <!-- FAQ Section -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
+        <div class="space-y-4">
+          
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Why does my ultrasound due date differ from my calculator due date?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Menstrual calculations assume ovulation occurred exactly 14 days after your period started. Early ultrasound measures physical fetal size (crown-rump length), which directly reflects developmental age regardless of irregular ovulation. Early ultrasound measurements typically take clinical precedence.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>How many weeks of pregnancy are considered full term?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Full-term pregnancy is clinically defined as delivery between 39 weeks 0 days and 40 weeks 6 days. Deliveries between 37 and 38 completed weeks are categorized as early term, while deliveries beyond 41 weeks are considered late term.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Is pregnancy length calculated from conception or last period?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Obstetric medicine standardizes pregnancy length from the first day of the last menstrual period (LMP), equaling approximately 280 days or 40 weeks. Conceptual age begins at fertilization and spans approximately 266 days or 38 weeks.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Does an irregular cycle affect the accuracy of the due date?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Yes. In cycles longer or shorter than 28 days, ovulation occurs later or earlier than day 14. Adjusting the cycle length input corrects the calculation by adding or subtracting days to reflect your biological ovulation window.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Tools Grid -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg font-bold text-slate-900 mb-3">Related Calculators & Tools</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          
+          <a href="/ovulation-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Ovulation Calculator</a>
+
+          <a href="/age-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Age Calculator</a>
+
+          <a href="/bmi-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">BMI Calculator</a>
+
+          <a href="/calorie-deficit-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Calorie Deficit</a>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4">
+      <p>&copy; 2026 OmniConverter. Accurate, free, high-precision tools and calculations online.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    // FAQ Accordion Toggle Interaction
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.oc-panel2-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const answer = btn.nextElementSibling;
+          if (answer) {
+            const isVisible = answer.style.display === 'block';
+            answer.style.display = isVisible ? 'none' : 'block';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

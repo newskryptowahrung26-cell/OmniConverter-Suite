@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refinance Calculator, Break-Even, Monthly Savings &amp; Total Cost | OmniConverter</title>
+  <meta name="description" content="Compare your existing loan against a proposed refinance. Calculate monthly payment savings, break-even month, financed vs cash closing costs, and lifetime interest.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/refinance-calculator">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/refinance-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-refinanciamiento">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/umschuldungsrechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-refinanciamento">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/refinance-calculator">
+  <meta property="og:title" content="Refinance Calculator — Break-Even, Monthly Savings &amp; Total Cost | OmniConverter">
+  <meta property="og:description" content="Compare your existing loan against a proposed refinance. Calculate monthly payment savings, break-even month, financed vs cash closing costs, and lifetime interest.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/refinance-calculator">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Refinance Calculator — Break-Even, Monthly Savings &amp; Total Cost | OmniConverter">
+  <meta name="twitter:description" content="Compare your existing loan against a proposed refinance. Calculate monthly payment savings, break-even month, financed vs cash closing costs, and lifetime interest.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.15rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.75rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-field input:disabled { background: #f1f5f9; color: #64748b; }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem; margin-bottom: 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.05rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.95rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.8rem; color: var(--oc-muted, #475569); margin-bottom: 0.3rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.22rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Refinance Calculator",
+  "url": "https://www.omniconverter.co.uk/refinance-calculator",
+  "description": "Compare your existing loan against a proposed refinance. Calculate monthly payment savings, break-even month, financed vs cash closing costs, and lifetime interest.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.omniconverter.co.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Mortgage & Loan Calculators",
+      "item": "https://www.omniconverter.co.uk/mortgage-calculator"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Refinance Calculator",
+      "item": "https://www.omniconverter.co.uk/refinance-calculator"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does the refinance calculator compute monthly payments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It uses the standard fixed-rate amortizing loan formula Payment = P × r / (1 − (1 + r)^−n) for positive rates, and Payment = P / n when the interest rate is 0%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the refinance break-even period?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple break-even is Total Closing Costs divided by Monthly Payment Savings—showing how many months of lower payments are needed to recover upfront refinancing costs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the calculator say break-even is not achieved when I shorten my term?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Shortening a loan term (e.g., from 25 years to 15 years) usually increases the monthly payment, so there is no monthly cash-flow saving. However, the lifetime savings and horizon net benefit still show your true interest savings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between cash-paid and financed closing costs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cash-paid costs are paid upfront without increasing your loan balance. Financed costs are added to the new loan principal and accrue interest over the life of the new loan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the Comparison Horizon calculation work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It simulates both loans month by month up to your chosen horizon and compares total payments plus closing costs plus remaining principal balances so different loan terms are compared fairly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a refinance lower my monthly payment but still cost more overall?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Extending your remaining loan term (for example, resetting 20 years back to 30 years) can reduce monthly payments while increasing total lifetime interest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator support 0% interest loans?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. At 0% interest, the monthly payment is computed cleanly as Principal divided by total months without division-by-zero errors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the optional extra monthly payment affect the new loan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any extra monthly payment is applied directly to principal each month on the new loan, reducing total interest and accelerating payoff."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does changing the display currency perform currency conversion?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Calculations are currency-neutral; selecting $, €, £, or R$ only formats the currency symbol."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are taxes, insurance, or prepayment penalties included automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Because taxes, insurance, and lender fees vary by country and contract, enter any applicable lender or exit fees in the closing-cost fields."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights & Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span>
+        <a href="/finance-calculators">Finance Calculators</a><span>/</span>
+        <span>Refinance Calculator</span>
+      </nav>
+      <header class="oc-hero"><h1>Refinance Calculator</h1><p>Compare your current loan against a new refinance offer with monthly cash-flow analysis, break-even period, financed vs. cash closing costs, and total cost comparison.</p></header>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <section class="oc-tool-card" aria-label="Refinance Calculator">
+      <div id="refError" class="oc-error-banner" role="alert"></div>
+      <form id="refForm" onsubmit="return false;">
+        <div class="oc-form-grid">
+          <div class="oc-field"><label for="curBalance">Current Outstanding Loan Balance</label><input type="number" id="curBalance" value="250000" min="1" step="any"></div>
+          <div class="oc-field"><label for="curRate">Current Annual Interest Rate (%)</label><input type="number" id="curRate" value="7" min="0" max="50" step="0.05"></div>
+          <div class="oc-field"><label for="curYears">Current Remaining Term (years)</label><input type="number" id="curYears" value="25" min="0.5" max="50" step="0.5"></div>
+          <div class="oc-field"><label for="newRate">New Annual Interest Rate (%)</label><input type="number" id="newRate" value="5.75" min="0" max="50" step="0.05"></div>
+          <div class="oc-field"><label for="newYears">Proposed New Loan Term (years)</label><input type="number" id="newYears" value="25" min="0.5" max="50" step="0.5"></div>
+          <div class="oc-field"><label for="cashClosing">Cash-Paid Closing Costs</label><input type="number" id="cashClosing" value="4500" min="0" step="100"></div>
+          <div class="oc-field"><label for="financedCosts">Closing Costs Financed into New Loan</label><input type="number" id="financedCosts" value="0" min="0" step="100"></div>
+          <div class="oc-field"><label for="extraMonthly">Optional Extra Monthly Payment (New Loan)</label><input type="number" id="extraMonthly" value="0" min="0" step="50"></div>
+          <div class="oc-field"><label for="horizonYears">Comparison Horizon (years)</label><input type="number" id="horizonYears" value="5" min="0.5" max="50" step="0.5"></div>
+          <div class="oc-field"><label for="refCurrency">Display Currency</label>
+            <select id="refCurrency"><option value="$" selected>$ (USD)</option><option value="€">€ (EUR)</option><option value="£">£ (GBP)</option><option value="R$">R$ (BRL)</option></select>
+          </div>
+        </div>
+        <div class="oc-actions">
+          <button type="button" id="refCalcBtn" class="oc-btn-primary">Calculate Refinance</button>
+          <button type="button" id="refResetBtn" class="oc-btn-secondary">Reset Defaults</button>
+        </div>
+      </form>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box"><div class="oc-result-label">Existing Monthly Payment</div><div class="oc-result-value" id="rCurPmt" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">New Monthly Payment</div><div class="oc-result-value" id="rNewPmt" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Monthly Payment Savings</div><div class="oc-result-value" id="rMonthlyDiff" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Simple Break-Even Period</div><div class="oc-result-value" id="rBreakEven" data-raw="NA">—</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Remaining Interest (Current)</div><div class="oc-result-value" id="rCurInt" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Estimated Interest (New Loan)</div><div class="oc-result-value" id="rNewInt" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Net Lifetime Savings (incl. Fees)</div><div class="oc-result-value" id="rNetLife" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Net Benefit at Comparison Horizon</div><div class="oc-result-value" id="rHorizonNet" data-raw="0">$0.00</div></div>
+      </div>
+      <p class="oc-disclaimer" id="rVerdictNote">Educational estimate only, currency-neutral calculation without country-specific tax, insurance, or lender fee assumptions. Actual lender terms, prepayment penalties, and closing fees vary.</p>
+    </section>
+    <script>
+      (function () {
+        const M = {"errBalance":"Current loan balance must be greater than zero.","errTerms":"Remaining term, new term, and comparison horizon must be positive numbers (up to 50 years).","errRates":"Interest rates, closing costs, and extra monthly payments cannot be negative.","monthsSuffix":"months","noBreakEven":"Not achieved (new payment is not lower)","verdictBeneficial":"Projected net savings over full term","verdictCaution":"No net lifetime savings under current inputs"};
+        function fmtMoney(sym, n) {
+          const sign = n < 0 ? '-' : '';
+          return sign + sym + Math.abs(Number(n)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function calcPmt(P, annualPct, months) {
+          const r = (annualPct / 100) / 12;
+          if (r === 0) return P / months;
+          return P * r / (1 - Math.pow(1 + r, -months));
+        }
+        function simulateLoan(P, annualPct, months, extra, horizonMonths) {
+          const r = (annualPct / 100) / 12;
+          const basePmt = calcPmt(P, annualPct, months);
+          let bal = P, totalPaid = 0, totalInt = 0, paidAtH = 0, balAtH = P;
+          const maxSteps = Math.max(months, horizonMonths) + 12;
+          for (let m = 1; m <= maxSteps; m++) {
+            if (bal > 1e-8) {
+              const interest = bal * r;
+              let pay = basePmt + extra;
+              if (pay > bal + interest) pay = bal + interest;
+              bal = Math.max(0, bal + interest - pay);
+              totalPaid += pay;
+              totalInt += interest;
+            }
+            if (m === horizonMonths) { paidAtH = totalPaid; balAtH = bal; }
+            if (bal <= 1e-8 && m >= horizonMonths) break;
+          }
+          return { basePmt, totalPaid, totalInt, paidAtH, balAtH };
+        }
+        function calcRef() {
+          const errEl = document.getElementById('refError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const bal = Number(document.getElementById('curBalance').value);
+          const cRate = Number(document.getElementById('curRate').value);
+          const cYrs = Number(document.getElementById('curYears').value);
+          const nRate = Number(document.getElementById('newRate').value);
+          const nYrs = Number(document.getElementById('newYears').value);
+          const cashC = Number(document.getElementById('cashClosing').value) || 0;
+          const finC = Number(document.getElementById('financedCosts').value) || 0;
+          const extra = Number(document.getElementById('extraMonthly').value) || 0;
+          const hYrs = Number(document.getElementById('horizonYears').value);
+          const sym = document.getElementById('refCurrency').value;
+
+          if (!Number.isFinite(bal) || bal <= 0) { errEl.textContent = M.errBalance; errEl.classList.add('visible'); return; }
+          if (!Number.isFinite(cYrs) || !Number.isFinite(nYrs) || !Number.isFinite(hYrs) || cYrs <= 0 || nYrs <= 0 || hYrs <= 0 || cYrs > 50 || nYrs > 50 || hYrs > 50) { errEl.textContent = M.errTerms; errEl.classList.add('visible'); return; }
+          if (!Number.isFinite(cRate) || !Number.isFinite(nRate) || cRate < 0 || nRate < 0 || cashC < 0 || finC < 0 || extra < 0) { errEl.textContent = M.errRates; errEl.classList.add('visible'); return; }
+
+          const cMonths = Math.round(cYrs * 12), nMonths = Math.round(nYrs * 12), hMonths = Math.round(hYrs * 12);
+          const oldSim = simulateLoan(bal, cRate, cMonths, 0, hMonths);
+          const newSim = simulateLoan(bal + finC, nRate, nMonths, extra, hMonths);
+
+          const monthlyDiff = oldSim.basePmt - newSim.basePmt;
+          const totalFees = cashC + finC;
+          const breakEven = (monthlyDiff > 0 && totalFees >= 0) ? (totalFees / monthlyDiff) : null;
+          const netLife = oldSim.totalPaid - (newSim.totalPaid + cashC);
+          const horizonNet = (oldSim.paidAtH + oldSim.balAtH) - (newSim.paidAtH + cashC + newSim.balAtH);
+
+          const setVal = (id, text, raw) => { const el = document.getElementById(id); el.textContent = text; el.setAttribute('data-raw', String(raw)); };
+          setVal('rCurPmt', fmtMoney(sym, oldSim.basePmt), oldSim.basePmt.toFixed(2));
+          setVal('rNewPmt', fmtMoney(sym, newSim.basePmt), newSim.basePmt.toFixed(2));
+          setVal('rMonthlyDiff', fmtMoney(sym, monthlyDiff), monthlyDiff.toFixed(2));
+          setVal('rBreakEven', breakEven !== null ? breakEven.toFixed(1) + ' ' + M.monthsSuffix : M.noBreakEven, breakEven !== null ? breakEven.toFixed(1) : 'NA');
+          setVal('rCurInt', fmtMoney(sym, oldSim.totalInt), oldSim.totalInt.toFixed(2));
+          setVal('rNewInt', fmtMoney(sym, newSim.totalInt), newSim.totalInt.toFixed(2));
+          setVal('rNetLife', fmtMoney(sym, netLife), netLife.toFixed(2));
+          setVal('rHorizonNet', fmtMoney(sym, horizonNet), horizonNet.toFixed(2));
+        }
+        document.getElementById('refCalcBtn').addEventListener('click', calcRef);
+        document.getElementById('refResetBtn').addEventListener('click', function () {
+          document.getElementById('curBalance').value = '250000'; document.getElementById('curRate').value = '7';
+          document.getElementById('curYears').value = '25'; document.getElementById('newRate').value = '5.75';
+          document.getElementById('newYears').value = '25'; document.getElementById('cashClosing').value = '4500';
+          document.getElementById('financedCosts').value = '0'; document.getElementById('extraMonthly').value = '0';
+          document.getElementById('horizonYears').value = '5'; document.getElementById('refCurrency').value = '$';
+          calcRef();
+        });
+        ['curBalance','curRate','curYears','newRate','newYears','cashClosing','financedCosts','extraMonthly','horizonYears','refCurrency'].forEach(id => document.getElementById(id).addEventListener('change', calcRef));
+        calcRef();
+      })();
+    </script>
+      <article class="oc-main-editorial">
+
+      <section class="oc-content-section oc2-card oc-calc-grid">
+        <h2>How the Refinance Calculator Works</h2>
+        <p>Refinancing replaces an existing mortgage or fixed-rate loan with a new loan carrying a different interest rate, repayment term, or both. While a lower advertised interest rate often looks appealing at first glance, refinancing is only financially advantageous when the interest and payment savings outweigh the upfront closing costs and any term-extension effects. A lower monthly payment achieved solely by stretching a 15-year remaining balance back out to a fresh 30-year schedule can actually increase total lifetime interest by tens of thousands.</p>
+        <p>This global-first refinance calculator evaluates both sides of the equation cleanly and transparently. Enter your current outstanding balance, current annual interest rate, and remaining term alongside the proposed new interest rate, new loan term, cash-paid closing costs, optional closing costs financed into the new loan principal, optional extra monthly payments, and a custom comparison horizon. The tool computes your existing and new monthly payments, monthly cash-flow difference, simple break-even period, remaining lifetime interest on both loans, total cost comparison, and net economic benefit at your chosen comparison horizon, explicitly accounting for remaining principal balances when loan terms differ.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Exact Amortizing Loan and Break-Even Formulas</h2>
+        <p>Both the existing loan and the proposed refinance use the standard fixed-rate amortizing loan formula. For a principal balance <code>P</code>, monthly interest rate <code>r = (Annual Rate / 100) / 12</code>, and total monthly payments <code>n = Years × 12</code>:</p>
+        <ul>
+          <li><strong>Positive Interest Rate (r &gt; 0):</strong> <code>Monthly Payment = P × r / (1 − (1 + r)<sup>−n</sup>)</code></li>
+          <li><strong>Zero Interest Rate (r = 0):</strong> <code>Monthly Payment = P / n</code> (preventing division by zero).</li>
+          <li><strong>New Loan Principal:</strong> <code>New Principal = Current Balance + Financed Closing Costs</code>. Cash-paid closing costs are tracked separately as upfront out-of-pocket costs rather than silently rolled into principal.</li>
+          <li><strong>Simple Monthly Break-Even:</strong> When <code>Monthly Savings = Existing Payment − New Payment &gt; 0</code>, <code>Break-Even Months = Total Closing Costs / Monthly Savings</code>. If the new monthly payment is equal to or higher than the existing payment (for example, when shortening from 25 years to 15 years), the calculator clearly states that a simple monthly-payment break-even is not achieved.</li>
+          <li><strong>Shared-Horizon Net Benefit:</strong> Because comparing a 20-year loan against a 30-year loan by monthly payment alone is misleading, the calculator simulates month-by-month amortization for both loans up to your selected comparison horizon and computes: <code>Net Horizon Benefit = (Old Payments + Old Remaining Balance) − (New Payments + Cash Closing Costs + New Remaining Balance)</code>.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Worked Example: Rate Drop vs. Term Reset</h2>
+        <p>Suppose you owe <code>$250,000</code> at <code>7.00%</code> with <code>25 years</code> remaining (current monthly payment: <code>$1,766.95</code>, remaining interest: <code>$280,084.56</code>). You are offered a refinance at <code>5.75%</code> with <code>$4,500</code> in cash-paid closing costs:</p>
+        <ul>
+          <li><strong>Option A, Same 25-Year Term:</strong> Your new monthly payment drops to <code>$1,572.77</code>, saving <code>$194.18/month</code>. Simple break-even is <code>23.2 months</code> (under 2 years). Total new interest is <code>$221,829.74</code>, generating <code>$53,754.82</code> in net lifetime savings even after deducting the <code>$4,500</code> closing cost.</li>
+          <li><strong>Option B, Resetting to a 30-Year Term:</strong> Your monthly payment drops further to <code>$1,458.93</code> (saving <code>$308.02/month</code>), but stretching the loan 5 extra years raises new lifetime interest to <code>$275,215.49</code>. Net lifetime savings shrink to just <code>$369.07</code> after closing costs, proving why monthly cash-flow relief and lifetime savings must always be evaluated separately.</li>
+          <li><strong>Option C, Shortening to a 15-Year Term:</strong> Your monthly payment rises to <code>$2,076.03</code> (<code>$309.08/month</code> higher, so no simple monthly break-even), yet total interest plunges to <code>$123,684.61</code>, saving <code>$151,899.95</code> net over the life of the loan.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Cash-Paid vs. Financed Closing Costs</h2>
+        <p>Lenders frequently advertise "no-closing-cost" or rolled-in refinances where fees are added to the new loan balance. This calculator keeps <strong>Cash-Paid Closing Costs</strong> and <strong>Financed Closing Costs</strong> in two separate inputs so you can see the exact financial trade-off. When you finance <code>$4,500</code> into a 25-year loan at <code>5.75%</code>, you do not just pay <code>$4,500</code>, you pay compound interest on that <code>$4,500</code> for the entire life of the loan, increasing both your monthly payment and total lifetime cost. Financing closing costs can still make sense if preserving liquid emergency cash is your top priority, but modeling both options side by side reveals the true price of convenience.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Why Break-Even Alone Can Mislead Borrowers</h2>
+        <p>Many basic calculators divide closing costs by monthly payment savings and stop there. That shortcut fails in two major ways: first, it ignores how much principal you pay down under each loan (a shorter-term refinance builds equity faster even if the monthly payment is higher); second, it ignores how long you actually plan to keep the property or loan. If your break-even is 36 months but you expect to sell the home in 24 months, refinancing will likely lose money. Using the <strong>Comparison Horizon (years)</strong> input lets you test a 3-year, 5-year, or 7-year ownership window and inspect the true equity-adjusted net benefit.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Common Refinancing Mistakes to Avoid</h2>
+        <ul>
+          <li><strong>Chasing Monthly Payment Alone:</strong> Resetting a 20-year remaining loan back to 30 years lowers monthly outflow while quietly adding years of extra interest.</li>
+          <li><strong>Ignoring Prepayment Penalties or Exit Fees:</strong> Some fixed-rate loans carry early-repayment charges; include any applicable exit fee in your closing costs input.</li>
+          <li><strong>Forgetting Ownership Horizon:</strong> Always match the break-even and horizon comparison against how long you realistically plan to hold the loan.</li>
+          <li><strong>Comparing Different Currencies or Taxes:</strong> This calculator is currency-neutral and excludes property taxes, homeowners insurance, and country-specific tax deductions, which vary by jurisdiction.</li>
+        </ul>
+      </section>
+    
+
+      <section class="oc-content-section oc2-card">
+        <h2>Evaluating Extra Monthly Payments Alongside a Refinance</h2>
+        <p>Before paying thousands in closing costs to refinance, compare two alternatives using the <strong>Optional Extra Monthly Payment</strong> field above. First, test refinancing into a lower rate while keeping your monthly outlay unchanged by applying the monthly savings as an extra principal payment on the new loan. Second, consider whether simply adding an extra monthly payment to your <em>existing</em> loan achieves your payoff goal without paying any closing fees at all. When your remaining balance is small or you have fewer than five years left on your current mortgage, making voluntary extra principal payments on the existing loan often beats refinancing once closing costs are factored in.</p>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>Practical Checklist Before Locking a Refinance Offer</h2>
+        <p>When comparing refinance quotes from two or three lenders, request an itemized fee breakdown and separate one-time lender/origination/appraisal fees from recurring escrows (such as prepaid property taxes or insurance, which you would pay regardless of refinancing). Enter only true refinancing costs into the Cash-Paid or Financed Closing Costs fields so your break-even calculation is accurate. Test at least two comparison horizons, such as 3 years and 7 years, to confirm the refinance remains beneficial even if your plans change sooner than expected. Finally, verify whether your current loan has any early-repayment penalty or discharge fee, and include that exact amount in your upfront cost estimate.</p>
+        <p>By evaluating monthly cash flow, simple break-even, remaining principal balance, and lifetime interest together, you can decide objectively whether a refinance offer delivers genuine economic value or merely shifts payments further into the future.</p>
+      </section>
+    
+
+      <section class="oc-content-section oc2-card">
+        <h2>Understanding Amortization Front-Loading and Equity Impact</h2>
+        <p>Every fixed-rate amortizing loan is front-loaded with interest: in the early years of a 25- or 30-year mortgage, most of each monthly payment goes toward interest and only a small slice reduces principal. As years pass, that balance shifts steadily toward principal reduction. When you refinance a seasoned loan after seven or ten years, resetting to a brand-new 30-year schedule restarts that front-loaded interest curve from scratch. Even if the interest rate drops by a full percentage point, the reset can leave you with a higher remaining principal balance five years later than if you had kept your original schedule.</p>
+        <p>That is why the <strong>Net Benefit at Comparison Horizon</strong> metric in this calculator is so valuable. By simulating both the existing loan and the proposed refinance month by month and comparing total cash paid plus remaining principal balance at your chosen horizon (for example, 5 or 7 years), you see immediately whether the new loan actually puts you ahead in net worth, not just in monthly cash flow. If you want both lower lifetime interest and a clean equity trajectory, test matching your remaining term (or choosing a slightly shorter term) first, and only extend the term when immediate monthly budget relief is an explicit necessity.</p>
+        <p>Remember also to check whether your lender allows penalty-free extra principal payments on the new loan. Combining a lower interest rate with even a modest voluntary extra monthly payment can shave years off your payoff schedule and multiply your net lifetime savings.</p>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>When Refinancing Makes Sense vs. When to Wait</h2>
+        <p>Refinancing is generally strongest when three conditions align: the new interest rate is meaningfully lower than your existing rate, you plan to keep the loan well past the simple break-even month, and you avoid extending your remaining term unnecessarily. Conversely, waiting, or simply making extra principal payments on your current loan, often makes more sense when closing costs are high relative to your remaining balance, when you expect to sell or move within two to three years, or when your existing loan is already in its final third where most of each payment already goes toward principal.</p>
+      </section>
+    
+
+      </article>
+    
+
+
+    <section class="oc-faq-section" id="faq">
+      <h2>Frequently Asked Questions About the Refinance Calculator</h2>
+      <div class="oc-faq-list">
+        <details class="oc-faq-item"><summary>How does the refinance calculator compute monthly payments?</summary><p>It uses the standard fixed-rate amortizing loan formula Payment = P × r / (1 − (1 + r)^−n) for positive rates, and Payment = P / n when the interest rate is 0%.</p></details>
+        <details class="oc-faq-item"><summary>What is the refinance break-even period?</summary><p>Simple break-even is Total Closing Costs divided by Monthly Payment Savings, showing how many months of lower payments are needed to recover upfront refinancing costs.</p></details>
+        <details class="oc-faq-item"><summary>Why does the calculator say break-even is not achieved when I shorten my term?</summary><p>Shortening a loan term (e.g., from 25 years to 15 years) usually increases the monthly payment, so there is no monthly cash-flow saving. However, the lifetime savings and horizon net benefit still show your true interest savings.</p></details>
+        <details class="oc-faq-item"><summary>What is the difference between cash-paid and financed closing costs?</summary><p>Cash-paid costs are paid upfront without increasing your loan balance. Financed costs are added to the new loan principal and accrue interest over the life of the new loan.</p></details>
+        <details class="oc-faq-item"><summary>How does the Comparison Horizon calculation work?</summary><p>It simulates both loans month by month up to your chosen horizon and compares total payments plus closing costs plus remaining principal balances so different loan terms are compared fairly.</p></details>
+        <details class="oc-faq-item"><summary>Can a refinance lower my monthly payment but still cost more overall?</summary><p>Yes. Extending your remaining loan term (for example, resetting 20 years back to 30 years) can reduce monthly payments while increasing total lifetime interest.</p></details>
+        <details class="oc-faq-item"><summary>Does this calculator support 0% interest loans?</summary><p>Yes. At 0% interest, the monthly payment is computed cleanly as Principal divided by total months without division-by-zero errors.</p></details>
+        <details class="oc-faq-item"><summary>How does the optional extra monthly payment affect the new loan?</summary><p>Any extra monthly payment is applied directly to principal each month on the new loan, reducing total interest and accelerating payoff.</p></details>
+        <details class="oc-faq-item"><summary>Does changing the display currency perform currency conversion?</summary><p>No. Calculations are currency-neutral; selecting $, €, £, or R$ only formats the currency symbol.</p></details>
+        <details class="oc-faq-item"><summary>Are taxes, insurance, or prepayment penalties included automatically?</summary><p>No. Because taxes, insurance, and lender fees vary by country and contract, enter any applicable lender or exit fees in the closing-cost fields.</p></details>
+      </div>
+    </section>
+
+    <section class="oc-related-section">
+      <h2>Related Mortgage &amp; Loan Calculators</h2>
+      <div class="oc-related-grid">
+        <a class="oc-related-card" href="/mortgage-calculator"><h3>Mortgage Calculator</h3><p>Estimate monthly mortgage payments, interest, and amortization.</p></a>
+        <a class="oc-related-card" href="/down-payment-calculator"><h3>Down Payment Calculator</h3><p>Calculate property down payment, LTV, and upfront cash.</p></a>
+        <a class="oc-related-card" href="/loan-payoff-calculator"><h3>Loan Payoff Calculator</h3><p>See how extra monthly payments accelerate loan payoff.</p></a>
+        <a class="oc-related-card" href="/amortization-calculator"><h3>Amortization Calculator</h3><p>View full principal-and-interest payment schedules.</p></a>
+      </div>
+    </section>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

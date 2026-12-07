@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMR Calculator: Basal Metabolic Rate & Energy Burn Online</title>
+  <meta name="description" content="Calculate your Basal Metabolic Rate (BMR) with the Mifflin-St Jeor equation. Estimate resting daily calorie expenditure with metric and imperial metrics.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/bmr-calculator">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "BMR Calculator: Basal Metabolic Rate & Energy Burn Online",
+        "operatingSystem": "All",
+        "applicationCategory": "HealthApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Calculate your Basal Metabolic Rate (BMR) online using the clinically validated Mifflin-St Jeor equation. Free metric and imperial resting energy expenditure estimation."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.omniconverter.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "BMR Calculator",
+            "item": "https://www.omniconverter.co.uk/bmr-calculator"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="oc-bg-body">
+  <!-- Standard VIP Header Component -->
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <svg class="oc-brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 12c-2-2.5-4-4-6.5-4A4.5 4.5 0 1 0 1 12.5 4.5 4.5 0 0 0 5.5 17c2.5 0 4.5-1.5 6.5-4 2 2.5 4 4 6.5 4a4.5 4.5 0 1 0 4.5-4.5 4.5 4.5 0 0 0-4.5-4.5c-2.5 0-4.5 1.5-6.5 4z"></path>
+        </svg>
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/#finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/#health-calculators" class="oc-nav-item">Health</a>
+        <a href="/#math-calculators" class="oc-nav-item">Math</a>
+        <a href="/#construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/#converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="oc-calc-container">
+    <!-- Breadcrumb Navigation -->
+    <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/#calculators">Health & Fitness</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <span style="color:var(--vip-text-headline); font-weight:600;">BMR Calculator (Mifflin-St Jeor)</span>
+    </nav>
+
+    <!-- Header Section -->
+    <div class="oc-calc-header">
+      <h1 class="oc-calc-title">BMR Calculator (Mifflin-St Jeor)</h1>
+      <p class="oc-calc-desc">Calculate your Basal Metabolic Rate (BMR) with the Mifflin-St Jeor equation. Estimate resting daily calorie expenditure with metric and imperial metrics.</p>
+    </div>
+
+    
+    <!-- Ad Slot 1: Top (8769430001) -->
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Advertisement</span>
+        <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      </div>
+    </div>
+
+    <!-- Calculation Workspace -->
+    <div class="oc-calc-grid">
+      <div class="oc-calc-container" id="calculator-app" data-tool="bmr" data-loc="en">
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <div>
+          <label class="oc-input-label">Biological Sex (for equation)</label>
+          <select id="bmr-gender" class="oc-input-field">
+            <option value="male" selected>Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+        <div>
+          <label class="oc-input-label">Age (Years)</label>
+          <input type="number" id="bmr-age" class="oc-input-field" value="30" min="1" max="120">
+        </div>
+        <div>
+          <label class="oc-input-label">Measurement System</label>
+          <select id="bmr-unit" class="oc-input-field">
+            <option value="metric" selected>Metric (kg, cm)</option>
+            <option value="imperial">Imperial (lbs, inches)</option>
+          </select>
+        </div>
+        <div>
+          <label class="oc-input-label" id="bmr-weight-label">Weight (kg)</label>
+          <input type="number" id="bmr-weight" class="oc-input-field" value="70" step="0.1" min="1">
+        </div>
+        <div>
+          <label class="oc-input-label" id="bmr-height-label">Height (cm)</label>
+          <input type="number" id="bmr-height" class="oc-input-field" value="175" step="0.1" min="1">
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-3 mt-6">
+        <button type="button" id="bmr-calc-btn" class="oc-btn-primary">Calculate BMR</button>
+        <button type="button" id="bmr-reset-btn" class="oc-btn-secondary">Reset</button>
+      </div>
+
+      <div class="oc-result-display mt-6">
+        <span class="oc-result-label">Estimated Basal Metabolic Rate (BMR)</span>
+        <span class="oc-result-value" id="bmr-result">1,648.75 kcal/day</span>
+        <div class="oc-result-steps" id="bmr-steps">Mifflin-St Jeor resting energy expenditure formula output.</div>
+      </div>
+
+    </div>
+
+    <!-- Middle Monetization In-Article Unit -->
+    
+
+    <!-- Editorial Content & Mathematical Architecture -->
+    </div>
+
+    
+    <!-- Ad Slot 2: Mid Content (1078642244) -->
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Advertisement</span>
+        <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      </div>
+    </div>
+
+    <!-- Explanatory Content & FAQs -->
+    <article class="oc-prose mt-8">
+      
+      <h2>Understanding Basal Metabolic Rate (BMR)</h2>
+      <p>Basal Metabolic Rate (BMR) represents the absolute minimum amount of energy, measured in kilocalories per day (kcal/day), that your body requires to maintain vital physiological survival functions while at complete digestive, physical, and emotional rest in a temperate environment. Even when you are lying motionless in bed without moving a muscle, your internal biological organs consume substantial energy to sustain life. Your brain processes neural transmissions, your cardiovascular system continuously circulates oxygenated blood, your lungs expand and contract for respiration, your kidneys filter metabolic waste, and your cellular machinery continually carries out protein synthesis, ion gradient regulation, and molecular repair.</p>
+      <p>In average sedentary adults, basal metabolic expenditure accounts for roughly 60% to 75% of total daily energy expenditure. Because true clinical BMR requires strictly controlled laboratory conditions—including an overnight stay in a metabolic chamber, twelve hours of overnight fasting to eliminate the thermic effect of food digestion, and total physical immobility—scientists and clinicians rely on empirically validated mathematical regression equations to estimate resting energy expenditure. Among modern equations, the Mifflin-St Jeor formula is widely recognized in nutritional science and clinical dietetics as the most consistent and dependable standard for healthy populations.</p>
+
+      <h2>How to Use the BMR Calculator</h2>
+      <p>This calculator requires four basic physiological inputs to compute your resting metabolic baseline:</p>
+      <ol>
+        <li><strong>Select Biological Sex:</strong> Choose between male and female biological parameters. The Mifflin-St Jeor equation incorporates distinct intercept constants based on documented anatomical differences in average lean muscle tissue and organ mass between biological sexes.</li>
+        <li><strong>Enter Your Exact Age:</strong> Provide your current chronological age in completed years. As adults age, gradual shifts in muscle cross-sectional area and basal cellular metabolism naturally reduce resting caloric expenditure.</li>
+        <li><strong>Choose Measurement Units:</strong> Toggle between the international metric system (kilograms and centimetres) and the imperial system (pounds and inches). If you enter imperial units, the calculator internally converts values into standard scientific units ($1\text{ lb} = 0.45359237\text{ kg}$, $1\text{ inch} = 2.54\text{ cm}$) before executing the formula.</li>
+        <li><strong>Input Weight and Height:</strong> Enter your current body mass and standing height. Ensure measurements are recorded accurately, as weight and height represent the primary variables determining total metabolically active surface area and body volume.</li>
+        <li><strong>Review Calculation Breakdown:</strong> Click "Calculate BMR" to view your estimated resting caloric requirement per 24-hour cycle. Use the "Reset" button to restore default baseline values at any time.</li>
+      </ol>
+
+      <h2>The Mifflin-St Jeor Formula & Calculation Breakdown</h2>
+      <p>Formulated in 1990 by Dr. M. D. Mifflin and S. T. St Jeor in the <em>American Journal of Clinical Nutrition</em>, this equation models resting metabolic expenditure as a linear regression function of body weight, standing height, and chronological age. The mathematical relationships are expressed as follows:</p>
+      
+      <div style="background: #f1f5f9; border-left: 4px solid #2563eb; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0;">
+        <p style="margin: 0 0 0.5rem 0; font-weight: 700; color: #0f172a;">For Biological Males:</p>
+        <p style="margin: 0; font-family: monospace; font-size: 0.95rem; color: #1e293b;">
+          $\text{BMR} = (10 \times \text{weight in kg}) + (6.25 \times \text{height in cm}) - (5 \times \text{age in years}) + 5$
+        </p>
+        <p style="margin: 1rem 0 0.5rem 0; font-weight: 700; color: #0f172a;">For Biological Females:</p>
+        <p style="margin: 0; font-family: monospace; font-size: 0.95rem; color: #1e293b;">
+          $\text{BMR} = (10 \times \text{weight in kg}) + (6.25 \times \text{height in cm}) - (5 \times \text{age in years}) - 161$
+        </p>
+      </div>
+
+      <p>Notice that the core physiological coefficients remain identical across both sexes: every additional kilogram of body mass adds exactly $10\text{ kcal/day}$, every additional centimetre of stature adds $6.25\text{ kcal/day}$, and each passing year of chronological age subtracts $5\text{ kcal/day}$. The key differentiation lies in the final constant offset: males add $+5\text{ kcal/day}$, whereas females subtract $-161\text{ kcal/day}$. This $166\text{ kcal/day}$ baseline differential mathematically accounts for population-level variances in body composition, specifically the higher average percentage of skeletal muscle tissue in biological males versus higher essential adipose tissue fractions in biological females.</p>
+
+      <h2>Step-by-Step Practical Calculation Example</h2>
+      <p>To demonstrate how the arithmetic operates in practice, consider a 30-year-old male measuring $175\text{ cm}$ in height and weighing $70\text{ kg}$:</p>
+      <ul>
+        <li><strong>Step 1 (Weight contribution):</strong> $10 \times 70 = 700\text{ kcal/day}$</li>
+        <li><strong>Step 2 (Height contribution):</strong> $6.25 \times 175 = 1,093.75\text{ kcal/day}$</li>
+        <li><strong>Step 3 (Age deduction):</strong> $5 \times 30 = 150\text{ kcal/day}$</li>
+        <li><strong>Step 4 (Combine intermediate sums):</strong> $700 + 1,093.75 - 150 = 1,643.75\text{ kcal/day}$</li>
+        <li><strong>Step 5 (Apply biological constant):</strong> $1,643.75 + 5 = 1,648.75\text{ kcal/day}$</li>
+      </ul>
+      <p>Now consider a 30-year-old female measuring $165\text{ cm}$ in height and weighing $60\text{ kg}$:</p>
+      <ul>
+        <li><strong>Step 1 (Weight contribution):</strong> $10 \times 60 = 600\text{ kcal/day}$</li>
+        <li><strong>Step 2 (Height contribution):</strong> $6.25 \times 165 = 1,031.25\text{ kcal/day}$</li>
+        <li><strong>Step 3 (Age deduction):</strong> $5 \times 30 = 150\text{ kcal/day}$</li>
+        <li><strong>Step 4 (Combine intermediate sums):</strong> $600 + 1,031.25 - 150 = 1,481.25\text{ kcal/day}$</li>
+        <li><strong>Step 5 (Apply biological constant):</strong> $1,481.25 - 161 = 1,320.25\text{ kcal/day}$</li>
+      </ul>
+      <p>These verifiable calculations illustrate why standardized formulas offer consistent baseline benchmarks for nutritional assessment without subjective bias.</p>
+
+      <h2>Key Differences: BMR vs. TDEE vs. BMI</h2>
+      <p>It is crucial to distinguish between related health metrics to avoid confounding your physiological planning:</p>
+      <ul>
+        <li><strong>BMR (Basal Metabolic Rate):</strong> Strictly measures resting energy expenditure at complete physical and digestive inactivity. It excludes walking, working, exercising, and food digestion entirely.</li>
+        <li><strong>TDEE (Total Daily Energy Expenditure):</strong> Represents your actual 24-hour calorie burn by multiplying BMR by a physical activity level (PAL) multiplier ranging from $1.2$ (sedentary office work) to $1.9$ (rigorous athletic training), plus the thermic effect of food. BMR serves as the scientific foundation upon which TDEE is computed.</li>
+        <li><strong>BMI (Body Mass Index):</strong> Measures weight relative to squared height ($\text{kg/m}^2$) to categorize weight status across broad epidemiological populations. BMI does not calculate caloric expenditure or energy burn; it is purely an anthropometric ratio.</li>
+      </ul>
+
+      <h2>Scientific Limitations & Clinical Accuracy Boundaries</h2>
+      <p>While the Mifflin-St Jeor equation estimates resting energy expenditure within $\pm 10\%$ of measured indirect calorimetry in approximately $80\%$ of healthy individuals, users should consider its physiological boundaries:</p>
+      <ul>
+        <li><strong>Body Composition Variations:</strong> The equation relies on total weight rather than lean mass. Muscular individuals often have higher resting metabolic rates than predicted, whereas individuals with reduced muscle mass may have lower resting rates.</li>
+        <li><strong>Endocrine & Thyroid Factors:</strong> Thyroid hormones ($T_3$ and $T_4$) and sympathetic tone strongly regulate cellular respiration. Endocrine variations alter resting metabolism independently of height and weight.</li>
+        <li><strong>Educational Estimate:</strong> This calculator provides an educational mathematical estimate and does not replace clinical calorimetry or professional medical advice.</li>
+      </ul>
+      
+
+      <div class="mt-8 pt-8 border-t border-slate-200">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
+        <div class="space-y-4">
+          
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What is the fundamental difference between BMR and TDEE?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              BMR (Basal Metabolic Rate) is the baseline caloric energy consumed exclusively by essential organ functions at total physical and digestive rest. TDEE (Total Daily Energy Expenditure) is your real-world daily caloric expenditure, calculated by multiplying your BMR by an activity factor to account for occupational movement, structured exercise, and the thermic effect of digestion.
+            </div>
+          </div>
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Why does the Mifflin-St Jeor equation use different constants for men and women?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              The equation includes a +5 offset for biological males and a -161 offset for biological females to account for statistically documented differences in average lean muscle mass and essential adipose tissue percentages between biological sexes, even when height, weight, and age are identical.
+            </div>
+          </div>
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Can eating below your calculated BMR be harmful?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Yes. Your BMR represents the minimal energy required to power your brain, heart, lungs, kidneys, and cellular cellular repair. Consistently consuming fewer calories than your BMR without clinical supervision can lead to chronic fatigue, micronutrient deficiencies, loss of lean skeletal muscle, hormonal disruption, and metabolic adaptation.
+            </div>
+          </div>
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>How does advancing age influence basal metabolic rate?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              The formula deducts exactly 5 kcal/day for every year of age. In human physiology, aging is typically accompanied by a gradual reduction in metabolically active skeletal muscle mass (sarcopenia) and a slight reduction in cellular mitochondrial respiration rate across internal organs.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200">
+        <h4 class="text-sm font-semibold uppercase text-slate-500 tracking-wider">Related Health & Fitness Calculators</h4>
+        <div class="flex flex-wrap gap-2 mt-2">
+          
+          <a href="/tdee-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">TDEE Calculator</a>
+          <a href="/calorie-deficit-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Calorie Deficit Calculator</a>
+          <a href="/bmi-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">BMI Calculator</a>
+          <a href="/body-fat-percentage-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Body Fat Percentage Calculator</a>
+        </div>
+      </div>
+    
+    </article>
+  </main>
+
+  <!-- Standard VIP Footer Component -->
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <div class="oc-footer-brand-title">OmniConverter 2.0</div>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Page Scripts (Protected Calculators Engine & UI) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+  <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+  <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    // FAQ Accordion Toggle Interaction
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.oc-panel2-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const answer = btn.nextElementSibling;
+          if (answer) {
+            const isVisible = answer.style.display === 'block';
+            answer.style.display = isVisible ? 'none' : 'block';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

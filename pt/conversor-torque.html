@@ -1,0 +1,502 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversor de Torque, N·m, lbf·ft, lbf·in, kgf·m, kN·m e ozf·in | OmniConverter</title>
+  <meta name="description" content="Converta torque com precisão entre Newton metro (N·m), lbf·ft, lbf·in, kgf·m, kgf·cm, kN·m, N·cm, ozf·in e dyn·cm usando constantes SI exatas.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/pt/conversor-torque">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/torque-converter">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/conversor-par-motor">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/drehmoment-umrechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/conversor-torque">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/torque-converter">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Conversor de Torque — N·m, lbf·ft, lbf·in, kgf·m, kN·m e ozf·in | OmniConverter">
+  <meta property="og:description" content="Converta torque com precisão entre Newton metro (N·m), lbf·ft, lbf·in, kgf·m, kgf·cm, kN·m, N·cm, ozf·in e dyn·cm usando constantes SI exatas.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/pt/conversor-torque">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Conversor de Torque — N·m, lbf·ft, lbf·in, kgf·m, kN·m e ozf·in | OmniConverter">
+  <meta name="twitter:description" content="Converta torque com precisão entre Newton metro (N·m), lbf·ft, lbf·in, kgf·m, kgf·cm, kN·m, N·cm, ozf·in e dyn·cm usando constantes SI exatas.">
+  <link rel="stylesheet" href="../assets/omni-platform.css">
+  <style>
+  .tool-shell { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .breadcrumb { font-size: 0.9rem; color: #52606d; margin-bottom: 0.75rem; }
+  .breadcrumb a { color: #0f4c81; text-decoration: none; }
+  .tool-hero { margin-bottom: 1.5rem; }
+  .tool-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); margin: 0 0 0.5rem; color: #102a43; line-height: 1.2; }
+  .tool-intro { font-size: 1.05rem; color: #334e68; line-height: 1.6; max-width: 78ch; margin: 0; }
+  .calc-card { background: #ffffff; border: 1px solid #d9e2ec; border-radius: 14px; padding: 1.5rem; box-shadow: 0 6px 20px rgba(16,42,67,0.06); margin: 1.5rem 0; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 0.5rem 0 1rem; }
+  .field-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .field-group label { font-size: 0.9rem; font-weight: 600; color: #334e68; }
+  .calc-select, .calc-input { border: 1px solid #bcccdc; border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 1rem; color: #102a43; background: #fff; width: 100%; box-sizing: border-box; }
+  .mono-area { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.95rem; resize: vertical; }
+  .calc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+  .btn-primary { background: #0f4c81; color: #fff; border: none; border-radius: 8px; padding: 0.6rem 1.2rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+  .btn-primary:hover { background: #0b3a63; }
+  .btn-secondary { background: #f0f4f8; color: #243b53; border: 1px solid #bcccdc; border-radius: 8px; padding: 0.6rem 1.1rem; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+  .calc-error { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 8px; background: #fff5f5; border: 1px solid #feb2b2; color: #9b2c2c; font-weight: 600; }
+  .results-panel { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #e2e8f0; }
+  .sub-heading { font-size: 1rem; color: #243b53; margin: 1.1rem 0 0.65rem; }
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.85rem; }
+  .res-box { background: #f8fafc; border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  .res-box.res-primary { background: #eef6ff; border-color: #93c5fd; }
+  .res-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; color: #486581; font-weight: 600; }
+  .res-val { font-size: 1.15rem; color: #102a43; word-break: break-word; }
+  .calc-note { margin-top: 0.85rem; font-size: 0.88rem; color: #486581; }
+  .editorial-section { margin: 2rem 0; line-height: 1.7; color: #243b53; }
+  .editorial-section h2 { font-size: 1.45rem; color: #102a43; margin-bottom: 0.75rem; }
+  .editorial-section h3 { font-size: 1.15rem; color: #102a43; margin: 1.2rem 0 0.4rem; }
+  .editorial-section p { margin: 0 0 0.9rem; }
+  .editorial-section ul { margin: 0 0 1rem 1.25rem; }
+  .editorial-section table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.93rem; display: block; overflow-x: auto; }
+  .editorial-section th, .editorial-section td { border: 1px solid #d9e2ec; padding: 0.6rem 0.75rem; text-align: left; }
+  .editorial-section th { background: #f0f4f8; color: #102a43; }
+  .faq-list { display: flex; flex-direction: column; gap: 0.65rem; }
+  .faq-item { border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.85rem 1rem; background: #fff; }
+  .faq-item summary { font-weight: 600; color: #102a43; cursor: pointer; }
+  .faq-answer { margin-top: 0.55rem; color: #334e68; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+  .related-card { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1rem; border: 1px solid #d9e2ec; border-radius: 10px; background: #fff; color: #0f4c81; text-decoration: none; font-weight: 600; }
+  .related-card:hover { background: #f0f4f8; }
+  .oc-ad-buffer { margin: 1.5rem 0; text-align: center; min-height: 90px; overflow: hidden; }
+  @media (max-width: 640px) { .calc-card { padding: 1rem; } }
+</style>
+  
+  <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Conversor de Torque","url":"https://www.omniconverter.co.uk/pt/conversor-torque","description":"Converta torque com precisão entre Newton metro (N·m), lbf·ft, lbf·in, kgf·m, kgf·cm, kN·m, N·cm, ozf·in e dyn·cm usando constantes SI exatas.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"pt-BR","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.omniconverter.co.uk/pt/"},{"@type":"ListItem","position":2,"name":"Conversor de Torque","item":"https://www.omniconverter.co.uk/pt/conversor-torque"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Como converter N·m para lbf·ft (lb-ft)?","acceptedAnswer":{"@type":"Answer","text":"Divida Newton metros por 1,3558179483314004 (aprox. multiplicar por 0,737562). Por exemplo, 100 N·m ≈ 73,7562 lbf·ft."}},{"@type":"Question","name":"Como converter lbf·ft para N·m?","acceptedAnswer":{"@type":"Answer","text":"Multiplique lbf·ft por 1,3558179483314004. Assim, 100 lbf·ft ≈ 135,5818 N·m."}},{"@type":"Question","name":"Torque é a mesma coisa que energia (Joules)?","acceptedAnswer":{"@type":"Answer","text":"Não. Embora ambos tenham dimensão de força × distância, torque é um vetor de giro (r × F) e energia é um escalar (F · d). Nunca expresse torque em Joules."}},{"@type":"Question","name":"Qual a diferença entre força e torque?","acceptedAnswer":{"@type":"Answer","text":"Força atua em linha reta (N ou lbf), enquanto torque produz rotação ao aplicar força a certa distância de um eixo (N·m ou lbf·ft)."}},{"@type":"Question","name":"Quantas lbf·in cabem em 1 lbf·ft?","acceptedAnswer":{"@type":"Answer","text":"Exatamente 12 lbf·in (e 192 ozf·in)."}},{"@type":"Question","name":"Quanto vale 1 kgf·m em N·m?","acceptedAnswer":{"@type":"Answer","text":"Com gravidade padrão g₀ = 9,80665 m/s², 1 kgf·m = 9,80665 N·m exatos e 1 kgf·cm = 0,0980665 N·m."}},{"@type":"Question","name":"O torque pode ser negativo?","acceptedAnswer":{"@type":"Answer","text":"Sim. O sinal indica sentidos opostos de rotação (horário vs. anti-horário)."}},{"@type":"Question","name":"Quanto é 1 N·m em dyn·cm?","acceptedAnswer":{"@type":"Answer","text":"Exatamente 10⁷ dyn·cm (10.000.000 dyn·cm)."}},{"@type":"Question","name":"Por que a conversão exata é vital em torquímetros?","acceptedAnswer":{"@type":"Answer","text":"Confundir lbf·in com lbf·ft (fator 12×) ou kgf·m com N·m pode espanar ou quebrar parafusos."}},{"@type":"Question","name":"Qual a precisão utilizada?","acceptedAnswer":{"@type":"Answer","text":"Todos os cálculos passam por N·m em dupla precisão IEEE-754 sem arredondamento intermediário."}}]}</script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/pt/" class="oc-brand" aria-label="OmniConverter Início">
+        <img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegação Principal">
+        <a href="/pt/calculadora-hipoteca" class="oc-nav-item">Finanças</a>
+        <a href="/pt/calculadora-imc" class="oc-nav-item">Saúde</a>
+        <a href="/pt/calculadora-porcentagem" class="oc-nav-item">Matemática</a>
+        <a href="/pt/calculadora-metros-quadrados" class="oc-nav-item">Construção</a>
+        <a href="/pt/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/pt/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <a href="/de/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Auf Deutsch wechseln">DE</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar ferramentas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar ferramentas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegação móvel" hidden="">
+      <div class="oc-mobile-nav-list">
+        <a href="/pt/" class="oc-mobile-nav-link">Início</a>
+        <a href="/pt/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/pt/blog" class="oc-mobile-nav-link">Guias e Blog</a>
+        <a href="/pt/sitemap.html" class="oc-mobile-nav-link">Diretório de Ferramentas</a>
+      </div>
+    </nav>
+  </header>
+<main class="tool-shell oc-calc-container oc-fw-main" id="main-content" style="height: auto !important;">
+<nav class="breadcrumb oc-breadcrumb" aria-label="Breadcrumb">
+    <a href="https://www.omniconverter.co.uk/pt/">Início</a> › <span>Conversor de Torque</span>
+  </nav>
+<div class="oc-calc-header">
+  <h1>Conversor de Torque</h1>
+    <p class="tool-intro">Converta torque mecânico com exatidão entre Newton metro (N·m), libra-força pé (lbf·ft), libra-força polegada (lbf·in), quilograma-força metro (kgf·m), kgf·cm, kN·m, N·cm, ozf·in e dyn·cm.</p>
+</div>
+<div class="oc-calc-grid" style="height: auto !important;">
+  <div class="oc-panel-inputs" style="height: auto !important;">
+<div class="tool-hero">
+    
+  </div>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1040px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block; overflow: visible;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:1040px;height:280px;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" width="1040" height="280" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-4766868021895107&amp;output=html&amp;h=280&amp;slotname=8769430001&amp;adk=1249940960&amp;adf=2244756779&amp;pi=t.ma~as.8769430001&amp;abgtt=6&amp;w=1040&amp;fwrn=4&amp;fwrnh=100&amp;lmt=1796373214&amp;rafmt=1&amp;format=1040x280&amp;url=about%3Ablank&amp;fwr=0&amp;fwrattr=true&amp;rpe=1&amp;resp_fmts=3&amp;aiof=14&amp;asro=0&amp;aimartd=4&amp;aieuf=1&amp;aicrs=1&amp;dt=1796373214943&amp;bpp=2&amp;bdt=11187&amp;idt=2&amp;shv=r20261203&amp;mjsv=m202612020101&amp;ptt=9&amp;saldr=aa&amp;abxe=1&amp;prev_fmts=0x0%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1118x280%2C1150x280%2C1200x280%2C1200x280%2C1080x280%2C1200x280%2C1080x280%2C1200x280%2C1200x280%2C1040x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1200x280%2C1200x280%2C1200x280%2C1150x280%2C1094x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1080x280%2C1100x280%2C1100x280%2C1100x280%2C1080x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1200x280%2C1200x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280%2C1040x280%2C1100x280%2C1100x280%2C1100x280%2C1040x280%2C1150x280%2C1094x280%2C1040x280%2C1040x280%2C1040x280%2C1150x280%2C1200x280%2C1200x280%2C1080x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1150x280%2C1040x280%2C1080x280%2C1150x280%2C1094x280%2C1040x280%2C1040x280%2C1080x280%2C1040x280%2C1040x280%2C1100x280%2C1100x280%2C1100x280%2C1040x280%2C1080x280%2C1040x280&amp;nras=1&amp;correlator=6698174728426&amp;frm=20&amp;pv=1&amp;u_tz=300&amp;u_his=1&amp;u_h=720&amp;u_w=1280&amp;u_ah=720&amp;u_aw=1280&amp;u_cd=24&amp;u_sd=1&amp;adx=120&amp;ady=302&amp;biw=1280&amp;bih=720&amp;scr_x=0&amp;scr_y=0&amp;eid=95404669%2C95409688%2C95409938%2C122881369%2C122882387&amp;oid=2&amp;pvsid=2550689236516655&amp;tmod=1182836495&amp;uas=3&amp;nvt=7&amp;fc=1920&amp;brdim=0%2C0%2C0%2C0%2C1280%2C0%2C1280%2C720%2C1280%2C720&amp;vis=1&amp;rsz=%7C%7CoeE%7C&amp;abl=CS&amp;pfx=0&amp;fu=128&amp;bc=23&amp;bz=1&amp;ifi=138&amp;uci=a!3u&amp;fsb=1&amp;dtd=36" data-google-container-id="a!3u" tabindex="0" title="Advertisement" aria-label="Advertisement"></iframe></div></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+<section class="calc-card" aria-label="Conversor de Torque">
+  <div class="calc-grid ">
+    <div class="field-group">
+      <label for="trq-val">Valor do Torque</label>
+      <input id="trq-val" type="text" inputmode="decimal" class="calc-input" value="100">
+    </div>
+    <div class="field-group">
+      <label for="trq-from">Unidade de Origem</label>
+      <select id="trq-from" class="calc-select">
+    <option value="Nm">Newton metro (N·m)</option>
+    <option value="Ncm">Newton centímetro (N·cm)</option>
+    <option value="kNm">Quilonewton metro (kN·m)</option>
+    <option value="dyncm">Dina centímetro (dyn·cm)</option>
+    <option value="kgfm">Quilograma-força metro (kgf·m)</option>
+    <option value="kgfcm">Quilograma-força centímetro (kgf·cm)</option>
+    <option value="lbfft">Libra-força pé (lbf·ft / lb-ft)</option>
+    <option value="lbfin">Libra-força polegada (lbf·in / lb-in)</option>
+    <option value="ozfin">Onça-força polegada (ozf·in)</option></select>
+    </div>
+    <div class="field-group">
+      <label for="trq-to">Unidade de Destino</label>
+      <select id="trq-to" class="calc-select">
+    <option value="Nm">Newton metro (N·m)</option>
+    <option value="Ncm">Newton centímetro (N·cm)</option>
+    <option value="kNm">Quilonewton metro (kN·m)</option>
+    <option value="dyncm">Dina centímetro (dyn·cm)</option>
+    <option value="kgfm">Quilograma-força metro (kgf·m)</option>
+    <option value="kgfcm">Quilograma-força centímetro (kgf·cm)</option>
+    <option value="lbfft" selected="">Libra-força pé (lbf·ft / lb-ft)</option>
+    <option value="lbfin">Libra-força polegada (lbf·in / lb-in)</option>
+    <option value="ozfin">Onça-força polegada (ozf·in)</option></select>
+    </div>
+  </div>
+  <div class="calc-actions">
+    <button type="button" id="trq-calc-btn" class="btn-primary">Converter Torque</button>
+    <button type="button" id="trq-swap-btn" class="btn-secondary">Inverter Unidades</button>
+    <button type="button" id="trq-reset-btn" class="btn-secondary">Redefinir</button>
+  </div>
+  <div id="trq-error" class="calc-error" role="alert" style="display:none;"></div>
+  <div id="trq-results" class="results-panel" aria-live="polite" style="opacity: 1;">
+    <div class="results-grid">
+      <div class="res-box res-primary"><span class="res-label">Torque Convertido</span><strong id="trq-out-main" class="res-val">73,756215 lbf·ft</strong></div>
+      <div class="res-box"><span class="res-label">Fórmula Utilizada</span><strong id="trq-out-formula" class="res-val" style="font-size:0.95rem;">100 N·m → 73,756215 lbf·ft</strong></div>
+    </div>
+    <h3 class="sub-heading">Todas as Unidades Equivalentes</h3>
+    <div class="results-grid">
+      <div class="res-box"><span class="res-label">N·m</span><strong id="trq-out-Nm" class="res-val">100 N·m</strong></div>
+      <div class="res-box"><span class="res-label">N·cm</span><strong id="trq-out-Ncm" class="res-val">10.000 N·cm</strong></div>
+      <div class="res-box"><span class="res-label">kN·m</span><strong id="trq-out-kNm" class="res-val">0,1 kN·m</strong></div>
+      <div class="res-box"><span class="res-label">dyn·cm</span><strong id="trq-out-dyncm" class="res-val">1.000000e+9 dyn·cm</strong></div>
+      <div class="res-box"><span class="res-label">kgf·m</span><strong id="trq-out-kgfm" class="res-val">10,197162 kgf·m</strong></div>
+      <div class="res-box"><span class="res-label">kgf·cm</span><strong id="trq-out-kgfcm" class="res-val">1.019,716213 kgf·cm</strong></div>
+      <div class="res-box"><span class="res-label">lbf·ft</span><strong id="trq-out-lbfft" class="res-val">73,756215 lbf·ft</strong></div>
+      <div class="res-box"><span class="res-label">lbf·in</span><strong id="trq-out-lbfin" class="res-val">885,074579 lbf·in</strong></div>
+      <div class="res-box"><span class="res-label">ozf·in</span><strong id="trq-out-ozfin" class="res-val">14.161,193266 ozf·in</strong></div>
+    </div>
+    <p class="calc-note">Base interna em Newton metro (N·m) com constantes exatas (1 lbf·ft = 1,3558179483314004 N·m, 1 kgf·m = 9,80665 N·m). Nota: torque é uma grandeza vetorial de rotação, distinta de energia (Joules).</p>
+  </div>
+</section>
+  
+<section class="editorial-section">
+  <h2>O Que É Torque: Diferença em Relação a Força e Energia</h2>
+  <p>O <strong>torque</strong> (momento de força) mede a tendência de uma força girar um corpo em torno de um eixo: <code>τ = r × F</code>. Embora compartilhe dimensões com energia (Joules), torque é uma grandeza vetorial rotacional e nunca deve ser rotulado como energia.</p>
+</section>
+<section class="editorial-section">
+  <h2>Constantes Exatas e Exemplo Prático</h2>
+  <p>Base interna em N·m: <code>1 kN·m = 1.000 N·m</code>, <code>1 N·m = 100 N·cm = 10⁷ dyn·cm</code>, <code>1 kgf·m = 9,80665 N·m</code>, <code>1 lbf·ft = 1,3558179483314004 N·m</code>, <code>1 lbf·in = 0,1129848290276167 N·m</code> e <code>1 ozf·in = 0,0070615518142263 N·m</code>. Um aperto de <code>120 N·m</code> equivale a <code>88,5075 lbf·ft</code> e <code>12,2366 kgf·m</code>.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Torque na Indústria Automotiva, Engenharia Mecânica e Motores Elétricos</h2>
+  <p>O torque é a grandeza essencial para o aperto seguro de parafusos, o desempenho de motores a combustão e o dimensionamento de motores elétricos e redutores. Em oficinas automotivas, cada fixador crítico, porcas de roda, cabeçote, bujão de óleo ou pinças de freio, exige um torque especificado pelo fabricante. Manuais norte-americanos costumam usar <strong>lbf·ft (lb-ft)</strong> e <strong>lbf·in (lb-in)</strong>, enquanto manuais europeus, brasileiros e globais adotam <strong>Newton metro (N·m)</strong> ou <strong>kgf·m</strong>.</p>
+  <p>Na robótica e automação, motores de passo e servos usam frequentemente <strong>ozf·in</strong>, <strong>kgf·cm</strong> ou <strong>N·cm</strong>, enquanto turbinas eólicas e estruturas metálicas pesadas operam em <strong>quilonewton metro (kN·m)</strong>. Na física CGS, microtorques são expressos em <strong>dina centímetro (dyn·cm)</strong> (<code>1 N·m = 10⁷ dyn·cm</code>).</p>
+</section>
+<section class="editorial-section">
+  <h2>Exemplos Resolvidos e Constantes Exatas</h2>
+  <h3>1. Convertendo 100 N·m para Todas as Nove Unidades</h3>
+  <p>A partir de <code>100 N·m</code>, obtêm-se exatamente <code>10.000 N·cm</code>, <code>0,1 kN·m</code>, <code>10⁹ dyn·cm</code>, <code>10,1972 kgf·m</code>, <code>1.019,7162 kgf·cm</code>, <code>73,7562 lbf·ft</code>, <code>885,0746 lbf·in</code> e <code>14.161,1932 ozf·in</code>.</p>
+  <h3>2. Origem dos Fatores Exatos</h3>
+  <p><code>1 lbf·ft = 1,3558179483314004 N·m</code> deriva exatamente da libra internacional (<code>0,45359237 kg</code>), gravidade padrão (<code>9,80665 m/s²</code>) e pé internacional (<code>0,3048 m</code>). Dividindo por 12 temos <code>1 lbf·in = 0,1129848290276167 N·m</code>, e dividindo por 16 temos <code>1 ozf·in = 0,0070615518142263 N·m</code>. No sistema métrico técnico, <code>1 kgf·m = 9,80665 N·m</code> exatos.</p>
+  <h3>3. Torque com Sinal e Sentido de Rotação</h3>
+  <p>Em estática e dinâmica, valores positivos e negativos (como <code>+45 N·m</code> e <code>−45 N·m</code>) representam sentidos opostos de giro. Este conversor preserva sinais negativos e zero com exatidão em todas as unidades.</p>
+</section>
+<section class="editorial-section">
+  <h2>Boas Práticas com Torquímetros e Erros Comuns</h2>
+  <p>Antes de apertar qualquer parafuso, confira três cuidados fundamentais: nunca confunda <code>lbf·in</code> com <code>lbf·ft</code> (fator 12× que rompe parafusos pequenos), nunca confunda <code>kgf·m</code> com <code>N·m</code> (fator 9,80665×) e lembre-se de que torque (<code>N·m</code>) não é energia (<code>Joules</code>).</p>
+  <p>Com base interna exata em Newton metro em dupla precisão IEEE-754, botão de inversão instantânea e exibição simultânea das nove unidades, você valida especificações de automóveis, bicicletas, motores industriais e robótica com total confiança e paridade completa nos quatro idiomas.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Relação entre Torque, Potência e Rotação</h2>
+  <p>Em motores elétricos, motores automotivos, caixas de câmbio e bombas industriais, o torque atua em conjunto com a velocidade angular para gerar potência mecânica: <code>P = τ × ω</code> (watts = Newton metro × radianos por segundo). Por isso, motores diesel entregam alto torque em baixas rotações para rebocar cargas pesadas, enquanto motores esportivos atingem alta potência girando em rotações elevadas.</p>
+  <p>Em redutores e transmissões por correia, reduzir a rotação na razão 5:1 multiplica o torque de saída por cerca de 5× (descontando perdas por atrito). Converter com exatidão entre <code>N·m</code>, <code>N·cm</code>, <code>kN·m</code>, <code>dyn·cm</code>, <code>kgf·m</code>, <code>kgf·cm</code>, <code>lbf·ft</code>, <code>lbf·in</code> e <code>ozf·in</code> integra catálogos europeus, americanos e asiáticos sem erros de escala.</p>
+  <h3>Valores de Referência Comuns</h3>
+  <ul>
+    <li><strong>Parafusos de bicicleta e peças de carbono:</strong> geralmente <code>4–6 N·m</code> (<code>35–53 lbf·in</code>).</li>
+    <li><strong>Porcas de roda em automóveis:</strong> geralmente <code>100–140 N·m</code> (<code>74–103 lbf·ft</code>).</li>
+    <li><strong>Motor de passo NEMA-17:</strong> cerca de <code>0,4–0,6 N·m</code> (<code>57–85 ozf·in</code> ou <code>4–6 kgf·cm</code>).</li>
+    <li><strong>Chumbadores estruturais pesados:</strong> frequentemente <code>1–5 kN·m</code> (<code>1.000–5.000 N·m</code>).</li>
+  </ul>
+  <p>Confira sempre a especificação oficial do fabricante, verifique se o torquímetro está graduado em <code>N·m</code>, <code>lbf·ft</code> ou <code>lbf·in</code> e use o botão de inversão para validar qualquer conversão reversa. Com precisão dupla IEEE-754 em Newton metro, suporte a valores negativos e zero e distinção clara entre torque e energia (Joules), você trabalha com segurança em oficinas, projetos mecânicos e laboratórios.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Referência de Engenharia: Torque Estático, Torque Dinâmico e Pré-Carga em Parafusos</h2>
+  <p>Na engenharia mecânica, diferencia-se o <strong>torque estático</strong> (um esforço de torção aplicado sem rotação contínua, como segurar uma chave em um parafuso fixo ou calcular o momento em uma viga) do <strong>torque dinâmico</strong> (o momento transmitido por um eixo girante, como um motor elétrico acionando uma esteira ou o virabrequim de um carro). Ambos utilizam exatamente as mesmas unidades e fatores de conversão entre Newton metro (<code>N·m</code>), <code>N·cm</code>, <code>kN·m</code>, <code>dyn·cm</code>, <code>kgf·m</code>, <code>kgf·cm</code>, <code>lbf·ft</code>, <code>lbf·in</code> e <code>ozf·in</code>.</p>
+  <p>Ao apertar parafusos com torquímetro, o objetivo técnico é atingir uma força de fixação axial (pré-carga) segura. Cerca de 85% a 90% do torque aplicado vence o atrito sob a cabeça do parafuso e nos filetes da rosca, enquanto apenas 10% a 15% realmente tracionam o parafuso. Por isso, lubrificar uma rosca projetada para aperto a seco aumenta drasticamente a tensão interna mesmo com a mesma leitura no torquímetro em <code>N·m</code> ou <code>lbf·ft</code>.</p>
+  <h3>Comparando Escalas Métricas e Imperiais no Dia a Dia</h3>
+  <p>Oficinas brasileiras e europeias adotam <code>N·m</code> como padrão principal, <code>N·cm</code> para atuadores pequenos e <code>kN·m</code> para estruturas pesadas e turbinas. Manuais clássicos de motos, máquinas agrícolas e equipamentos industriais ainda exibem <code>kgf·m</code> ou <code>kgf·cm</code>, convertidos exatamente pela gravidade padrão <code>9,80665 m/s²</code>. Já nos Estados Unidos e Reino Unido predominam <code>lbf·ft</code> (<code>1,3558179483314004 N·m</code>) para chassis e rodas, <code>lbf·in</code> (<code>0,1129848290276167 N·m</code>) para tampas de válvulas, bicicletas e aviação, e <code>ozf·in</code> (<code>0,0070615518142263 N·m</code>) para motores de passo compactos.</p>
+  <p>Lembre-se sempre de duas regras essenciais: torque (<code>N·m</code>) é uma grandeza vetorial rotacional (<code>r × F</code>) distinta de energia (<code>Joules</code>), e valores negativos representam o sentido oposto de rotação. Como toda conversão passa internamente por Newton metro em dupla precisão IEEE-754 sem arredondamento intermediário, este conversor garante paridade exata de ida e volta em todas as nove unidades.</p>
+  <p>Seja para conferir o aperto de rodas, dimensionar um motor de passo NEMA-17, traduzir catálogos importados ou estudar mecânica clássica, a exibição simultânea das nove unidades e o botão de inversão instantânea eliminam erros de fator (como 12× entre <code>lbf·in</code> e <code>lbf·ft</code> ou 9,80665× entre <code>kgf·m</code> e <code>N·m</code>) em qualquer projeto.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Calibração de Torquímetros, Extensões e Boas Práticas de Montagem</h2>
+  <p>Na oficina e na indústria, converter o torque corretamente é tão importante quanto aplicá-lo com precisão. Torquímetros de estalo, de vareta e digitais alcançam sua melhor exatidão entre 20% e 100% da escala nominal. Para apertar um parafuso pequeno de alumínio a <code>8 N·m</code> (<code>70,8 lbf·in</code>), evite usar um torquímetro grande de <code>20–200 N·m</code>; prefira um modelo menor graduado em <code>lbf·in</code> ou <code>2–25 N·m</code>.</p>
+  <p>Outro cuidado essencial envolve adaptadores tipo pé-de-galinha (<em>crowfoot</em>): montados em linha com o cabo, eles aumentam o braço de alavanca efetivo e aplicam mais torque real do que o valor ajustado na escala. Montados a 90° em relação ao cabo, mantêm o comprimento efetivo inalterado sem necessidade de fator de correção.</p>
+  <p>Ao concluir o serviço, retorne sempre torquímetros mecânicos de estalo ao valor mínimo da escala para preservar a mola interna calibrada. Unindo boa prática de montagem às constantes exatas deste conversor, cobrindo <code>N·m</code>, <code>N·cm</code>, <code>kN·m</code>, <code>dyn·cm</code>, <code>kgf·m</code>, <code>kgf·cm</code>, <code>lbf·ft</code>, <code>lbf·in</code> e <code>ozf·in</code>, você protege roscas, juntas e conjuntos mecânicos em qualquer aplicação.</p>
+  <p>Seja em automóveis, bicicletas com peças de carbono, motores de passo industriais ou projetos acadêmicos de mecânica, a visão simultânea das nove unidades e a conversão reversa instantânea garantem precisão matemática consistente nos quatro idiomas.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Checklist Rápido para Oficina, Engenharia e Laboratório</h2>
+  <p>Antes de aplicar um torque convertido na montagem ou registrá-lo em um relatório técnico, faça quatro conferências simples: primeiro, confirme se o manual original usa unidades métricas (<code>N·m</code>, <code>N·cm</code>, <code>kN·m</code>, <code>kgf·m</code>) ou imperiais (<code>lbf·ft</code>, <code>lbf·in</code>, <code>ozf·in</code>). Segundo, redobre a atenção ao fator 12 entre <code>lbf·in</code> e <code>lbf·ft</code> em parafusos pequenos. Terceiro, verifique o sinal em cálculos vetoriais para distinguir o sentido horário do anti-horário. Quarto, confira o resultado na grade simultânea de nove unidades para descartar qualquer erro de vírgula ou ordem de grandeza.</p>
+  <p>Como toda operação passa internamente por Newton metro em precisão dupla IEEE-754 sem arredondamento intermediário, as conversões de <code>dyn·cm</code> até <code>kN·m</code> mantêm exatidão matemática absoluta e reversibilidade perfeita. Seja para apertar rodas, calibrar componentes de bicicleta, dimensionar motores de passo ou revisar projetos mecânicos, você conta com resultados consistentes e confiáveis em todos os quatro idiomas. Seja ao comparar torques de motores automotivos, configurar torquímetros digitais ou analisar projetos estruturais em <code>kN·m</code>, todas as constantes seguem definições internacionais exatas (<code>1 lbf·ft = 1,3558179483314004 N·m</code>, <code>1 kgf·m = 9,80665 N·m</code>, <code>1 N·m = 10⁷ dyn·cm</code>), garantindo conversões rápidas, claras e seguras em computadores e celulares. Assim você evita danos em roscas e falhas mecânicas em qualquer montagem. Com fórmula visível, botão de inversão instantânea e validação rigorosa contra entradas vazias ou inválidas, oficinas, engenheiros e estudantes contam com conversões de torque rápidas, exatas e reprodutíveis em todas as nove unidades.</p>
+</section>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_1_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1040px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"></div></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+  <section class="editorial-section related-section"><h2>Conversores de Engenharia e Ciência Relacionados</h2><div class="related-grid">
+    <a class="related-card" href="/pt/conversor-angulos">
+      <span class="related-title">Conversor de Ângulos</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/pt/conversor-frequencia">
+      <span class="related-title">Conversor de Frequência</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/pt/conversor-consumo-combustivel">
+      <span class="related-title">Conversor de Consumo de Combustível</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/pt/conversor-texto-binario">
+      <span class="related-title">Conversor de Texto para Binário e Hex</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/pt/calculadora-cientifica">
+      <span class="related-title">Calculadora Científica</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/pt/calculadora-volume">
+      <span class="related-title">Calculadora de Volume</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a></div></section>
+  </div>
+  <div class="oc-panel-result">
+<div class="oc-result-fallback"><h3>Resultado Convertido</h3><p>Insira um valor à esquerda para ver a conversão.</p></div>
+  </div>
+</div>
+<article class="oc-panel2-educational-content oc2-card"><h2>Conversion Guide &amp; Formula</h2><p>Use the converter above to calculate accurate values between supported units.</p></article>
+<section class="editorial-section faq-section oc-panel2-faq-section" id="faq"><h2>Perguntas Frequentes</h2><div class="faq-list">
+    <details class="faq-item" open="">
+      <summary>Como converter N·m para lbf·ft (lb-ft)?</summary>
+      <div class="faq-answer"><p>Divida Newton metros por 1,3558179483314004 (aprox. multiplicar por 0,737562). Por exemplo, 100 N·m ≈ 73,7562 lbf·ft.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Como converter lbf·ft para N·m?</summary>
+      <div class="faq-answer"><p>Multiplique lbf·ft por 1,3558179483314004. Assim, 100 lbf·ft ≈ 135,5818 N·m.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Torque é a mesma coisa que energia (Joules)?</summary>
+      <div class="faq-answer"><p>Não. Embora ambos tenham dimensão de força × distância, torque é um vetor de giro (r × F) e energia é um escalar (F · d). Nunca expresse torque em Joules.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Qual a diferença entre força e torque?</summary>
+      <div class="faq-answer"><p>Força atua em linha reta (N ou lbf), enquanto torque produz rotação ao aplicar força a certa distância de um eixo (N·m ou lbf·ft).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Quantas lbf·in cabem em 1 lbf·ft?</summary>
+      <div class="faq-answer"><p>Exatamente 12 lbf·in (e 192 ozf·in).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Quanto vale 1 kgf·m em N·m?</summary>
+      <div class="faq-answer"><p>Com gravidade padrão g₀ = 9,80665 m/s², 1 kgf·m = 9,80665 N·m exatos e 1 kgf·cm = 0,0980665 N·m.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>O torque pode ser negativo?</summary>
+      <div class="faq-answer"><p>Sim. O sinal indica sentidos opostos de rotação (horário vs. anti-horário).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Quanto é 1 N·m em dyn·cm?</summary>
+      <div class="faq-answer"><p>Exatamente 10⁷ dyn·cm (10.000.000 dyn·cm).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Por que a conversão exata é vital em torquímetros?</summary>
+      <div class="faq-answer"><p>Confundir lbf·in com lbf·ft (fator 12×) ou kgf·m com N·m pode espanar ou quebrar parafusos.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Qual a precisão utilizada?</summary>
+      <div class="faq-answer"><p>Todos os cálculos passam por N·m em dupla precisão IEEE-754 sem arredondamento intermediário.</p></div>
+    </details></div></section>
+<nav class="oc-related-links" aria-label="Relacionados:">
+  <span><strong>Relacionados:</strong></span> <a href="/pt/calculadora-imc">Calculadora IMC</a> <a href="/pt/length">Conversor de Comprimento</a> <a href="/pt/weight-mass">Conversor de Peso</a> <a href="/pt/temperature">Conversor de Temperatura</a>
+</nav>
+</main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/pt/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Ferramentas e calculadoras precisas, gratuitas e de alta precisão online. Cada fórmula é verificada matematicamente e focada na privacidade.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Populares</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/pt/calculadora-amortizacao">Tabela de Amortização</a></li>
+            <li><a href="/pt/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/pt/calculadora-porcentagem">Calculadora de Porcentagem</a></li>
+            <li><a href="/pt/calculadora-margem-lucro">Margem de Lucro</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/temperature">Conversor de Temperatura</a></li>
+            <li><a href="/pt/currency">Conversor de Moedas</a></li>
+            <li><a href="/pt/length">Conversor de Comprimento</a></li>
+            <li><a href="/pt/weight-mass">Peso e Massa</a></li>
+            <li><a href="/pt/volume-capacity">Volume e Capacidade</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Informações e Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/about">Sobre o OmniConverter</a></li>
+            <li><a href="/pt/contact">Contato e Suporte</a></li>
+            <li><a href="/pt/privacy-policy">Política de Privacidade</a></li>
+            <li><a href="/pt/terms">Termos de Uso</a></li>
+            <li><a href="/pt/sitemap">Mapa do Site</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>© 2026 OmniConverter. Todos os direitos reservados. Cálculos para fins informativos.</span>
+        <span>Plataforma independente de utilitários digitais de precisão.</span>
+      </div>
+    </div>
+  </footer>
+<script src="../assets/omni-search.js" defer=""></script>
+<script>
+(function(){
+  const CFG = {"lang":"pt-BR","err":"Informe um número finito válido. Entradas vazias ou não numéricas não podem ser convertidas."};
+  const TO_NM = {
+    Nm: 1,
+    Ncm: 0.01,
+    kNm: 1000,
+    dyncm: 1e-7,
+    kgfm: 9.80665,
+    kgfcm: 0.0980665,
+    lbfft: 1.3558179483314004,
+    lbfin: 0.1129848290276167,
+    ozfin: 0.0070615518142263
+  };
+  const SYM = { Nm: ' N·m', Ncm: ' N·cm', kNm: ' kN·m', dyncm: ' dyn·cm', kgfm: ' kgf·m', kgfcm: ' kgf·cm', lbfft: ' lbf·ft', lbfin: ' lbf·in', ozfin: ' ozf·in' };
+  const valEl = document.getElementById('trq-val');
+  const fromEl = document.getElementById('trq-from');
+  const toEl = document.getElementById('trq-to');
+  const errEl = document.getElementById('trq-error');
+  const resEl = document.getElementById('trq-results');
+
+  function parseInput(raw) {
+    const s = String(raw || '').trim().replace(/\s+/g, '');
+    if (!s) return NaN;
+    if (/^-?\d+,\d+$/.test(s)) return Number(s.replace(',', '.'));
+    if (/^-?\d+(\.\d+)?(e[+-]?\d+)?$/i.test(s)) return Number(s);
+    return NaN;
+  }
+
+  function fmt(n) {
+    if (!Number.isFinite(n)) return '—';
+    const r = Math.abs(n) < 1e-18 ? 0 : n;
+    if (r !== 0 && (Math.abs(r) >= 1e9 || Math.abs(r) < 1e-5)) return r.toExponential(6);
+    return Number(r.toFixed(6)).toLocaleString(CFG.lang, { maximumFractionDigits: 6 });
+  }
+
+  function calculate() {
+    errEl.style.display = 'none';
+    resEl.style.opacity = '1';
+    const v = parseInput(valEl.value);
+    const f = fromEl.value, t = toEl.value;
+    if (!Number.isFinite(v) || !(f in TO_NM) || !(t in TO_NM)) {
+      errEl.textContent = CFG.err;
+      errEl.style.display = 'block';
+      resEl.style.opacity = '0.45';
+      return;
+    }
+    const nm = v * TO_NM[f];
+    const out = nm / TO_NM[t];
+    document.getElementById('trq-out-main').textContent = fmt(out) + SYM[t];
+    document.getElementById('trq-out-formula').textContent = fmt(v) + SYM[f] + ' → ' + fmt(out) + SYM[t];
+    for (const k of Object.keys(TO_NM)) {
+      document.getElementById('trq-out-' + k).textContent = fmt(nm / TO_NM[k]) + SYM[k];
+    }
+  }
+
+  valEl.addEventListener('input', calculate);
+  fromEl.addEventListener('change', calculate);
+  toEl.addEventListener('change', calculate);
+  document.getElementById('trq-calc-btn').addEventListener('click', calculate);
+  document.getElementById('trq-swap-btn').addEventListener('click', () => {
+    const tmp = fromEl.value; fromEl.value = toEl.value; toEl.value = tmp; calculate();
+  });
+  document.getElementById('trq-reset-btn').addEventListener('click', () => {
+    valEl.value = '100'; fromEl.value = 'Nm'; toEl.value = 'lbfft'; calculate();
+  });
+  calculate();
+})();
+</script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menu de navegação";
+    const closeLbl = "Fechar menu de navegação";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+
+
+</body><iframe id="google_esf" name="google_esf" src="https://googleads.g.doubleclick.net/pagead/html/r20261203/r20190131/zrt_lookup.html" style="display: none;"></iframe></html>

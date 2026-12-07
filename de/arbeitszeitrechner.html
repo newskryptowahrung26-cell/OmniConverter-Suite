@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arbeitszeitrechner, Arbeitsstunden, Pausen, Überstunden &amp; Bruttolohn | OmniConverter</title>
+  <meta name="description" content="Berechnen Sie tägliche und wöchentliche Arbeitsstunden, ziehen Sie unbezahlte Pausen ab, erfassen Sie Nachtschichten und ermitteln Sie Überstunden sowie Bruttolohn.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/arbeitszeitrechner">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/time-card-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-tarjeta-tiempo">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/arbeitszeitrechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-cartao-ponto">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/time-card-calculator">
+  <meta property="og:title" content="Arbeitszeitrechner — Arbeitsstunden, Pausen, Überstunden &amp; Bruttolohn | OmniConverter">
+  <meta property="og:description" content="Berechnen Sie tägliche und wöchentliche Arbeitsstunden, ziehen Sie unbezahlte Pausen ab, erfassen Sie Nachtschichten und ermitteln Sie Überstunden sowie Bruttolohn.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/de/arbeitszeitrechner">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Arbeitszeitrechner — Arbeitsstunden, Pausen, Überstunden &amp; Bruttolohn | OmniConverter">
+  <meta name="twitter:description" content="Berechnen Sie tägliche und wöchentliche Arbeitsstunden, ziehen Sie unbezahlte Pausen ab, erfassen Sie Nachtschichten und ermitteln Sie Überstunden sowie Bruttolohn.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-breadcrumb a:hover { text-decoration: underline; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.15rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.75rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-field input:focus, .oc-field select:focus { outline: 2px solid var(--oc-primary, #2563eb); outline-offset: 1px; }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; margin-bottom: 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-primary:hover { filter: brightness(1.06); }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.7rem 1.1rem; font-weight: 600; font-size: 0.93rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.95rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.8rem; color: var(--oc-muted, #475569); margin-bottom: 0.3rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.32rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-table-wrap { width: 100%; overflow-x: auto; margin-top: 1.25rem; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; }
+    .oc-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 520px; }
+    .oc-table th, .oc-table td { padding: 0.6rem 0.7rem; text-align: left; border-bottom: 1px solid var(--oc-border, #e2e8f0); }
+    .oc-table th { background: var(--oc-surface-alt, #f1f5f9); font-weight: 600; }
+    .oc-table input { width: 100%; min-width: 72px; box-sizing: border-box; padding: 0.45rem 0.5rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 8px; font-size: 0.9rem; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    .oc-row-del { background: transparent; border: 1px solid #fecaca; color: #b91c1c; border-radius: 6px; padding: 0.25rem 0.55rem; cursor: pointer; font-weight: 700; }
+    @media (max-width: 640px) {
+      .oc-calc-shell { padding: 1rem 0.75rem 2rem; }
+      .oc-tool-card { padding: 1rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Arbeitszeitrechner",
+  "url": "https://www.omniconverter.co.uk/de/arbeitszeitrechner",
+  "description": "Berechnen Sie tägliche und wöchentliche Arbeitsstunden, ziehen Sie unbezahlte Pausen ab, erfassen Sie Nachtschichten und ermitteln Sie Überstunden sowie Bruttolohn.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "de",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://www.omniconverter.co.uk/de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Zeit- & Lohnrechner",
+      "item": "https://www.omniconverter.co.uk/de/gehaltsrechner"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Arbeitszeitrechner",
+      "item": "https://www.omniconverter.co.uk/de/arbeitszeitrechner"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie berechnet der Arbeitszeitrechner Nachtschichten über Mitternacht?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sobald die Endzeit vor der Startzeit liegt (z. B. 22:00 bis 06:30), addiert der Rechner automatisch 24 Stunden, um die exakte Schichtdauer zu ermitteln."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie werden unbezahlte Pausen abgezogen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Geben Sie die unbezahlte Pausenzeit in Minuten (z. B. 30 oder 45) je Schicht ein. Sie wird direkt von der Schichtdauer abgezogen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was ist der Unterschied zwischen HH:MM und Industriestunden (Dezimal)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "HH:MM zeigt Stunden und Minuten (z. B. 8:30), während Industriestunden Minuten als Bruchteil von 60 darstellen (z. B. 8,50) — das Standardformat für die Lohnberechnung."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie berechne ich Überstunden und Überstundenlohn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Geben Sie Ihren Stundenlohn ein, wählen Sie Wochen- oder Tagesgrenze, legen Sie die Schwelle (z. B. 40 oder 8 Stunden) und den Faktor (z. B. 1,5x) fest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich mehr als 5 Schichten oder geteilte Dienste erfassen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Über \"+ Schicht hinzufügen\" lassen sich beliebig viele Zeilen für 7-Tage-Wochen oder mehrere Schichten pro Tag ergänzen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welches Zeitformat muss ich eingeben?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Verwenden Sie das 24-Stunden-Format HH:MM (z. B. 08:30 für morgens und 17:00 für nachmittags)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was passiert, wenn die Pause länger als die Schicht ist?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Der Rechner prüft jede Zeile und meldet einen klaren Fehler, statt negative Arbeitsstunden auszugeben."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Berechnet das Tool das Nettogehalt nach Steuern?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Es ermittelt den geschätzten Bruttolohn vor Einkommensteuer, Sozialabgaben und individuellen Abzügen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum kann meine Lohnabrechnung um einige Minuten abweichen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Einige Arbeitgeber nutzen zulässige Zeitrundungen (z. B. 15-Minuten-Takt). Dieser Rechner liefert die exakte ungerundete Minutenbasis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Werden gesetzliche Überstundenregeln meines Landes automatisch angewendet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Arbeitsrechtliche Vorgaben unterscheiden sich stark; der Rechner verwendet exakt die von Ihnen eingestellte Grenze und den Faktor."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter-Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/hypothekenrechner" class="oc-nav-item">Finanzen</a>
+        <a href="/de/bmi-rechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/prozentrechner" class="oc-nav-item">Mathematik</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bauwesen</a>
+        <a href="/de/temperature" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/wissenschaftlicher-rechner" class="oc-mobile-nav-link">Wissenschaftlicher Rechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Ratgeber & Blog</a>
+        <a href="/de/sitemap.html" class="oc-mobile-nav-link">Alle Werkzeuge</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/de/">Startseite</a>
+        <span>/</span>
+        <a href="/de/finanzrechner">Finanzrechner</a>
+        <span>/</span>
+        <span>Arbeitszeitrechner</span>
+      </nav>
+      <header class="oc-hero">
+        <h1>Arbeitszeitrechner</h1>
+        <p>Erfassen Sie tägliche und wöchentliche Arbeitszeiten, ziehen Sie unbezahlte Pausen ab, berechnen Sie Nachtschichten, Überstunden und den geschätzten Bruttolohn.</p>
+      </header>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <section class="oc-tool-card" aria-label="Arbeitszeitrechner">
+      <div id="tcError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field">
+          <label for="hourlyRate">Stundenlohn (optional)</label>
+          <input type="number" id="hourlyRate" value="25" min="0" step="0.5">
+        </div>
+        <div class="oc-field">
+          <label for="otMode">Überstundenregel</label>
+          <select id="otMode">
+            <option value="weekly" selected>Wochengrenze</option>
+            <option value="daily">Tagesgrenze</option>
+            <option value="none">Keine Überstunden</option>
+          </select>
+        </div>
+        <div class="oc-field">
+          <label for="otThreshold">Überstundengrenze (Stunden)</label>
+          <input type="number" id="otThreshold" value="40" min="0" step="0.5">
+        </div>
+        <div class="oc-field">
+          <label for="otMultiplier">Überstundenfaktor (z. B. 1.5x)</label>
+          <input type="number" id="otMultiplier" value="1.5" min="1" max="5" step="0.1">
+        </div>
+      </div>
+
+      <div class="oc-table-wrap">
+        <table class="oc-table" id="tcTable" aria-label="Arbeitszeitrechner">
+          <thead>
+            <tr>
+              <th>Tag / Schicht</th>
+              <th>Beginn (HH:MM)</th>
+              <th>Ende (HH:MM)</th>
+              <th>Pause (Min.)</th>
+              <th>Arbeitszeit</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tcBody"></tbody>
+        </table>
+      </div>
+
+      <div class="oc-actions" style="margin-top: 1rem;">
+        <button type="button" id="tcCalcBtn" class="oc-btn-primary">Arbeitszeit berechnen</button>
+        <button type="button" id="tcAddRowBtn" class="oc-btn-secondary">+ Schicht hinzufügen</button>
+        <button type="button" id="tcSampleBtn" class="oc-btn-secondary">Beispielwoche laden</button>
+        <button type="button" id="tcClearBtn" class="oc-btn-secondary">Alles leeren</button>
+      </div>
+
+      <div class="oc-results-grid" id="tcResults" aria-live="polite">
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Gesamtarbeitszeit</div>
+          <div class="oc-result-value" id="tcTotalHHMM" data-raw="0">0:00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Industriestunden (Dezimal)</div>
+          <div class="oc-result-value" id="tcTotalDec" data-raw="0">0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Reguläre Stunden</div>
+          <div class="oc-result-value" id="tcRegHours" data-raw="0">0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Überstunden</div>
+          <div class="oc-result-value" id="tcOtHours" data-raw="0">0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Gesamte unbezahlte Pausen</div>
+          <div class="oc-result-value" id="tcBreaks" data-raw="0">0:00</div>
+        </div>
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Geschätzter Bruttolohn</div>
+          <div class="oc-result-value" id="tcGrossPay" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Regulärer Lohn</div>
+          <div class="oc-result-value" id="tcRegPay" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Überstundenlohn</div>
+          <div class="oc-result-value" id="tcOtPay" data-raw="0">$0.00</div>
+        </div>
+      </div>
+
+      <p class="oc-disclaimer">Überstundenregelungen, Pausenabzüge und Rundungsregeln variieren je nach Land, Tarifvertrag und Unternehmensrichtlinie. Dieser Rechner ermittelt Stunden und Bruttolohn ausschließlich anhand Ihrer gewählten Grenze und Ihres Faktors.</p>
+    </section>
+
+    <script>
+      (function () {
+        const DAYS = ["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
+        const MSG = {
+          errTime: "Ungültiges Zeitformat in Zeile {row}. Bitte 24-Stunden-Format HH:MM verwenden (z. B. 08:30 oder 17:00).",
+          errBreak: "Die Pause darf in Zeile {row} nicht negativ oder größer/gleich der Schichtdauer sein.",
+          errRate: "Stundenlohn, Überstundengrenze und Faktor müssen null oder positiv sein."
+        };
+        const tbody = document.getElementById('tcBody');
+
+        function fmtHHMM(totalMin) {
+          const h = Math.floor(totalMin / 60);
+          const m = Math.round(totalMin % 60);
+          return h + ':' + String(m).padStart(2, '0');
+        }
+        function fmtMoney(n) {
+          return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function parseHHMM(str) {
+          const m = String(str || '').trim().match(/^([01]?\d|2[0-3]):([0-5]\d)$/);
+          if (!m) return null;
+          return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+        }
+
+        function addRow(dayLabel, inVal, outVal, brkVal) {
+          const idx = tbody.children.length;
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td><input type="text" class="tc-day" value="' + (dayLabel || DAYS[idx % 7]) + '" aria-label="Eingabewert"></td>' +
+            '<td><input type="text" class="tc-in" placeholder="08:30" value="' + (inVal || '') + '" aria-label="08:30"></td>' +
+            '<td><input type="text" class="tc-out" placeholder="17:00" value="' + (outVal || '') + '" aria-label="17:00"></td>' +
+            '<td><input type="number" class="tc-brk" min="0" step="5" value="' + (brkVal !== undefined ? brkVal : 30) + '" aria-label="Eingabewert"></td>' +
+            '<td class="tc-row-out">0:00 (0.00)</td>' +
+            '<td><button type="button" class="oc-row-del" aria-label="Remove">&times;</button></td>';
+          tr.querySelector('.oc-row-del').addEventListener('click', function () {
+            tr.remove();
+            calculateTC();
+          });
+          tr.querySelectorAll('input').forEach(inp => inp.addEventListener('change', calculateTC));
+          tbody.appendChild(tr);
+        }
+
+        function loadSample() {
+          tbody.innerHTML = '';
+          addRow(DAYS[0], '08:30', '17:00', 30);
+          addRow(DAYS[1], '08:30', '17:00', 30);
+          addRow(DAYS[2], '08:30', '17:00', 30);
+          addRow(DAYS[3], '08:30', '17:00', 30);
+          addRow(DAYS[4], '08:30', '18:30', 30);
+          calculateTC();
+        }
+
+        function calculateTC() {
+          const errEl = document.getElementById('tcError');
+          errEl.classList.remove('visible');
+          errEl.textContent = '';
+
+          const rate = parseFloat(document.getElementById('hourlyRate').value) || 0;
+          const otMode = document.getElementById('otMode').value;
+          const otThreshold = parseFloat(document.getElementById('otThreshold').value) || 0;
+          const otMult = parseFloat(document.getElementById('otMultiplier').value) || 1;
+
+          if (rate < 0 || otThreshold < 0 || otMult < 1) {
+            errEl.textContent = MSG.errRate;
+            errEl.classList.add('visible');
+            return;
+          }
+
+          let totalNetMin = 0;
+          let totalBreakMin = 0;
+          let regMin = 0;
+          let otMin = 0;
+
+          const rows = Array.from(tbody.querySelectorAll('tr'));
+          for (let r = 0; r < rows.length; r++) {
+            const tr = rows[r];
+            const inStr = tr.querySelector('.tc-in').value.trim();
+            const outStr = tr.querySelector('.tc-out').value.trim();
+            const brkVal = parseFloat(tr.querySelector('.tc-brk').value);
+            const outCell = tr.querySelector('.tc-row-out');
+
+            if (!inStr && !outStr) {
+              outCell.textContent = '0:00 (0.00)';
+              continue;
+            }
+            const inMin = parseHHMM(inStr);
+            const outMin = parseHHMM(outStr);
+            if (inMin === null || outMin === null) {
+              errEl.textContent = MSG.errTime.replace('{row}', String(r + 1));
+              errEl.classList.add('visible');
+              outCell.textContent = '—';
+              return;
+            }
+            const brk = Number.isFinite(brkVal) ? brkVal : 0;
+            let grossMin = outMin - inMin;
+            if (grossMin < 0) grossMin += 1440; // overnight cross-midnight shift
+            if (brk < 0 || brk >= grossMin) {
+              errEl.textContent = MSG.errBreak.replace('{row}', String(r + 1));
+              errEl.classList.add('visible');
+              outCell.textContent = '—';
+              return;
+            }
+            const netMin = grossMin - brk;
+            totalNetMin += netMin;
+            totalBreakMin += brk;
+            outCell.textContent = fmtHHMM(netMin) + ' (' + (netMin / 60).toFixed(2) + ')';
+
+            if (otMode === 'daily') {
+              const capMin = otThreshold * 60;
+              regMin += Math.min(netMin, capMin);
+              otMin += Math.max(0, netMin - capMin);
+            }
+          }
+
+          if (otMode === 'weekly') {
+            const capMin = otThreshold * 60;
+            regMin = Math.min(totalNetMin, capMin);
+            otMin = Math.max(0, totalNetMin - capMin);
+          } else if (otMode === 'none') {
+            regMin = totalNetMin;
+            otMin = 0;
+          }
+
+          const totalDec = totalNetMin / 60;
+          const regHours = regMin / 60;
+          const otHours = otMin / 60;
+          const regPay = regHours * rate;
+          const otPay = otHours * rate * otMult;
+          const grossPay = regPay + otPay;
+
+          const setVal = (id, text, raw) => {
+            const el = document.getElementById(id);
+            el.textContent = text;
+            el.setAttribute('data-raw', Number(raw).toFixed(2));
+          };
+          setVal('tcTotalHHMM', fmtHHMM(totalNetMin), totalDec);
+          setVal('tcTotalDec', totalDec.toFixed(2), totalDec);
+          setVal('tcRegHours', regHours.toFixed(2), regHours);
+          setVal('tcOtHours', otHours.toFixed(2), otHours);
+          setVal('tcBreaks', fmtHHMM(totalBreakMin), totalBreakMin);
+          setVal('tcGrossPay', fmtMoney(grossPay), grossPay);
+          setVal('tcRegPay', fmtMoney(regPay), regPay);
+          setVal('tcOtPay', fmtMoney(otPay), otPay);
+        }
+
+        document.getElementById('tcCalcBtn').addEventListener('click', calculateTC);
+        document.getElementById('tcAddRowBtn').addEventListener('click', function () {
+          addRow(DAYS[tbody.children.length % 7], '09:00', '17:00', 30);
+          calculateTC();
+        });
+        document.getElementById('tcSampleBtn').addEventListener('click', loadSample);
+        document.getElementById('tcClearBtn').addEventListener('click', function () {
+          tbody.innerHTML = '';
+          addRow(DAYS[0], '', '', 0);
+          calculateTC();
+        });
+        ['hourlyRate', 'otMode', 'otThreshold', 'otMultiplier'].forEach(id => {
+          document.getElementById(id).addEventListener('change', calculateTC);
+        });
+        loadSample();
+      })();
+    </script>
+      <article class="oc-main-editorial oc2-card">
+
+      <section class="oc-content-section">
+        <h2>Wie der Arbeitszeitrechner funktioniert</h2>
+        <p>Eine präzise Arbeitszeiterfassung ist für Stundenlohnbeschäftigte, Schichtleiter, Freiberufler und Lohnbuchhaltungen unverzichtbar. Das manuelle Addieren von Kommen- und Gehen-Zeiten über eine Fünf- oder Siebentagewoche ist anfällig für Rechenfehler, da Uhren im 60-Minuten-System laufen, während Lohnabrechnungen und Rechnungen mit Dezimalstunden (Industriestunden) arbeiten. Hinzu kommen unbezahlte Pausen, Nachtschichten über Mitternacht sowie die saubere Trennung von regulären Arbeitsstunden und Überstunden. Dieser Arbeitszeitrechner wandelt jede Schicht minutengenau um, zieht unbezahlte Pausen ab, summiert Tages- und Wochenwerte und gibt sowohl das klassische Format <strong>HH:MM</strong> als auch abrechnungsfertige <strong>Dezimalstunden</strong> aus.</p>
+        <p>Sie können beliebig viele Schichtzeilen hinzufügen, für eine reguläre Montag-bis-Freitag-Woche, eine Siebentage-Schichtplanung in Pflege und Handel oder geteilte Dienste am selben Tag. Bei Eingabe eines optionalen Stundenlohns berechnet das Tool automatisch regulären Lohn, Überstundenvergütung und den geschätzten Bruttolohn gemäß Ihrer gewählten Wochen- oder Tagesgrenze.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Exakte Formeln für Arbeitszeit und Industriestunden</h2>
+        <p>Um Rundungsfehler über mehrere Arbeitstage hinweg auszuschließen, rechnet der Arbeitszeitrechner jede Start- und Endzeit in Minuten seit Mitternacht um (00:00 = 0 Minuten, 23:59 = 1.439 Minuten):</p>
+        <ul>
+          <li><strong>Reguläre Tagschicht:</strong> Liegt die Endzeit nach der Startzeit, gilt <code>Bruttominuten = End_Minuten - Start_Minuten</code>.</li>
+          <li><strong>Nachtschicht über Mitternacht:</strong> Liegt die Endzeit vor der Startzeit (z. B. Beginn <code>22:00</code>, Ende <code>06:30</code> am Folgetag), addiert der Rechner automatisch 24 Stunden (1.440 Minuten): <code>Bruttominuten = (End_Minuten + 1440) - Start_Minuten</code>.</li>
+          <li><strong>Nettoarbeitszeit:</strong> Unbezahlte Pausenminuten werden direkt abgezogen: <code>Nettominuten = Bruttominuten - Pausenminuten</code>. Negative Pausen oder Pausen ab voller Schichtlänge werden sofort als Eingabefehler gemeldet.</li>
+          <li><strong>Umrechnung in Industriestunden (Dezimal):</strong> Die Nettominuten werden durch 60 geteilt: <code>Dezimalstunden = Nettominuten / 60</code>. Beispielsweise entsprechen 8 Stunden und 15 Minuten exakt <code>8,25</code> Industriestunden, 8 Stunden und 45 Minuten exakt <code>8,75</code> Stunden.</li>
+        </ul>
+        <p>Da zuerst alle exakten Minuten über die gesamte Woche summiert und erst abschließend in Dezimalstunden dargestellt werden, entstehen selbst bei ungeraden Pausenzeiten wie 20, 35 oder 45 Minuten keinerlei Rundungsabweichungen.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Praxisbeispiel: Standardwoche, Nachtschicht und Überstunden</h2>
+        <p>Betrachten wir einen Techniker mit einem Stundenlohn von 25,00 $, einer wöchentlichen Überstundengrenze von 40 Stunden und einem Überstundenfaktor von 1,5x:</p>
+        <ul>
+          <li><strong>Montag bis Donnerstag:</strong> Beginn <code>08:30</code>, Ende <code>17:00</code>, 30 Minuten unbezahlte Pause. Das ergibt <code>8,00 Stunden</code> pro Tag (32,00 Stunden an vier Tagen).</li>
+          <li><strong>Freitag:</strong> Beginn <code>08:30</code>, Ende <code>18:30</code>, 30 Minuten Pause. Ergebnis: <code>9,50 Stunden</code>.</li>
+          <li><strong>Samstag (Nachtschicht):</strong> Beginn <code>22:00</code>, Ende <code>02:30</code>, 30 Minuten Pause. Über Mitternacht gerechnet ergeben sich <code>4,00 Stunden</code>.</li>
+        </ul>
+        <p>Insgesamt fallen <code>45,50</code> Arbeitsstunden (<code>45:30</code> im HH:MM-Format) sowie <code>3:00</code> Stunden (180 Minuten) unbezahlte Pausen an. Bei einer Wochengrenze von 40 Stunden werden <code>40,00</code> reguläre Stunden zu 25,00 $/Std. (1.000,00 $) und <code>5,50</code> Überstunden zu 37,50 $/Std. (206,25 $) vergütet, ein geschätzter Bruttolohn von <strong>1.206,25 $</strong>.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Wöchentliche vs. tägliche Überstundengrenzen</h2>
+        <p>Je nach Land, Branche und Tarifvertrag werden Überstunden unterschiedlich definiert. Dieser Rechner unterstützt drei flexible Modi:</p>
+        <ul>
+          <li><strong>Wochengrenze (z. B. 40 Stunden/Woche):</strong> Standard in vielen Arbeitsverträgen. Alle Stunden bis zur Wochengrenze zählen als regulär, darüber liegende Stunden werden mit dem Überstundenfaktor bewertet.</li>
+          <li><strong>Tagesgrenze (z. B. 8 Stunden/Tag):</strong> Üblich in bestimmten Regionen und Schichtbetrieben. Jede einzelne Schichtzeile wird gegen das Tageslimit geprüft, sodass ein 10-Stunden-Tag sofort 2 Überstunden auslöst, unabhängig von der Wochensumme.</li>
+          <li><strong>Keine Überstunden (Einheitssatz):</strong> Praktisch für Freiberufler, Projektstunden oder pauschale Stundenabrechnungen ohne Zuschlag.</li>
+        </ul>
+        <p>Da gesetzliche Sonderzuschläge für Sonn-, Feiertags- oder Nachtarbeit stark variieren, dient der ausgewiesene Betrag als transparente Bruttoschätzung auf Basis Ihrer gewählten Parameter.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Nachtschichten über Mitternacht korrekt erfassen</h2>
+        <p>In Krankenhäusern, Logistikzentren, Gastronomie, Sicherheitsdiensten und im IT-Betrieb sind Schichten über Mitternacht Alltag. Einfache Tabellenkalkulationen liefern beim Subtrahieren von <code>22:00</code> und <code>06:00</code> oft negative Fehlerwerte.</p>
+        <p>Dieser Arbeitszeitrechner erkennt den Tageswechsel automatisch, sobald die Endzeit vor der Startzeit liegt. Eine Schicht von <code>23:00</code> bis <code>07:30</code> mit 30 Minuten Pause ergibt ohne manuelles Aufteilen exakt <code>8:00</code> (<code>8,00</code> Industriestunden).</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Schnellübersicht: Minuten in Industriestunden umrechnen</h2>
+        <p>Bei der Prüfung von Stundenzetteln und Lohnabrechnungen helfen die wichtigsten Umrechnungswerte: Jede Viertelstunde entspricht <code>0,25</code> Industriestunden (15 Min. = <code>0,25</code>, 30 Min. = <code>0,50</code>, 45 Min. = <code>0,75</code>). Jede 6-Minuten-Einheit entspricht genau <code>0,10</code> Stunden (6 Min. = <code>0,10</code>, 12 Min. = <code>0,20</code>, 18 Min. = <code>0,30</code>, 24 Min. = <code>0,40</code>). Werte wie 20 Minuten (<code>0,3333...</code>) oder 40 Minuten (<code>0,6667...</code>) werden intern mit voller Genauigkeit verarbeitet und erst zur Anzeige sauber gerundet.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Praxistipps für Arbeitnehmer, Selbstständige und Lohnbüros</h2>
+        <p>Klare Routinen bei der Zeiterfassung verhindern Rückfragen und sparen Verwaltungsaufwand:</p>
+        <ul>
+          <li><strong>Zeiten direkt nach Schichtende eintragen:</strong> Tägliches Dokumentieren verhindert Gedächtnislücken am Wochenschluss.</li>
+          <li><strong>Bezahlte Kurzpausen nicht abziehen:</strong> Tragen Sie ausschließlich unbezahlte Ruhepausen (z. B. 30 oder 45 Minuten Mittagspause) in die Pausenspalte ein.</li>
+          <li><strong>Betriebliche Rundungsregeln beachten:</strong> Manche Zeiterfassungssysteme runden auf 5 oder 15 Minuten; der exakte Minutenwert dient als verlässliche Kontrollbasis.</li>
+          <li><strong>Brutto vs. Netto unterscheiden:</strong> Die Lohnberechnung zeigt den geschätzten Bruttobetrag vor Steuern und Sozialabgaben.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Warum minutengenaue Zeiterfassung für kleine Unternehmen zählt</h2>
+        <p>In Betrieben mit stundenbasierter Vergütung summieren sich selbst kleine Abweichungen rasch. Ein täglicher Rechenfehler von 15 Minuten bei 10 Mitarbeitenden entspricht 12,5 Stunden pro Woche oder 650 Stunden im Jahr. Ein standardisierter Arbeitszeitrechner mit nachvollziehbarem Pausenabzug und klarer Überstundentrennung schafft Transparenz vor jedem Abrechnungslauf.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Einsatz für zweiwöchentliche Abrechnungen, Schichtpläne und Freelancer</h2>
+        <p>Während viele Betriebe Arbeitszeiten wöchentlich von Montag bis Sonntag auswerten, nutzen internationale Unternehmen häufig zweiwöchentliche (14-tägige) oder monatliche Abrechnungszeiträume. Mit der Schaltfläche <strong>+ Schicht hinzufügen</strong> erweitern Sie die Tabelle mühelos auf 10, 14 oder mehr Zeilen und erfassen jeden Arbeitstag samt unbezahlter Pause. Beachten Sie bei strengen wöchentlichen Überstundenregeln, dass Überstunden oft pro einzelner 7-Tage-Woche berechnet und nicht über zwei Wochen hinweg verrechnet werden dürfen, eine wochenweise Einzelprüfung liefert daher die verlässlichste Kontrolle.</p>
+        <p>Auch Freiberufler, Berater und Agenturen nutzen den Arbeitszeitrechner zur genauen Projektzeiterfassung vor der Rechnungsstellung. Wählen Sie dazu den Modus <strong>Keine Überstunden</strong>, tragen Sie Ihren vereinbarten Stundensatz ein, dokumentieren Sie alle Arbeitssitzungen inklusive Pausenabzug und übernehmen Sie die exakten <strong>Industriestunden (Dezimal)</strong> direkt in Ihre Buchhaltungs- oder Rechnungssoftware. Ein minutengenauer Nachweis schafft Vertrauen gegenüber Auftraggebern und verhindert Rückfragen bei der Abrechnung.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Typische Fehler bei der Stundenzettel-Prüfung und wie Sie sie vermeiden</h2>
+        <p>In der Praxis entstehen die meisten Differenzen zwischen eigenem Stundenzettel und Lohnabrechnung durch vier wiederkehrende Eingabefehler. Erstens werden Nachmittagszeiten gelegentlich im 12-Stunden-Format statt im 24-Stunden-Format eingetragen (etwa <code>05:00</code> statt <code>17:00</code>), was den automatischen Nachtschicht-Modus auslöst. Zweitens werden Pausenzeiten manchmal in Stunden (<code>0,5</code>) statt in Minuten (<code>30</code>) eingegeben. Drittens werden bezahlte Kurzpausen versehentlich als unbezahlte Pause abgezogen. Viertens werden geteilte Dienste am selben Tag vergessen, statt eine zweite Schichtzeile hinzuzufügen.</p>
+        <p>Prüfen Sie vor der Abgabe kurz alle vier Punkte: 24-Stunden-Format <code>HH:MM</code>, unbezahlte Pausen in ganzen Minuten, korrekte Zuordnung von Nachtschichten über Mitternacht sowie die Übereinstimmung von Überstundengrenze und Faktor mit Ihrem Arbeits- oder Tarifvertrag. So stellen Sie sicher, dass Ihre Wochen- und Monatsstunden jederzeit nachvollziehbar, vollständig und fehlerfrei dokumentiert sind.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Dokumentationspflichten und transparente Arbeitszeitkonten</h2>
+        <p>Eine strukturierte Arbeitszeiterfassung dient nicht nur der korrekten Lohnzahlung, sondern hilft auch bei der Einhaltung von Höchstarbeitszeiten, gesetzlichen Ruhezeiten und transparenten Arbeitszeitkonten. Sowohl Arbeitnehmer als auch Arbeitgeber profitieren davon, wenn Beginn, Ende, Pausen und geleistete Überstunden regelmäßig abgeglichen werden. Durch die sofortige Darstellung von Gesamtstunden, regulären Stunden, Überstunden und Pausenzeit bietet dieser Rechner eine übersichtliche Grundlage für interne Freigaben, Gleitzeitkonten und die monatliche Lohnbuchhaltung.</p>
+        <p>Besonders bei wechselnden Einsatzorten, Teilzeitmodellen oder projektbezogener Abrechnung lohnt es sich, die Spalte für Tag und Schicht gezielt mit Projektkürzeln oder Abteilungshinweisen zu beschriften. So lassen sich tägliche Arbeitszeiten, unbezahlte Pausen und eventuelle Mehrarbeit jederzeit eindeutig zuordnen. Am Ende der Woche oder Abrechnungsperiode genügt ein schneller Blick auf die Summe der Industriestunden und den geschätzten Bruttolohn, um Abweichungen frühzeitig zu erkennen und Rückfragen im Personalbüro oder gegenüber Auftraggebern zuverlässig zu vermeiden.</p>
+        <p>Darüber hinaus unterstützt die minutengenaue Auswertung eine realistische Kapazitäts- und Schichtplanung. Teamleitungen erkennen sofort, an welchen Wochentagen regelmäßig Überstunden entstehen und wo zusätzliche Unterstützung oder angepasste Schichtübergaben sinnvoll sind. Eine konsequente, transparente Zeiterfassung schützt somit nicht nur vor Abrechnungsfehlern, sondern verbessert langfristig auch die Planbarkeit und Fairness im gesamten Betrieb.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Praxisbeispiele für unterschiedliche Branchen und Arbeitsmodelle</h2>
+        <p>Je nach Branche unterscheiden sich typische Schichtmuster erheblich. Im Einzelhandel und in der Gastronomie fallen häufig wechselnde Früh- und Spätschichten an, die teilweise erst nach Mitternacht enden. Durch die automatische Nachtschichterkennung dieses Arbeitszeitrechners genügt es, Beginn und Ende im 24-Stunden-Format einzutragen, ohne den Dienst manuell am Tageswechsel zu teilen. Im Gesundheitswesen, in der Pflege sowie in der Industrie sind dagegen oft längere Schichten mit festgelegten gesetzlichen Ruhepausen üblich; hier sorgt die separate Eingabe der unbezahlten Pausenminuten pro Zeile dafür, dass jede Schicht exakt nachvollziehbar bleibt.</p>
+        <p>In Büros, Agenturen und IT-Teams wiederum spielen flexible Arbeitszeiten, Homeoffice und geteilte Arbeitstage eine große Rolle. Wenn Mitarbeitende vormittags vier Stunden arbeiten, mittags eine längere private Pause einlegen und nachmittags weitere vier Stunden projektbezogen tätig sind, lassen sich beide Blöcke als zwei getrennte Zeilen für denselben Tag erfassen. Der Rechner summiert beide Zeitblöcke präzise zu einer gemeinsamen Tages- und Wochenbilanz. Wer zusätzlich den eigenen Stundenlohn hinterlegt, erhält sofort eine transparente Übersicht über reguläre Vergütung, eventuelle Überstundenzuschläge und das geschätzte Bruttoergebnis. Auf diese Weise eignet sich das Werkzeug gleichermaßen für Angestellte, Werkstudierende, Minijobber, Schichtteams und selbstständige Dienstleister, die ihre Arbeitszeit ohne komplizierte Tabellenkalkulationen zuverlässig dokumentieren möchten. Gerade bei häufig wechselnden Einsatzzeiten spart die sofortige Umrechnung in Industriestunden jede Woche wertvolle Minuten und sorgt für eine nachvollziehbare, fehlerfreie Abrechnungsgrundlage.</p>
+      </section>
+    
+      </article>
+    
+
+
+    <section class="oc-faq-section" id="faq">
+      <h2>Häufig gestellte Fragen zum Arbeitszeitrechner</h2>
+      <div class="oc-faq-list">
+        <details class="oc-faq-item">
+          <summary>Wie berechnet der Arbeitszeitrechner Nachtschichten über Mitternacht?</summary>
+          <p>Sobald die Endzeit vor der Startzeit liegt (z. B. 22:00 bis 06:30), addiert der Rechner automatisch 24 Stunden, um die exakte Schichtdauer zu ermitteln.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Wie werden unbezahlte Pausen abgezogen?</summary>
+          <p>Geben Sie die unbezahlte Pausenzeit in Minuten (z. B. 30 oder 45) je Schicht ein. Sie wird direkt von der Schichtdauer abgezogen.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Was ist der Unterschied zwischen HH:MM und Industriestunden (Dezimal)?</summary>
+          <p>HH:MM zeigt Stunden und Minuten (z. B. 8:30), während Industriestunden Minuten als Bruchteil von 60 darstellen (z. B. 8,50), das Standardformat für die Lohnberechnung.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Wie berechne ich Überstunden und Überstundenlohn?</summary>
+          <p>Geben Sie Ihren Stundenlohn ein, wählen Sie Wochen- oder Tagesgrenze, legen Sie die Schwelle (z. B. 40 oder 8 Stunden) und den Faktor (z. B. 1,5x) fest.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Kann ich mehr als 5 Schichten oder geteilte Dienste erfassen?</summary>
+          <p>Ja. Über &quot;+ Schicht hinzufügen&quot; lassen sich beliebig viele Zeilen für 7-Tage-Wochen oder mehrere Schichten pro Tag ergänzen.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Welches Zeitformat muss ich eingeben?</summary>
+          <p>Verwenden Sie das 24-Stunden-Format HH:MM (z. B. 08:30 für morgens und 17:00 für nachmittags).</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Was passiert, wenn die Pause länger als die Schicht ist?</summary>
+          <p>Der Rechner prüft jede Zeile und meldet einen klaren Fehler, statt negative Arbeitsstunden auszugeben.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Berechnet das Tool das Nettogehalt nach Steuern?</summary>
+          <p>Nein. Es ermittelt den geschätzten Bruttolohn vor Einkommensteuer, Sozialabgaben und individuellen Abzügen.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Warum kann meine Lohnabrechnung um einige Minuten abweichen?</summary>
+          <p>Einige Arbeitgeber nutzen zulässige Zeitrundungen (z. B. 15-Minuten-Takt). Dieser Rechner liefert die exakte ungerundete Minutenbasis.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Werden gesetzliche Überstundenregeln meines Landes automatisch angewendet?</summary>
+          <p>Nein. Arbeitsrechtliche Vorgaben unterscheiden sich stark; der Rechner verwendet exakt die von Ihnen eingestellte Grenze und den Faktor.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="oc-related-section">
+      <h2>Verwandte Zeit- &amp; Lohnrechner</h2>
+      <div class="oc-related-grid">
+        <a class="oc-related-card" href="/de/gehalt-stundenlohn-rechner">
+          <h3>Gehaltsrechner</h3>
+          <p>Rechnen Sie Stundenlöhne in Wochen-, Monats- und Jahresgehälter um.</p>
+        </a>
+        <a class="oc-related-card" href="/de/zeitrechner">
+          <h3>Zeitrechner</h3>
+          <p>Addieren oder subtrahieren Sie Stunden, Minuten und Sekunden exakt.</p>
+        </a>
+        <a class="oc-related-card" href="/de/tage-zwischen-daten-rechner">
+          <h3>Datumsrechner</h3>
+          <p>Berechnen Sie Arbeitstage und Zeiträume zwischen zwei Daten.</p>
+        </a>
+        <a class="oc-related-card" href="/de/prozentrechner">
+          <h3>Prozentrechner</h3>
+          <p>Berechnen Sie Zuschläge, Abzüge und prozentuale Änderungen.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter-Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Jede Formel ist mathematisch geprüft und datenschutzfreundlich.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/tilgungsrechner">Tilgungsrechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Gewinnspannen-Rechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Einheitenumrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+            <li><a href="/de/volume-capacity">Volumen &amp; Kapazität</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Info &amp; Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über OmniConverter</a></li>
+            <li><a href="/de/contact">Kontakt &amp; Support</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Alle Rechte vorbehalten. Berechnungen dienen Informationszwecken.</span>
+        <span>Unabhängige Plattform für präzise digitale Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Navigationsmenü öffnen";
+    const closeLbl = "Navigationsmenü schließen";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

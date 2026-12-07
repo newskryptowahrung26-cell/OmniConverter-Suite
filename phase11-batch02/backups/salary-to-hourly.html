@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salary to Hourly Calculator: Convert Annual Pay to Hourly Rate</title>
+  <meta name="description" content="Convert annual, monthly, or weekly salaries into equivalent hourly wages with workweek and overtime adjustments using our free salary calculator.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/salary-to-hourly">
+
+  <!-- App Icons & Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/logo.png">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.omniconverter.co.uk/salary-to-hourly#webpage",
+        "url": "https://www.omniconverter.co.uk/salary-to-hourly",
+        "name": "Salary to Hourly Calculator: Convert Annual Pay to Hourly Rate",
+        "isPartOf": {
+          "@id": "https://www.omniconverter.co.uk/#website"
+        },
+        "inLanguage": "en-GB",
+        "dateModified": "2026-11-27"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://www.omniconverter.co.uk/salary-to-hourly#app",
+        "name": "Salary to Hourly Calculator",
+        "url": "https://www.omniconverter.co.uk/salary-to-hourly",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": "Salary to Hourly Calculator; client-side precision calculations, zero server storage, complete privacy",
+        "publisher": {
+          "@id": "https://www.omniconverter.co.uk/#organization"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.omniconverter.co.uk/salary-to-hourly#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.omniconverter.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Salary to Hourly Calculator"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex flex-col justify-between">
+
+  <!-- Header & Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2">
+          <img src="/logo.png" alt="OmniConverter" class="h-8 w-8 object-contain">
+          <span class="font-bold text-lg text-slate-800">OmniConverter</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-4">
+        <nav class="hidden md:flex items-center gap-4 text-sm font-medium text-slate-600">
+          <a href="/" class="hover:text-indigo-600">Home</a>
+          <a href="/blog" class="hover:text-indigo-600">Blog</a>
+          <span class="text-indigo-600 font-semibold">Salary to Hourly Calculator</span>
+        </nav>
+        
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+    
+    <!-- Title Section -->
+    <div class="mb-6 text-center">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Salary to Hourly Calculator</h1>
+      <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl mx-auto">Convert annual salary into equivalent hourly, daily, weekly, and monthly wage rates.</p>
+    </div>
+
+    <!-- AdSense Top Banner -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Interactive Calculator App -->
+    
+    <div class="calc-container" id="calculator-app" data-tool="salary-to-hourly" data-loc="en">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="oc-input-label">Salary / Wage Amount</label>
+          <input type="number" id="sth-salary" class="oc-input-field" value="60000" min="100" step="500">
+        </div>
+        <div>
+          <label class="oc-input-label">Pay Frequency</label>
+          <select id="sth-freq" class="oc-input-field">
+            <option value="annual" selected>Per Year (Annual)</option>
+            <option value="monthly">Per Month</option>
+            <option value="bi-weekly">Bi-Weekly (Every 2 Weeks)</option>
+            <option value="weekly">Per Week</option>
+            <option value="daily">Per Day</option>
+          </select>
+        </div>
+        <div>
+          <label class="oc-input-label">Hours Worked per Week</label>
+          <input type="number" id="sth-hours" class="oc-input-field" value="40" min="1" max="168" step="0.5">
+        </div>
+        <div>
+          <label class="oc-input-label">Working Weeks per Year</label>
+          <input type="number" id="sth-weeks" class="oc-input-field" value="52" min="1" max="52" step="1">
+        </div>
+        <div>
+          <label class="oc-input-label">Optional Overtime Hours per Week</label>
+          <input type="number" id="sth-ot-hours" class="oc-input-field" value="0" min="0" max="80" step="1">
+        </div>
+        <div>
+          <label class="oc-input-label">Currency</label>
+          <select id="sth-currency" class="oc-input-field">
+            <option value="USD" selected>USD ($)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="CAD">CAD (C$)</option>
+            <option value="AUD">AUD (A$)</option>
+            <option value="BRL">BRL (R$)</option>
+          </select>
+        </div>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button type="button" id="sth-calc-btn" class="oc-btn-primary">Convert to Hourly Rate</button>
+        <button type="button" id="sth-reset-btn" class="oc-btn-secondary">Reset</button>
+      </div>
+      <div class="mt-6 p-4 bg-slate-100 rounded-lg border border-slate-200">
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">Equivalent Hourly Rate</span>
+        <div id="sth-result" class="text-2xl sm:text-3xl font-extrabold text-indigo-600">—</div>
+        <div id="sth-steps"></div>
+      </div>
+    </div>
+
+    <!-- AdSense Mid/Bottom Banner -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Educational & Formula Documentation -->
+    <article class="oc-prose mt-8">
+      
+      <h2>The Mechanics of Wage Conversion Between Salaried and Hourly Pay</h2>
+      <p>Converting a gross salaried compensation figure into its hourly wage equivalent represents a foundational calculation in workforce management, career transition planning, and freelance pricing. While salaried positions are quoted as an aggregate annual or monthly sum, hourly roles tie earnings directly to logged units of labor. Comparing offers objectively requires converting both structures to a common unit of time.</p>
+      
+      <p>A essential factor in converting compensation is clarifying underlying working hours and paid leave assumptions. Under a standard full-time employment benchmark in North America and Western Europe, an employee works 40 hours per week across 52 weeks in a calendar year, totaling 2,080 annual working hours. In salaried employment contracts with paid annual leave and statutory public holidays, these non-working days are counted within the 2,080 baseline hours.</p>
+
+      <p>Conversely, independent contractors and gig workers who do not receive paid vacation or sick leave must account for unpaid downtime when calculating their target billable rate. If a contractor works 48 weeks annually instead of 52, their annual billable base drops to 1,920 hours, requiring a proportionately higher hourly charge to match the equivalent salaried compensation.</p>
+
+      <h2>Mathematical Mechanics of Annual to Hourly Conversion</h2>
+      <p>The core mathematical relationship converts any periodic compensation figure into annualized gross earnings before dividing by total standard working hours:</p>
+      
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        R_hourly = S_annual / ( H_weekly × W_annual )
+      </div>
+
+      <p>Where the variables denote:</p>
+      <ul>
+        <li><strong>R_hourly:</strong> Equivalent gross hourly pay rate.</li>
+        <li><strong>S_annual:</strong> Annualized gross salary (computed as Monthly × 12, Bi-Weekly × 26, or Weekly × W_annual).</li>
+        <li><strong>H_weekly:</strong> Number of scheduled regular working hours per week.</li>
+        <li><strong>W_annual:</strong> Total paid working weeks in the year (typically 52).</li>
+      </ul>
+
+      <p>Derived equivalents across other common intervals follow directly: Daily Rate = R_hourly × (H_weekly / 5), Weekly Rate = R_hourly × H_weekly, and Monthly Equivalent = S_annual / 12. If overtime hours are performed, premium compensation is evaluated separately at standard statutory multipliers (typically 1.5× base rate).</p>
+
+      <h2>Representative Worked Conversion Example</h2>
+      <p>Consider an employee evaluating a job offer quoting an annual gross salary of $60,000 based on a standard 40-hour workweek over 52 paid weeks per year:</p>
+      
+      <ul>
+        <li>Annual Salary = $60,000</li>
+        <li>Hours per Week = 40</li>
+        <li>Weeks per Year = 52</li>
+        <li>Total Working Hours = 40 × 52 = 2,080 hours</li>
+      </ul>
+
+      <p>Dividing $60,000 by 2,080 hours yields an exact base hourly wage of $28.85 per hour. Evaluating the corresponding pay equivalents reveals a daily wage of $230.77 (assuming an 8-hour workday), a weekly wage of $1,153.85, a bi-weekly paycheck of $2,307.69, and a gross monthly equivalent of $5,000.00.</p>
+
+      <p>If this employee also performs 5 hours of weekly overtime compensated at the standard time-and-a-half rate (1.5×), the overtime hourly rate is $28.85 × 1.5 = $43.27. Working 5 overtime hours per week generates $216.35 in extra weekly pay, boosting total annual earnings by $11,250 to a cumulative compensation of $71,250.</p>
+
+      <h2>Gross Compensation vs. Net Take-Home Pay Disclaimers</h2>
+      <p>This conversion model focuses strictly on gross base wage equivalencies and working time conversions. Gross hourly wages do not account for mandatory employee payroll deductions, such as federal, state, or municipal income taxes, social security contributions, or employer-sponsored health insurance premiums.</p>
+
+      <p>also, salaried positions frequently include non-wage compensation components such as matching retirement pension contributions, bonuses, equity grants, and paid leave. When comparing a salaried position to an hourly independent contract, workers should factor in these additional benefits alongside the baseline hourly rate.</p>
+
+      <h2>Total Compensation Analysis: Benefits, Bonuses, and Equity Grants</h2>
+      <p>Evaluating an employment offer purely on base salary or hourly wage provides an incomplete financial assessment. In competitive corporate environments, total compensation packages incorporate substantial non-base components that enhance overall financial remuneration. Employer retirement matches, annual performance bonuses, stock options, and subsidized health coverage contribute significantly to effective earnings.</p>
+
+      <p>To perform a complete comparison between a salaried corporate position and an hourly contract, job seekers should quantify the monetary value of these auxiliary perks. Adding estimated annual health premiums, matching pension contributions, and typical bonus payouts to the baseline annual salary yields a total compensation figure. Dividing this adjusted total by annual hours reveals the true economic value of each worked hour.</p>
+
+      <h2>Freelance Rate Multipliers and Business Overhead Factoring</h2>
+      <p>Employees transitioning from traditional salaried employment to independent freelancing or consulting frequently make the mistake of setting their hourly rate by simply dividing their previous salary by 2,080. This simplistic approach fails to account for self-employment business overhead expenses.</p>
+
+      <p>An independent contractor must personally cover the employer half of social security and Medicare taxes, purchase private health insurance, fund their own retirement savings, acquire business software licenses, and absorb unbillable marketing and administrative hours. Experienced business consultants recommend multiplying the baseline salaried hourly rate by 1.5× to 2.0× to maintain financial parity as an independent operator.</p>
+
+      <h2>Statutory Labor Protections and Fair Labor Standards</h2>
+      <p>In regulated labor markets, employment regulations establish legal boundaries for workweek durations and overtime eligibility. Under legislation such as the US Fair Labor Standards Act (FLSA) or European Working Time Directives, employees are categorized as exempt or non-exempt from overtime compensation based on job duties and salary thresholds.</p>
+
+      <p>Salaried workers categorized as non-exempt remain legally entitled to overtime premiums when their weekly working hours exceed statutory thresholds. Understanding your true equivalent hourly rate ensures that overtime earnings, holiday penalty rates, and travel allowances are calculated with complete transparency.</p>
+
+      <!-- FAQ Section -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
+        <div class="space-y-4">
+          
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>How many working hours are in a standard full-time year?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              A standard full-time work schedule of 40 hours per week across 52 weeks contains exactly 2,080 working hours. Part-time or regional contracts may use 37.5 hours per week (1,950 hours) or 35 hours per week (1,820 hours).
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>How do paid holidays and vacation affect the hourly wage calculation?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              In salaried contracts with paid leave, holiday and vacation hours are included as paid working time within the 2,080 annual total. For contractors without paid leave, you should reduce the number of working weeks (such as 48 weeks) to reflect unpaid time off.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What is time-and-a-half overtime pay?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Time-and-a-half is the standard legal overtime rate in many jurisdictions, requiring employers to pay 1.5 times the regular hourly rate for hours worked beyond 40 in a single workweek.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Does this calculator reflect take-home net pay after taxes?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              No. This tool calculates gross wage equivalencies before taxes and voluntary deductions. Net take-home pay depends on individual tax brackets, residency, and benefit elections.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Tools Grid -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg font-bold text-slate-900 mb-3">Related Calculators & Tools</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          
+          <a href="/time-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Time Calculator</a>
+
+          <a href="/salary-calculator-uk" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">UK Salary Tax Calculator</a>
+
+          <a href="/percentage-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Percentage Calculator</a>
+
+          <a href="/investment-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Investment Calculator</a>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4">
+      <p>&copy; 2026 OmniConverter. Accurate, free, high-precision tools and calculations online.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    // FAQ Accordion Toggle Interaction
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.oc-panel2-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const answer = btn.nextElementSibling;
+          if (answer) {
+            const isVisible = answer.style.display === 'block';
+            answer.style.display = isVisible ? 'none' : 'block';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

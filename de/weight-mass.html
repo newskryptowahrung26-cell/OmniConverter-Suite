@@ -28,7 +28,6 @@
   <meta property="og:image" content="https://www.omniconverter.co.uk/logo.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OmniConverter">
-  <link rel="stylesheet" href="/styles.css">
   <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/weight-mass">
   <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/weight-mass">
   <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/weight-mass">
@@ -127,50 +126,64 @@
     ]
   }
   </script>
+    <link rel="stylesheet" href="/assets/omni-platform.css">
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
 </head>
-<body>
-  <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
-  <header>
-    <div class="header-container">
-      <a href="/de/" class="logo" aria-label="OmniConverter">
-        <img src="/logo.png" alt="OmniConverter Logo" style="width:32px; height:32px; border-radius:6px; object-fit:cover;" width="1024" height="1024">
+<body class="oc-fullwidth-pilot oc-bg-body">
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter-Logo" class="oc-brand-logo" width="32" height="32">
         <span>OmniConverter</span>
       </a>
-
-      <button type="button" class="mobile-menu-btn" onclick="const n=this.nextElementSibling||document.querySelector('.nav-tabs');if(n)n.classList.toggle('is-open');" aria-label="Toggle navigation menu">
-        <span>Menü</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-
-      <nav class="nav-tabs" aria-label="Converter category navigation">
-        <a href="/de/" class="tab-btn">Startseite</a>
-        <a href="/indian-units" class="tab-btn">Indische Maße</a>
-        <a href="/de/time-zone" class="tab-btn">Zeitzonen</a>
-        <a href="/de/currency" class="tab-btn">Währung</a>
-        <a href="/de/length" class="tab-btn">Länge</a>
-        <a href="/de/temperature" class="tab-btn">Temperatur</a>
-        <a href="/de/weight-mass" class="tab-btn active">Gewicht</a>
-        <a href="/de/volume-capacity" class="tab-btn">Volumen</a>
-        <a href="/de/time-duration" class="tab-btn">Zeit</a>
-        <a href="/de/area" class="tab-btn">Fläche</a>
-        <a href="/de/speed" class="tab-btn">Geschwindigkeit</a>
-        <a href="/de/pressure" class="tab-btn">Druck</a>
-        <a href="/de/file-media" class="tab-btn">Dateien</a>
-        <a href="/de/blog" class="tab-btn">Blog</a>
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/hypothekenrechner" class="oc-nav-item">Finanzen</a>
+        <a href="/de/bmi-rechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/prozentrechner" class="oc-nav-item">Mathematik</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bauwesen</a>
+        <a href="/de/temperature" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
       </nav>
-      <div class="lang-switcher" aria-label="Language Selector">
-        <a href="/weight-mass" title="English">EN</a>
-        <span class="lang-sep">|</span>
-        <a href="/es/weight-mass" title="Español">ES</a>
-        <span class="lang-sep">|</span>
-        <span class="active" title="Deutsch">DE</span>
-        <span class="lang-sep">|</span>
-        <a href="/pt/weight-mass" title="Português">PT</a>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
       </div>
     </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/wissenschaftlicher-rechner" class="oc-mobile-nav-link">Wissenschaftlicher Rechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Ratgeber & Blog</a>
+        <a href="/de/sitemap.html" class="oc-mobile-nav-link">Alle Werkzeuge</a>
+      </div>
+    </nav>
   </header>
 
-  <main id="main-content" style="max-width: 1150px; width: 100%;">
+  <main id="main-content" style="max-width: 1150px; width: 100%;" class="oc-fw-main">
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
       <a href="/de/">OmniConverter</a>
       <span class="breadcrumb-separator">&rsaquo;</span>
@@ -196,7 +209,7 @@
 
         <p style="text-align:center; color:var(--text-muted); margin:-0.5rem 0 1.5rem 0; font-size:0.95rem;">Metrische und imperiale Gewichtseinheiten exakt berechnen.</p>
 
-        <div class="converter-grid">
+        <div class="converter-grid oc-calc-grid">
           <div class="input-group">
             <label for="weightInput">Gewichtswert</label>
             <input type="number" id="weightInput" class="input-field" placeholder="1" step="any" value="1">
@@ -297,7 +310,7 @@
   
     
     <!-- Beliebte Gewichts-Ratgeber -->
-    <section class="content-section" style="margin-top:2rem; background:linear-gradient(135deg, rgba(99, 102, 241, 0.04), rgba(59, 130, 246, 0.04)); border:1px solid var(--card-border); border-left:4px solid var(--primary-600); border-radius:var(--radius-xl); padding:1.5rem;">
+    <section class="content-section oc2-card" style="margin-top:2rem; background:linear-gradient(135deg, rgba(99, 102, 241, 0.04), rgba(59, 130, 246, 0.04)); border:1px solid var(--card-border); border-left:4px solid var(--primary-600); border-radius:var(--radius-xl); padding:1.5rem;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
         
 <!-- Perah Ads -->
@@ -335,7 +348,8 @@
       </div>
     </section>
 
-    <article class="content-section" style="margin-top:2.5rem; background:var(--bg-surface); border:1px solid var(--card-border); border-radius:var(--radius-xl); padding:2rem 1.75rem;">
+    <article class="content-section oc2-card" style="margin-top:2.5rem; background:var(--bg-surface); border:1px solid var(--card-border); border-radius:var(--radius-xl); padding:2rem 1.75rem;">
+
       <h2 style="font-size:1.5rem; font-weight:800; margin-bottom:1rem; color:var(--text-main);">Gewichts- und Massenumrechnung: Metrisch, Angloamerikanisch & Imperial</h2>
       <p style="line-height:1.7; color:var(--text-muted); margin-bottom:1.25rem;">
         Die Umrechnung von Gewichten ist unerlässlich in internationalen Lieferketten, beim Kochen nach US- oder britischen Rezepten, im Kraftsport sowie im Flugverkehr. Gemäß dem internationalen Abkommen von 1959 ist das Avoirdupois-Pfund (Pound, lb) exakt als 0,45359237 Kilogramm definiert.
@@ -367,9 +381,9 @@
           </tbody>
         </table>
       </div>
-    </article>
-  
-    <article class="content-section" style="margin-top:2rem; background:var(--bg-elevated); border:1px solid var(--card-border); border-radius:var(--radius-xl); padding:1.75rem 1.5rem;">
+    
+<hr style="border:0;border-top:1px solid #f1f5f9;margin:1.75rem 0;">
+
       <h3 style="margin-top:0; color:var(--text-main); font-size:1.25rem;">Häufige Fragen & Schritt-für-Schritt-Anleitung</h3>
       <p style="color:var(--text-muted); line-height:1.7;">
         Um optimale Umrechnungsergebnisse zu erzielen, geben Sie Ihren Ausgangswert in das obere Zahlenfeld ein und wählen Sie Ausgangs- sowie Zieleinheit aus den Dropdown-Listen. Das System führt die Berechnung verzögerungsfrei in Echtzeit durch.
@@ -382,9 +396,9 @@
         <p><strong>Welche Normen liegen den Umrechnungen zugrunde?</strong><br>
         Alle Einheitenfaktoren entsprechen den Definitionen der Physikalisch-Technischen Bundesanstalt (PTB), des Internationalen Einheitensystems (SI) sowie den NIST-Handbüchern.</p>
       </div>
-    </article>
-  
-    <article class="content-section" style="margin-top:2.5rem; background:var(--bg-elevated); border:1px solid var(--card-border); border-radius:var(--radius-xl); padding:2rem 1.75rem; line-height:1.8;">
+    
+<hr style="border:0;border-top:1px solid #f1f5f9;margin:1.75rem 0;">
+
       <h3 style="color:var(--text-main); font-size:1.35rem; margin-top:0; margin-bottom:1rem;">Technischer Leitfaden, Umrechnungsformeln und Praxisanwendungen</h3>
       <p style="color:var(--text-muted);">
         Messgenauigkeit ist im Handwerk, in der industriellen Fertigung, im Im- und Export sowie im naturwissenschaftlichen Unterricht ein entscheidender Erfolgsfaktor. Dieser Echtzeit-Umrechner basiert auf den Definitionen des Internationalen Einheitensystems (SI) und gewährleistet höchste mathematische Reproduzierbarkeit.
@@ -399,18 +413,106 @@
         <h4 style="color:var(--text-main); font-size:1.1rem; margin-bottom:0.5rem;">Häufige Fragen zu Normierungen und mobiler Datennutzung</h4>
         <p>Alle Berechnungen finden vollkommen clientseitig statt. Da keine Hintergrundanfragen an entfernte Server erforderlich sind, arbeitet die Anwendung extrem ressourcenschonend und schützt Ihre Daten vor jeglicher Übertragung an Dritte.</p>
       </div>
-    </article>
+    
+
+<div class="oc2-verified-example-section" style="margin:1.75rem 0;">
+  <h3>Geprüftes Rechenbeispiel: Gewichts- & Masse-Umrechner: Kilogramm, Pfund & Stone</h3>
+  <div class="gds-formula-dark">lb = kg × 2.20462262 | st = lb / 14</div>
+  <ul>
+    <li><strong>Eingaben:</strong> 75 kg</li>
+    <li><strong>Berechnung:</strong> 75 × 2.20462262 = 165.3467 lb | 165.3467 / 14 = 11.8105 st</li>
+    <li><strong>Überprüftes Ergebnis:</strong> 165.35 lb (11.81 st)</li>
+  </ul>
+  <div class="gds-scenario-box"><strong>Interpretation:</strong> 75 kg entsprechen 165,35 Pfund oder 11,81 Stone.</div>
+</div>
+<h3>Ergebnisse Schritt für Schritt richtig interpretieren</h3>
+    <p>Für optimale Ergebnisse mit Gewichts- & Masse-Umrechner: Kilogramm, Pfund & Stone empfiehlt sich ein strukturiertes Vorgehen in vier Schritten:</p>
+    <ul>
+      <li><strong>1. Eingaben prüfen:</strong> Stellen Sie sicher, dass alle Ausgangswerte in der korrekten Größenordnung und ohne Zahlendreher eingegeben wurden.</li>
+      <li><strong>2. Parameter abstimmen:</strong> Wählen Sie die passenden Einheiten, Zinssätze oder Zeiträume entsprechend Ihrem konkreten Anwendungsfall.</li>
+      <li><strong>3. Hauptergebnis und Aufschlüsselung lesen:</strong> Betrachten Sie sowohl den hervorgehobenen Zielwert als auch die dazugehörige Formel- und Schrittübersicht.</li>
+      <li><strong>4. Vergleichsszenarien testen:</strong> Berechnen Sie mindestens zwei Varianten (z. B. konservativ und optimistisch), um die Sensitivität des Ergebnisses einzuschätzen.</li>
+    </ul>
+<h3>Praxisnahe Anwendungsbeispiele</h3>
+    <p><strong>Szenario 1, Schnelle Alltagsplanung:</strong> Wenn im Alltag eine sofortige, verlässliche Antwort ohne komplizierte Tabellenkalkulation benötigt wird, liefert die Eingabe der Basiswerte innerhalb von Sekunden eine klare Entscheidungsgrundlage. Die übersichtliche Ergebniskarte erleichtert den direkten Vergleich mehrerer Optionen.</p>
+    <p><strong>Szenario 2, Qualitätssicherung im Berufsalltag:</strong> Ingenieure, Finanzanalysten, Lehrkräfte, Studierende und Techniker nutzen Gewichts- & Masse-Umrechner: Kilogramm, Pfund & Stone als schnelle Gegenprüfung zu Fachsoftware. Durch wiederholte Kontrollrechnungen lassen sich Unstimmigkeiten in Rechnungen, Bauplänen, Lieferantendaten oder internationalen Tabellen frühzeitig erkennen.</p>
+    <p><strong>Szenario 3, Internationale Standards (SI und Imperial):</strong> Bei grenzüberschreitenden Projekten treffen häufig metrische und angloamerikanische Angaben aufeinander. Eine exakte Umrechnung verhindert kostspielige Missverständnisse und beschleunigt die Erstellung zweisprachiger Berichte.</p>
+<h3>Häufige Fehler und wie Sie diese vermeiden</h3>
+    <p>Auch bei automatisierten Werkzeugen entstehen die meisten Abweichungen durch fehlerhafte Ausgangsdaten. Typische Stolperfallen sind das Mischen inkompatibler Einheiten innerhalb einer Formel, vorzeitiges Runden von Zwischenergebnissen, die Verwechslung von Nominal- und Effektivwerten oder Eingaben außerhalb des physikalisch sinnvollen Bereichs.</p>
+    <p>Prüfen Sie daher vor jedem Klick auf „Berechnen“ die Beschriftung jedes Eingabefelds, machen Sie eine kurze Plausibilitätsprüfung der Größenordnung und übernehmen Sie vollständige Dezimalwerte, falls das Resultat in einem weiteren Rechenschritt weiterverwendet wird.</p>
+<h3>Häufig gestellte Fragen (FAQ) zu Gewichts- & Masse-Umrechner: Kilogramm, Pfund & Stone</h3>
+    <p><strong>Wie genau sind die Ergebnisse von Gewichts- & Masse-Umrechner: Kilogramm, Pfund & Stone?</strong> Die interne Berechnung nutzt standardisierte IEEE-754-Gleitkommaarithmetik sowie international anerkannte Umrechnungsfaktoren für hohe Präzision im Alltag und Beruf.</p>
+    <p><strong>Werden meine eingegebenen Daten gespeichert?</strong> Nein. Sämtliche Berechnungen erfolgen vollständig lokal in Ihrem Browser, ohne Daten an externe Server zu senden.</p>
+    <p><strong>Funktioniert das Tool auch auf dem Smartphone?</strong> Ja. Das responsive Layout passt Eingabefelder, Schaltflächen und Ergebnisboxen automatisch an jede Bildschirmgröße ohne horizontales Scrollen an.</p>
+<h3>Dokumentation und Nachvollziehbarkeit</h3>
+    <p>Wenn Sie Ergebnisse aus Gewichts- & Masse-Umrechner: Kilogramm, Pfund & Stone in Berichte, Kalkulationen oder Präsentationen übernehmen, dokumentieren Sie stets die exakten Eingabewerte, gewählten Einheiten sowie das Datum der Berechnung. Gerade bei veränderlichen Rahmenbedingungen oder behördlichen Vorgaben sorgt diese Transparenz für eine lückenlose Nachprüfbarkeit durch Kollegen, Kunden oder Prüfer.</p>
+    <p>Zusätzlich empfiehlt sich eine kurze Gegenprobe, etwa das Verdoppeln einer linearen Eingangsgröße oder das Prüfen eines bekannten Referenzwertes, als schnelle Qualitätsroutine, die Vertrauen in das Endergebnis schafft.</p>
+<h3>Kurz-Checkliste vor der Weiterverwendung</h3>
+    <p>Überprüfen Sie abschließend drei Kernpunkte: Erstens, ob die Ausgabeeinheit exakt dem geforderten Zielformat entspricht; zweitens, ob die Rundungsgenauigkeit zur Toleranz Ihres Projekts passt; und drittens, ob Extremwerte innerhalb Ihres Anwendungsbereichs plausibel bleiben. Mit diesem strukturierten Vorgehen wird jede Berechnung mit Gewichts- & Masse-Umrechner: Kilogramm, Pfund & Stone schnell, transparent und zuverlässig.</p>
+
+</div>
+
+</article>
+    
+
+  
+    
+  
+    
 
     <!-- Bottom Monetization Section -->
     <section class="bottom-monetization" style="margin: 3rem auto 1.5rem auto; max-width: 900px;">
       
     </section>
+
+
 </main>
 
   <div id="toast" class="toast" aria-live="polite"></div>
 
-  <footer>
-    <p>&copy; 2026 OmniConverter. Alle Rechte vorbehalten. | <a href="/de/blog" style="color:var(--primary-600);">Blog</a> | <a href="/de/sitemap" style="color:var(--primary-600);">Sitemap</a> | <a href="/de/privacy-policy" style="color:var(--primary-600);">Datenschutz</a> | <a href="/de/terms" style="color:var(--primary-600);">AGB</a> | <a href="/de/about" style="color:var(--primary-600);">Über uns</a> | <a href="/de/contact" style="color:var(--primary-600);">Kontakt</a></p>
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter-Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Jede Formel ist mathematisch geprüft und datenschutzfreundlich.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/tilgungsrechner">Tilgungsrechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Gewinnspannen-Rechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Einheitenumrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+            <li><a href="/de/volume-capacity">Volumen &amp; Kapazität</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Info &amp; Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über OmniConverter</a></li>
+            <li><a href="/de/contact">Kontakt &amp; Support</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Alle Rechte vorbehalten. Berechnungen dienen Informationszwecken.</span>
+        <span>Unabhängige Plattform für präzise digitale Werkzeuge.</span>
+      </div>
+    </div>
   </footer>
 
   <script type="module" src="/app.js"></script>
@@ -429,5 +531,25 @@
   <script src="/embed-share-engine.js" defer></script>
   <script src="/smart-suite.js" defer></script>
   <script src="/paa-matrix.js" defer></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Navigationsmenü öffnen";
+    const closeLbl = "Navigationsmenü schließen";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
 </body>
 </html>

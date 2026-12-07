@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROI Calculator: Return on Investment & Profit Percentage</title>
+  <meta name="description" content="Calculate Return on Investment (ROI) and net profit percentage. Accurately measure financial gains, losses, and management fees online.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/roi-calculator">
+
+  <!-- Approved Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/calculators-style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "ROI Calculator: Return on Investment & Profit Percentage",
+        "operatingSystem": "All",
+        "applicationCategory": "FinancialApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Calculate Return on Investment (ROI) and net profit percentage online. Free financial calculator accounting for capital investments, final values, and fees."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.omniconverter.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "ROI Calculator",
+            "item": "https://www.omniconverter.co.uk/roi-calculator"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <a href="/" class="flex items-center gap-2 text-xl font-bold text-indigo-600">
+          <span>OmniConverter</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-4 text-sm font-medium text-slate-600">
+          <a href="/" class="hover:text-indigo-600">Home</a>
+          <a href="/blog" class="hover:text-indigo-600">Blog</a>
+          <span class="text-indigo-600 font-semibold">ROI Calculator</span>
+        </nav>
+      </div>
+      <div class="flex items-center gap-2">
+        <!-- OmniSearch Trigger -->
+        <button type="button" class="oc-search-trigger" style="margin-right: 0.5rem;" aria-label="Search tools">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="hidden sm:inline">Search</span>
+          <span class="oc-kbd-shortcut hidden md:inline">Ctrl K</span>
+        </button>
+        <!-- Route Language Switcher -->
+        <div class="flex items-center gap-2 text-xs font-semibold">
+          <a href="/roi-calculator" class="px-2 py-1 rounded bg-indigo-600 text-white">EN</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    <div class="mb-6">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">ROI Calculator (Return on Investment)</h1>
+      <p class="text-slate-600 text-sm sm:text-base mt-2">Measure net investment gain, loss percentage, and financial profitability accounting for transaction costs.</p>
+    </div>
+
+    <!-- Top Monetization Leaderboard Unit (Non-Shifting min-height 90px) -->
+    <div class="oc-ad-slot-buffer" style="text-align: center;">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Interactive Calculator Card -->
+    <div class="oc-calc-container" id="calculator-app" data-tool="roi" data-loc="en">
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="oc-input-label">Initial Investment</label>
+          <input type="number" id="roi-init" class="oc-input-field" value="1000" step="any" min="0.01">
+        </div>
+        <div>
+          <label class="oc-input-label">Final Investment Value</label>
+          <input type="number" id="roi-final" class="oc-input-field" value="1500" step="any" min="0">
+        </div>
+        <div>
+          <label class="oc-input-label">Additional Costs & Fees (optional)</label>
+          <input type="number" id="roi-costs" class="oc-input-field" value="0" step="any" min="0">
+        </div>
+        <div>
+          <label class="oc-input-label">Currency</label>
+          <select id="roi-currency" class="oc-input-field">
+            <option value="USD" selected>USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="CAD">CAD (C$)</option>
+            <option value="AUD">AUD (A$)</option>
+            <option value="BRL">BRL (R$)</option>
+            <option value="INR">INR (₹)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-3 mt-6">
+        <button type="button" id="roi-calc-btn" class="oc-btn-primary">Calculate ROI</button>
+        <button type="button" id="roi-reset-btn" class="oc-btn-secondary">Reset</button>
+      </div>
+
+      <div class="oc-result-display mt-6">
+        <span class="oc-result-label">Estimated Return on Investment (ROI)</span>
+        <span class="oc-result-value" id="roi-result" style="color: #16a34a;">+50.00%</span>
+        <div class="oc-result-steps" id="roi-steps">Net Profit: $500.00 | Gross Gain: $500.00 | Costs: $0.00</div>
+      </div>
+
+    </div>
+
+    <!-- Middle Monetization In-Article Unit -->
+    <div class="oc-ad-slot-buffer" style="text-align: center;">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Editorial Content & Mathematical Architecture -->
+    <article class="oc-prose mt-8">
+      
+      <h2>Understanding Return on Investment (ROI)</h2>
+      <p>Return on Investment (ROI) is one of the most widely used financial profitability metrics in commercial finance, portfolio management, real estate acquisitions, and corporate accounting. In its fundamental mathematical form, ROI measures the net financial gain or loss generated by an investment relative to its initial capital cost. By expressing performance as a standardized percentage ratio rather than a raw currency amount, ROI allows business owners, corporate executives, and private investors to compare the relative efficiency of fundamentally different investment opportunities on an identical, equitable scale.</p>
+      <p>Whether you are evaluating a stock portfolio position, acquiring commercial or residential real estate, launching a digital marketing campaign, purchasing manufacturing equipment, or financing a business expansion, computing your exact net ROI provides an objective, transparent assessment of capital efficiency. However, a complete and realistic calculation requires distinguishing between gross paper value increases and true net profit. Omitting brokerage commissions, acquisition legal fees, recurring management expenses, or maintenance costs inflates perceived performance. This calculator incorporates both gross capital change and net returns to deliver clear, uncompromised financial insight.</p>
+
+      <h2>How to Use the ROI Calculator</h2>
+      <p>To evaluate your investment return with complete accuracy, enter the following monetary parameters:</p>
+      <ol>
+        <li><strong>Enter Initial Investment:</strong> Input the total baseline capital originally deployed to purchase or fund the asset. This represents your financial basis and must be greater than zero.</li>
+        <li><strong>Enter Final Investment Value:</strong> Provide the total current market value or proceeds realized upon liquidating or selling the asset. If the investment suffered a total loss, enter 0.</li>
+        <li><strong>Enter Additional Investment Costs (Optional):</strong> Supply any ancillary expenses directly tied to executing, maintaining, or exiting the investment. These may include transaction commissions, custodial fees, property transfer taxes, legal fees, or refurbishment costs. If none were incurred, enter 0.</li>
+        <li><strong>Select Your Base Currency:</strong> Choose your preferred reporting currency symbol. All inputs and outputs will be displayed consistently within that single monetary denomination.</li>
+        <li><strong>Review Comprehensive Outputs:</strong> Click "Calculate ROI" to generate your net ROI percentage, net profit or loss figure, and a transparent itemized calculation breakdown. Use "Reset" to return all fields to default values.</li>
+      </ol>
+
+      <h2>The Mathematical ROI Formulas</h2>
+      <p>The mathematical architecture of Return on Investment relies on straightforward financial arithmetic, formally expressed through the following equations:</p>
+
+      <div style="background: #f1f5f9; border-left: 4px solid #2563eb; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0;">
+        <p style="margin: 0 0 0.5rem 0; font-weight: 700; color: #0f172a;">Gross Capital Value Change:</p>
+        <p style="margin: 0; font-family: monospace; font-size: 0.95rem; color: #1e293b;">
+          $\text{Gross Gain / Loss} = \text{Final Investment Value} - \text{Initial Investment}$
+        </p>
+        <p style="margin: 1rem 0 0.5rem 0; font-weight: 700; color: #0f172a;">Net Profit / Loss:</p>
+        <p style="margin: 0; font-family: monospace; font-size: 0.95rem; color: #1e293b;">
+          $\text{Net Profit} = \text{Final Investment Value} - \text{Initial Investment} - \text{Additional Costs}$
+        </p>
+        <p style="margin: 1rem 0 0.5rem 0; font-weight: 700; color: #0f172a;">Return on Investment (ROI Percentage):</p>
+        <p style="margin: 0; font-family: monospace; font-size: 0.95rem; color: #1e293b;">
+          $\text{ROI (\%)} = \left( \frac{\text{Net Profit}}{\text{Initial Investment}} \right) \times 100$
+        </p>
+      </div>
+
+      <p>By defining the numerator strictly as net profit (after subtracting all transaction and holding expenses), our formula produces a net ROI percentage. This guarantees that costs directly reduce the calculated return rather than being hidden behind gross capital appreciation.</p>
+
+      <h2>Step-by-Step Practical Calculation Examples</h2>
+      <p>To demonstrate the operational arithmetic across diverse real-world investment scenarios, consider three concrete examples:</p>
+
+      <p><strong>Example 1: Profitable Asset with Transaction Fees</strong></p>
+      <ul>
+        <li>Initial capital deployed: $\$1,000$</li>
+        <li>Final liquidation proceeds: $\$1,500$</li>
+        <li>Brokerage and closing fees: $\$100$</li>
+        <li>Gross value change: $\$1,500 - \$1,000 = +\$500$</li>
+        <li>Net profit: $\$1,500 - \$1,000 - \$100 = +\$400$</li>
+        <li>Net ROI: $\left( \frac{\$400}{\$1,000} \right) \times 100 = +40.00\%$</li>
+      </ul>
+
+      <p><strong>Example 2: Negative ROI (Capital Loss)</strong></p>
+      <ul>
+        <li>Initial capital deployed: $\$2,000$</li>
+        <li>Final market value: $\$1,500$</li>
+        <li>Additional holding costs: $\$0$</li>
+        <li>Net loss: $\$1,500 - \$2,000 = -\$500$</li>
+        <li>Net ROI: $\left( \frac{-\$500}{\$2,000} \right) \times 100 = -25.00\%$</li>
+      </ul>
+
+      <p><strong>Example 3: Partial Loss with Carrying Costs</strong></p>
+      <ul>
+        <li>Initial capital deployed: $\$1,250.50$</li>
+        <li>Final proceeds: $\$1,500.75$</li>
+        <li>Maintenance and advisory costs: $\$25.25$</li>
+        <li>Gross value change: $\$1,500.75 - \$1,250.50 = +\$250.25$</li>
+        <li>Net profit: $\$250.25 - \$25.25 = +\$225.00$</li>
+        <li>Net ROI: $\left( \frac{\$225.00}{\$1,250.50} \right) \times 100 \approx +17.99\%$</li>
+      </ul>
+
+      <h2>Crucial Distinction: ROI vs. Compound Interest</h2>
+      <p>A frequent error among novice investors is confusing simple Return on Investment with compound growth or annualized rates of return:</p>
+      <ul>
+        <li><strong>ROI (Return on Investment):</strong> Answers the single question: <em>"What percentage did my investment gain or lose relative to what I initially invested?"</em> Simple ROI is completely agnostic to holding duration. A 50% ROI achieved over 6 months produces the exact same numerical result as a 50% ROI achieved over 15 years.</li>
+        <li><strong>Compound Interest & CAGR:</strong> Answers the distinct question: <em>"At what compound annual rate did my money multiply over a defined multi-year time horizon?"</em> Compound interest accounts for exponential reinvestment cycles, compounding frequency (daily, monthly, annually), and multi-year timeframes.</li>
+      </ul>
+      <p>If you are planning long-term wealth accumulation over decades with recurring contributions, consult our dedicated <a href="/compound-interest-calculator" style="color: #2563eb; font-weight: 600; text-decoration: underline;">Compound Interest Calculator</a> to model multi-year exponential growth.</p>
+
+      <h2>Limitations of Simple ROI in Financial Analysis</h2>
+      <p>While simple ROI is universally favored for its mathematical clarity and intuitive presentation, investors must recognize its inherent analytical limitations:</p>
+      <ul>
+        <li><strong>Time Horizon Omission:</strong> Because simple ROI does not divide returns by the holding period, it cannot indicate whether an investment took one week or ten years to generate its return. Comparing two investments using simple ROI alone is misleading unless both positions share identical time horizons.</li>
+        <li><strong>Taxation and Regulatory Levies:</strong> Our calculator computes pre-tax net returns. It does not account for capital gains taxes, income tax brackets, or local dividend withholding rules, which vary widely across international jurisdictions.</li>
+        <li><strong>Inflationary Erosion:</strong> Simple ROI measures nominal monetary expansion. Over multi-year durations, general consumer price inflation diminishes real purchasing power, meaning a positive nominal ROI could represent a negative real return.</li>
+        <li><strong>No Professional Advisory:</strong> This tool provides educational financial arithmetic. It does not constitute investment advice, financial planning, legal counsel, or a guarantee of future portfolio returns.</li>
+      </ul>
+      
+
+      <div class="mt-8 pt-8 border-t border-slate-200">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
+        <div class="space-y-4">
+          
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What is the exact mathematical difference between gross and net ROI?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Gross ROI considers only the increase in asset value relative to purchase cost, ignoring ancillary expenses. Net ROI subtracts all transaction commissions, legal fees, management expenses, and carrying costs from the total gain before dividing by initial capital, providing a truthful measure of real financial profitability.
+            </div>
+          </div>
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Does this ROI calculator calculate an annualized rate of return?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              No. This calculator measures total simple Return on Investment over the entire lifecycle of the position. Simple ROI expresses overall profitability without assuming annual compounding or time-weighted returns. To model compound annual growth, use our dedicated Compound Interest Calculator.
+            </div>
+          </div>
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What does a negative ROI percentage indicate?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              A negative ROI indicates that the investment suffered a net financial loss. For example, a -25% ROI means your final liquidation value combined with expenses fell 25% short of recovering your initial principal investment.
+            </div>
+          </div>
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Can ROI exceed 100%?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Yes. An ROI of exactly 100% means you doubled your initial invested capital (e.g. turning $1,000 into $2,000 net). Any net return that more than doubles your initial investment produces an ROI greater than 100%.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200">
+        <h4 class="text-sm font-semibold uppercase text-slate-500 tracking-wider">Related Financial & Investment Calculators</h4>
+        <div class="flex flex-wrap gap-2 mt-2">
+          
+          <a href="/compound-interest-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Compound Interest Calculator</a>
+          <a href="/mortgage-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Mortgage Calculator</a>
+          <a href="/loan-payoff-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Loan Payoff Calculator</a>
+          <a href="/percentage-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Percentage Calculator</a>
+        </div>
+      </div>
+    
+    </article>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4">
+      <p>&copy; 2026 OmniConverter. Accurate, free, high-precision tools and calculations online.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    // FAQ Accordion Toggle Interaction
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.oc-panel2-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const answer = btn.nextElementSibling;
+          if (answer) {
+            const isVisible = answer.style.display === 'block';
+            answer.style.display = isVisible ? 'none' : 'block';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

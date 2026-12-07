@@ -1,0 +1,505 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drehmoment-Umrechner, N·m, lbf·ft, lbf·in, kgf·m, kN·m &amp; ozf·in | OmniConverter</title>
+  <meta name="description" content="Rechnen Sie Drehmoment exakt zwischen Newtonmeter (N·m), lbf·ft, lbf·in, kgf·m, kgf·cm, kN·m, N·cm, ozf·in und dyn·cm mit exakten SI-Konstanten um.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/drehmoment-umrechner">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/torque-converter">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/conversor-par-motor">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/drehmoment-umrechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/conversor-torque">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/torque-converter">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Drehmoment-Umrechner — N·m, lbf·ft, lbf·in, kgf·m, kN·m &amp; ozf·in | OmniConverter">
+  <meta property="og:description" content="Rechnen Sie Drehmoment exakt zwischen Newtonmeter (N·m), lbf·ft, lbf·in, kgf·m, kgf·cm, kN·m, N·cm, ozf·in und dyn·cm mit exakten SI-Konstanten um.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/de/drehmoment-umrechner">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Drehmoment-Umrechner — N·m, lbf·ft, lbf·in, kgf·m, kN·m &amp; ozf·in | OmniConverter">
+  <meta name="twitter:description" content="Rechnen Sie Drehmoment exakt zwischen Newtonmeter (N·m), lbf·ft, lbf·in, kgf·m, kgf·cm, kN·m, N·cm, ozf·in und dyn·cm mit exakten SI-Konstanten um.">
+  <link rel="stylesheet" href="../assets/omni-platform.css">
+  <style>
+  .tool-shell { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .breadcrumb { font-size: 0.9rem; color: #52606d; margin-bottom: 0.75rem; }
+  .breadcrumb a { color: #0f4c81; text-decoration: none; }
+  .tool-hero { margin-bottom: 1.5rem; }
+  .tool-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); margin: 0 0 0.5rem; color: #102a43; line-height: 1.2; }
+  .tool-intro { font-size: 1.05rem; color: #334e68; line-height: 1.6; max-width: 78ch; margin: 0; }
+  .calc-card { background: #ffffff; border: 1px solid #d9e2ec; border-radius: 14px; padding: 1.5rem; box-shadow: 0 6px 20px rgba(16,42,67,0.06); margin: 1.5rem 0; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 0.5rem 0 1rem; }
+  .field-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .field-group label { font-size: 0.9rem; font-weight: 600; color: #334e68; }
+  .calc-select, .calc-input { border: 1px solid #bcccdc; border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 1rem; color: #102a43; background: #fff; width: 100%; box-sizing: border-box; }
+  .mono-area { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.95rem; resize: vertical; }
+  .calc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+  .btn-primary { background: #0f4c81; color: #fff; border: none; border-radius: 8px; padding: 0.6rem 1.2rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+  .btn-primary:hover { background: #0b3a63; }
+  .btn-secondary { background: #f0f4f8; color: #243b53; border: 1px solid #bcccdc; border-radius: 8px; padding: 0.6rem 1.1rem; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+  .calc-error { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 8px; background: #fff5f5; border: 1px solid #feb2b2; color: #9b2c2c; font-weight: 600; }
+  .results-panel { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #e2e8f0; }
+  .sub-heading { font-size: 1rem; color: #243b53; margin: 1.1rem 0 0.65rem; }
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.85rem; }
+  .res-box { background: #f8fafc; border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  .res-box.res-primary { background: #eef6ff; border-color: #93c5fd; }
+  .res-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; color: #486581; font-weight: 600; }
+  .res-val { font-size: 1.15rem; color: #102a43; word-break: break-word; }
+  .calc-note { margin-top: 0.85rem; font-size: 0.88rem; color: #486581; }
+  .editorial-section { margin: 2rem 0; line-height: 1.7; color: #243b53; }
+  .editorial-section h2 { font-size: 1.45rem; color: #102a43; margin-bottom: 0.75rem; }
+  .editorial-section h3 { font-size: 1.15rem; color: #102a43; margin: 1.2rem 0 0.4rem; }
+  .editorial-section p { margin: 0 0 0.9rem; }
+  .editorial-section ul { margin: 0 0 1rem 1.25rem; }
+  .editorial-section table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.93rem; display: block; overflow-x: auto; }
+  .editorial-section th, .editorial-section td { border: 1px solid #d9e2ec; padding: 0.6rem 0.75rem; text-align: left; }
+  .editorial-section th { background: #f0f4f8; color: #102a43; }
+  .faq-list { display: flex; flex-direction: column; gap: 0.65rem; }
+  .faq-item { border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.85rem 1rem; background: #fff; }
+  .faq-item summary { font-weight: 600; color: #102a43; cursor: pointer; }
+  .faq-answer { margin-top: 0.55rem; color: #334e68; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+  .related-card { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1rem; border: 1px solid #d9e2ec; border-radius: 10px; background: #fff; color: #0f4c81; text-decoration: none; font-weight: 600; }
+  .related-card:hover { background: #f0f4f8; }
+  .oc-ad-buffer { margin: 1.5rem 0; text-align: center; min-height: 90px; overflow: hidden; }
+  @media (max-width: 640px) { .calc-card { padding: 1rem; } }
+</style>
+  
+  <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Drehmoment-Umrechner","url":"https://www.omniconverter.co.uk/de/drehmoment-umrechner","description":"Rechnen Sie Drehmoment exakt zwischen Newtonmeter (N·m), lbf·ft, lbf·in, kgf·m, kgf·cm, kN·m, N·cm, ozf·in und dyn·cm mit exakten SI-Konstanten um.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"de","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://www.omniconverter.co.uk/de/"},{"@type":"ListItem","position":2,"name":"Drehmoment-Umrechner","item":"https://www.omniconverter.co.uk/de/drehmoment-umrechner"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie rechne ich N·m in lbf·ft (lb-ft) um?","acceptedAnswer":{"@type":"Answer","text":"Teilen Sie Newtonmeter durch 1,3558179483314004 (ca. × 0,737562). 100 N·m entsprechen rund 73,7562 lbf·ft."}},{"@type":"Question","name":"Wie rechne ich lbf·ft in N·m um?","acceptedAnswer":{"@type":"Answer","text":"Multiplizieren Sie lbf·ft mit 1,3558179483314004. 100 lbf·ft entsprechen rund 135,5818 N·m."}},{"@type":"Question","name":"Ist Drehmoment dasselbe wie Energie (Joule)?","acceptedAnswer":{"@type":"Answer","text":"Nein. Trotz gleicher Dimension Kraft × Länge ist Drehmoment ein Vektorprodukt (r × F), Energie hingegen ein Skalarprodukt (F · s). Drehmoment wird niemals in Joule angegeben."}},{"@type":"Question","name":"Was unterscheidet Kraft und Drehmoment?","acceptedAnswer":{"@type":"Answer","text":"Kraft wirkt geradlinig (N), Drehmoment erzeugt eine Drehung über einen Hebelarm (N·m)."}},{"@type":"Question","name":"Wie viele lbf·in sind 1 lbf·ft?","acceptedAnswer":{"@type":"Answer","text":"Exakt 12 lbf·in beziehungsweise 192 ozf·in."}},{"@type":"Question","name":"Was entspricht 1 kgf·m in N·m?","acceptedAnswer":{"@type":"Answer","text":"Mit Normfallbeschleunigung g₀ = 9,80665 m/s² gilt exakt 1 kgf·m = 9,80665 N·m und 1 kgf·cm = 0,0980665 N·m."}},{"@type":"Question","name":"Kann ein Drehmoment negativ sein?","acceptedAnswer":{"@type":"Answer","text":"Ja. Das Vorzeichen unterscheidet entgegengesetzte Drehrichtungen (z. B. Rechts- vs. Linkslauf)."}},{"@type":"Question","name":"Was ist 1 N·m in dyn·cm?","acceptedAnswer":{"@type":"Answer","text":"Exakt 10⁷ dyn·cm (10.000.000 dyn·cm)."}},{"@type":"Question","name":"Warum ist präzise Umrechnung bei Drehmomentschlüsseln wichtig?","acceptedAnswer":{"@type":"Answer","text":"Das Verwechseln von lbf·in und lbf·ft (Faktor 12) oder N·m und lbf·ft kann Schrauben abreißen oder zu lose anziehen."}},{"@type":"Question","name":"Wie genau rechnet dieser Umrechner?","acceptedAnswer":{"@type":"Answer","text":"Alle Berechnungen laufen intern über N·m in voller IEEE-754-Doppelpräzision ohne Zwischenrundung."}}]}</script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter-Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/hypothekenrechner" class="oc-nav-item">Finanzen</a>
+        <a href="/de/bmi-rechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/prozentrechner" class="oc-nav-item">Mathematik</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bauwesen</a>
+        <a href="/de/temperature" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden="">
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/wissenschaftlicher-rechner" class="oc-mobile-nav-link">Wissenschaftlicher Rechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Ratgeber &amp; Blog</a>
+        <a href="/de/sitemap.html" class="oc-mobile-nav-link">Alle Werkzeuge</a>
+      </div>
+    </nav>
+  </header>
+<main class="tool-shell oc-calc-container oc-fw-main" id="main-content" style="height: auto !important;">
+<nav class="breadcrumb oc-breadcrumb" aria-label="Breadcrumb">
+    <a href="https://www.omniconverter.co.uk/de/">Startseite</a> › <span>Drehmoment-Umrechner</span>
+  </nav>
+<div class="oc-calc-header">
+  <h1>Drehmoment-Umrechner</h1>
+    <p class="tool-intro">Rechnen Sie mechanisches Drehmoment exakt zwischen Newtonmeter (N·m), Pound-force foot (lbf·ft), Pound-force inch (lbf·in), Kilopondmeter (kgf·m), kgf·cm, kN·m, N·cm, ozf·in und dyn·cm um.</p>
+</div>
+<div class="oc-calc-grid" style="height: auto !important;">
+  <div class="oc-panel-inputs" style="height: auto !important;">
+<div class="tool-hero">
+    
+  </div>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1040px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block; overflow: visible;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:1040px;height:280px;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" width="1040" height="280" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-4766868021895107&amp;output=html&amp;h=280&amp;slotname=8769430001&amp;adk=1249940960&amp;adf=2244756779&amp;pi=t.ma~as.8769430001&amp;abgtt=6&amp;w=1040&amp;fwrn=4&amp;fwrnh=100&amp;lmt=1796373210&amp;rafmt=1&amp;format=1040x280&amp;url=about%3Ablank&amp;fwr=0&amp;fwrattr=true&amp;rpe=1&amp;resp_fmts=3&amp;aiof=14&amp;asro=0&amp;aimartd=4&amp;aieuf=1&amp;aicrs=1&amp;dt=1796373210079&amp;bpp=4&amp;bdt=6324&amp;idt=4&amp;shv=r20261203&amp;mjsv=m202612020101&amp;ptt=9&amp;saldr=aa&amp;abxe=1&amp;prev_fmts=0x0%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1118x280%2C1150x280%2C1200x280%2C1200x280%2C1080x280%2C1200x280%2C1080x280%2C1200x280%2C1200x280%2C1040x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1200x280%2C1200x280%2C1200x280%2C1150x280%2C1094x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1080x280%2C1100x280%2C1100x280%2C1100x280%2C1080x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1200x280%2C1200x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280&amp;nras=1&amp;correlator=6698174728426&amp;frm=20&amp;pv=1&amp;u_tz=300&amp;u_his=1&amp;u_h=720&amp;u_w=1280&amp;u_ah=720&amp;u_aw=1280&amp;u_cd=24&amp;u_sd=1&amp;adx=120&amp;ady=329&amp;biw=1280&amp;bih=720&amp;scr_x=0&amp;scr_y=0&amp;eid=95404669%2C95409688%2C95409938%2C122881369%2C122882387&amp;oid=2&amp;pvsid=2550689236516655&amp;tmod=1182836495&amp;uas=3&amp;nvt=7&amp;fc=1920&amp;brdim=0%2C0%2C0%2C0%2C1280%2C0%2C1280%2C720%2C1280%2C720&amp;vis=1&amp;rsz=%7C%7CoeE%7C&amp;abl=CS&amp;pfx=0&amp;fu=128&amp;bc=23&amp;bz=1&amp;ifi=78&amp;uci=a!26&amp;fsb=1&amp;dtd=48" data-google-container-id="a!26" tabindex="0" title="Advertisement" aria-label="Advertisement"></iframe></div></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+<section class="calc-card" aria-label="Drehmoment-Umrechner">
+  <div class="calc-grid ">
+    <div class="field-group">
+      <label for="trq-val">Drehmomentwert</label>
+      <input id="trq-val" type="text" inputmode="decimal" class="calc-input" value="100">
+    </div>
+    <div class="field-group">
+      <label for="trq-from">Ausgangseinheit</label>
+      <select id="trq-from" class="calc-select">
+    <option value="Nm">Newtonmeter (N·m)</option>
+    <option value="Ncm">Newtonzentimeter (N·cm)</option>
+    <option value="kNm">Kilonewtonmeter (kN·m)</option>
+    <option value="dyncm">Dynzentimeter (dyn·cm)</option>
+    <option value="kgfm">Kilopondmeter (kgf·m)</option>
+    <option value="kgfcm">Kilopondzentimeter (kgf·cm)</option>
+    <option value="lbfft">Pound-force foot (lbf·ft / lb-ft)</option>
+    <option value="lbfin">Pound-force inch (lbf·in / lb-in)</option>
+    <option value="ozfin">Ounce-force inch (ozf·in)</option></select>
+    </div>
+    <div class="field-group">
+      <label for="trq-to">Zieleinheit</label>
+      <select id="trq-to" class="calc-select">
+    <option value="Nm">Newtonmeter (N·m)</option>
+    <option value="Ncm">Newtonzentimeter (N·cm)</option>
+    <option value="kNm">Kilonewtonmeter (kN·m)</option>
+    <option value="dyncm">Dynzentimeter (dyn·cm)</option>
+    <option value="kgfm">Kilopondmeter (kgf·m)</option>
+    <option value="kgfcm">Kilopondzentimeter (kgf·cm)</option>
+    <option value="lbfft" selected="">Pound-force foot (lbf·ft / lb-ft)</option>
+    <option value="lbfin">Pound-force inch (lbf·in / lb-in)</option>
+    <option value="ozfin">Ounce-force inch (ozf·in)</option></select>
+    </div>
+  </div>
+  <div class="calc-actions">
+    <button type="button" id="trq-calc-btn" class="btn-primary">Drehmoment umrechnen</button>
+    <button type="button" id="trq-swap-btn" class="btn-secondary">Einheiten tauschen</button>
+    <button type="button" id="trq-reset-btn" class="btn-secondary">Zurücksetzen</button>
+  </div>
+  <div id="trq-error" class="calc-error" role="alert" style="display:none;"></div>
+  <div id="trq-results" class="results-panel" aria-live="polite" style="opacity: 1;">
+    <div class="results-grid">
+      <div class="res-box res-primary"><span class="res-label">Umgerechnetes Drehmoment</span><strong id="trq-out-main" class="res-val">73,756215 lbf·ft</strong></div>
+      <div class="res-box"><span class="res-label">Verwendete Formel</span><strong id="trq-out-formula" class="res-val" style="font-size:0.95rem;">100 N·m → 73,756215 lbf·ft</strong></div>
+    </div>
+    <h3 class="sub-heading">Alle äquivalenten Drehmomenteinheiten</h3>
+    <div class="results-grid">
+      <div class="res-box"><span class="res-label">N·m</span><strong id="trq-out-Nm" class="res-val">100 N·m</strong></div>
+      <div class="res-box"><span class="res-label">N·cm</span><strong id="trq-out-Ncm" class="res-val">10.000 N·cm</strong></div>
+      <div class="res-box"><span class="res-label">kN·m</span><strong id="trq-out-kNm" class="res-val">0,1 kN·m</strong></div>
+      <div class="res-box"><span class="res-label">dyn·cm</span><strong id="trq-out-dyncm" class="res-val">1.000000e+9 dyn·cm</strong></div>
+      <div class="res-box"><span class="res-label">kgf·m</span><strong id="trq-out-kgfm" class="res-val">10,197162 kgf·m</strong></div>
+      <div class="res-box"><span class="res-label">kgf·cm</span><strong id="trq-out-kgfcm" class="res-val">1.019,716213 kgf·cm</strong></div>
+      <div class="res-box"><span class="res-label">lbf·ft</span><strong id="trq-out-lbfft" class="res-val">73,756215 lbf·ft</strong></div>
+      <div class="res-box"><span class="res-label">lbf·in</span><strong id="trq-out-lbfin" class="res-val">885,074579 lbf·in</strong></div>
+      <div class="res-box"><span class="res-label">ozf·in</span><strong id="trq-out-ozfin" class="res-val">14.161,193266 ozf·in</strong></div>
+    </div>
+    <p class="calc-note">Interne Basiseinheit ist Newtonmeter (N·m) mit exakten Konstanten (1 lbf·ft = 1,3558179483314004 N·m, 1 kgf·m = 9,80665 N·m). Hinweis: Drehmoment ist eine gerichtete Drehgröße, keine Energie (Joule).</p>
+  </div>
+</section>
+  
+<section class="editorial-section">
+  <h2>Was Drehmoment ist: Unterschied zu Kraft und Energie</h2>
+  <p>Das <strong>Drehmoment</strong> beschreibt die Drehwirkung einer Kraft über einen Hebelarm: <code>M = r × F</code>. Obwohl die Einheit Newtonmeter (N·m) dieselben Basisdimensionen wie Energie (Joule) besitzt, handelt es sich um grundlegend verschiedene physikalische Größen – Drehmoment wird daher niemals als Energie bezeichnet.</p>
+</section>
+<section class="editorial-section">
+  <h2>Exakte Konstanten und Praxisbeispiel</h2>
+  <p>Interne Basis ist N·m: <code>1 kN·m = 1.000 N·m</code>, <code>1 N·m = 100 N·cm = 10⁷ dyn·cm</code>, <code>1 kgf·m = 9,80665 N·m</code>, <code>1 lbf·ft = 1,3558179483314004 N·m</code>, <code>1 lbf·in = 0,1129848290276167 N·m</code> und <code>1 ozf·in = 0,0070615518142263 N·m</code>. Ein Radmuttern-Anzugsmoment von <code>120 N·m</code> entspricht exakt <code>88,5075 lbf·ft</code>.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Drehmoment in Fahrzeugtechnik, Maschinenbau und Elektromotoren</h2>
+  <p>Das Drehmoment ist eine zentrale Kenngröße für sichere Schraubverbindungen, Motorleistung, Getriebeauslegung und Antriebstechnik. In der Kfz-Werkstatt trägt jede wichtige Verbindung – von Radmuttern und Zylinderkopfschrauben bis zu Ölablassschrauben und Bremssattelhaltern – ein vorgegebenes Anzugsmoment. US-Werkstatthandbücher nutzen meist <strong>lbf·ft (lb-ft)</strong> für große und <strong>lbf·in (lb-in)</strong> für kleine Schrauben, während in Europa, Japan und weltweit <strong>Newtonmeter (N·m)</strong> Standard sind.</p>
+  <p>In der Robotik und Feinmechanik werden Schrittmotoren und Servos oft in <strong>ozf·in</strong>, <strong>kgf·cm</strong> oder <strong>N·cm</strong> angegeben, während Windkraftanlagen, Krane und Stahlbauverbindungen in <strong>Kilonewtonmeter (kN·m)</strong> reichen. Im CGS-System der Physik kommen für kleinste Torsionsmomente <strong>Dynzentimeter (dyn·cm)</strong> zum Einsatz (<code>1 N·m = 10⁷ dyn·cm</code>).</p>
+</section>
+<section class="editorial-section">
+  <h2>Ausführliche Rechenbeispiele und exakte Faktoren</h2>
+  <h3>1. 100 N·m in alle neun Drehmomenteinheiten</h3>
+  <p>Ausgehend von <code>100 N·m</code> ergeben sich exakt <code>10.000 N·cm</code>, <code>0,1 kN·m</code>, <code>10⁹ dyn·cm</code>, <code>10,1972 kgf·m</code>, <code>1.019,7162 kgf·cm</code>, <code>73,7562 lbf·ft</code>, <code>885,0746 lbf·in</code> und <code>14.161,1932 ozf·in</code>.</p>
+  <h3>2. Herkunft der exakten Konstanten</h3>
+  <p><code>1 lbf·ft = 1,3558179483314004 N·m</code> folgt exakt aus dem internationalen Pfund (<code>0,45359237 kg</code>), der Normfallbeschleunigung (<code>9,80665 m/s²</code>) und dem internationalen Fuß (<code>0,3048 m</code>). Durch 12 geteilt ergibt sich <code>1 lbf·in = 0,1129848290276167 N·m</code>, durch 16 geteilt <code>1 ozf·in = 0,0070615518142263 N·m</code>. Im metrischen technischen System gilt exakt <code>1 kgf·m = 9,80665 N·m</code>.</p>
+  <h3>3. Vorzeichenbehaftetes Drehmoment und Drehrichtung</h3>
+  <p>In Statik und Dynamik unterscheidet das Vorzeichen entgegengesetzte Drehrichtungen (z. B. <code>+45 N·m</code> gegen den Uhrzeigersinn vs. <code>−45 N·m</code> im Uhrzeigersinn). Dieser Umrechner bewahrt negative Werte und Null in allen neun Einheiten exakt.</p>
+</section>
+<section class="editorial-section">
+  <h2>Praxistipps für Drehmomentschlüssel und Fehlervermeidung</h2>
+  <p>Prüfen Sie vor dem Anziehen von Schrauben stets drei Punkte: Verwechseln Sie niemals <code>lbf·in</code> mit <code>lbf·ft</code> (Faktor 12 – kleine Schrauben reißen sofort ab), verwechseln Sie niemals <code>kgf·m</code> mit <code>N·m</code> (Faktor 9,80665), und trennen Sie Drehmoment (<code>N·m</code>) begrifflich sauber von Energie (<code>Joule</code>) und Leistung (<code>W = M · ω</code>).</p>
+  <p>Dank exakter interner Newtonmeter-Basis in IEEE-754-Doppelpräzision, Tausch-Schaltfläche und gleichzeitiger Übersicht aller neun Einheiten prüfen Sie Herstellerangaben für Fahrzeuge, Fahrräder, Industriemotoren, Servos und Stahlbau schnell, nachvollziehbar und ohne Rundungsdrift. Auch Dezimalkomma und Dezimalpunkt werden zuverlässig erkannt, während ungültige oder leere Eingaben sauber abgewiesen werden.</p>
+  <p>So steht Ihnen für Werkstatt, Konstruktion, Labor und Studium ein sprachübergreifend konsistenter Drehmoment-Umrechner zur Verfügung.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Zusammenhang zwischen Drehmoment, Leistung und Drehzahl</h2>
+  <p>Bei Elektromotoren, Verbrennungsmotoren, Getrieben und Pumpen wirkt das Drehmoment stets zusammen mit der Winkelgeschwindigkeit: Die mechanische Wellenleistung beträgt <code>P = M × ω</code> (Watt = Newtonmeter × Radiant pro Sekunde). Deshalb liefern Dieselmotoren hohes Drehmoment bereits bei niedrigen Drehzahlen, während hochdrehende Motoren ihre Spitzenleistung über hohe Drehzahlen erreichen.</p>
+  <p>Bei Getrieben vervielfacht eine Untersetzung von 5:1 das Abtriebsdrehmoment näherungsweise um den Faktor 5 (abzüglich Reibungsverlusten). Die exakte Umrechnung zwischen <code>N·m</code>, <code>N·cm</code>, <code>kN·m</code>, <code>dyn·cm</code>, <code>kgf·m</code>, <code>kgf·cm</code>, <code>lbf·ft</code>, <code>lbf·in</code> und <code>ozf·in</code> stellt sicher, dass Datenblätter aus Europa, den USA und Asien nahtlos zusammenpassen.</p>
+  <h3>Typische Richtwerte aus der Praxis</h3>
+  <ul>
+    <li><strong>Fahrrad-Vorbau &amp; Carbon-Komponenten:</strong> meist <code>4–6 N·m</code> (<code>35–53 lbf·in</code>).</li>
+    <li><strong>Pkw-Radmuttern:</strong> meist <code>100–140 N·m</code> (<code>74–103 lbf·ft</code>).</li>
+    <li><strong>NEMA-17-Schrittmotor (3D-Drucker):</strong> ca. <code>0,4–0,6 N·m</code> (<code>57–85 ozf·in</code> bzw. <code>4–6 kgf·cm</code>).</li>
+    <li><strong>Schwerer Stahlbau &amp; Windkraft:</strong> oft <code>1–5 kN·m</code> (<code>1.000–5.000 N·m</code>) und darüber.</li>
+  </ul>
+  <p>Prüfen Sie vor dem Einsatz am Bauteil stets die Herstellervorgabe, vergewissern Sie sich über die Skala Ihres Drehmomentschlüssels (<code>N·m</code>, <code>lbf·ft</code> oder <code>lbf·in</code>) und nutzen Sie die Tausch-Schaltfläche zur schnellen Gegenprobe. Mit voller IEEE-754-Doppelpräzision, Unterstützung für negative Drehmomente und Null sowie klarer Abgrenzung zwischen Drehmoment und Energie (Joule) erhalten Sie verlässliche Ergebnisse für Werkstatt, Konstruktion, Labor und Studium.</p>
+  <p>Durch die simultane Darstellung aller neun Einheiten erkennen Sie Größenordnungen sofort auf einen Blick und schließen kostspielige Faktorenfehler (wie 12× zwischen lbf·in und lbf·ft oder 9,80665× zwischen kgf·m und N·m) dauerhaft aus.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Ingenieur-Referenz: Statisches Drehmoment, Dynamisches Drehmoment und Schrauben-Vorspannkraft</h2>
+  <p>Im Maschinenbau unterscheidet man zwischen <strong>statischem Drehmoment</strong> (einem wirkenden Moment ohne fortlaufende Drehung, etwa beim Halten eines Schraubenschlüssels an einer festsitzenden Mutter oder bei der Biege- und Torsionsbelastung einer Welle) und <strong>dynamischem Drehmoment</strong> (einem über eine rotierende Welle übertragenen Moment, beispielsweise in einem Elektromotor, Getriebe oder Verbrennungsmotor). Für beide Fälle gelten exakt dieselben Einheiten und Umrechnungsfaktoren zwischen Newtonmeter (<code>N·m</code>), Newtonzentimeter (<code>N·cm</code>), Kilonewtonmeter (<code>kN·m</code>), Dynzentimeter (<code>dyn·cm</code>), Kilopondmeter (<code>kgf·m</code>), Kilopondzentimeter (<code>kgf·cm</code>), Pound-force foot (<code>lbf·ft</code>), Pound-force inch (<code>lbf·in</code>) und Ounce-force inch (<code>ozf·in</code>).</p>
+  <p>Bei Schraubverbindungen dient das vorgegebene Anzugsmoment dazu, eine definierte axiale Vorspannkraft im Schraubenschaft zu erzeugen. Rund 85 % bis 90 % des aufgebrachten Drehmoments gehen dabei in die Reibung unter dem Schraubenkopf und im Gewinde, während nur etwa 10 % bis 15 % die eigentliche Dehnung der Schraube bewirken. Deshalb darf ein für trockene Montage vorgeschriebenes Anzugsmoment niemals unbedacht auf geölte oder gefettete Gewinde übertragen werden – die Vorspannkraft würde sonst deutlich zu hoch ausfallen und das Gewinde überdehnen.</p>
+  <h3>Metrische und imperiale Drehmomentskalen sicher vergleichen</h3>
+  <p>Europäische und internationale Werkstätten arbeiten standardmäßig mit <code>N·m</code>, während feinmechanische Antriebe häufig <code>N·cm</code> und Schwerindustrie oder Windkraftanlagen <code>kN·m</code> nutzen. Ältere technische Unterlagen aus Japan, Asien oder dem Landmaschinenbau enthalten oft noch <code>kgf·m</code> oder <code>kgf·cm</code> (exakt verknüpft über die Normfallbeschleunigung <code>g₀ = 9,80665 m/s²</code>). Im angloamerikanischen Raum dominieren <code>lbf·ft</code> (<code>1,3558179483314004 N·m</code>) für Fahrwerk und Motorbau, <code>lbf·in</code> (<code>0,1129848290276167 N·m</code>) für empfindliche Aluminiumgehäuse, Fahrräder und Luftfahrt sowie <code>ozf·in</code> (<code>0,0070615518142263 N·m</code>) für kompakte Schrittmotoren und Messgeräte.</p>
+  <p>Besonders wichtig für Physik und Konstruktion: Auch wenn Newtonmeter (<code>N·m</code>) dieselbe Basisdimension wie Joule (<code>J</code>) besitzt, handelt es sich beim Drehmoment um ein gerichtetes Vektorprodukt (<code>M = r × F</code>) und niemals um skalare Energie. Ebenso bewahrt dieser Umrechner negative Vorzeichen (entgegengesetzte Drehrichtung) und den exakten Nullwert ohne stille Veränderung.</p>
+  <p>Da sämtliche Rechenschritte ohne Zwischenrundung in voller IEEE-754-Doppelpräzision über die Basiseinheit <code>N·m</code> laufen, stimmen Hin- und Rückrechnungen über alle neun Einheiten exakt überein. Mit der parallelen Übersichtstabelle, der Tausch-Schaltfläche und der zuverlässigen Prüfung auf ungültige Eingaben erhalten Werkstätten, Ingenieurbüros, Labore und Studierende ein dauerhaft präzises Werkzeug für den täglichen Einsatz.</p>
+  <p>Egal ob Sie ein US-Werkstatthandbuch in Newtonmeter übertragen, das Haltemoment eines Schrittmotors in <code>N·cm</code> und <code>kgf·cm</code> vergleichen oder große Strukturmomente in <code>kN·m</code> prüfen: Alle Konstanten sind international normiert und in allen vier Sprachversionen identisch hinterlegt.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Kalibrierung von Drehmomentschlüsseln, Verlängerungen und Werkstattpraxis</h2>
+  <p>In der praktischen Montage ist die exakte Umrechnung des Anzugsmoments nur der erste Schritt – ebenso wichtig ist die korrekte Anwendung des Drehmomentschlüssels. Mechanische Klick-Schlüssel, Biegebalkenschlüssel und digitale Drehmomentschlüssel arbeiten zwischen 20 % und 100 % ihres Nennbereichs am genauesten. Wer eine kleine Aluminiumschraube mit <code>8 N·m</code> (<code>70,8 lbf·in</code>) anziehen möchte, sollte keinen großen Radmuttern-Schlüssel (<code>20–200 N·m</code>) verwenden, sondern ein feineres Werkzeug für <code>2–25 N·m</code> beziehungsweise <code>lbf·in</code>.</p>
+  <p>Achten Sie außerdem auf Hahnenfuß-Adapter: Wird ein Adapter gerade in Verlängerung des Hebelarms aufgesetzt, vergrößert sich die wirksame Hebellänge und das reale Drehmoment an der Schraube liegt höher als der eingestellte Skalenwert. Setzt man den Adapter im 90°-Winkel zum Griff auf, bleibt der effektive Hebelarm unverändert und der Skalenwert stimmt exakt.</p>
+  <p>Nach der Arbeit sollten mechanische Klick-Drehmomentschlüssel stets auf den kleinsten Skalenwert zurückgestellt werden, damit die interne Messfeder ihre Kalibrierung nicht verliert. In Kombination mit diesem Drehmoment-Umrechner – der alle neun Einheiten (<code>N·m</code>, <code>N·cm</code>, <code>kN·m</code>, <code>dyn·cm</code>, <code>kgf·m</code>, <code>kgf·cm</code>, <code>lbf·ft</code>, <code>lbf·in</code>, <code>ozf·in</code>) über exakte SI-Konstanten verbindet – vermeiden Sie abgerissene Gewinde, verzogene Flansche und lockere Schraubverbindungen zuverlässig.</p>
+  <p>Auch im Maschinenbau-Studium, bei der Auslegung von Servomotoren, bei Fahrrad-Carbonbauteilen und in der industriellen Qualitätssicherung liefert die gleichzeitige Anzeige aller neun Skalen sofortige Klarheit über jede Drehmomentangabe – inklusive vorzeichenbehafteter Drehrichtungen und exakter Nullbehandlung.</p>
+  <p>So arbeiten Werkstatt, Entwicklung und Prüfung weltweit auf derselben mathematischen Grundlage ohne Rundungsabweichungen zwischen metrischen und imperialen Einheiten.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Schnell-Checkliste für Werkstatt, Konstruktion und Labor</h2>
+  <p>Bevor Sie ein umgerechnetes Drehmoment am Werkstück anwenden oder in ein technisches Datenblatt übernehmen, helfen vier kurze Prüfschritte: Erstens kontrollieren Sie, ob Ihre Quelle metrische (<code>N·m</code>, <code>N·cm</code>, <code>kN·m</code>, <code>kgf·m</code>) oder imperiale Einheiten (<code>lbf·ft</code>, <code>lbf·in</code>, <code>ozf·in</code>) nennt. Zweitens achten Sie bei kleinen Schrauben besonders auf den Faktor 12 zwischen <code>lbf·in</code> und <code>lbf·ft</code>. Drittens prüfen Sie bei vorzeichenbehafteten Berechnungen die Drehrichtung (Rechts- gegen Linkslauf). Viertens vergleichen Sie das Ergebnis kurz mit der simultanen Neun-Einheiten-Übersicht, um Dezimal- oder Kommafehler sofort auszuschließen.</p>
+  <p>Durch die exakte interne Newtonmeter-Basis in voller IEEE-754-Doppelpräzision bleiben sämtliche Umrechnungen von <code>dyn·cm</code> bis <code>kN·m</code> frei von Zwischenrundungsfehlern. Egal ob es um Radmuttern, Fahrradkomponenten, Schrittmotoren, Getriebe oder Prüfstände geht: Mit einem Klick auf die Tausch-Schaltfläche überprüfen Sie jede Rückrechnung unmittelbar und dokumentieren reproduzierbare Werte für alle vier Sprachen. Ob beim Vergleichen von Kfz-Anzugsmomenten, beim Dimensionieren elektrischer Antriebe oder im Maschinenbau-Praktikum: Alle Faktoren beruhen auf exakt definierten internationalen Standards (<code>1 lbf·ft = 1,3558179483314004 N·m</code>, <code>1 kgf·m = 9,80665 N·m</code>, <code>1 N·m = 10⁷ dyn·cm</code>) und liefern zuverlässige Ergebnisse auf Desktop und Mobilgeräten. So vermeiden Sie kostspielige Montagefehler und sparen wertvolle Zeit bei jeder Umrechnung. Mit klarer Formelanzeige, sofortiger Rückrechnung per Tausch-Schaltfläche und strikter Prüfung auf ungültige Eingaben erhalten Werkstätten, Ingenieure und Studierende jederzeit verlässliche, reproduzierbare Drehmomentwerte für sämtliche metrischen und imperialen Anwendungen.</p>
+</section>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_1_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1040px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"></div></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+  <section class="editorial-section related-section"><h2>Verwandte Technik- &amp; MINT-Umrechner</h2><div class="related-grid">
+    <a class="related-card" href="/de/winkel-umrechner">
+      <span class="related-title">Winkel-Umrechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/frequenz-umrechner">
+      <span class="related-title">Frequenz-Umrechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/kraftstoffverbrauch-umrechner">
+      <span class="related-title">Kraftstoffverbrauch-Umrechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/text-binaer-umrechner">
+      <span class="related-title">Text-zu-Binär- &amp; Hex-Umrechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/wissenschaftlicher-rechner">
+      <span class="related-title">Wissenschaftlicher Rechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/volumen-rechner">
+      <span class="related-title">Volumen-Rechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a></div></section>
+  </div>
+  <div class="oc-panel-result">
+<div class="oc-result-fallback"><h3>Umgerechnetes Ergebnis</h3><p>Geben Sie links einen Wert ein, um das Ergebnis zu sehen.</p></div>
+  </div>
+</div>
+<article class="oc-panel2-educational-content oc2-card"><h2>Conversion Guide &amp; Formula</h2><p>Use the converter above to calculate accurate values between supported units.</p></article>
+<section class="editorial-section faq-section oc-panel2-faq-section" id="faq"><h2>Häufig gestellte Fragen</h2><div class="faq-list">
+    <details class="faq-item" open="">
+      <summary>Wie rechne ich N·m in lbf·ft (lb-ft) um?</summary>
+      <div class="faq-answer"><p>Teilen Sie Newtonmeter durch 1,3558179483314004 (ca. × 0,737562). 100 N·m entsprechen rund 73,7562 lbf·ft.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Wie rechne ich lbf·ft in N·m um?</summary>
+      <div class="faq-answer"><p>Multiplizieren Sie lbf·ft mit 1,3558179483314004. 100 lbf·ft entsprechen rund 135,5818 N·m.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Ist Drehmoment dasselbe wie Energie (Joule)?</summary>
+      <div class="faq-answer"><p>Nein. Trotz gleicher Dimension Kraft × Länge ist Drehmoment ein Vektorprodukt (r × F), Energie hingegen ein Skalarprodukt (F · s). Drehmoment wird niemals in Joule angegeben.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Was unterscheidet Kraft und Drehmoment?</summary>
+      <div class="faq-answer"><p>Kraft wirkt geradlinig (N), Drehmoment erzeugt eine Drehung über einen Hebelarm (N·m).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Wie viele lbf·in sind 1 lbf·ft?</summary>
+      <div class="faq-answer"><p>Exakt 12 lbf·in beziehungsweise 192 ozf·in.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Was entspricht 1 kgf·m in N·m?</summary>
+      <div class="faq-answer"><p>Mit Normfallbeschleunigung g₀ = 9,80665 m/s² gilt exakt 1 kgf·m = 9,80665 N·m und 1 kgf·cm = 0,0980665 N·m.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Kann ein Drehmoment negativ sein?</summary>
+      <div class="faq-answer"><p>Ja. Das Vorzeichen unterscheidet entgegengesetzte Drehrichtungen (z. B. Rechts- vs. Linkslauf).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Was ist 1 N·m in dyn·cm?</summary>
+      <div class="faq-answer"><p>Exakt 10⁷ dyn·cm (10.000.000 dyn·cm).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Warum ist präzise Umrechnung bei Drehmomentschlüsseln wichtig?</summary>
+      <div class="faq-answer"><p>Das Verwechseln von lbf·in und lbf·ft (Faktor 12) oder N·m und lbf·ft kann Schrauben abreißen oder zu lose anziehen.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Wie genau rechnet dieser Umrechner?</summary>
+      <div class="faq-answer"><p>Alle Berechnungen laufen intern über N·m in voller IEEE-754-Doppelpräzision ohne Zwischenrundung.</p></div>
+    </details></div></section>
+<nav class="oc-related-links" aria-label="Verwandt:">
+  <span><strong>Verwandt:</strong></span> <a href="/de/bmi-rechner">BMI-Rechner</a> <a href="/de/length">Längen-Umrechner</a> <a href="/de/weight-mass">Gewichts-Umrechner</a> <a href="/de/temperature">Temperatur-Umrechner</a>
+</nav>
+</main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter-Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Jede Formel ist mathematisch geprüft und datenschutzfreundlich.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/tilgungsrechner">Tilgungsrechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Gewinnspannen-Rechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Einheitenumrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+            <li><a href="/de/volume-capacity">Volumen &amp; Kapazität</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Info &amp; Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über OmniConverter</a></li>
+            <li><a href="/de/contact">Kontakt &amp; Support</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>© 2026 OmniConverter. Alle Rechte vorbehalten. Berechnungen dienen Informationszwecken.</span>
+        <span>Unabhängige Plattform für präzise digitale Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+<script src="../assets/omni-search.js" defer=""></script>
+<script>
+(function(){
+  const CFG = {"lang":"de","err":"Bitte geben Sie eine gültige endliche Zahl ein. Leere oder ungültige Eingaben werden nicht umgerechnet."};
+  const TO_NM = {
+    Nm: 1,
+    Ncm: 0.01,
+    kNm: 1000,
+    dyncm: 1e-7,
+    kgfm: 9.80665,
+    kgfcm: 0.0980665,
+    lbfft: 1.3558179483314004,
+    lbfin: 0.1129848290276167,
+    ozfin: 0.0070615518142263
+  };
+  const SYM = { Nm: ' N·m', Ncm: ' N·cm', kNm: ' kN·m', dyncm: ' dyn·cm', kgfm: ' kgf·m', kgfcm: ' kgf·cm', lbfft: ' lbf·ft', lbfin: ' lbf·in', ozfin: ' ozf·in' };
+  const valEl = document.getElementById('trq-val');
+  const fromEl = document.getElementById('trq-from');
+  const toEl = document.getElementById('trq-to');
+  const errEl = document.getElementById('trq-error');
+  const resEl = document.getElementById('trq-results');
+
+  function parseInput(raw) {
+    const s = String(raw || '').trim().replace(/\s+/g, '');
+    if (!s) return NaN;
+    if (/^-?\d+,\d+$/.test(s)) return Number(s.replace(',', '.'));
+    if (/^-?\d+(\.\d+)?(e[+-]?\d+)?$/i.test(s)) return Number(s);
+    return NaN;
+  }
+
+  function fmt(n) {
+    if (!Number.isFinite(n)) return '—';
+    const r = Math.abs(n) < 1e-18 ? 0 : n;
+    if (r !== 0 && (Math.abs(r) >= 1e9 || Math.abs(r) < 1e-5)) return r.toExponential(6);
+    return Number(r.toFixed(6)).toLocaleString(CFG.lang, { maximumFractionDigits: 6 });
+  }
+
+  function calculate() {
+    errEl.style.display = 'none';
+    resEl.style.opacity = '1';
+    const v = parseInput(valEl.value);
+    const f = fromEl.value, t = toEl.value;
+    if (!Number.isFinite(v) || !(f in TO_NM) || !(t in TO_NM)) {
+      errEl.textContent = CFG.err;
+      errEl.style.display = 'block';
+      resEl.style.opacity = '0.45';
+      return;
+    }
+    const nm = v * TO_NM[f];
+    const out = nm / TO_NM[t];
+    document.getElementById('trq-out-main').textContent = fmt(out) + SYM[t];
+    document.getElementById('trq-out-formula').textContent = fmt(v) + SYM[f] + ' → ' + fmt(out) + SYM[t];
+    for (const k of Object.keys(TO_NM)) {
+      document.getElementById('trq-out-' + k).textContent = fmt(nm / TO_NM[k]) + SYM[k];
+    }
+  }
+
+  valEl.addEventListener('input', calculate);
+  fromEl.addEventListener('change', calculate);
+  toEl.addEventListener('change', calculate);
+  document.getElementById('trq-calc-btn').addEventListener('click', calculate);
+  document.getElementById('trq-swap-btn').addEventListener('click', () => {
+    const tmp = fromEl.value; fromEl.value = toEl.value; toEl.value = tmp; calculate();
+  });
+  document.getElementById('trq-reset-btn').addEventListener('click', () => {
+    valEl.value = '100'; fromEl.value = 'Nm'; toEl.value = 'lbfft'; calculate();
+  });
+  calculate();
+})();
+</script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Navigationsmenü öffnen";
+    const closeLbl = "Navigationsmenü schließen";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+
+
+</body><iframe id="google_esf" name="google_esf" src="https://googleads.g.doubleclick.net/pagead/html/r20261203/r20190131/zrt_lookup.html" style="display: none;"></iframe></html>

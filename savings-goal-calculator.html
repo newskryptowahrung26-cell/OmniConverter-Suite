@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savings Goal Calculator, Required Deposit &amp; Time to Goal | OmniConverter</title>
+  <meta name="description" content="Calculate the periodic deposit required or time needed to reach any savings target with compound interest, flexible deposit frequencies, and beginning/end timing.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/savings-goal-calculator">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/savings-goal-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-meta-ahorro">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/sparziel-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-meta-poupanca">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/savings-goal-calculator">
+  <meta property="og:title" content="Savings Goal Calculator — Required Deposit &amp; Time to Goal | OmniConverter">
+  <meta property="og:description" content="Calculate the periodic deposit required or time needed to reach any savings target with compound interest, flexible deposit frequencies, and beginning/end timing.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/savings-goal-calculator">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Savings Goal Calculator — Required Deposit &amp; Time to Goal | OmniConverter">
+  <meta name="twitter:description" content="Calculate the periodic deposit required or time needed to reach any savings target with compound interest, flexible deposit frequencies, and beginning/end timing.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.15rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.75rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-field input:disabled { background: #f1f5f9; color: #64748b; }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem; margin-bottom: 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.05rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.95rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.8rem; color: var(--oc-muted, #475569); margin-bottom: 0.3rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.22rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Savings Goal Calculator",
+  "url": "https://www.omniconverter.co.uk/savings-goal-calculator",
+  "description": "Calculate the periodic deposit required or time needed to reach any savings target with compound interest, flexible deposit frequencies, and beginning/end timing.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.omniconverter.co.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Savings & Investment Calculators",
+      "item": "https://www.omniconverter.co.uk/compound-interest-calculator"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Savings Goal Calculator",
+      "item": "https://www.omniconverter.co.uk/savings-goal-calculator"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between Mode A and Mode B?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mode A calculates the periodic deposit required to reach your goal within a chosen timeframe. Mode B calculates how long it will take to reach your goal using a planned periodic deposit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which deposit frequencies are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Monthly (12/yr), Weekly (52/yr), Biweekly (26/yr), Quarterly (4/yr), and Annually (1/yr), with periodic compounding aligned to your chosen frequency."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Beginning-of-Period differ from End-of-Period timing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Beginning-of-period deposits earn interest immediately during the period they are deposited, slightly reducing required deposits compared to end-of-period deposits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if the interest rate is 0%?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 0% interest, the calculator uses exact linear arithmetic (FV = PV + PMT × N) with zero interest earned and no division or logarithm errors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my current savings already equal or exceed the target?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The calculator immediately reports 100% progress and 0 required deposits / 0 years remaining."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I reach a goal with $0 periodic contribution?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes—if your current savings balance is positive and the interest rate is positive, Mode B calculates how many years compound interest alone takes to reach your target."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if both interest rate and periodic contribution are 0?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When starting savings are below the target, the calculator displays a clear validation message explaining the goal cannot be reached without deposits or interest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does changing the display currency convert currencies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Calculations are currency-neutral; selecting $, €, £, or R$ only formats the currency symbol."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are taxes or account fees deducted automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Enter an estimated after-tax annual interest rate if you want to model net savings growth."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is Current Goal Progress calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Progress equals (Current Savings / Target Savings Goal) × 100, capped at 100% when the goal is already met."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights & Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span>
+        <a href="/finance-calculators">Finance Calculators</a><span>/</span>
+        <span>Savings Goal Calculator</span>
+      </nav>
+      <header class="oc-hero"><h1>Savings Goal Calculator</h1><p>Plan how much to save each period, or how long it will take, to reach your target savings balance with compound interest across monthly, weekly, biweekly, quarterly, or annual deposits.</p></header>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <section class="oc-tool-card" aria-label="Savings Goal Calculator">
+      <div id="savError" class="oc-error-banner" role="alert"></div>
+      <form id="savForm" onsubmit="return false;">
+        <div class="oc-form-grid">
+          <div class="oc-field"><label for="savMode">Calculation Mode</label>
+            <select id="savMode"><option value="contrib" selected>Mode A: Required Periodic Contribution</option><option value="time">Mode B: Time Required to Reach Goal</option></select>
+          </div>
+          <div class="oc-field"><label for="targetAmount">Target Savings Goal</label><input type="number" id="targetAmount" value="50000" min="1" step="any"></div>
+          <div class="oc-field"><label for="currentSavings">Current Savings Balance</label><input type="number" id="currentSavings" value="10000" min="0" step="any"></div>
+          <div class="oc-field"><label for="savRate">Expected Annual Interest Rate (%)</label><input type="number" id="savRate" value="5" min="0" max="50" step="0.1"></div>
+          <div class="oc-field"><label for="savFreq">Deposit &amp; Compounding Frequency</label>
+            <select id="savFreq">
+              <option value="12" selected>Monthly (12/yr)</option>
+              <option value="52">Weekly (52/yr)</option>
+              <option value="26">Biweekly (26/yr)</option>
+              <option value="4">Quarterly (4/yr)</option>
+              <option value="1">Annually (1/yr)</option>
+            </select>
+          </div>
+          <div class="oc-field"><label for="savTiming">Contribution Timing</label>
+            <select id="savTiming"><option value="end" selected>End of Period (Ordinary Annuity)</option><option value="beginning">Beginning of Period (Annuity Due)</option></select>
+          </div>
+          <div class="oc-field"><label for="desiredYears">Desired Time to Goal (years)</label><input type="number" id="desiredYears" value="3" min="0.1" max="100" step="0.5"></div>
+          <div class="oc-field"><label for="plannedContrib">Planned Periodic Contribution</label><input type="number" id="plannedContrib" value="1000" min="0" step="any" disabled></div>
+          <div class="oc-field"><label for="savCurrency">Display Currency</label>
+            <select id="savCurrency"><option value="$" selected>$ (USD)</option><option value="€">€ (EUR)</option><option value="£">£ (GBP)</option><option value="R$">R$ (BRL)</option></select>
+          </div>
+        </div>
+        <div class="oc-actions">
+          <button type="button" id="savCalcBtn" class="oc-btn-primary">Calculate Savings Plan</button>
+          <button type="button" id="savResetBtn" class="oc-btn-secondary">Reset Defaults</button>
+        </div>
+      </form>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box primary"><div class="oc-result-label">Required Periodic Deposit</div><div class="oc-result-value" id="sReqContrib" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Estimated Time to Goal</div><div class="oc-result-value" id="sTimeGoal" data-raw="0">0.00 years</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Remaining Amount to Goal</div><div class="oc-result-value" id="sRemaining" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Total Personal Contributions</div><div class="oc-result-value" id="sTotalContrib" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Estimated Interest Earned</div><div class="oc-result-value" id="sInterest" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Current Goal Progress</div><div class="oc-result-value" id="sProgress" data-raw="0">0.00%</div></div>
+      </div>
+      <p class="oc-disclaimer">Educational estimate only, currency-neutral calculation using constant nominal annual rate compounding. Actual savings returns, interest rates, fees, and taxes vary.</p>
+    </section>
+    <script>
+      (function () {
+        const M = {"errTarget":"Target savings amount must be greater than zero.","errNeg":"Current savings, interest rate, time, and contribution cannot be negative.","errTimeZero":"Desired time to goal must be greater than zero.","errImpossible":"With 0% interest and 0 periodic contribution, the savings target cannot be reached.","yearsSuffix":"years","alreadyMet":"Goal already met (0 deposits needed)"};
+        function fmtMoney(sym, n) {
+          return sym + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function syncMode() {
+          const m = document.getElementById('savMode').value;
+          document.getElementById('desiredYears').disabled = (m !== 'contrib');
+          document.getElementById('plannedContrib').disabled = (m !== 'time');
+        }
+        function calcSav() {
+          const errEl = document.getElementById('savError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+
+          const mode = document.getElementById('savMode').value;
+          const FV = Number(document.getElementById('targetAmount').value);
+          const PV = Number(document.getElementById('currentSavings').value);
+          const ratePct = Number(document.getElementById('savRate').value);
+          const m = Number(document.getElementById('savFreq').value);
+          const timing = document.getElementById('savTiming').value;
+          const yearsIn = Number(document.getElementById('desiredYears').value);
+          const pmtIn = Number(document.getElementById('plannedContrib').value);
+          const sym = document.getElementById('savCurrency').value;
+
+          if (!Number.isFinite(FV) || FV <= 0) { errEl.textContent = M.errTarget; errEl.classList.add('visible'); return; }
+          if (!Number.isFinite(PV) || !Number.isFinite(ratePct) || PV < 0 || ratePct < 0 || (mode === 'time' && (!Number.isFinite(pmtIn) || pmtIn < 0))) { errEl.textContent = M.errNeg; errEl.classList.add('visible'); return; }
+          if (mode === 'contrib' && (!Number.isFinite(yearsIn) || yearsIn <= 0)) { errEl.textContent = M.errTimeZero; errEl.classList.add('visible'); return; }
+
+          const setVal = (id, text, raw) => { const el = document.getElementById(id); el.textContent = text; el.setAttribute('data-raw', Number(raw).toFixed(2)); };
+          const remaining = Math.max(0, FV - PV);
+          const progress = Math.min(100, (PV / FV) * 100);
+          setVal('sRemaining', fmtMoney(sym, remaining), remaining);
+          setVal('sProgress', progress.toFixed(2) + '%', progress);
+
+          if (PV >= FV) {
+            setVal('sReqContrib', fmtMoney(sym, 0), 0);
+            setVal('sTimeGoal', '0.00 ' + M.yearsSuffix, 0);
+            setVal('sTotalContrib', fmtMoney(sym, PV), PV);
+            setVal('sInterest', fmtMoney(sym, 0), 0);
+            return;
+          }
+
+          const i = (ratePct / 100) / m;
+          const tFactor = timing === 'beginning' ? (1 + i) : 1;
+
+          if (mode === 'contrib') {
+            const N = yearsIn * m;
+            let pmt;
+            if (i === 0) {
+              pmt = (FV - PV) / N;
+            } else {
+              const growthPV = PV * Math.pow(1 + i, N);
+              if (growthPV >= FV) { pmt = 0; }
+              else {
+                const annFactor = ((Math.pow(1 + i, N) - 1) / i) * tFactor;
+                pmt = (FV - growthPV) / annFactor;
+              }
+            }
+            const totalContrib = PV + pmt * N;
+            const interest = Math.max(0, FV - totalContrib);
+            setVal('sReqContrib', fmtMoney(sym, pmt), pmt);
+            setVal('sTimeGoal', yearsIn.toFixed(2) + ' ' + M.yearsSuffix, yearsIn);
+            setVal('sTotalContrib', fmtMoney(sym, totalContrib), totalContrib);
+            setVal('sInterest', fmtMoney(sym, interest), interest);
+          } else {
+            if (i === 0 && pmtIn === 0) { errEl.textContent = M.errImpossible; errEl.classList.add('visible'); return; }
+            let N;
+            if (i === 0) {
+              N = (FV - PV) / pmtIn;
+            } else if (pmtIn === 0) {
+              if (PV === 0) { errEl.textContent = M.errImpossible; errEl.classList.add('visible'); return; }
+              N = Math.log(FV / PV) / Math.log(1 + i);
+            } else {
+              const num = FV * i + pmtIn * tFactor;
+              const den = PV * i + pmtIn * tFactor;
+              N = Math.log(num / den) / Math.log(1 + i);
+            }
+            const yrs = N / m;
+            const totalContrib = PV + pmtIn * N;
+            const interest = Math.max(0, FV - totalContrib);
+            setVal('sReqContrib', fmtMoney(sym, pmtIn), pmtIn);
+            setVal('sTimeGoal', yrs.toFixed(2) + ' ' + M.yearsSuffix, yrs);
+            setVal('sTotalContrib', fmtMoney(sym, totalContrib), totalContrib);
+            setVal('sInterest', fmtMoney(sym, interest), interest);
+          }
+        }
+        document.getElementById('savMode').addEventListener('change', function () { syncMode(); calcSav(); });
+        document.getElementById('savCalcBtn').addEventListener('click', calcSav);
+        document.getElementById('savResetBtn').addEventListener('click', function () {
+          document.getElementById('savMode').value = 'contrib'; document.getElementById('targetAmount').value = '50000';
+          document.getElementById('currentSavings').value = '10000'; document.getElementById('savRate').value = '5';
+          document.getElementById('savFreq').value = '12'; document.getElementById('savTiming').value = 'end';
+          document.getElementById('desiredYears').value = '3'; document.getElementById('plannedContrib').value = '1000';
+          document.getElementById('savCurrency').value = '$';
+          syncMode(); calcSav();
+        });
+        ['targetAmount','currentSavings','savRate','savFreq','savTiming','desiredYears','plannedContrib','savCurrency'].forEach(id => document.getElementById(id).addEventListener('change', calcSav));
+        syncMode(); calcSav();
+      })();
+    </script>
+      <article class="oc-main-editorial">
+
+      <section class="oc-content-section oc2-card oc-calc-grid">
+        <h2>How the Savings Goal Calculator Works</h2>
+        <p>Whether you are building an emergency fund, saving for a property down payment, planning a major trip, or funding future education expenses, a clear savings plan turns an abstract target into concrete periodic deposits. While a forward compound-interest calculator answers "how much will I have?", a <strong>savings goal calculator</strong> solves the reverse planning questions that matter most in everyday budgeting: <em>How much must I deposit each period to hit my target on time?</em> (Mode A), or <em>How long will it take to reach my target at my current deposit rate?</em> (Mode B).</p>
+        <p>This global-first calculator supports five deposit frequencies, <strong>Monthly (12/yr)</strong>, <strong>Weekly (52/yr)</strong>, <strong>Biweekly (26/yr)</strong>, <strong>Quarterly (4/yr)</strong>, and <strong>Annually (1/yr)</strong>, along with both <strong>End-of-Period</strong> and <strong>Beginning-of-Period</strong> contribution timing, zero-interest and positive-interest compounding, and currency-neutral formatting.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Exact Savings Goal Formulas (Mode A &amp; Mode B)</h2>
+        <p>Let <code>PV</code> be your current savings balance, <code>FV</code> be your target savings goal, <code>m</code> be the number of deposits per year (<code>12</code>, <code>52</code>, <code>26</code>, <code>4</code>, or <code>1</code>), <code>i = (Annual Rate / 100) / m</code> be the periodic interest rate, and <code>N = Years × m</code> be the total number of periods:</p>
+        <ul>
+          <li><strong>Future Value, End of Period (i &gt; 0):</strong> <code>FV = PV(1 + i)<sup>N</sup> + PMT × (((1 + i)<sup>N</sup> − 1) / i)</code></li>
+          <li><strong>Future Value, Beginning of Period (i &gt; 0):</strong> <code>FV = PV(1 + i)<sup>N</sup> + PMT × (((1 + i)<sup>N</sup> − 1) / i) × (1 + i)</code></li>
+          <li><strong>Zero-Interest Case (i = 0):</strong> <code>FV = PV + PMT × N</code>, so <code>PMT = (FV − PV) / N</code> in Mode A and <code>N = (FV − PV) / PMT</code> in Mode B (preventing division by zero or invalid logarithms).</li>
+          <li><strong>Mode A, Solving for Required Deposit (PMT):</strong> When <code>PV(1 + i)<sup>N</sup> ≥ FV</code>, your existing savings already grow past the goal on their own, so required <code>PMT = 0</code>. Otherwise, <code>PMT = (FV − PV(1 + i)<sup>N</sup>) / (Annuity Factor)</code>.</li>
+          <li><strong>Mode B, Solving for Time (N periods):</strong> When <code>i &gt; 0</code> and <code>PMT &gt; 0</code>, the closed-form logarithmic solution solves for exact periods <code>N = ln((FV × i + PMT × factor) / (PV × i + PMT × factor)) / ln(1 + i)</code>, where <code>factor = 1 + i</code> for beginning-of-period and <code>1</code> for end-of-period, converting cleanly to years (<code>N / m</code>).</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Worked Examples: Positive Interest vs. Zero Interest</h2>
+        <ul>
+          <li><strong>Example 1, Mode A (Monthly, 5% APY, 3 Years):</strong> Target <code>$50,000</code>, current savings <code>$10,000</code>, <code>5%</code> annual rate compounded monthly, end-of-period deposits over <code>3 years</code> (36 months). Your existing <code>$10,000</code> grows to <code>$11,614.72</code>, leaving <code>$38,385.28</code> to fund via deposits. Required monthly deposit is <code>$990.50/month</code> (<code>$35,658.00</code> in new contributions + <code>$4,342.00</code> in total interest earned).</li>
+          <li><strong>Example 2, Mode A (Zero Interest, 3 Years):</strong> With <code>0%</code> interest on the same <code>$50,000</code> target and <code>$10,000</code> starting balance, you need <code>$40,000 / 36 = $1,111.11/month</code>, showing how a 5% yield saves over <code>$120/month</code> in required deposits.</li>
+          <li><strong>Example 3, Mode B (Time to Goal):</strong> Starting at <code>$10,000</code> and depositing <code>$1,000/month</code> at <code>5%</code> compounded monthly reaches <code>$50,000</code> in approximately <code>2.97 years</code> (35.7 months).</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Choosing Deposit Frequency and Contribution Timing</h2>
+        <p>Matching your deposit frequency to your paycheck schedule, weekly, biweekly, or monthly, makes automatic saving effortless. Mathematically, contributing at the <strong>beginning of each period</strong> (for example, transferring funds on payday rather than the last day of the month) earns one extra period of interest on every deposit, slightly lowering the required contribution or shortening time to goal.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Common Savings Planning Mistakes to Avoid</h2>
+        <ul>
+          <li><strong>Ignoring Inflation on Long Goals:</strong> For goals more than 5 years away, consider adjusting your target upward for expected price increases.</li>
+          <li><strong>Using Overly Optimistic Short-Term Rates:</strong> For 1-to-3-year goals (like a home down payment), model realistic low-volatility savings yields rather than volatile equity averages.</li>
+          <li><strong>Forgetting Taxes on Interest:</strong> Interest earned in taxable savings accounts may be subject to local income tax; test a slightly lower after-tax rate for conservative planning.</li>
+        </ul>
+      </section>
+    
+
+      <section class="oc-content-section oc2-card">
+        <h2>How Compounding Frequency and Automation Accelerate Your Goal</h2>
+        <p>Small structural habits make a dramatic difference when building toward a multi-year savings target. Automating transfers on the exact day your paycheck arrives removes willpower from the equation and naturally aligns with <strong>Beginning-of-Period</strong> contribution timing, giving every deposit maximum time to earn interest. Comparing weekly, biweekly, and monthly frequencies in the calculator above shows how matching your deposit rhythm to your income stream keeps cash flow smooth while maintaining steady progress.</p>
+        <p>For short-term goals under three years, such as an emergency fund, wedding budget, or property down payment, principal preservation is usually more important than chasing high yields. Modeling a realistic savings-account or money-market interest rate (for example, 3% to 5%) alongside a conservative 0% stress-test gives you a rock-solid monthly target that will not be derailed if interest rates decline.</p>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>Turning Your Savings Plan Into Actionable Milestones</h2>
+        <p>Large goals like <code>$50,000</code> or <code>$100,000</code> feel far more achievable when broken into quarterly checkpoints. Track your <strong>Current Goal Progress (%)</strong> every three months and recalculate whenever you receive a salary increase, bonus, or tax refund. Even a one-time lump-sum addition to your current savings balance reduces both the required periodic deposit in Mode A and the remaining time to goal in Mode B, while compounding interest works harder on the larger base.</p>
+        <p>If Mode A shows a required deposit that exceeds your current monthly budget, test three adjustments right inside the calculator: extending your target horizon by 6 to 12 months, switching to Mode B with your maximum comfortable deposit to see the exact realistic completion date, or trimming the target amount to a first-stage milestone. Having exact, transparent numbers turns wishful thinking into a repeatable, stress-free savings system.</p>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>Comparing Zero-Interest vs. Yield-Bearing Savings Accounts</h2>
+        <p>Keeping long-term savings in a 0% checking account quietly forces you to contribute 100% of the goal out of pocket. By toggling the Expected Annual Interest Rate from <code>0%</code> to <code>4%</code> or <code>5%</code> in the calculator above, you can immediately quantify how much "free lift" compound interest provides in dollars and months saved. Over a 3-to-5-year horizon, simply moving dedicated goal savings into a competitive yield-bearing account can cut thousands from your personal contributions without taking on stock-market volatility.</p>
+      </section>
+    
+
+      <section class="oc-content-section oc2-card">
+        <h2>Understanding Mode A vs. Mode B in Real Financial Planning</h2>
+        <p>Different life goals naturally call for different planning modes. Fixed-date goals, such as a wedding in 18 months, college tuition due in 5 years, or a planned home purchase in 3 years, fit <strong>Mode A (Required Periodic Contribution)</strong> because the deadline is fixed and you need to know the exact deposit required every week, biweek, month, quarter, or year. Open-ended goals, such as building a 6-month emergency fund or accumulating a specific investment milestone while saving a fixed comfortable amount from each paycheck, fit <strong>Mode B (Time Required)</strong> because your budget is fixed and you want to know the exact timeline.</p>
+        <p>Testing both modes on the same goal gives you complete flexibility. You might discover in Mode A that reaching <code>$60,000</code> in 2 years requires more than your monthly budget allows, then switch to Mode B with your realistic monthly deposit to see that reaching the exact same target takes just 2.8 years, keeping your plan sustainable without sacrificing everyday financial stability.</p>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>Sensitivity Testing: Starting Balance, Rate, and Frequency</h2>
+        <p>Notice how three levers interact in every savings plan: your <strong>starting balance</strong> compounds over the entire horizon (making early lump-sum deposits especially powerful), your <strong>periodic contribution</strong> drives steady linear-plus-compounded progress, and your <strong>interest rate</strong> amplifies both over longer timeframes. On a 1-year goal, contribution size dominates; on a 10-year goal, compound interest becomes a major co-contributor. Running a quick sensitivity check with 0%, 3%, and 5% rates, and comparing end-of-period versus beginning-of-period deposits, ensures your expectations remain grounded, realistic, and free of unpleasant surprises.</p>
+      </section>
+    
+
+      <section class="oc-content-section oc2-card">
+        <h2>Choosing the Right Account Type for Your Time Horizon</h2>
+        <p>Matching your savings vehicle to your goal timeline is just as important as calculating the deposit amount. For short-term goals of 1 to 3 years, such as an emergency fund, car replacement, or home down payment, capital preservation and liquidity come first, so high-yield savings accounts, money-market funds, or short-term fixed deposits are typically modeled with conservative rates. For medium-to-long-term goals of 5 to 10+ years, savers sometimes evaluate diversified fixed-income or balanced portfolios, keeping in mind that real-world returns fluctuate from year to year rather than compounding at a fixed constant rate.</p>
+        <p>Regardless of the vehicle you choose, reviewing your progress quarterly and updating your current savings balance in this calculator keeps your monthly or biweekly deposit aligned with reality. Even small, consistent increases, such as raising your deposit by 5% each year, can shave months off your completion date while keeping your everyday budget comfortable and stress-free. Keeping dedicated goal savings in a separate named sub-account, distinct from your everyday spending account, also prevents accidental withdrawals and lets you watch your progress percentage climb cleanly toward 100% each quarter. Combined with transparent Mode A and Mode B projections, this simple discipline turns any financial target into a predictable, stress-free milestone.</p>
+      </section>
+    
+      </article>
+    
+
+
+    <section class="oc-faq-section" id="faq">
+      <h2>Frequently Asked Questions About the Savings Goal Calculator</h2>
+      <div class="oc-faq-list">
+        <details class="oc-faq-item"><summary>What is the difference between Mode A and Mode B?</summary><p>Mode A calculates the periodic deposit required to reach your goal within a chosen timeframe. Mode B calculates how long it will take to reach your goal using a planned periodic deposit.</p></details>
+        <details class="oc-faq-item"><summary>Which deposit frequencies are supported?</summary><p>Monthly (12/yr), Weekly (52/yr), Biweekly (26/yr), Quarterly (4/yr), and Annually (1/yr), with periodic compounding aligned to your chosen frequency.</p></details>
+        <details class="oc-faq-item"><summary>How does Beginning-of-Period differ from End-of-Period timing?</summary><p>Beginning-of-period deposits earn interest immediately during the period they are deposited, slightly reducing required deposits compared to end-of-period deposits.</p></details>
+        <details class="oc-faq-item"><summary>What happens if the interest rate is 0%?</summary><p>At 0% interest, the calculator uses exact linear arithmetic (FV = PV + PMT × N) with zero interest earned and no division or logarithm errors.</p></details>
+        <details class="oc-faq-item"><summary>What if my current savings already equal or exceed the target?</summary><p>The calculator immediately reports 100% progress and 0 required deposits / 0 years remaining.</p></details>
+        <details class="oc-faq-item"><summary>Can I reach a goal with $0 periodic contribution?</summary><p>Yes, if your current savings balance is positive and the interest rate is positive, Mode B calculates how many years compound interest alone takes to reach your target.</p></details>
+        <details class="oc-faq-item"><summary>What happens if both interest rate and periodic contribution are 0?</summary><p>When starting savings are below the target, the calculator displays a clear validation message explaining the goal cannot be reached without deposits or interest.</p></details>
+        <details class="oc-faq-item"><summary>Does changing the display currency convert currencies?</summary><p>No. Calculations are currency-neutral; selecting $, €, £, or R$ only formats the currency symbol.</p></details>
+        <details class="oc-faq-item"><summary>Are taxes or account fees deducted automatically?</summary><p>No. Enter an estimated after-tax annual interest rate if you want to model net savings growth.</p></details>
+        <details class="oc-faq-item"><summary>How is Current Goal Progress calculated?</summary><p>Progress equals (Current Savings / Target Savings Goal) × 100, capped at 100% when the goal is already met.</p></details>
+      </div>
+    </section>
+
+    <section class="oc-related-section">
+      <h2>Related Savings &amp; Finance Calculators</h2>
+      <div class="oc-related-grid">
+        <a class="oc-related-card" href="/compound-interest-calculator"><h3>Compound Interest Calculator</h3><p>Model forward compound growth across compounding intervals.</p></a>
+        <a class="oc-related-card" href="/down-payment-calculator"><h3>Down Payment Calculator</h3><p>Calculate your property down payment target and upfront cash.</p></a>
+        <a class="oc-related-card" href="/investment-calculator"><h3>Investment Calculator</h3><p>Project long-term portfolio growth under different returns.</p></a>
+        <a class="oc-related-card" href="/inflation-calculator"><h3>Inflation Calculator</h3><p>Check how inflation affects future purchasing power.</p></a>
+      </div>
+    </section>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

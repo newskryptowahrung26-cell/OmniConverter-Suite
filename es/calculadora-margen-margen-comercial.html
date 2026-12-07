@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Margen y Margen Comercial (Markup), Precio de Venta | OmniConverter</title>
+  <meta name="description" content="Calculadora gratuita de margen bruto y recargo (markup). Calcula beneficio bruto, margen %, markup %, precio de venta y coste objetivo con fórmulas claras.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/es/calculadora-margen-margen-comercial">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/margin-markup-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-margen-margen-comercial">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/marge-aufschlag-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-margem-markup">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/margin-markup-calculator">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de Margen y Margen Comercial (Markup)",
+  "url": "https://www.omniconverter.co.uk/es/calculadora-margen-margen-comercial",
+  "description": "Calculadora gratuita de margen bruto y recargo (markup). Calcula beneficio bruto, margen %, markup %, precio de venta y coste objetivo con fórmulas claras.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "es",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://www.omniconverter.co.uk/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculadoras Financieras",
+      "item": "https://www.omniconverter.co.uk/es/calculadora-cientifica"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Calculadora de Margen y Markup",
+      "item": "https://www.omniconverter.co.uk/es/calculadora-margen-margen-comercial"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cuál es la diferencia entre margen bruto y recargo (markup)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El margen divide el beneficio bruto entre el precio de venta, mientras que el markup lo divide entre el coste. Con coste 80 y venta 100, el beneficio es 20, el margen es 20% y el markup es 25%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué el margen bruto nunca puede ser 100% con coste positivo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Porque Precio de Venta = Coste / (1 − Margen/100); con 100% el denominador sería cero."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo convertir un markup en margen bruto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Margen % = (Markup % / (100 + Markup %)) × 100. Un markup del 100% equivale a un margen del 50%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo calcular el precio de venta desde el coste y el margen objetivo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide el coste entre (1 − Margen/100). Por ejemplo, 80 / 0,80 = 100."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo calcular el coste máximo desde precio de venta y margen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiplica el precio de venta por (1 − Margen/100): 100 × 0,70 = 70."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué ocurre si el precio de venta es menor que el coste?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El beneficio bruto es negativo (pérdida bruta) y margen y markup se muestran en negativo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué diferencia al beneficio bruto del beneficio neto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El beneficio bruto solo descuenta el coste directo del producto; el beneficio neto descuenta además gastos operativos e impuestos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué ocurre si coste y venta son iguales?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El beneficio es 0, el margen es 0% y el markup es 0%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puede el markup superar el 100%?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, el markup no tiene límite superior; duplicar un coste de 50 a 100 es 100% de markup (50% de margen)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué confundir margen con markup reduce ganancias?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aplicar un 20% de markup en lugar de un 20% de margen fija el precio en 96 en vez de 100 sobre un coste de 80."
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .oc-calc-shell { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .oc-breadcrumb { font-size: 0.88rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero-h1 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); margin: 0 0 0.6rem; line-height: 1.2; color: var(--oc-text, #0f172a); }
+    .oc-hero-intro { font-size: 1.03rem; color: var(--oc-muted, #334155); margin: 0 0 1.4rem; max-width: 78ch; line-height: 1.6; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.4rem; box-shadow: 0 8px 24px rgba(15,23,42,0.06); margin-bottom: 1.5rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.86rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.78rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-input-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1rem 0; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.68rem 1.35rem; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+    .oc-btn-secondary { background: transparent; color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.1rem; font-weight: 600; font-size: 0.92rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.9rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.79rem; color: var(--oc-muted, #475569); margin-bottom: 0.28rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.12rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section h3 { font-size: 1.1rem; margin: 1.1rem 0 0.45rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul, .oc-content-section ol { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/es/" class="oc-brand" aria-label="OmniConverter Inicio">
+        <img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegación Principal">
+        <a href="/es/calculadora-hipoteca" class="oc-nav-item">Finanzas</a>
+        <a href="/es/calculadora-imc" class="oc-nav-item">Salud</a>
+        <a href="/es/calculadora-porcentajes" class="oc-nav-item">Matemáticas</a>
+        <a href="/es/calculadora-metros-cuadrados" class="oc-nav-item">Construcción</a>
+        <a href="/es/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/es/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar herramientas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar herramientas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegación móvil" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/es/" class="oc-mobile-nav-link">Inicio</a>
+        <a href="/es/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/es/blog" class="oc-mobile-nav-link">Guías y Blog</a>
+        <a href="/es/sitemap.html" class="oc-mobile-nav-link">Directorio de Herramientas</a>
+      </div>
+    </nav>
+  </header>
+  <main class="oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/es/">Inicio</a><span>/</span>
+        <a href="/es/calculadoras-financieras">Calculadoras Financieras</a><span>/</span>
+        <span aria-current="page">Calculadora de Margen y Markup</span>
+      </nav>
+      <h1 class="oc-hero-h1">Calculadora de Margen y Margen Comercial (Markup)</h1>
+      <p class="oc-hero-intro">Calcula beneficio bruto, margen bruto %, recargo (markup) %, precio de venta y coste objetivo en cinco modos de fijación de precios. Distingue claramente margen sobre venta de markup sobre coste.</p>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <section class="oc-tool-card" aria-label="Calculadora de Margen y Margen Comercial (Markup)">
+      <div id="margError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field"><label for="margMode">Modo de cálculo</label>
+          <select id="margMode">
+            <option value="costSell" selected>Coste + Precio de venta → Beneficio, Margen y Markup</option>
+            <option value="costMargin">Coste + Margen bruto objetivo % → Precio de venta</option>
+            <option value="costMarkup">Coste + Recargo (Markup) % → Precio de venta y Margen</option>
+            <option value="sellMargin">Precio de venta + Margen objetivo % → Coste máximo</option>
+            <option value="costProfit">Coste + Beneficio bruto objetivo → Precio de venta</option>
+          </select>
+        </div>
+        <div class="oc-field" id="mCostWrap"><label for="mCost">Precio de coste</label><input type="text" inputmode="decimal" id="mCost" value="80"></div>
+        <div class="oc-field" id="mSellWrap"><label for="mSell">Precio de venta</label><input type="text" inputmode="decimal" id="mSell" value="100"></div>
+        <div class="oc-field" id="mMarginWrap" style="display:none;"><label for="mMargin">Margen bruto objetivo % (&lt; 100%)</label><input type="text" inputmode="decimal" id="mMargin" value="20"></div>
+        <div class="oc-field" id="mMarkupWrap" style="display:none;"><label for="mMarkup">Porcentaje de recargo / Markup (%)</label><input type="text" inputmode="decimal" id="mMarkup" value="25"></div>
+        <div class="oc-field" id="mProfitWrap" style="display:none;"><label for="mProfit">Beneficio bruto objetivo</label><input type="text" inputmode="decimal" id="mProfit" value="20"></div>
+        <div class="oc-field"><label for="mCurr">Moneda</label>
+          <select id="mCurr"><option value="$" selected>$ (USD)</option><option value="€">€ (EUR)</option><option value="£">£ (GBP)</option><option value="R$">R$ (BRL)</option></select>
+        </div>
+      </div>
+      <div class="oc-actions">
+        <button type="button" id="margCalcBtn" class="oc-btn-primary">Calcular margen y markup</button>
+        <button type="button" id="margResetBtn" class="oc-btn-secondary">Restablecer</button>
+      </div>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box"><div class="oc-result-label">Precio de coste</div><div class="oc-result-value" id="mResCost" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Precio de venta</div><div class="oc-result-value" id="mResSell" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Beneficio bruto (o pérdida)</div><div class="oc-result-value" id="mResProfit" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Margen bruto %</div><div class="oc-result-value" id="mResMargin" data-raw="0">0%</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Recargo (Markup) %</div><div class="oc-result-value" id="mResMarkup" data-raw="0">0%</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Fórmula y cálculo</div><div class="oc-result-value" id="mResForm" style="font-size:0.86rem;">—</div></div>
+      </div>
+      <p class="oc-disclaimer">Calcula únicamente beneficio bruto, margen bruto y markup; no incluye gastos operativos, alquiler, nóminas, financiación ni impuestos (beneficio neto).</p>
+    </section>
+    <script>
+      (function () {
+        const MSG = {"errInvalid":"Introduce valores válidos. Coste y venta deben ser ≥ 0 (> 0 al dividir), el margen objetivo debe ser estrictamente menor que 100% y el markup no puede ser negativo."};
+        function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+        function fmtMoney(sym, n) { const r = round2(n); return (r < 0 ? '-' : '') + sym + Math.abs(r).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function updateVis() {
+          const m = document.getElementById('margMode').value;
+          document.getElementById('mCostWrap').style.display = m !== 'sellMargin' ? 'flex' : 'none';
+          document.getElementById('mSellWrap').style.display = (m === 'costSell' || m === 'sellMargin') ? 'flex' : 'none';
+          document.getElementById('mMarginWrap').style.display = (m === 'costMargin' || m === 'sellMargin') ? 'flex' : 'none';
+          document.getElementById('mMarkupWrap').style.display = m === 'costMarkup' ? 'flex' : 'none';
+          document.getElementById('mProfitWrap').style.display = m === 'costProfit' ? 'flex' : 'none';
+        }
+        function setVal(id, txt, raw) { const el = document.getElementById(id); el.textContent = txt; if (raw !== undefined) el.dataset.raw = String(raw); }
+        function calc() {
+          const errEl = document.getElementById('margError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const mode = document.getElementById('margMode').value;
+          const sym = document.getElementById('mCurr').value;
+          let cost = 0, sell = 0, profit = 0, margin = 0, markup = 0, formula = '';
+          if (mode === 'costSell') {
+            const rc = document.getElementById('mCost').value.trim(), rs = document.getElementById('mSell').value.trim();
+            cost = Number(rc); sell = Number(rs);
+            if (rc === '' || rs === '' || !Number.isFinite(cost) || !Number.isFinite(sell) || cost <= 0 || sell <= 0) {
+              errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return;
+            }
+            profit = sell - cost;
+            margin = (profit / sell) * 100;
+            markup = (profit / cost) * 100;
+            formula = 'Margin = ' + round2(profit) + '/' + sell + '; Markup = ' + round2(profit) + '/' + cost;
+          } else if (mode === 'costMargin') {
+            const rc = document.getElementById('mCost').value.trim(), rm = document.getElementById('mMargin').value.trim();
+            cost = Number(rc); margin = Number(rm);
+            if (rc === '' || rm === '' || !Number.isFinite(cost) || cost <= 0 || !Number.isFinite(margin) || margin >= 100 || margin < -1000) {
+              errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return;
+            }
+            sell = cost / (1 - margin / 100);
+            profit = sell - cost;
+            markup = (profit / cost) * 100;
+            formula = 'Sell = ' + cost + ' / (1 − ' + margin + '/100) = ' + round2(sell).toFixed(2);
+          } else if (mode === 'costMarkup') {
+            const rc = document.getElementById('mCost').value.trim(), rmk = document.getElementById('mMarkup').value.trim();
+            cost = Number(rc); markup = Number(rmk);
+            if (rc === '' || rmk === '' || !Number.isFinite(cost) || cost <= 0 || !Number.isFinite(markup) || markup < 0) {
+              errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return;
+            }
+            profit = cost * (markup / 100);
+            sell = cost + profit;
+            margin = (markup / (100 + markup)) * 100;
+            formula = 'Sell = ' + cost + ' × (1 + ' + markup + '/100) = ' + round2(sell).toFixed(2);
+          } else if (mode === 'sellMargin') {
+            const rs = document.getElementById('mSell').value.trim(), rm = document.getElementById('mMargin').value.trim();
+            sell = Number(rs); margin = Number(rm);
+            if (rs === '' || rm === '' || !Number.isFinite(sell) || sell <= 0 || !Number.isFinite(margin) || margin >= 100 || margin < -1000) {
+              errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return;
+            }
+            cost = sell * (1 - margin / 100);
+            profit = sell - cost;
+            markup = cost > 0 ? (profit / cost) * 100 : 0;
+            formula = 'Cost = ' + sell + ' × (1 − ' + margin + '/100) = ' + round2(cost).toFixed(2);
+          } else {
+            const rc = document.getElementById('mCost').value.trim(), rp = document.getElementById('mProfit').value.trim();
+            cost = Number(rc); profit = Number(rp);
+            if (rc === '' || rp === '' || !Number.isFinite(cost) || cost <= 0 || !Number.isFinite(profit) || cost + profit <= 0) {
+              errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return;
+            }
+            sell = cost + profit;
+            margin = (profit / sell) * 100;
+            markup = (profit / cost) * 100;
+            formula = 'Sell = ' + cost + ' + ' + profit + ' = ' + round2(sell).toFixed(2);
+          }
+          setVal('mResCost', fmtMoney(sym, cost), round2(cost));
+          setVal('mResSell', fmtMoney(sym, sell), round2(sell));
+          setVal('mResProfit', fmtMoney(sym, profit), round2(profit));
+          setVal('mResMargin', round2(margin).toFixed(2).replace(/\.?0+$/, '') + '%', round2(margin));
+          setVal('mResMarkup', round2(markup).toFixed(2).replace(/\.?0+$/, '') + '%', round2(markup));
+          setVal('mResForm', formula);
+        }
+        document.getElementById('margMode').addEventListener('change', () => { updateVis(); calc(); });
+        document.getElementById('mCurr').addEventListener('change', calc);
+        document.getElementById('margCalcBtn').addEventListener('click', calc);
+        document.getElementById('margResetBtn').addEventListener('click', () => {
+          document.getElementById('margMode').value = 'costSell';
+          document.getElementById('mCost').value = '80';
+          document.getElementById('mSell').value = '100';
+          document.getElementById('mMargin').value = '20';
+          document.getElementById('mMarkup').value = '25';
+          document.getElementById('mProfit').value = '20';
+          updateVis(); calc();
+        });
+        updateVis(); calc();
+      })();
+    </script>
+      <article class="oc2-card">
+
+<section class="oc-content-section">
+  <h2>Margen bruto frente a recargo (markup): diferencia clave en precios</h2>
+  <p>El <strong>margen bruto</strong> se calcula sobre el precio de venta (<code>Beneficio / Venta × 100</code>), mientras que el <strong>recargo o markup</strong> se calcula sobre el coste (<code>Beneficio / Coste × 100</code>). Con un coste de 80 y un precio de venta de 100, el beneficio bruto es 20, el margen es 20% y el markup es 25%.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Fórmulas completas de margen y markup con ejemplos resueltos</h2>
+  <p>Dominar los cinco modos de fijación de precios evita errores costosos en comercio minorista, distribución y ventas B2B:</p>
+  <ul>
+    <li><strong>Modo A (Coste + Venta):</strong> Coste 80, Venta 100 → Beneficio 20, Margen <strong>20%</strong>, Markup <strong>25%</strong>. Con Coste 50 y Venta 100 → Margen 50%, Markup 100%. Con Coste 90 y Venta 100 → Margen 10%, Markup 11,11%.</li>
+    <li><strong>Modo B (Coste + Margen objetivo):</strong> <code>Venta = Coste / (1 − Margen/100)</code>. Coste 80 con margen 20% → Venta = 100. El margen objetivo debe ser menor que 100%.</li>
+    <li><strong>Modo C (Coste + Markup):</strong> <code>Venta = Coste × (1 + Markup/100)</code>. Coste 80 con markup 25% → Venta = 100 y margen 20%.</li>
+    <li><strong>Modo D (Venta + Margen objetivo):</strong> <code>Coste máximo = Venta × (1 − Margen/100)</code>. Venta 100 con margen 30% → Coste = 70.</li>
+    <li><strong>Modo E (Coste + Beneficio objetivo):</strong> <code>Venta = Coste + Beneficio</code>.</li>
+  </ul>
+  <h3>Beneficio bruto frente a beneficio neto y errores habituales</h3>
+  <p>Esta herramienta calcula exclusivamente <strong>beneficio bruto</strong> (venta menos coste directo del producto), sin descontar gastos operativos, alquileres, nóminas, envíos, comisiones ni impuestos (beneficio neto). Si el precio de venta es inferior al coste, informa claramente una pérdida bruta negativa y rechaza márgenes objetivo iguales o superiores al 100%.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Cómo utilizan el margen y el markup los comercios, mayoristas y profesionales</h2>
+  <p>Una fijación de precios coherente es esencial para sostener cualquier negocio rentable. En comercio minorista y comercio electrónico es habitual partir del coste unitario del proveedor para fijar un <strong>margen bruto objetivo</strong> (por ejemplo, 40% o 50%) que permita cubrir comisiones de plataforma, envíos, publicidad, alquiler y nóminas. El <strong>Modo B (Coste + Margen objetivo)</strong> aplica directamente <code>Venta = Coste / (1 − Margen/100)</code>: un producto de 60 con margen objetivo del 40% debe venderse a <code>60 / 0,60 = 100,00</code> (lo que equivale a un markup del 66,67%).</p>
+  <p>En sentido inverso, cuando el mercado fija un precio de referencia, por ejemplo, 100, los responsables de compras utilizan el <strong>Modo D (Venta + Margen objetivo)</strong> para hallar el coste máximo negociable con proveedores: con un margen del 30%, el coste máximo es <code>100 × 0,70 = 70,00</code>. Si un proveedor cotiza 76, sabrás al instante que tu margen caerá al 24%.</p>
+  <h3>Tabla rápida de equivalencia entre margen bruto y recargo (markup)</h3>
+  <ul>
+    <li><strong>10% de margen bruto</strong> equivale a <strong>11,11% de markup</strong> (Coste 90 → Venta 100).</li>
+    <li><strong>20% de margen bruto</strong> equivale a <strong>25,00% de markup</strong> (Coste 80 → Venta 100).</li>
+    <li><strong>25% de margen bruto</strong> equivale a <strong>33,33% de markup</strong> (Coste 75 → Venta 100).</li>
+    <li><strong>33,33% de margen bruto</strong> equivale a <strong>50,00% de markup</strong> (Coste 66,67 → Venta 100).</li>
+    <li><strong>50% de margen bruto</strong> equivale a <strong>100,00% de markup</strong> (Coste 50 → Venta 100).</li>
+  </ul>
+  <h3>Punto de equilibrio, pérdidas brutas y límites matemáticos</h3>
+  <p>Si el precio de venta coincide con el coste, el beneficio bruto es 0,00 (margen 0% y markup 0%). Si vendes por debajo del coste (por ejemplo, coste 80 y venta 60), el resultado es una <strong>pérdida bruta de −20,00</strong> (margen −33,33% y markup −25,00%), mostrada siempre con signo negativo para evitar confusiones. Asimismo, ningún coste positivo puede alcanzar un margen bruto del 100% porque el denominador <code>1 − Margen/100</code> sería cero; por eso la herramienta rechaza márgenes objetivo iguales o superiores al 100%.</p>
+  <p>Por último, recuerda distinguir siempre el <strong>beneficio bruto</strong> (venta menos coste directo) del <strong>beneficio neto</strong>, que descuenta además gastos operativos, impuestos y financiación.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Cómo elegir entre fijación de precios por margen o por markup</h2>
+  <p>Tanto la fijación de precios por margen bruto como por markup conducen al mismo precio final siempre que no se intercambien las fórmulas. Los equipos contables y de finanzas suelen trabajar con <strong>margen bruto</strong> porque la cuenta de resultados expresa las ventas como el 100% y compara el coste de mercancías vendidas sobre los ingresos. En cambio, muchos distribuidores y comercios tradicionales prefieren el <strong>markup</strong> por la rapidez de multiplicar el coste por un factor fijo (por ejemplo, ×1,25 para un 25% de markup o ×2,00 para un 100% de markup).</p>
+  <h3>Escenarios reales de precios en comercio electrónico, tiendas y servicios</h3>
+  <ul>
+    <li><strong>Precio «Keystone» (100% markup = 50% margen):</strong> Duplicar un coste de 50 a un precio de venta de 100 genera 50 de beneficio bruto (50% de margen y 100% de markup).</li>
+    <li><strong>Sectores de alto volumen (10%–20% de margen):</strong> Un coste de 90 vendido a 100 deja 10 de beneficio (10% de margen, 11,11% de markup); un coste de 80 vendido a 100 deja 20 (20% de margen, 25% de markup).</li>
+    <li><strong>Beneficio objetivo fijo (Modo E):</strong> Si tu coste unitario es 42,50 y necesitas exactamente 17,50 de beneficio bruto por pedido para cubrir envío y publicidad, el Modo E fija el precio de venta en 60,00 (29,17% de margen y 41,18% de markup).</li>
+  </ul>
+  <h3>Checklist para evitar errores de rentabilidad</h3>
+  <p>Antes de publicar tus precios, verifica que el coste incluya todos los costes directos unitarios (producto, embalaje y transporte de entrada), recuerda que el margen bruto no descuenta gastos fijos ni impuestos (beneficio neto) y comprueba cómo afectaría un descuento promocional a tu margen final. Con validación estricta frente a márgenes objetivo ≥ 100%, costes negativos y denominadores cero, esta Calculadora de Margen y Markup ofrece precisión financiera constante en los cuatro idiomas.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Cómo afectan las subidas de coste y los descuentos a tu margen objetivo</h2>
+  <p>Proteger la rentabilidad de un catálogo exige vigilar tanto los costes de compra como los precios de venta. Si un proveedor sube el coste un 10% (por ejemplo, de 80 a 88) y mantienes el precio de venta en 100, tu beneficio bruto cae de 20 a 12: el margen bruto desciende del 20% al 12% y el markup baja del 25% al 13,64%. Para conservar el margen original del 20% con el nuevo coste de 88, el Modo B indica inmediatamente que el precio de venta debe ajustarse a <code>88 / 0,80 = 110,00</code>.</p>
+  <h3>Resumen de los cinco modos y buenas prácticas financieras</h3>
+  <ul>
+    <li><strong>Modo A (Coste + Venta):</strong> Calcula beneficio bruto, margen % y markup %, detectando automáticamente pérdidas cuando la venta es menor que el coste.</li>
+    <li><strong>Modo B (Coste + Margen objetivo):</strong> Determina el precio de venta exacto para cualquier margen estrictamente inferior al 100%.</li>
+    <li><strong>Modo C (Coste + Markup):</strong> Convierte un recargo porcentual sobre coste en precio de venta y margen bruto equivalente.</li>
+    <li><strong>Modo D (Venta + Margen objetivo):</strong> Obtiene el coste máximo admisible para negociar con proveedores.</li>
+    <li><strong>Modo E (Coste + Beneficio objetivo):</strong> Fija el precio de venta necesario para obtener un beneficio bruto fijo por unidad.</li>
+  </ul>
+  <p>Recuerda siempre que esta calculadora mide el <strong>beneficio bruto</strong> y no incluye gastos fijos, alquiler, salarios, envíos, comisiones financieras ni impuestos que determinan el beneficio neto final. Gracias a su precisión decimal consistente y validación estricta, resulta ideal para comercios, tiendas online, autónomos y estudiantes de economía y administración.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Guía de verificación rápida para fijar precios rentables</h2>
+  <p>Antes de publicar una lista de precios en tu tienda física, e-commerce o catálogo B2B, conviene repasar cuatro principios esenciales: incluye en el coste todos los gastos directos unitarios (producto, empaque y envío de entrada), confirma si tu objetivo está expresado en <strong>margen bruto</strong> (sobre el precio de venta) o en <strong>markup</strong> (sobre el coste), recuerda que un margen bruto nunca puede llegar al 100% con coste positivo y comprueba que el beneficio bruto por unidad alcance para cubrir los gastos fijos operativos e impuestos que determinan el beneficio neto.</p>
+  <p>Nuestro calculador reúne los cinco modos principales de precificación en una sola pantalla, señala pérdidas brutas en negativo cuando la venta cae por debajo del coste y aplica redondeo financiero coherente a dos decimales en todas las monedas disponibles, asegurando decisiones comerciales claras, rápidas y matemáticamente exactas.</p>
+  <p>Tanto si estás definiendo el precio de lanzamiento de un nuevo producto, negociando el coste máximo con un fabricante a partir de un precio de mercado fijo o comprobando cuánto margen queda tras aplicar una rebaja temporal, tener visibles al mismo tiempo coste, precio de venta, beneficio bruto, margen porcentual y markup porcentual evita errores clásicos de cálculo. Recuerda revisar periódicamente tus costes unitarios ante cambios de proveedores o logística para mantener siempre márgenes brutos saludables que respalden el beneficio neto final de tu empresa. De esta manera, cada lista de precios, presupuesto comercial o campaña de descuentos queda respaldada por fórmulas transparentes, verificables y consistentes en todos los canales de venta, protegiendo tu rentabilidad unitaria frente a subidas de costes, promociones agresivas o confusiones entre margen sobre venta y recargo sobre coste en cualquier mercado, sector o divisa internacional.</p>
+</section>
+      </article>
+    
+
+<section class="oc-faq-section" id="faq"><h2>Preguntas Frecuentes</h2><div class="oc-faq-list"><details class="oc-faq-item"><summary>¿Cuál es la diferencia entre margen bruto y recargo (markup)?</summary><p>El margen divide el beneficio bruto entre el precio de venta, mientras que el markup lo divide entre el coste. Con coste 80 y venta 100, el beneficio es 20, el margen es 20% y el markup es 25%.</p></details>
+<details class="oc-faq-item"><summary>¿Por qué el margen bruto nunca puede ser 100% con coste positivo?</summary><p>Porque Precio de Venta = Coste / (1 − Margen/100); con 100% el denominador sería cero.</p></details>
+<details class="oc-faq-item"><summary>¿Cómo convertir un markup en margen bruto?</summary><p>Margen % = (Markup % / (100 + Markup %)) × 100. Un markup del 100% equivale a un margen del 50%.</p></details>
+<details class="oc-faq-item"><summary>¿Cómo calcular el precio de venta desde el coste y el margen objetivo?</summary><p>Divide el coste entre (1 − Margen/100). Por ejemplo, 80 / 0,80 = 100.</p></details>
+<details class="oc-faq-item"><summary>¿Cómo calcular el coste máximo desde precio de venta y margen?</summary><p>Multiplica el precio de venta por (1 − Margen/100): 100 × 0,70 = 70.</p></details>
+<details class="oc-faq-item"><summary>¿Qué ocurre si el precio de venta es menor que el coste?</summary><p>El beneficio bruto es negativo (pérdida bruta) y margen y markup se muestran en negativo.</p></details>
+<details class="oc-faq-item"><summary>¿Qué diferencia al beneficio bruto del beneficio neto?</summary><p>El beneficio bruto solo descuenta el coste directo del producto; el beneficio neto descuenta además gastos operativos e impuestos.</p></details>
+<details class="oc-faq-item"><summary>¿Qué ocurre si coste y venta son iguales?</summary><p>El beneficio es 0, el margen es 0% y el markup es 0%.</p></details>
+<details class="oc-faq-item"><summary>¿Puede el markup superar el 100%?</summary><p>Sí, el markup no tiene límite superior; duplicar un coste de 50 a 100 es 100% de markup (50% de margen).</p></details>
+<details class="oc-faq-item"><summary>¿Por qué confundir margen con markup reduce ganancias?</summary><p>Aplicar un 20% de markup en lugar de un 20% de margen fija el precio en 96 en vez de 100 sobre un coste de 80.</p></details></div></section>
+<section class="oc-related-section"><h2>Calculadoras Financieras Relacionadas</h2><div class="oc-related-grid"><a class="oc-related-card" href="/es/calculadora-descuento"><h3>Calculadora de Descuento</h3><p>Calcula descuentos porcentuales, sucesivos e impuesto tras descuento.</p></a>
+<a class="oc-related-card" href="/es/calculadora-patrimonio-neto"><h3>Calculadora de Patrimonio Neto</h3><p>Calcula activos, pasivos y patrimonio neto total.</p></a>
+<a class="oc-related-card" href="/es/calculadora-interes-compuesto"><h3>Calculadora de Interés Compuesto</h3><p>Proyecta el crecimiento del capital en el tiempo.</p></a>
+<a class="oc-related-card" href="/es/calculadora-cientifica"><h3>Calculadora Científica</h3><p>Evalúa expresiones matemáticas y financieras.</p></a></div></section>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/es/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Herramientas y calculadoras precisas, gratuitas y de alta precisión en línea. Cada fórmula está verificada matemáticamente y orientada a la privacidad.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Destacadas</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/es/calculadora-amortizacion">Tabla de Amortización</a></li>
+            <li><a href="/es/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/es/calculadora-porcentajes">Calculadora de Porcentajes</a></li>
+            <li><a href="/es/calculadora-margen">Calculadora de Margen</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/temperature">Convertidor de Temperatura</a></li>
+            <li><a href="/es/currency">Convertidor de Divisas</a></li>
+            <li><a href="/es/length">Convertidor de Longitud</a></li>
+            <li><a href="/es/weight-mass">Peso y Masa</a></li>
+            <li><a href="/es/volume-capacity">Volumen y Capacidad</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Información y Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/about">Acerca de OmniConverter</a></li>
+            <li><a href="/es/contact">Contacto y Soporte</a></li>
+            <li><a href="/es/privacy-policy">Política de Privacidad</a></li>
+            <li><a href="/es/terms">Términos de Servicio</a></li>
+            <li><a href="/es/sitemap">Mapa del Sitio</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Todos los derechos reservados. Cálculos con fines informativos.</span>
+        <span>Plataforma independiente de utilidades digitales de precisión.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menú de navegación";
+    const closeLbl = "Cerrar menú de navegación";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

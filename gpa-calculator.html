@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College GPA Calculator: Calculate Cumulative & Term GPA</title>
+  <meta name="description" content="Calculate college GPA on the standard 4.0 weighted scale. Compute semester and cumulative grade point averages with credit-hour weights online.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/gpa-calculator">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/gpa-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-promedio-gpa">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/notendurchschnitt-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-media-gpa">
+
+  <!-- Approved Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+
+  <!-- GA4 Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+  <link rel="stylesheet" href="/assets/calculators-style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "College GPA Calculator: Calculate Cumulative & Term GPA",
+        "operatingSystem": "All",
+        "applicationCategory": "WebApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Calculate college GPA on the standard 4.0 weighted scale. Compute semester and cumulative grade point averages with credit-hour weights online."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.omniconverter.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Education",
+            "item": "https://www.omniconverter.co.uk/gpa-calculator"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does College GPA Calculator provide?","acceptedAnswer":{"@type":"Answer","text":"Calculate college GPA on the standard 4.0 weighted scale. Compute semester and cumulative grade point averages with credit-hour weights online."}},{"@type":"Question","name":"Is College GPA Calculator free and accurate?","acceptedAnswer":{"@type":"Answer","text":"Yes, College GPA Calculator is 100% free and uses verified standard formulas directly in your browser."}}]}</script>
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights & Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="oc-calc-container oc-fw-main oc2-card">
+    <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/finance-calculators">Education & Academic</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/math-calculators" aria-current="page" style="color:var(--vip-text-headline); font-weight:600;">Math Calculators</a>
+    </nav>
+
+    <div class="oc-calc-header">
+      <h1 class="oc-calc-title">College GPA Calculator</h1>
+      <p class="oc-calc-desc">Calculate college GPA on the standard 4.0 weighted scale. Compute semester and cumulative grade point averages with credit-hour weights online.</p>
+    </div>
+
+    <!-- Top Monetization Leaderboard Unit (Non-Shifting min-height 90px) -->
+    <div class="oc-ad-slot-buffer" style="text-align: center;">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <div class="oc-calc-grid">
+      <!-- Interactive Calculator Card -->
+    <div class="oc-calc-container oc2-card" id="calculator-app" data-tool="gpa" data-loc="en">
+      
+      <div id="gpa-courses-list" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 gpa-course-row">
+          <input type="text" class="oc-input-field" value="Mathematics" placeholder="Course Name" aria-label="Course Name">
+          <select class="oc-input-field gpa-grade" aria-label="Select option">
+            <option value="A+" selected>A+ (4.0)</option>
+            <option value="A">A (4.0)</option>
+            <option value="A-">A- (3.7)</option>
+            <option value="B+">B+ (3.3)</option>
+            <option value="B">B (3.0)</option>
+            <option value="C">C (2.0)</option>
+            <option value="F">F (0.0)</option>
+          </select>
+          <input type="number" class="oc-input-field gpa-credits" value="4" min="1" placeholder="Credits" aria-label="Credits">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 gpa-course-row">
+          <input type="text" class="oc-input-field" value="Physics" placeholder="Course Name" aria-label="Course Name">
+          <select class="oc-input-field gpa-grade" aria-label="Select option">
+            <option value="A+">A+ (4.0)</option>
+            <option value="A">A (4.0)</option>
+            <option value="A-">A- (3.7)</option>
+            <option value="B+" selected>B+ (3.3)</option>
+            <option value="B">B (3.0)</option>
+            <option value="C">C (2.0)</option>
+            <option value="F">F (0.0)</option>
+          </select>
+          <input type="number" class="oc-input-field gpa-credits" value="3" min="1" placeholder="Credits" aria-label="Credits">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 gpa-course-row">
+          <input type="text" class="oc-input-field" value="Computer Science" placeholder="Course Name" aria-label="Course Name">
+          <select class="oc-input-field gpa-grade" aria-label="Select option">
+            <option value="A+" selected>A+ (4.0)</option>
+            <option value="A">A (4.0)</option>
+            <option value="A-">A- (3.7)</option>
+            <option value="B+">B+ (3.3)</option>
+            <option value="B">B (3.0)</option>
+            <option value="C">C (2.0)</option>
+            <option value="F">F (0.0)</option>
+          </select>
+          <input type="number" class="oc-input-field gpa-credits" value="4" min="1" placeholder="Credits" aria-label="Credits">
+        </div>
+      </div>
+      <div class="oc-calc-btn-row">
+        <button type="button" id="gpa-calc-btn" class="oc-calc-btn-primary">Calculate Cumulative GPA</button>
+      </div>
+      <div class="oc-result-card">
+        <div class="oc-result-title">Grade Point Average (4.0 Scale)</div>
+        <div id="gpa-result" class="oc-result-val">3.81</div>
+        <div id="gpa-steps" class="oc-math-steps">Total Grade Points: 41.90 | Total Credits: 11 | Cumulative GPA: 3.81</div>
+      </div>
+    
+    </div>
+    </div>
+
+    <!-- In-Content Monetization Unit -->
+    <div class="oc-ad-slot-buffer" style="text-align: center;">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Educational & Formula Documentation -->
+    <article class="oc-panel2-article">
+      <h2>Understanding Grade Point Average (GPA) and Academic Evaluation Systems</h2>
+      <p>Grade Point Average (GPA) is the standardized quantitative metric utilized by colleges, universities, and secondary institutions to evaluate a student's overall academic performance over a given academic term or throughout an entire degree program. Instead of relying purely on letter grades or raw percentage scores, the GPA system translates academic marks into numerical grade points, weights those points by the credit-hour value of each individual course, and calculates a normalized cumulative average. The OmniConverter College GPA Calculator offers an intuitive, browser-based tool to evaluate both semester GPA and cumulative academic standing accurately on the standard 4.0 scale.</p>
+      <p>Whether you are tracking graduation honors, monitoring eligibility for academic scholarships, preparing graduate school applications, or determining the exact grades required in upcoming final examinations to raise your academic standing, understanding the mathematical mechanics of credit weighting is essential. A single high-credit laboratory course can substantially impact your cumulative GPA compared to lower-credit elective seminars.</p>
+
+      <h2>The Standard 4.0 Grading Scale and Grade Point Conversions</h2>
+      <p>In collegiate academic systems across the United States and many international programs, letter grades correspond to standardized numerical point values on a four-point scale. Our calculator evaluates course submissions based on the widely recognized 4.0 collegiate grading rubric:</p>
+      <ul>
+        <li><strong>A+ / A (4.0 Grade Points):</strong> Represents superior mastery, outstanding comprehension, and exemplary coursework achievement.</li>
+        <li><strong>A- (3.7 Grade Points):</strong> Reflects excellent command of course subject matter with minimal minor errors.</li>
+        <li><strong>B+ (3.3 Grade Points):</strong> Demonstrates high-level competence and above-average academic performance.</li>
+        <li><strong>B (3.0 Grade Points):</strong> Signifies good, solid academic accomplishment meeting all fundamental course objectives.</li>
+        <li><strong>B- (2.7 Grade Points):</strong> Represents satisfactory performance slightly above basic passing requirements.</li>
+        <li><strong>C+ (2.3 Grade Points):</strong> Reflects average academic competence and acceptable understanding of course concepts.</li>
+        <li><strong>C (2.0 Grade Points):</strong> Represents average passing performance, frequently established as the minimum prerequisite threshold for major coursework.</li>
+        <li><strong>C- (1.7 Grade Points):</strong> Demonstrates minimal passing competence below core departmental expectations.</li>
+        <li><strong>D (1.0 Grade Points):</strong> Indicates marginal passing work; typically ineligible for prerequisite advancement or degree transfer credit.</li>
+        <li><strong>F (0.0 Grade Points):</strong> Represents failing performance where no academic credit hours are earned toward degree completion.</li>
+      </ul>
+
+      <h2>Credit-Hour Weighting: Term GPA Versus Cumulative GPA</h2>
+      <p>A frequent error among university students is averaging letter grade point values directly without factoring in credit hours. In academic administration, GPA is fundamentally a credit-weighted calculation. A course assigned 4 credit hours represents four hours of classroom instruction per week and carries four times the mathematical weight of a 1-credit physical education or orientation module:</p>
+      <ul>
+        <li><strong>Course Quality Points:</strong> Calculated by multiplying the numerical grade point value by the course's assigned credit hours:
+          $\text{Quality Points} = \text{Grade Point Value} \times \text{Credit Hours}$
+        </li>
+        <li><strong>Semester (Term) GPA:</strong> Determined by dividing the total quality points earned during a specific semester by the total credit hours attempted in that term:
+          $\text{Semester GPA} = \frac{\sum (\text{Grade Points}_i \times \text{Credits}_i)}{\sum \text{Credits}_i}$
+        </li>
+        <li><strong>Cumulative GPA:</strong> Reflects your ongoing collegiate career across all completed semesters by dividing the grand total of all career quality points by the grand total of all attempted credit hours:
+          $\text{Cumulative GPA} = \frac{\text{Total Career Quality Points}}{\text{Total Career Attempted Credits}}$
+        </li>
+      </ul>
+
+      <h2>Global Grading Differences and Calculator Assumptions</h2>
+      <p>It is crucial to recognize that the 4.0 grading scale is not universal across the globe. Higher education institutions utilize varying assessment methodologies:</p>
+      <ul>
+        <li><strong>United Kingdom and Commonwealth Systems:</strong> Universities in the UK, Australia, and New Zealand evaluate students using degree classifications (First-Class Honours 70%+, Upper Second-Class 2:1 60–69%, Lower Second-Class 2:2 50–59%, and Third-Class 40–49%) rather than numerical 4.0 GPAs.</li>
+        <li><strong>European Credit Transfer and Accumulation System (ECTS):</strong> Continental European institutions utilize local grading scales (such as 1 to 5 in Germany where 1.0 is highest, or 0 to 20 in France and Portugal) alongside ECTS credit points.</li>
+        <li><strong>Institutional Policy Variations:</strong> Some universities omit the A+ designation or award it 4.33 points, while others treat an A+ identically to an A at 4.0 points. Certain institutions calculate unweighted GPAs, whereas secondary schools often apply 5.0 weighted scales for Advanced Placement (AP) or International Baccalaureate (IB) coursework.</li>
+      </ul>
+      <p>The OmniConverter GPA Calculator operates on the standard North American 4.0 collegiate scale. Results serve as accurate planning estimates and do not supersede official university registrar transcripts.</p>
+
+      <h2>Step-by-Step Worked Academic GPA Example</h2>
+      <p>To demonstrate the exact mathematical derivation executed by our GPA calculator, consider an undergraduate student enrolled in three university courses for the fall term:</p>
+      <ol>
+        <li><strong>Course 1: Mathematics (4 Credit Hours)</strong>
+          <br>Grade earned: <strong>A+</strong> (4.0 point value).
+          $\text{Quality Points} = 4.0 \times 4 = 16.00$
+        </li>
+        <li><strong>Course 2: Physics (3 Credit Hours)</strong>
+          <br>Grade earned: <strong>B+</strong> (3.3 point value).
+          $\text{Quality Points} = 3.3 \times 3 = 9.90$
+        </li>
+        <li><strong>Course 3: Computer Science (4 Credit Hours)</strong>
+          <br>Grade earned: <strong>A+</strong> (4.0 point value).
+          $\text{Quality Points} = 4.0 \times 4 = 16.00$
+        </li>
+        <li><strong>Sum Total Credits and Quality Points:</strong>
+          $\text{Total Credits} = 4 + 3 + 4 = 11 \text{ credit hours}$
+          $\text{Total Quality Points} = 16.00 + 9.90 + 16.00 = 41.90$
+        </li>
+        <li><strong>Calculate Cumulative GPA:</strong>
+          $\text{GPA} = \frac{41.90}{11} = 3.80909 \dots \rightarrow 3.81$
+        </li>
+      </ol>
+      <p>This verification confirms that the student achieves a strong 3.81 semester GPA, accurately weighted by individual course credits.</p>
+
+      
+
+<div class="oc2-verified-example-section" style="margin:1.75rem 0;">
+  <h3>Verified Worked Example: College GPA Calculator</h3>
+  <div class="gds-formula-dark">GPA = Σ(Grade Points × Credits) / Σ(Credits)</div>
+  <ul>
+    <li><strong>Inputs:</strong> Course A: 4.0 (3 cr) | Course B: 3.0 (3 cr) | Course C: 3.7 (4 cr)</li>
+    <li><strong>Calculation:</strong> (12.0 + 9.0 + 14.8) / (3 + 3 + 4) = 35.8 / 10</li>
+    <li><strong>Verified Result:</strong> 3.58 / 4.00 GPA</li>
+  </ul>
+  <div class="gds-scenario-box"><strong>Interpretation:</strong> Weighting each grade by its credit hours yields a cumulative GPA of 3.58 across 10 credits.</div>
+</div>
+<h3>How to Interpret Results Step by Step</h3>
+    <p>To get the most reliable insights from the College GPA Calculator, follow a structured four-step workflow:</p>
+    <ul>
+      <li><strong>1. Verify Inputs:</strong> Double-check that every value is entered in the intended scale with no missing zeros or inverted signs.</li>
+      <li><strong>2. Select Parameters:</strong> Choose the exact units, rates, or intervals that reflect your real-world scenario.</li>
+      <li><strong>3. Review the Primary Output &amp; Breakdown:</strong> Inspect both the headline result and the supporting formula breakdown to understand how each input drives the final number.</li>
+      <li><strong>4. Compare Scenarios:</strong> Run at least two alternative configurations (such as conservative vs. optimistic inputs) to evaluate sensitivity before making a decision.</li>
+    </ul>
+<h3>Practical Scenarios &amp; Real-World Applications</h3>
+    <p><strong>Scenario 1, Everyday Planning:</strong> When you need a fast, dependable answer without building a custom spreadsheet, entering your baseline numbers delivers an immediate result in seconds. The clean result card layout makes it effortless to test multiple adjustments back-to-back.</p>
+    <p><strong>Scenario 2, Professional Quality Control:</strong> Engineers, financial analysts, educators, students, and contractors use the College GPA Calculator as a rapid sanity check alongside specialized software. Repeating the calculation with reference values helps spot discrepancies in invoices, blueprints, vendor quotes, or international data tables.</p>
+    <p><strong>Scenario 3, Cross-Border Standardization (SI &amp; Imperial):</strong> Collaborating across regions frequently involves mixing metric and imperial specifications. Having an exact, repeatable reference eliminates costly misunderstandings and speeds up documentation.</p>
+
+</div>
+<div class="mt-8 pt-8 border-t border-slate-200">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
+        <div class="space-y-4">
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What is the difference between weighted and unweighted GPA?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              An unweighted GPA treats all courses on a standard 4.0 scale regardless of subject difficulty, weighting only by credit hours. A weighted GPA, common in secondary schools, grants extra grade points (often on a 5.0 scale) for rigorous Advanced Placement (AP) or honors courses.
+            </div>
+          </div>
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>How does a Pass/Fail or audit course affect my GPA?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Courses graded on a Pass/Fail, Satisfactory/Unsatisfactory, or Audit basis earn degree credit hours toward graduation requirements but do not carry grade points. As a result, they are excluded from the GPA mathematical calculation.
+            </div>
+          </div>
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Why is my cumulative GPA different from my semester GPA?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Semester GPA reflects only the quality points and credit hours attempted during a single academic term. Cumulative GPA represents the overall weighted average of all courses taken across your entire collegiate degree program to date.
+            </div>
+          </div>
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Is this 4.0 GPA calculator valid for international universities?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              This tool utilizes the standard North American 4.0 grading rubric. While it serves as a valuable estimate for international comparisons, countries like the UK, Germany, and France utilize different grading scales, degree classifications, and ECTS credits.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200">
+        <h4 class="text-sm font-semibold uppercase text-slate-500 tracking-wider">Related Academic & Mathematical Calculators</h4>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <a href="/percentage-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Percentage Calculator</a>
+          <a href="/scientific-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Scientific Calculator</a>
+          <a href="/fraction-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Fraction Calculator</a>
+          <a href="/age-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Age Calculator</a>
+        </div>
+      </div>
+    
+          <p class="mt-4 text-sm text-slate-600">Need to calculate weighted syllabus grades for a single course or determine the score required on your final exam? Use our <a href="/grade-calculator" class="text-primary-600 hover:underline font-medium">Grade Calculator</a>.</p>
+</article>
+    
+
+    
+  
+
+</main>
+
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

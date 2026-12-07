@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Refinanciamiento, Punto de Equilibrio y Ahorro Total | OmniConverter</title>
+  <meta name="description" content="Compara tu préstamo actual frente a una oferta de refinanciamiento. Calcula ahorro mensual, punto de equilibrio, costos de cierre financiados vs al contado e interés total.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/es/calculadora-refinanciamiento">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/refinance-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-refinanciamiento">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/umschuldungsrechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-refinanciamento">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/refinance-calculator">
+  <meta property="og:title" content="Calculadora de Refinanciamiento — Punto de Equilibrio y Ahorro Total | OmniConverter">
+  <meta property="og:description" content="Compara tu préstamo actual frente a una oferta de refinanciamiento. Calcula ahorro mensual, punto de equilibrio, costos de cierre financiados vs al contado e interés total.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/es/calculadora-refinanciamiento">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Refinanciamiento — Punto de Equilibrio y Ahorro Total | OmniConverter">
+  <meta name="twitter:description" content="Compara tu préstamo actual frente a una oferta de refinanciamiento. Calcula ahorro mensual, punto de equilibrio, costos de cierre financiados vs al contado e interés total.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.15rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.75rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-field input:disabled { background: #f1f5f9; color: #64748b; }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem; margin-bottom: 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.05rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.95rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.8rem; color: var(--oc-muted, #475569); margin-bottom: 0.3rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.22rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de Refinanciamiento",
+  "url": "https://www.omniconverter.co.uk/es/calculadora-refinanciamiento",
+  "description": "Compara tu préstamo actual frente a una oferta de refinanciamiento. Calcula ahorro mensual, punto de equilibrio, costos de cierre financiados vs al contado e interés total.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "es",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://www.omniconverter.co.uk/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculadoras de Hipoteca y Préstamos",
+      "item": "https://www.omniconverter.co.uk/es/calculadora-hipoteca"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Calculadora de Refinanciamiento",
+      "item": "https://www.omniconverter.co.uk/es/calculadora-refinanciamiento"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cómo calcula la cuota mensual esta calculadora de refinanciamiento?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aplica la fórmula estándar de amortización Cuota = P × r / (1 − (1 + r)^−n) para tasas positivas y P / n cuando la tasa es 0%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué es el punto de equilibrio en un refinanciamiento?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es el número de meses necesarios para recuperar los costos totales de cierre mediante el ahorro mensual en la cuota."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué dice que no se alcanza punto de equilibrio al acortar el plazo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Porque acortar el plazo suele aumentar la cuota mensual; sin embargo, el ahorro neto total y el beneficio en el horizonte muestran el ahorro real en intereses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuál es la diferencia entre costos al contado y financiados?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Los costos al contado se pagan al inicio sin aumentar el préstamo; los financiados se suman al nuevo capital y generan intereses durante todo el plazo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo funciona el horizonte de comparación?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simula ambos créditos mes a mes hasta los años indicados y compara pagos totales, costos al contado y saldos pendientes para evaluar plazos distintos con precisión."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puede bajar la cuota mensual y aun así costar más en total?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Extender el plazo restante reduce la cuota mensual pero suele aumentar los intereses acumulados a lo largo del préstamo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Admite préstamos con tasa de interés del 0%?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Con tasa 0%, calcula exactamente Capital dividido entre el número total de meses sin errores."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo influye el pago mensual extra opcional?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Se aplica directamente a capital cada mes en el nuevo préstamo, reduciendo intereses y acortando la duración real."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cambiar la moneda convierte divisas automáticamente?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Los cálculos son neutrales respecto a la moneda; seleccionar $, €, £ o R$ solo cambia el símbolo mostrado."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Incluye impuestos, seguros o penalizaciones bancarias automáticamente?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Esos cargos varían según país y contrato; agrégalos en los campos de costos de cierre para una comparación exacta."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/es/" class="oc-brand" aria-label="OmniConverter Inicio">
+        <img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegación Principal">
+        <a href="/es/calculadora-hipoteca" class="oc-nav-item">Finanzas</a>
+        <a href="/es/calculadora-imc" class="oc-nav-item">Salud</a>
+        <a href="/es/calculadora-porcentajes" class="oc-nav-item">Matemáticas</a>
+        <a href="/es/calculadora-metros-cuadrados" class="oc-nav-item">Construcción</a>
+        <a href="/es/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/es/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar herramientas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar herramientas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegación móvil" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/es/" class="oc-mobile-nav-link">Inicio</a>
+        <a href="/es/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/es/blog" class="oc-mobile-nav-link">Guías y Blog</a>
+        <a href="/es/sitemap.html" class="oc-mobile-nav-link">Directorio de Herramientas</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/es/">Inicio</a><span>/</span>
+        <a href="/es/calculadoras-financieras">Calculadoras Financieras</a><span>/</span>
+        <span>Calculadora de Refinanciamiento</span>
+      </nav>
+      <header class="oc-hero"><h1>Calculadora de Refinanciamiento</h1><p>Compara tu préstamo actual con una nueva oferta de refinanciamiento analizando cuota mensual, punto de equilibrio, costos de cierre y ahorro neto real.</p></header>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <section class="oc-tool-card" aria-label="Calculadora de Refinanciamiento">
+      <div id="refError" class="oc-error-banner" role="alert"></div>
+      <form id="refForm" onsubmit="return false;">
+        <div class="oc-form-grid">
+          <div class="oc-field"><label for="curBalance">Saldo pendiente del préstamo actual</label><input type="number" id="curBalance" value="250000" min="1" step="any"></div>
+          <div class="oc-field"><label for="curRate">Tasa de interés anual actual (%)</label><input type="number" id="curRate" value="7" min="0" max="50" step="0.05"></div>
+          <div class="oc-field"><label for="curYears">Plazo restante actual (años)</label><input type="number" id="curYears" value="25" min="0.5" max="50" step="0.5"></div>
+          <div class="oc-field"><label for="newRate">Nueva tasa de interés anual (%)</label><input type="number" id="newRate" value="5.75" min="0" max="50" step="0.05"></div>
+          <div class="oc-field"><label for="newYears">Nuevo plazo propuesto (años)</label><input type="number" id="newYears" value="25" min="0.5" max="50" step="0.5"></div>
+          <div class="oc-field"><label for="cashClosing">Costos de cierre pagados al contado</label><input type="number" id="cashClosing" value="4500" min="0" step="100"></div>
+          <div class="oc-field"><label for="financedCosts">Costos de cierre financiados en el nuevo préstamo</label><input type="number" id="financedCosts" value="0" min="0" step="100"></div>
+          <div class="oc-field"><label for="extraMonthly">Pago mensual extra opcional (nuevo préstamo)</label><input type="number" id="extraMonthly" value="0" min="0" step="50"></div>
+          <div class="oc-field"><label for="horizonYears">Horizonte de comparación (años)</label><input type="number" id="horizonYears" value="5" min="0.5" max="50" step="0.5"></div>
+          <div class="oc-field"><label for="refCurrency">Moneda de visualización</label>
+            <select id="refCurrency"><option value="$" selected>$ (USD)</option><option value="€">€ (EUR)</option><option value="£">£ (GBP)</option><option value="R$">R$ (BRL)</option></select>
+          </div>
+        </div>
+        <div class="oc-actions">
+          <button type="button" id="refCalcBtn" class="oc-btn-primary">Calcular Refinanciamiento</button>
+          <button type="button" id="refResetBtn" class="oc-btn-secondary">Restablecer</button>
+        </div>
+      </form>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box"><div class="oc-result-label">Cuota mensual actual</div><div class="oc-result-value" id="rCurPmt" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Nueva cuota mensual</div><div class="oc-result-value" id="rNewPmt" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Ahorro mensual en cuota</div><div class="oc-result-value" id="rMonthlyDiff" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Punto de equilibrio simple</div><div class="oc-result-value" id="rBreakEven" data-raw="NA">—</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Interés restante (actual)</div><div class="oc-result-value" id="rCurInt" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Interés estimado (nuevo)</div><div class="oc-result-value" id="rNewInt" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Ahorro neto total (incl. costos)</div><div class="oc-result-value" id="rNetLife" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Beneficio neto en el horizonte</div><div class="oc-result-value" id="rHorizonNet" data-raw="0">$0.00</div></div>
+      </div>
+      <p class="oc-disclaimer" id="rVerdictNote">Estimación únicamente educativa y neutral respecto a la moneda, sin supuestos fiscales ni legales de un país específico. Las comisiones, seguros y penalizaciones por pago anticipado varían según el banco.</p>
+    </section>
+    <script>
+      (function () {
+        const M = {"errBalance":"El saldo pendiente actual debe ser mayor que cero.","errTerms":"El plazo restante, el nuevo plazo y el horizonte deben ser números positivos (máximo 50 años).","errRates":"Las tasas de interés, costos de cierre y pagos extras no pueden ser negativos.","monthsSuffix":"meses","noBreakEven":"No alcanzado (la nueva cuota no es menor)","verdictBeneficial":"Ahorro neto proyectado a plazo completo","verdictCaution":"Sin ahorro neto total con los datos actuales"};
+        function fmtMoney(sym, n) {
+          const sign = n < 0 ? '-' : '';
+          return sign + sym + Math.abs(Number(n)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function calcPmt(P, annualPct, months) {
+          const r = (annualPct / 100) / 12;
+          if (r === 0) return P / months;
+          return P * r / (1 - Math.pow(1 + r, -months));
+        }
+        function simulateLoan(P, annualPct, months, extra, horizonMonths) {
+          const r = (annualPct / 100) / 12;
+          const basePmt = calcPmt(P, annualPct, months);
+          let bal = P, totalPaid = 0, totalInt = 0, paidAtH = 0, balAtH = P;
+          const maxSteps = Math.max(months, horizonMonths) + 12;
+          for (let m = 1; m <= maxSteps; m++) {
+            if (bal > 1e-8) {
+              const interest = bal * r;
+              let pay = basePmt + extra;
+              if (pay > bal + interest) pay = bal + interest;
+              bal = Math.max(0, bal + interest - pay);
+              totalPaid += pay;
+              totalInt += interest;
+            }
+            if (m === horizonMonths) { paidAtH = totalPaid; balAtH = bal; }
+            if (bal <= 1e-8 && m >= horizonMonths) break;
+          }
+          return { basePmt, totalPaid, totalInt, paidAtH, balAtH };
+        }
+        function calcRef() {
+          const errEl = document.getElementById('refError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const bal = Number(document.getElementById('curBalance').value);
+          const cRate = Number(document.getElementById('curRate').value);
+          const cYrs = Number(document.getElementById('curYears').value);
+          const nRate = Number(document.getElementById('newRate').value);
+          const nYrs = Number(document.getElementById('newYears').value);
+          const cashC = Number(document.getElementById('cashClosing').value) || 0;
+          const finC = Number(document.getElementById('financedCosts').value) || 0;
+          const extra = Number(document.getElementById('extraMonthly').value) || 0;
+          const hYrs = Number(document.getElementById('horizonYears').value);
+          const sym = document.getElementById('refCurrency').value;
+
+          if (!Number.isFinite(bal) || bal <= 0) { errEl.textContent = M.errBalance; errEl.classList.add('visible'); return; }
+          if (!Number.isFinite(cYrs) || !Number.isFinite(nYrs) || !Number.isFinite(hYrs) || cYrs <= 0 || nYrs <= 0 || hYrs <= 0 || cYrs > 50 || nYrs > 50 || hYrs > 50) { errEl.textContent = M.errTerms; errEl.classList.add('visible'); return; }
+          if (!Number.isFinite(cRate) || !Number.isFinite(nRate) || cRate < 0 || nRate < 0 || cashC < 0 || finC < 0 || extra < 0) { errEl.textContent = M.errRates; errEl.classList.add('visible'); return; }
+
+          const cMonths = Math.round(cYrs * 12), nMonths = Math.round(nYrs * 12), hMonths = Math.round(hYrs * 12);
+          const oldSim = simulateLoan(bal, cRate, cMonths, 0, hMonths);
+          const newSim = simulateLoan(bal + finC, nRate, nMonths, extra, hMonths);
+
+          const monthlyDiff = oldSim.basePmt - newSim.basePmt;
+          const totalFees = cashC + finC;
+          const breakEven = (monthlyDiff > 0 && totalFees >= 0) ? (totalFees / monthlyDiff) : null;
+          const netLife = oldSim.totalPaid - (newSim.totalPaid + cashC);
+          const horizonNet = (oldSim.paidAtH + oldSim.balAtH) - (newSim.paidAtH + cashC + newSim.balAtH);
+
+          const setVal = (id, text, raw) => { const el = document.getElementById(id); el.textContent = text; el.setAttribute('data-raw', String(raw)); };
+          setVal('rCurPmt', fmtMoney(sym, oldSim.basePmt), oldSim.basePmt.toFixed(2));
+          setVal('rNewPmt', fmtMoney(sym, newSim.basePmt), newSim.basePmt.toFixed(2));
+          setVal('rMonthlyDiff', fmtMoney(sym, monthlyDiff), monthlyDiff.toFixed(2));
+          setVal('rBreakEven', breakEven !== null ? breakEven.toFixed(1) + ' ' + M.monthsSuffix : M.noBreakEven, breakEven !== null ? breakEven.toFixed(1) : 'NA');
+          setVal('rCurInt', fmtMoney(sym, oldSim.totalInt), oldSim.totalInt.toFixed(2));
+          setVal('rNewInt', fmtMoney(sym, newSim.totalInt), newSim.totalInt.toFixed(2));
+          setVal('rNetLife', fmtMoney(sym, netLife), netLife.toFixed(2));
+          setVal('rHorizonNet', fmtMoney(sym, horizonNet), horizonNet.toFixed(2));
+        }
+        document.getElementById('refCalcBtn').addEventListener('click', calcRef);
+        document.getElementById('refResetBtn').addEventListener('click', function () {
+          document.getElementById('curBalance').value = '250000'; document.getElementById('curRate').value = '7';
+          document.getElementById('curYears').value = '25'; document.getElementById('newRate').value = '5.75';
+          document.getElementById('newYears').value = '25'; document.getElementById('cashClosing').value = '4500';
+          document.getElementById('financedCosts').value = '0'; document.getElementById('extraMonthly').value = '0';
+          document.getElementById('horizonYears').value = '5'; document.getElementById('refCurrency').value = '$';
+          calcRef();
+        });
+        ['curBalance','curRate','curYears','newRate','newYears','cashClosing','financedCosts','extraMonthly','horizonYears','refCurrency'].forEach(id => document.getElementById(id).addEventListener('change', calcRef));
+        calcRef();
+      })();
+    </script>
+      <article class="oc-main-editorial oc2-card">
+
+      <section class="oc-content-section">
+        <h2>Cómo Funciona la Calculadora de Refinanciamiento</h2>
+        <p>Refinanciar consiste en sustituir un préstamo o hipoteca vigente por un nuevo crédito con una tasa de interés distinta, un plazo diferente o ambos. Aunque una tasa anual más baja resulta atractiva a primera vista, refinanciar solo conviene financieramente cuando el ahorro en intereses y cuotas supera los costos de cierre y evita trampas de extensión de plazo. Reducir la cuota mensual únicamente alargando un saldo de 15 años a un nuevo préstamo de 30 años puede aumentar el interés total pagado en decenas de miles.</p>
+        <p>Esta calculadora global evalúa ambos lados con total transparencia. Introduce tu saldo pendiente actual, tasa anual y plazo restante junto con la nueva tasa, nuevo plazo, costos de cierre al contado, costos financiados dentro del nuevo préstamo, pago mensual extra opcional y horizonte de comparación. Obtendrás al instante la comparación de cuotas, el punto de equilibrio simple, los intereses restantes de ambos créditos y el beneficio neto real considerando los saldos pendientes al final del horizonte elegido.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Fórmulas de Amortización y Punto de Equilibrio</h2>
+        <p>Ambos préstamos emplean la fórmula estándar de amortización a tasa fija. Para un capital <code>P</code>, tasa mensual <code>r = (Tasa Anual / 100) / 12</code> y <code>n = Años × 12</code> cuotas:</p>
+        <ul>
+          <li><strong>Tasa positiva (r &gt; 0):</strong> <code>Cuota = P × r / (1 − (1 + r)<sup>−n</sup>)</code></li>
+          <li><strong>Tasa cero (r = 0):</strong> <code>Cuota = P / n</code> (sin división por cero).</li>
+          <li><strong>Nuevo capital financiado:</strong> <code>Nuevo Capital = Saldo Actual + Costos Financiados</code>. Los costos al contado se contabilizan por separado sin inflar el capital.</li>
+          <li><strong>Punto de equilibrio simple:</strong> Cuando el ahorro mensual es positivo, <code>Meses = Costos Totales de Cierre / Ahorro Mensual</code>. Si la nueva cuota no es menor (por ejemplo, al acortar el plazo), se indica claramente que no existe punto de equilibrio mensual simple.</li>
+          <li><strong>Beneficio neto en el horizonte compartido:</strong> Simula ambos préstamos mes a mes hasta tu horizonte y compara pagos totales, costos al contado y saldos de capital pendientes para comparar plazos distintos con justicia matemática.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Ejemplo Práctico: Bajada de Tasa vs. Reinicio de Plazo</h2>
+        <p>Supongamos un saldo de <code>$250,000</code> al <code>7.00%</code> con <code>25 años</code> restantes (cuota actual: <code>$1,766.95</code>, interés restante: <code>$280,084.56</code>) frente a una oferta al <code>5.75%</code> con <code>$4,500</code> de costos al contado:</p>
+        <ul>
+          <li><strong>Opción A, Mismo plazo de 25 años:</strong> La cuota baja a <code>$1,572.77</code> (ahorro de <code>$194.18/mes</code>), el punto de equilibrio es <code>23.2 meses</code> y el ahorro neto total alcanza <code>$53,754.82</code>.</li>
+          <li><strong>Opción B, Reiniciar a 30 años:</strong> La cuota baja a <code>$1,458.93</code>, pero extender 5 años eleva los intereses a <code>$275,215.49</code> y reduce el ahorro neto total a solo <code>$369.07</code>.</li>
+          <li><strong>Opción C, Acortar a 15 años:</strong> La cuota sube a <code>$2,076.03</code> (sin equilibrio mensual), pero los intereses caen a <code>$123,684.61</code>, ahorrando <code>$151,899.95</code> netos.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Costos de Cierre al Contado vs. Financiados</h2>
+        <p>Separar los costos pagados al contado de los costos financiados te muestra el verdadero precio de sumar comisiones al nuevo préstamo: financiar <code>$4,500</code> al <code>5.75%</code> durante 25 años genera intereses compuestos sobre esas comisiones durante todo el plazo. Aun así, financiar parte de los costos puede resultar útil si deseas proteger tu liquidez inmediata; modelar ambos casos permite decidir con datos concretos.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Por Qué el Punto de Equilibrio Simple No Basta</h2>
+        <p>Dividir los costos de cierre entre el ahorro mensual ignora la velocidad de amortización del capital y cuánto tiempo planeas conservar la propiedad. Si tu punto de equilibrio es de 36 meses pero venderás en 24 meses, refinanciar probablemente generará pérdida. El campo de <strong>Horizonte de comparación</strong> resuelve este problema incorporando el saldo pendiente de ambos préstamos en la fecha exacta que elijas.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Errores Comunes al Evaluar un Refinanciamiento</h2>
+        <ul>
+          <li><strong>Mirar solo la cuota mensual:</strong> Alargar el plazo baja la cuota a costa de miles en intereses extra.</li>
+          <li><strong>Olvidar comisiones de cancelación anticipada:</strong> Incluye cualquier penalización de salida en los costos de cierre.</li>
+          <li><strong>Ignorar el tiempo real de permanencia:</strong> Contrasta siempre el punto de equilibrio con tu horizonte real.</li>
+          <li><strong>Asumir impuestos o seguros incluidos:</strong> El cálculo es neutral en moneda y excluye impuestos locales, seguros y deducciones fiscales.</li>
+        </ul>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Cómo Evaluar Pagos Mensuales Extras Junto al Refinanciamiento</h2>
+        <p>Antes de pagar miles en costos de cierre para refinanciar, compara dos estrategias usando el campo de <strong>Pago mensual extra opcional</strong>. Primero, simula refinanciar a una tasa menor manteniendo tu desembolso mensual actual aplicando el ahorro como abono directo a capital en el nuevo préstamo. Segundo, analiza si simplemente realizar abonos extras sobre tu préstamo <em>actual</em> logra reducir el plazo y los intereses sin asumir ningún costo de cierre. Cuando el saldo pendiente es reducido o faltan menos de cinco años para liquidar el crédito, abonar a capital suele superar al refinanciamiento una vez descontadas las comisiones.</p>
+        <p>Al solicitar presupuestos a distintos bancos, pide el desglose detallado de comisiones y separa los verdaderos gastos de refinanciamiento (apertura, avalúo, notaría, registro y cancelación anticipada) de los pagos recurrentes que tendrías de todos modos (como seguros o impuestos prediales). Introduce únicamente los costos reales de la operación en los campos de costos al contado o financiados para que el punto de equilibrio y el beneficio neto en tu horizonte reflejen la realidad económica exacta.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Lista de Verificación Práctica Antes de Firmar</h2>
+        <p>Antes de aceptar una oferta de refinanciamiento, comprueba cuatro aspectos clave: (1) prueba al menos dos horizontes de comparación, por ejemplo, 3 años y 7 años, para asegurarte de que la operación sigue siendo favorable incluso si vendes o cambias de vivienda antes de lo previsto; (2) verifica si tu contrato actual contempla penalización por pago anticipado e inclúyela en los costos iniciales; (3) contrasta el escenario de pagar comisiones al contado frente a financiarlas dentro del nuevo préstamo; y (4) confirma que el ahorro neto total compensa el tiempo y el trámite administrativo. Evaluar flujo de caja mensual, punto de equilibrio, saldo remanente e interés total en conjunto te permite decidir con total objetividad.</p>
+        <p>Recuerda además que mantener un plazo igual o menor al que te restaba en el préstamo original es la manera más directa de capturar el máximo ahorro real en intereses sin reiniciar innecesariamente el calendario de amortización.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Amortización Inicial, Patrimonio y Horizonte Real</h2>
+        <p>Todo préstamo amortizable a tasa fija concentra la mayor carga de intereses en los primeros años: al inicio de una hipoteca de 25 o 30 años, la mayor parte de cada cuota mensual cubre intereses y solo una fracción reduce el capital. Con el paso de los años esa proporción se invierte gradualmente. Al refinanciar un préstamo con varios años de antigüedad y reiniciarlo a 30 años nuevos, vuelves a empezar esa curva pesada de intereses desde cero. Incluso con una tasa menor, podrías terminar con un saldo pendiente más alto cinco años después que si hubieras conservado tu calendario original.</p>
+        <p>Por eso el indicador de <strong>Beneficio neto en el horizonte</strong> resulta decisivo: simula ambos préstamos mes a mes y compara tanto el dinero desembolsado como el capital restante en la fecha exacta que elijas (por ejemplo, 5 o 7 años). Así compruebas si el refinanciamiento mejora realmente tu patrimonio neto y no solo tu flujo de caja mensual. Siempre que tu presupuesto lo permita, prueba primero igualar tu plazo restante o acortarlo ligeramente antes de extender la duración total.</p>
+        <p>Comprueba también si el nuevo contrato permite abonos adicionales a capital sin penalización: combinar una tasa más baja con un pequeño pago mensual extra multiplica el ahorro en intereses y acorta años de deuda.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Cuándo Conviene Refinanciar y Cuándo Esperar</h2>
+        <p>Refinanciar suele ser más favorable cuando confluyen tres factores: la nueva tasa es claramente inferior a la actual, planeas mantener el crédito bastante más allá del punto de equilibrio simple y evitas alargar innecesariamente el plazo restante. En cambio, esperar o realizar abonos extras sobre tu préstamo actual suele rendir mejor cuando los costos de cierre son altos respecto al saldo pendiente, cuando piensas vender la propiedad en menos de dos o tres años, o cuando ya estás en el tramo final de tu crédito y casi toda tu cuota amortiza capital directamente.</p>
+        <p>Probar dos o tres ofertas bancarias con exactamente el mismo saldo y horizonte en la calculadora superior te permite negociar con argumentos numéricos claros y elegir la opción más sólida para tu economía familiar.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Cómo Interpretar el Ahorro Neto Total frente al Flujo de Caja Mensual</h2>
+        <p>En la práctica bancaria, muchas ofertas de refinanciamiento destacan únicamente el ahorro mensual porque es el número más fácil de visualizar en el presupuesto doméstico. Sin embargo, para evaluar con rigor financiero cualquier propuesta debes observar tres cifras juntas: el <strong>ahorro mensual en cuota</strong>, el <strong>ahorro neto total a plazo completo</strong> y el <strong>beneficio neto en tu horizonte de comparación</strong>. Si el ahorro mensual es positivo pero el ahorro neto total es negativo, significa que la menor cuota se logró alargando demasiado el plazo y pagarás más intereses al final.</p>
+        <p>Por el contrario, cuando acortas el plazo de 25 a 15 años, la cuota mensual sube pero el ahorro neto total puede superar fácilmente las seis cifras. Usar esta calculadora para contrastar ambas dimensiones antes de firmar te da control absoluto sobre tu endeudamiento y evita aceptar condiciones aparentemente cómodas que resultan costosas a largo plazo.</p>
+      </section>
+    
+      </article>
+    
+
+
+    <section class="oc-faq-section" id="faq">
+      <h2>Preguntas Frecuentes sobre la Calculadora de Refinanciamiento</h2>
+      <div class="oc-faq-list">
+        <details class="oc-faq-item"><summary>¿Cómo calcula la cuota mensual esta calculadora de refinanciamiento?</summary><p>Aplica la fórmula estándar de amortización Cuota = P × r / (1 − (1 + r)^−n) para tasas positivas y P / n cuando la tasa es 0%.</p></details>
+        <details class="oc-faq-item"><summary>¿Qué es el punto de equilibrio en un refinanciamiento?</summary><p>Es el número de meses necesarios para recuperar los costos totales de cierre mediante el ahorro mensual en la cuota.</p></details>
+        <details class="oc-faq-item"><summary>¿Por qué dice que no se alcanza punto de equilibrio al acortar el plazo?</summary><p>Porque acortar el plazo suele aumentar la cuota mensual; sin embargo, el ahorro neto total y el beneficio en el horizonte muestran el ahorro real en intereses.</p></details>
+        <details class="oc-faq-item"><summary>¿Cuál es la diferencia entre costos al contado y financiados?</summary><p>Los costos al contado se pagan al inicio sin aumentar el préstamo; los financiados se suman al nuevo capital y generan intereses durante todo el plazo.</p></details>
+        <details class="oc-faq-item"><summary>¿Cómo funciona el horizonte de comparación?</summary><p>Simula ambos créditos mes a mes hasta los años indicados y compara pagos totales, costos al contado y saldos pendientes para evaluar plazos distintos con precisión.</p></details>
+        <details class="oc-faq-item"><summary>¿Puede bajar la cuota mensual y aun así costar más en total?</summary><p>Sí. Extender el plazo restante reduce la cuota mensual pero suele aumentar los intereses acumulados a lo largo del préstamo.</p></details>
+        <details class="oc-faq-item"><summary>¿Admite préstamos con tasa de interés del 0%?</summary><p>Sí. Con tasa 0%, calcula exactamente Capital dividido entre el número total de meses sin errores.</p></details>
+        <details class="oc-faq-item"><summary>¿Cómo influye el pago mensual extra opcional?</summary><p>Se aplica directamente a capital cada mes en el nuevo préstamo, reduciendo intereses y acortando la duración real.</p></details>
+        <details class="oc-faq-item"><summary>¿Cambiar la moneda convierte divisas automáticamente?</summary><p>No. Los cálculos son neutrales respecto a la moneda; seleccionar $, €, £ o R$ solo cambia el símbolo mostrado.</p></details>
+        <details class="oc-faq-item"><summary>¿Incluye impuestos, seguros o penalizaciones bancarias automáticamente?</summary><p>No. Esos cargos varían según país y contrato; agrégalos en los campos de costos de cierre para una comparación exacta.</p></details>
+      </div>
+    </section>
+
+    <section class="oc-related-section">
+      <h2>Calculadoras de Hipoteca y Préstamos Relacionadas</h2>
+      <div class="oc-related-grid">
+        <a class="oc-related-card" href="/es/calculadora-hipoteca"><h3>Calculadora de Hipoteca</h3><p>Estima cuotas mensuales, intereses y amortización hipotecaria.</p></a>
+        <a class="oc-related-card" href="/es/calculadora-pago-inicial"><h3>Calculadora de Pago Inicial</h3><p>Calcula enganche, LTV y efectivo inicial requerido.</p></a>
+        <a class="oc-related-card" href="/es/calculadora-pago-prestamo"><h3>Calculadora de Pago de Préstamo</h3><p>Comprueba cómo los pagos extras aceleran la liquidación.</p></a>
+        <a class="oc-related-card" href="/es/calculadora-amortizacion"><h3>Calculadora de Amortización</h3><p>Consulta tablas detalladas de capital e intereses.</p></a>
+      </div>
+    </section>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/es/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Herramientas y calculadoras precisas, gratuitas y de alta precisión en línea. Cada fórmula está verificada matemáticamente y orientada a la privacidad.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Destacadas</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/es/calculadora-amortizacion">Tabla de Amortización</a></li>
+            <li><a href="/es/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/es/calculadora-porcentajes">Calculadora de Porcentajes</a></li>
+            <li><a href="/es/calculadora-margen">Calculadora de Margen</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/temperature">Convertidor de Temperatura</a></li>
+            <li><a href="/es/currency">Convertidor de Divisas</a></li>
+            <li><a href="/es/length">Convertidor de Longitud</a></li>
+            <li><a href="/es/weight-mass">Peso y Masa</a></li>
+            <li><a href="/es/volume-capacity">Volumen y Capacidad</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Información y Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/about">Acerca de OmniConverter</a></li>
+            <li><a href="/es/contact">Contacto y Soporte</a></li>
+            <li><a href="/es/privacy-policy">Política de Privacidad</a></li>
+            <li><a href="/es/terms">Términos de Servicio</a></li>
+            <li><a href="/es/sitemap">Mapa del Sitio</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Todos los derechos reservados. Cálculos con fines informativos.</span>
+        <span>Plataforma independiente de utilidades digitales de precisión.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menú de navegación";
+    const closeLbl = "Cerrar menú de navegación";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

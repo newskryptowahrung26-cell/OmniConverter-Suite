@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schuldenabbau-Rechner, Schneeball- vs. Lawinenmethode vergleichen | OmniConverter</title>
+  <meta name="description" content="Vergleichen Sie die Schneeballmethode (kleinster Saldo zuerst) mit der Lawinenmethode (höchster Zinssatz zuerst). Berechnet Tilgungsreihenfolge, Laufzeit und Zinsersparnis.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/schuldenabbau-rechner">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/debt-snowball-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-bola-nieve-deudas">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/schuldenabbau-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-quitacao-dividas">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/debt-snowball-calculator">
+  <meta property="og:title" content="Schuldenabbau-Rechner — Schneeball- vs. Lawinenmethode vergleichen | OmniConverter">
+  <meta property="og:description" content="Vergleichen Sie die Schneeballmethode (kleinster Saldo zuerst) mit der Lawinenmethode (höchster Zinssatz zuerst). Berechnet Tilgungsreihenfolge, Laufzeit und Zinsersparnis.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/de/schuldenabbau-rechner">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Schuldenabbau-Rechner — Schneeball- vs. Lawinenmethode vergleichen | OmniConverter">
+  <meta name="twitter:description" content="Vergleichen Sie die Schneeballmethode (kleinster Saldo zuerst) mit der Lawinenmethode (höchster Zinssatz zuerst). Berechnet Tilgungsreihenfolge, Laufzeit und Zinsersparnis.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.6rem 0.72rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.95rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 0.75rem 0 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.6rem 1rem; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+    .oc-row-del { background: transparent; border: 1px solid #fecaca; color: #b91c1c; border-radius: 6px; padding: 0.25rem 0.55rem; cursor: pointer; font-weight: 700; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.9rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.79rem; color: var(--oc-muted, #475569); margin-bottom: 0.28rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.18rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-table-wrap { width: 100%; overflow-x: auto; margin-top: 0.75rem; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; }
+    .oc-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 480px; }
+    .oc-table th, .oc-table td { padding: 0.55rem 0.65rem; text-align: left; border-bottom: 1px solid var(--oc-border, #e2e8f0); }
+    .oc-table th { background: var(--oc-surface-alt, #f1f5f9); font-weight: 600; }
+    .oc-table input { width: 100%; min-width: 72px; box-sizing: border-box; padding: 0.42rem 0.5rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 8px; font-size: 0.88rem; }
+    .oc-two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul, .oc-content-section ol { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Schuldenabbau-Rechner (Schneeball & Lawine)",
+  "url": "https://www.omniconverter.co.uk/de/schuldenabbau-rechner",
+  "description": "Vergleichen Sie die Schneeballmethode (kleinster Saldo zuerst) mit der Lawinenmethode (höchster Zinssatz zuerst). Berechnet Tilgungsreihenfolge, Laufzeit und Zinsersparnis.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "de",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://www.omniconverter.co.uk/de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Schulden- & Kreditrechner",
+      "item": "https://www.omniconverter.co.uk/de/kredittilgungsrechner"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Schuldenabbau-Rechner",
+      "item": "https://www.omniconverter.co.uk/de/schuldenabbau-rechner"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Was unterscheidet Schneeball- und Lawinenmethode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Die Schneeballmethode tilgt den kleinsten Saldo zuerst für schnelle Motivation; die Lawinenmethode tilgt den höchsten Zinssatz zuerst und minimiert die Gesamtzinsen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Nutzen beide Strategien dasselbe Monatsbudget?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Beide arbeiten mit exakt demselben Budget aus Mindestraten plus Zusatzbudget."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was passiert, sobald eine Schuld vollständig getilgt ist?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ihre komplette Mindestrate fließt automatisch in die nächste Prioritätsschuld."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie werden Gleichstände aufgelöst?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Schneeball nach höherem Zinssatz, Lawine nach kleinerem Saldo, danach nach Eingabereihenfolge."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Werden 0%-Kredite unterstützt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, 0%-Kredite werden exakt ohne Zinsen und ohne Rechenfehler getilgt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was passiert, wenn die Mindestrate die Zinsen nicht deckt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Der Rechner erkennt die fehlende Tilgung innerhalb von 1.200 Monaten und zeigt eine klare Warnung."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich auch nur eine Schuld oder 0 Zusatzbudget testen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, beides funktioniert problemlos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ist die Lawinenmethode immer besser?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mathematisch spart sie am meisten Zinsen, doch die Schneeballmethode hilft vielen beim Durchhalten."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Rechnet die Währungsauswahl Kurse um?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein, die Berechnungen sind währungsneutral."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Sind variable Zinsen oder Mahngebühren enthalten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein, es handelt sich um eine Bildungs- und Planungsrechnung mit festen Annahmen."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter-Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/hypothekenrechner" class="oc-nav-item">Finanzen</a>
+        <a href="/de/bmi-rechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/prozentrechner" class="oc-nav-item">Mathematik</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bauwesen</a>
+        <a href="/de/temperature" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/wissenschaftlicher-rechner" class="oc-mobile-nav-link">Wissenschaftlicher Rechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Ratgeber & Blog</a>
+        <a href="/de/sitemap.html" class="oc-mobile-nav-link">Alle Werkzeuge</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/de/">Startseite</a><span>/</span>
+        <a href="/de/finanzrechner">Finanzrechner</a><span>/</span>
+        <span>Schuldenabbau-Rechner</span>
+      </nav>
+      <header class="oc-hero"><h1>Schuldenabbau-Rechner (Schneeball &amp; Lawine)</h1><p>Erfassen Sie mehrere Kredite oder Kreditkarten und vergleichen Sie die Schneeballmethode direkt mit der Lawinenmethode bei identischem Monatsbudget.</p></header>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <section class="oc-tool-card" aria-label="Schuldenabbau-Rechner (Schneeball &amp; Lawine)">
+      <div id="debtError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field"><label for="extraBudget">Zusätzliches Monatsbudget</label><input type="number" id="extraBudget" value="200" min="0" step="25"></div>
+        <div class="oc-field"><label for="debtCurrency">Anzeigewährung</label>
+          <select id="debtCurrency"><option value="$" selected>$ (USD)</option><option value="€">€ (EUR)</option><option value="£">£ (GBP)</option><option value="R$">R$ (BRL)</option></select>
+        </div>
+      </div>
+      <div class="oc-table-wrap">
+        <table class="oc-table">
+          <thead><tr><th>Kredit / Schuld</th><th>Restschuld</th><th>Zinssatz (%)</th><th>Mindestrate</th><th></th></tr></thead>
+          <tbody id="debtBody"></tbody>
+        </table>
+      </div>
+      <div class="oc-actions">
+        <button type="button" id="debtCalcBtn" class="oc-btn-primary">Strategien vergleichen</button>
+        <button type="button" id="debtAddBtn" class="oc-btn-secondary">+ Schuld hinzufügen</button>
+        <button type="button" id="debtSampleBtn" class="oc-btn-secondary">Beispieldaten laden</button>
+      </div>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box"><div class="oc-result-label">Gesamte Anfangsschuld</div><div class="oc-result-value" id="dStart" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Gesamtes Monatsbudget</div><div class="oc-result-value" id="dBudget" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Dauer Schneeball</div><div class="oc-result-value" id="dSnowM" data-raw="0">0</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Zinsen Schneeball</div><div class="oc-result-value" id="dSnowI" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Dauer Lawine</div><div class="oc-result-value" id="dAvalM" data-raw="0">0</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Zinsen Lawine</div><div class="oc-result-value" id="dAvalI" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Zinsunterschied (Lawine vs. Schneeball)</div><div class="oc-result-value" id="dSaved" data-raw="0">$0.00</div></div>
+      </div>
+      <p class="oc-disclaimer">Nur zu Informationszwecken, basiert auf festen Mindestraten und monatlicher Verzinsung (Zins / 12). Tatsächliche Bankkonditionen können abweichen.</p>
+    </section>
+    <script>
+      (function () {
+        const SAMPLE = [["Kreditkarte A",2500,22.9,75],["Privatkredit",6500,11.5,180],["Autokredit",14000,6.8,320]];
+        const M = {"errNoDebt":"Bitte geben Sie mindestens eine aktive Schuld mit positivem Saldo ein.","errNeg":"Restschulden, Zinssätze, Mindestraten und Zusatzbudget dürfen nicht negativ sein.","errUnpayable":"Warnung: Das Monatsbudget deckt die laufenden Zinsen nicht ab oder überschreitet das Limit von 1.200 Monaten (100 Jahren). Erhöhen Sie die monatliche Zahlung.","monthsSuffix":"Monate"};
+        const tbody = document.getElementById('debtBody');
+        function fmtMoney(sym, n) { const s = n < 0 ? '-' : ''; return s + sym + Math.abs(Number(n)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function addRow(name, bal, apr, min) {
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td><input type="text" class="d-name" value="' + (name || 'Debt') + '" aria-label="Eingabewert"></td>' +
+            '<td><input type="number" class="d-bal" min="0" step="any" value="' + (bal !== undefined ? bal : 1000) + '" aria-label="Eingabewert"></td>' +
+            '<td><input type="number" class="d-apr" min="0" max="100" step="0.1" value="' + (apr !== undefined ? apr : 15) + '" aria-label="Eingabewert"></td>' +
+            '<td><input type="number" class="d-min" min="0" step="any" value="' + (min !== undefined ? min : 50) + '" aria-label="Eingabewert"></td>' +
+            '<td><button type="button" class="oc-row-del">&times;</button></td>';
+          tr.querySelector('.oc-row-del').addEventListener('click', () => { tr.remove(); calcDebt(); });
+          tr.querySelectorAll('input').forEach(i => i.addEventListener('change', calcDebt));
+          tbody.appendChild(tr);
+        }
+        function loadSample() { tbody.innerHTML = ''; SAMPLE.forEach(s => addRow(s[0], s[1], s[2], s[3])); calcDebt(); }
+        function simulate(debtsIn, extraBudget, strategy) {
+          const debts = debtsIn.map((d, idx) => ({ ...d, idx, rem: d.bal }));
+          const totalBudget = debts.reduce((s, d) => s + d.min, 0) + extraBudget;
+          let months = 0, totalInt = 0, totalPaid = 0;
+          const MAX_MONTHS = 1200;
+          while (debts.some(d => d.rem > 1e-6) && months < MAX_MONTHS) {
+            months++;
+            for (const d of debts) {
+              if (d.rem > 1e-6) {
+                const intr = d.rem * (d.apr / 100 / 12);
+                d.rem += intr;
+                totalInt += intr;
+              }
+            }
+            let budgetLeft = totalBudget;
+            // Pay minimums first
+            for (const d of debts) {
+              if (d.rem > 1e-6) {
+                const pay = Math.min(d.rem, d.min, budgetLeft);
+                d.rem = Math.max(0, d.rem - pay);
+                budgetLeft -= pay;
+                totalPaid += pay;
+              }
+            }
+            // Priority order for remaining budget
+            const active = debts.filter(d => d.rem > 1e-6).sort((a, b) => {
+              if (strategy === 'snowball') return (a.rem - b.rem) || (b.apr - a.apr) || (a.idx - b.idx);
+              return (b.apr - a.apr) || (a.rem - b.rem) || (a.idx - b.idx);
+            });
+            for (const d of active) {
+              if (budgetLeft <= 1e-8) break;
+              const pay = Math.min(d.rem, budgetLeft);
+              d.rem = Math.max(0, d.rem - pay);
+              budgetLeft -= pay;
+              totalPaid += pay;
+            }
+          }
+          const unpayable = debts.some(d => d.rem > 1e-4);
+          return { months, totalInt, totalPaid, unpayable };
+        }
+        function calcDebt() {
+          const errEl = document.getElementById('debtError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const extra = Number(document.getElementById('extraBudget').value);
+          const sym = document.getElementById('debtCurrency').value;
+          if (!Number.isFinite(extra) || extra < 0) { errEl.textContent = M.errNeg; errEl.classList.add('visible'); return; }
+          const debts = [];
+          for (const tr of Array.from(tbody.querySelectorAll('tr'))) {
+            const bal = Number(tr.querySelector('.d-bal').value);
+            const apr = Number(tr.querySelector('.d-apr').value);
+            const min = Number(tr.querySelector('.d-min').value);
+            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(min) || bal < 0 || apr < 0 || min < 0) {
+              errEl.textContent = M.errNeg; errEl.classList.add('visible'); return;
+            }
+            if (bal > 0) debts.push({ name: tr.querySelector('.d-name').value || 'Debt', bal, apr, min });
+          }
+          if (debts.length === 0) { errEl.textContent = M.errNoDebt; errEl.classList.add('visible'); return; }
+          const totalStart = debts.reduce((s, d) => s + d.bal, 0);
+          const totalBudget = debts.reduce((s, d) => s + d.min, 0) + extra;
+          const snow = simulate(debts, extra, 'snowball');
+          const aval = simulate(debts, extra, 'avalanche');
+          if (snow.unpayable || aval.unpayable) {
+            errEl.textContent = M.errUnpayable; errEl.classList.add('visible'); return;
+          }
+          const setVal = (id, text, raw) => { const el = document.getElementById(id); el.textContent = text; el.setAttribute('data-raw', Number(raw).toFixed(2)); };
+          setVal('dStart', fmtMoney(sym, totalStart), totalStart);
+          setVal('dBudget', fmtMoney(sym, totalBudget), totalBudget);
+          setVal('dSnowM', snow.months + ' ' + M.monthsSuffix, snow.months);
+          setVal('dSnowI', fmtMoney(sym, snow.totalInt), snow.totalInt);
+          setVal('dAvalM', aval.months + ' ' + M.monthsSuffix, aval.months);
+          setVal('dAvalI', fmtMoney(sym, aval.totalInt), aval.totalInt);
+          setVal('dSaved', fmtMoney(sym, snow.totalInt - aval.totalInt), snow.totalInt - aval.totalInt);
+        }
+        document.getElementById('debtCalcBtn').addEventListener('click', calcDebt);
+        document.getElementById('debtAddBtn').addEventListener('click', () => { addRow('New Debt', 1500, 14.9, 50); calcDebt(); });
+        document.getElementById('debtSampleBtn').addEventListener('click', loadSample);
+        ['extraBudget', 'debtCurrency'].forEach(id => document.getElementById(id).addEventListener('change', calcDebt));
+        loadSample();
+      })();
+    </script>
+      <article class="oc-main-editorial oc2-card">
+
+      <section class="oc-content-section">
+        <h2>Wie der Schuldenabbau-Rechner funktioniert</h2>
+        <p>Bei mehreren parallel laufenden Krediten oder Kreditkarten vergleicht dieser Rechner die <strong>Schneeballmethode</strong> (kleinster Saldo zuerst für schnelle Erfolgserlebnisse) direkt mit der <strong>Lawinenmethode</strong> (höchster Zinssatz zuerst für minimale Gesamtzinsen). Beide Strategien nutzen exakt dasselbe monatliche Gesamtbudget aus allen anfänglichen Mindestraten plus Ihrem frei wählbaren Zusatzbudget; freiwerdende Raten werden sofort auf den nächsten Kredit umgeleitet.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Monatliche Simulation, Gleichstandsregeln und Grenzen</h2>
+        <p>In jedem Monat werden Zinsen (<code>Saldo × Zins / 100 / 12</code>) verbucht, Mindestraten ohne Überzahlung geleistet und sämtliche Restmittel der jeweiligen Prioritätsschuld zugeführt. Gleichstände löst die Schneeballmethode über den höheren Zinssatz, die Lawinenmethode über den kleineren Saldo. Unbezahlbare Konstellationen werden am Limit von 1.200 Monaten sauber erkannt und gemeldet.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Schneeballmethode vs. Lawinenmethode: Welche Strategie passt zu Ihnen?</h2>
+        <p>Die Verhaltensökonomie zeigt deutlich, dass ein realistisch durchgehaltener Tilgungsplan wertvoller ist als ein theoretisch optimales Modell, das nach wenigen Monaten abgebrochen wird. Prüfen Sie nach Eingabe Ihrer realen Kredite zunächst das Feld <strong>Zinsunterschied (Lawine vs. Schneeball)</strong>. Spart die Lawinenmethode über mehrere Jahre nur einen kleinen Betrag, während die Schneeballmethode Ihre erste Kreditkarte deutlich früher vollständig tilgt, sorgt der schnelle Erfolg oft für die nötige Motivation. Liegt dagegen ein großer Saldo zu 22% Zinsen neben einem kleinen Kredit zu 6% Zinsen, spart die Lawinenmethode meist tausende Euro bzw. Dollar.</p>
+        <p>Testen Sie außerdem, wie stark bereits <code>50 $</code> oder <code>100 $</code> mehr im Feld <strong>Zusätzliches Monatsbudget</strong> die Laufzeit verkürzen. Häufig bringt eine moderate Erhöhung des Monatsbudgets eine größere Zinsersparnis als der Unterschied zwischen beiden Methoden allein. Behalten Sie parallel eine kleine Notfallrücklage, damit unerwartete Reparaturen nicht sofort neue Kreditkartenschulden auslösen.</p>
+        <p>Sobald der letzte Kredit vollständig abbezahlt ist, leiten Sie das gesamte freigewordene Monatsbudget direkt in Ihren Sparziel- oder Vermögensaufbauplan um. Da Ihr Haushalt bereits an dieses monatliche Budget gewöhnt ist, gelingt der Übergang von der Schuldenfreiheit zum Vermögensaufbau mühelos.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Simulationslogik, Grenzfälle und Praxis-Checkliste</h2>
+        <p>Beide Strategien laufen unter exakt demselben monatlichen Gesamtbudget (Summe aller anfänglichen Mindestraten plus Zusatzbudget). Jeder Monat verbucht Zinsen nach <code>Saldo × Zins / 100 / 12</code>, deckt Mindestraten ohne Überzahlung und leitet alle freien Mittel, auch innerhalb desselben Monats bei vollständiger Tilgung einer Position, sofort an die nächste Prioritätsschuld weiter. Sonderfälle wie eine einzelne Schuld, 0%-Finanzierungen, identische Salden, identische Zinssätze, 0 Zusatzbudget sowie unbezahlbare Konstellationen (Mindestrate kleiner als Monatszins) werden deterministisch und fehlerfrei verarbeitet; unbezahlbare Fälle stoppen sicher bei 1.200 Monaten mit klarem Hinweis.</p>
+        <p>Vor dem Start empfiehlt sich eine kurze Bestandsaufnahme anhand Ihrer aktuellen Kontoauszüge: exakte Restschuld, aktueller Jahreszins, feste Mindestrate sowie etwaige ablaufende 0%-Aktionszeiträume. Aktualisieren Sie Ihre Einträge regelmäßig nach Sonderzahlungen oder abgeschlossenen Krediten, damit Tilgungsreihenfolge und Zieldatum jederzeit realistisch bleiben.</p>
+        <p>Beachten Sie, dass beide Methoden voraussetzen, dass keine neuen Schulden auf den laufenden Konten entstehen und jede freiwerdende Rate konsequent in die nächste Schuld umgeleitet wird. Prüfen Sie bei sehr hohen Zinssätzen zusätzlich unseren Umschuldungsrechner, um festzustellen, ob eine zinsgünstigere Umschuldung den Schuldenabbau noch weiter beschleunigt.</p>
+        <p>Da sämtliche Berechnungen währungsneutral arbeiten und keinerlei länderspezifische Steuer- oder Vertragsannahmen unterstellen, eignet sich der Rechner weltweit für private Haushalte ebenso wie für den schnellen Vergleich verschiedener Tilgungsbudgets.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Wie Zinsen bei Kreditkarten, Ratenkrediten und Autokrediten wirken</h2>
+        <p>Wer versteht, wie monatliche Zinsen auf offene Salden wirken, erkennt sofort, warum reine Mindestraten bei hochverzinsten Kreditkarten so teuer sind. Bei <code>5.000 $</code> Saldo und <code>24%</code> Jahreszins (<code>2%</code> pro Monat) fallen allein im ersten Monat <code>100 $</code> Zinsen an. Beträgt die Mindestrate <code>125 $</code>, fließen nur <code>25 $</code> in die echte Tilgung, die Rückzahlung dauert über sechs Jahre und kostet tausende Dollar an Zinsen. Schon <code>100 $</code> monatliches Zusatzbudget verfünffachen die anfängliche Tilgung und verkürzen die Laufzeit um Jahre.</p>
+        <p>Genau deshalb kombinieren Schneeball- und Lawinenmethode zwei Hebel: ein festes monatliches Zusatzbudget oberhalb der Mindestraten sowie das konsequente Weiterleiten jeder freiwerdenden Rate auf den nächsten Kredit. Selbst ein bescheidener Start mit <code>50 $</code> Zusatzbudget entfaltet durch den Schneeballeffekt von Monat zu Monat größere Wirkung.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>0%-Finanzierungen, Gleichstände und nachhaltige Schuldenfreiheit</h2>
+        <p>Bei parallel laufenden 0%-Finanzierungen stellt die Lawinenmethode den zinsfreien Kredit automatisch ans Ende der Reihenfolge, während jeder freie Euro hochverzinste Schulden reduziert. Die Schneeballmethode kann eine kleine 0%-Position früher ablösen, um rasch eine monatliche Rate freizusetzen. Prüfen Sie bei Aktionsfinanzierungen stets, ob nach Ablauf der 0%-Phase reguläre Zinsen greifen.</p>
+        <p>Gleichstände werden deterministisch aufgelöst: Bei gleichem Saldo bevorzugt die Schneeballmethode den höheren Zinssatz; bei gleichem Zinssatz bevorzugt die Lawinenmethode den kleineren Saldo. Überzahlungen sind ausgeschlossen, und sobald ein Kredit innerhalb eines Monats vollständig getilgt wird, fließt der Restbetrag noch im selben Monat direkt in die nächste Prioritätsschuld. Unbezahlbare Konstellationen werden am Limit von 1.200 Monaten sauber erkannt und gemeldet.</p>
+        <p>Prüfen Sie Ihre aktuellen Kontoauszüge vor dem Start, stoppen Sie neue Kreditkartenkäufe auf den laufenden Konten und aktualisieren Sie Ihre Daten jedes Quartal. Sobald die letzte Schuld auf Null steht, leiten Sie das gesamte bisherige Tilgungsbudget direkt in Ihren Sparziel- oder Vermögensaufbauplan um. Da Ihr Haushalt bereits an diesen monatlichen Betrag gewöhnt ist, wächst Ihr Nettovermögen danach fast wie von selbst.</p>
+        <p>Der direkte Zahlenvergleich von Laufzeit, Gesamtzinsen und Zinsunterschied zwischen Schneeball- und Lawinenmethode nimmt dem Thema Schuldenabbau die Unsicherheit und ersetzt Bauchgefühl durch einen klaren, monatlich überprüfbaren Fahrplan bis zur vollständigen Schuldenfreiheit.</p>
+      </section>
+    
+
+<section class="oc-section-card">
+  <h2>Mindestzahlungen, negative Tilgung und Tilgungsgeschwindigkeit verstehen</h2>
+  <p>Ein weit verbreiteter Irrtum bei Verbraucherkrediten besteht darin, dass die Zahlung der vereinbarten Mindestrate automatisch zu einem zügigen Schuldenabbau führt. Tatsächlich werden Mindestraten bei Kreditkarten oder Rahmenkrediten oft sehr niedrig angesetzt. Liegt die monatliche Mindestzahlung unter den monatlich anfallenden Sollzinsen, entsteht eine negative Tilgung: Die nicht gedeckten Zinsen werden dem offenen Saldo zugeschlagen, sodass die Restschuld trotz regelmäßiger Zahlungen weiter anwächst. Unser Schuldenabbau-Rechner prüft diese Bedingung automatisch und warnt sofort vor nicht tilgbaren Verbindlichkeiten.</p>
+  <p>Die Tilgungsgeschwindigkeit beschreibt, wie stark Ihre Gesamtverschuldung sinkt, sobald einzelne Kredite vollständig abbezahlt sind. Sowohl bei der Schneeballmethode als auch bei der Lawinenmethode bleibt Ihr monatliches Gesamtbudget unverändert. Sobald der erste Kredit bei null steht, fließt dessen bisherige Mindestrate vollständig als zusätzliche Sondertilgung in den nächsten priorisierten Kredit. Durch diesen Rollover-Effekt beschleunigt sich der Schuldenabbau im Verlauf des Plans deutlich.</p>
+  <h3>Praxisnahe Leitlinien für Ihr monatliches Zusatzbudget</h3>
+  <ul>
+    <li><strong>Nachhaltige Sondertilgung wählen:</strong> Ein realistischer monatlicher Zusatzbetrag ist langfristig wirksamer als ein zu knapp kalkuliertes Budget, das bei unerwarteten Ausgaben wieder zu neuen Dispo- oder Kreditkartenschulden führt.</li>
+    <li><strong>Kleinen Notgroschen absichern:</strong> Eine liquide Reserve verhindert, dass Reparaturen oder Nachzahlungen Ihren Tilgungsplan unterbrechen.</li>
+    <li><strong>Sonderzahlungen gezielt einsetzen:</strong> Steuerrückerstattungen, Urlaubs- oder Weihnachtsgeld lassen sich direkt über eine Reduzierung des Startsaldos simulieren, um die genaue Zeit- und Zinsersparnis zu prüfen.</li>
+    <li><strong>Sondertilgungsrechte prüfen:</strong> Prüfen Sie bei Ratenkrediten vorab, ob kostenlose Sondertilgungen vereinbart sind oder eine Vorfälligkeitsentschädigung anfällt.</li>
+    <li><strong>Variable Zinssätze regelmäßig aktualisieren:</strong> Bei Rahmenkrediten oder Dispositionskrediten empfiehlt sich eine vierteljährliche Aktualisierung der Zinssätze im Rechner.</li>
+  </ul>
+  <h3>Umschuldung im Vergleich zum strukturierten Schuldenabbau</h3>
+  <p>Viele Haushalte vergleichen die Lawinenmethode mit einem klassischen Umschuldungskredit. Eine Umschuldung bündelt mehrere Verträge zu einer festen Monatsrate und kann den durchschnittlichen Effektivzins senken. Sie lohnt sich jedoch nur, wenn der neue Zinssatz inklusive etwaiger Gebühren günstiger ist als die Zinsersparnis eines strukturierten Tilgungsplans und keine neuen Konsumschulden auf den freigewordenen Kreditlinien entstehen.</p>
+</section>
+
+<section class="oc-section-card">
+  <h2>Typische Stolperfallen beim Schuldenabbau und wie Sie sie vermeiden</h2>
+  <p>Selbst ein rechnerisch optimaler Tilgungsplan kann ins Stocken geraten, wenn im Alltag typische Stolperfallen übersehen werden. Besonders häufig führen unregelmäßige Jahreskosten, wie Kfz-Versicherung, Betriebskostenabrechnungen oder Wartungsrechnungen, dazu, dass Haushalte kurzfristig wieder ihren Dispositionskredit oder die Kreditkarte belasten. Wer solche absehbaren Sonderausgaben vorab auf monatliche Rücklagen verteilt, schützt sein monatliches Zusatzbudget und hält die Tilgungskette stabil.</p>
+  <p>Ein weiterer wichtiger Punkt betrifft die vertraglichen Rahmenbedingungen in Deutschland und Europa. Bei vielen Ratenkrediten sind kostenlose Sondertilgungen auf einen bestimmten Prozentsatz pro Jahr begrenzt oder mit einer gesetzlich gedeckelten Vorfälligkeitsentschädigung von maximal 1,0 % (bzw. 0,5 % bei einer Restlaufzeit unter zwölf Monaten) verbunden. Bei Dispositionskrediten, Rahmenkrediten und Kreditkarten mit Teilzahlungsfunktion sind hingegen jederzeit beliebige Rückzahlungen ohne Gebühr möglich. Genau dort entfaltet das monatliche Zusatzbudget der Lawinen- oder Schneeballmethode seine größte sofortige Wirkung.</p>
+  <h3>Schritt-für-Schritt-Checkliste für Ihren persönlichen Tilgungsstart</h3>
+  <ul>
+    <li><strong>Vollständige Bestandsaufnahme:</strong> Notieren Sie für jede Verbindlichkeit den aktuellen Restsaldo, den effektiven Jahreszins und die vertraglich vereinbarte Mindestrate aus dem letzten Kontoauszug.</li>
+    <li><strong>Sondertilgungsregeln prüfen:</strong> Kennzeichnen Sie Kredite mit jederzeit freier Rückzahlung und prüfen Sie bei Ratenkrediten die kostenfreien Sondertilgungsgrenzen.</li>
+    <li><strong>Strategie bewusst wählen:</strong> Wählen Sie die Lawinenmethode, wenn Sie die Gesamtzinskosten minimieren möchten, oder die Schneeballmethode, wenn schnelle erste Teilerfolge Ihre Motivation stärken.</li>
+    <li><strong>Daueraufträge automatisieren:</strong> Richten Sie feste Überweisungen direkt nach Gehaltseingang ein, damit Mindestraten und Zusatzbudget zuverlässig vor Konsumausgaben abgebucht werden.</li>
+    <li><strong>Fortschritt monatlich abgleichen:</strong> Aktualisieren Sie nach jeder abgeschlossenen Teilrückzahlung Ihre Übersicht, um die verkürzte Restlaufzeit und die eingesparten Zinsen schwarz auf weiß zu verfolgen.</li>
+  </ul>
+  <h3>Wann eine Kombination aus Notgroschen und Schuldenabbau sinnvoll ist</h3>
+  <p>In der Praxis empfiehlt sich fast immer ein zweistufiger Ansatz: Zuerst wird ein kleiner, sofort verfügbarer Notgroschen auf einem separaten Tagesgeldkonto aufgebaut, während alle laufenden Mindestraten pünktlich bedient werden. Sobald diese Sicherheitsreserve steht, fließt jeder darüber hinausgehende monatliche Überschuss konsequent in das Zusatzbudget Ihres Tilgungsplans. Nach der vollständigen Schuldenfreiheit kann die gesamte bisherige Monatsrate nahtlos in den langfristigen Vermögensaufbau umgeleitet werden. Auf diese Weise verwandelt sich Ihre bisherige Schuldenbelastung ohne zusätzlichen Lebensstandardverlust direkt in eine nachhaltige Sparquote für Altersvorsorge, Rücklagen und finanzielle Unabhängigkeit. So behalten Sie jederzeit volle Transparenz über Zinskosten, Restlaufzeiten und Ihren persönlichen Fortschritt hin zu einem schuldenfreien Haushalt.</p>
+</section>
+      </article>
+    
+
+<section class="oc-faq-section" id="faq"><h2>Häufig gestellte Fragen zum Schuldenabbau-Rechner</h2><div class="oc-faq-list"><details class="oc-faq-item"><summary>Was unterscheidet Schneeball- und Lawinenmethode?</summary><p>Die Schneeballmethode tilgt den kleinsten Saldo zuerst für schnelle Motivation; die Lawinenmethode tilgt den höchsten Zinssatz zuerst und minimiert die Gesamtzinsen.</p></details>
+<details class="oc-faq-item"><summary>Nutzen beide Strategien dasselbe Monatsbudget?</summary><p>Ja. Beide arbeiten mit exakt demselben Budget aus Mindestraten plus Zusatzbudget.</p></details>
+<details class="oc-faq-item"><summary>Was passiert, sobald eine Schuld vollständig getilgt ist?</summary><p>Ihre komplette Mindestrate fließt automatisch in die nächste Prioritätsschuld.</p></details>
+<details class="oc-faq-item"><summary>Wie werden Gleichstände aufgelöst?</summary><p>Schneeball nach höherem Zinssatz, Lawine nach kleinerem Saldo, danach nach Eingabereihenfolge.</p></details>
+<details class="oc-faq-item"><summary>Werden 0%-Kredite unterstützt?</summary><p>Ja, 0%-Kredite werden exakt ohne Zinsen und ohne Rechenfehler getilgt.</p></details>
+<details class="oc-faq-item"><summary>Was passiert, wenn die Mindestrate die Zinsen nicht deckt?</summary><p>Der Rechner erkennt die fehlende Tilgung innerhalb von 1.200 Monaten und zeigt eine klare Warnung.</p></details>
+<details class="oc-faq-item"><summary>Kann ich auch nur eine Schuld oder 0 Zusatzbudget testen?</summary><p>Ja, beides funktioniert problemlos.</p></details>
+<details class="oc-faq-item"><summary>Ist die Lawinenmethode immer besser?</summary><p>Mathematisch spart sie am meisten Zinsen, doch die Schneeballmethode hilft vielen beim Durchhalten.</p></details>
+<details class="oc-faq-item"><summary>Rechnet die Währungsauswahl Kurse um?</summary><p>Nein, die Berechnungen sind währungsneutral.</p></details>
+<details class="oc-faq-item"><summary>Sind variable Zinsen oder Mahngebühren enthalten?</summary><p>Nein, es handelt sich um eine Bildungs- und Planungsrechnung mit festen Annahmen.</p></details></div></section>
+<section class="oc-related-section"><h2>Verwandte Schulden- &amp; Finanzrechner</h2><div class="oc-related-grid"><a class="oc-related-card" href="/de/kredittilgungsrechner"><h3>Kredittilgungsrechner</h3><p>Berechnen Sie den Effekt von Sondertilgungen auf einen Kredit.</p></a>
+<a class="oc-related-card" href="/de/umschuldungsrechner"><h3>Umschuldungsrechner</h3><p>Prüfen Sie, ob sich eine Umschuldung finanziell lohnt.</p></a>
+<a class="oc-related-card" href="/de/nettovermoegen-rechner"><h3>Nettovermögen-Rechner</h3><p>Stellen Sie Vermögen und Verbindlichkeiten übersichtlich gegenüber.</p></a>
+<a class="oc-related-card" href="/de/sparziel-rechner"><h3>Sparziel-Rechner</h3><p>Planen Sie Ihren Vermögensaufbau nach der Schuldenfreiheit.</p></a></div></section>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter-Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Jede Formel ist mathematisch geprüft und datenschutzfreundlich.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/tilgungsrechner">Tilgungsrechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Gewinnspannen-Rechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Einheitenumrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+            <li><a href="/de/volume-capacity">Volumen &amp; Kapazität</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Info &amp; Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über OmniConverter</a></li>
+            <li><a href="/de/contact">Kontakt &amp; Support</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Alle Rechte vorbehalten. Berechnungen dienen Informationszwecken.</span>
+        <span>Unabhängige Plattform für präzise digitale Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Navigationsmenü öffnen";
+    const closeLbl = "Navigationsmenü schließen";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

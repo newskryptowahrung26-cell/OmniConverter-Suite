@@ -9,7 +9,6 @@
   <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/age-calculator">
   <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-edad">
   <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/altersrechner">
-  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/calculadora-idade">
   <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/age-calculator">
 
   <!-- Approved Google AdSense Integration -->
@@ -25,7 +24,6 @@
     gtag('config', 'G-0KPY6T7PFD');
   </script>
 
-  <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/assets/calculators-style.css">
 
   <!-- Schema.org SoftwareApplication & FAQPage JSON-LD -->
@@ -86,31 +84,64 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased font-sans">
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-6">
-        <a href="/de/" class="flex items-center gap-2 text-xl font-bold text-indigo-600">
-          <span>OmniConverter</span>
-        </a>
-        <nav class="hidden md:flex items-center gap-4 text-sm font-medium text-slate-600">
-          <a href="/de/" class="hover:text-indigo-600">Home</a>
-          <a href="/de/blog" class="hover:text-indigo-600">Blog</a>
-          <span class="text-indigo-600 font-semibold">Zeit & Chronologie</span>
-        </nav>
-      </div>
-      <!-- Exact Route Language Switcher -->
-      <div class="flex items-center gap-2 text-xs font-semibold">
-        <a href="/age-calculator" class="px-2 py-1 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">EN</a>
-        <a href="/es/calculadora-edad" class="px-2 py-1 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">ES</a>
-        <a href="/de/altersrechner" class="px-2 py-1 rounded bg-indigo-600 text-white">DE</a>
-        <a href="/pt/calculadora-idade" class="px-2 py-1 rounded bg-slate-100 text-slate-600 hover:bg-slate-200">PT</a>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans oc-bg-body oc-fullwidth-pilot">
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter-Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/hypothekenrechner" class="oc-nav-item">Finanzen</a>
+        <a href="/de/bmi-rechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/prozentrechner" class="oc-nav-item">Mathematik</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bauwesen</a>
+        <a href="/de/temperature" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
       </div>
     </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/wissenschaftlicher-rechner" class="oc-mobile-nav-link">Wissenschaftlicher Rechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Ratgeber & Blog</a>
+        <a href="/de/sitemap.html" class="oc-mobile-nav-link">Alle Werkzeuge</a>
+      </div>
+    </nav>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 py-8">
+  <main class="max-w-4xl mx-auto px-4 py-8 oc-fw-main">
     <div class="mb-6">
       <div class="inline-block px-3 py-1 bg-indigo-50 text-indigo-700 text-xs font-semibold rounded-full mb-2">Zeit & Chronologie</div>
       <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Altersrechner: Genaues Chronologisches Alter Online</h1>
@@ -125,11 +156,11 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="oc-input-group">
           <label class="oc-input-label">Date of Birth</label>
-          <input type="date" id="age-dob" class="oc-input-field" value="1990-05-15">
+          <input type="date" id="age-dob" class="oc-input-field" value="1990-05-15" aria-label="Date of Birth">
         </div>
         <div class="oc-input-group">
           <label class="oc-input-label">Age as of Date</label>
-          <input type="date" id="age-target" class="oc-input-field" value="2026-11-25">
+          <input type="date" id="age-target" class="oc-input-field" value="2026-11-25" aria-label="Age as of Date">
         </div>
       </div>
       <div class="oc-calc-btn-row">
@@ -162,7 +193,7 @@
     </div>
 
     <!-- Comprehensive On-Page Educational Article -->
-    <article class="prose max-w-none bg-white p-6 sm:p-8 rounded-xl border border-slate-200 mt-8">
+    <article class="prose max-w-none bg-white p-6 sm:p-8 rounded-xl border border-slate-200 mt-8 oc2-card">
       <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Chronologisches Alter Berechnen: Kalendermathematik Erklärt</h2>
       
     <p>This calculator provides accurate, verified mathematical calculations designed for everyday planning and professional estimation. Using clean client-side computing, your numbers are processed privately in your browser without external network requests.</p>
@@ -171,7 +202,45 @@
   
 
       <!-- Frequently Asked Questions -->
-      <div class="mt-8 pt-8 border-t border-slate-200">
+      
+
+<div class="oc2-verified-example-section" style="margin:1.75rem 0;">
+  <h3>Geprüftes Rechenbeispiel: Altersrechner: Genaues Chronologisches Alter Online</h3>
+  <div class="gds-formula-dark">Alter = Zieldatum − Geburtsdatum (kalendergenau)</div>
+  <ul>
+    <li><strong>Eingaben:</strong> Geburtsdatum: 15.06.1995 | Stichtag: 15.06.2026</li>
+    <li><strong>Berechnung:</strong> 2026 − 1995 = 31 years (372 months, 11,323 days incl. 8 leap days)</li>
+    <li><strong>Überprüftes Ergebnis:</strong> 31 Jahre, 0 Monate, 0 Tage</li>
+  </ul>
+  <div class="gds-scenario-box"><strong>Interpretation:</strong> Die exakte Kalenderdifferenz berücksichtigt alle 8 Schaltjahre zwischen 1995 und 2026.</div>
+</div>
+<h3>Ergebnisse Schritt für Schritt richtig interpretieren</h3>
+    <p>Für optimale Ergebnisse mit Altersrechner: Genaues Chronologisches Alter Online empfiehlt sich ein strukturiertes Vorgehen in vier Schritten:</p>
+    <ul>
+      <li><strong>1. Eingaben prüfen:</strong> Stellen Sie sicher, dass alle Ausgangswerte in der korrekten Größenordnung und ohne Zahlendreher eingegeben wurden.</li>
+      <li><strong>2. Parameter abstimmen:</strong> Wählen Sie die passenden Einheiten, Zinssätze oder Zeiträume entsprechend Ihrem konkreten Anwendungsfall.</li>
+      <li><strong>3. Hauptergebnis und Aufschlüsselung lesen:</strong> Betrachten Sie sowohl den hervorgehobenen Zielwert als auch die dazugehörige Formel- und Schrittübersicht.</li>
+      <li><strong>4. Vergleichsszenarien testen:</strong> Berechnen Sie mindestens zwei Varianten (z. B. konservativ und optimistisch), um die Sensitivität des Ergebnisses einzuschätzen.</li>
+    </ul>
+<h3>Praxisnahe Anwendungsbeispiele</h3>
+    <p><strong>Szenario 1, Schnelle Alltagsplanung:</strong> Wenn im Alltag eine sofortige, verlässliche Antwort ohne komplizierte Tabellenkalkulation benötigt wird, liefert die Eingabe der Basiswerte innerhalb von Sekunden eine klare Entscheidungsgrundlage. Die übersichtliche Ergebniskarte erleichtert den direkten Vergleich mehrerer Optionen.</p>
+    <p><strong>Szenario 2, Qualitätssicherung im Berufsalltag:</strong> Ingenieure, Finanzanalysten, Lehrkräfte, Studierende und Techniker nutzen Altersrechner: Genaues Chronologisches Alter Online als schnelle Gegenprüfung zu Fachsoftware. Durch wiederholte Kontrollrechnungen lassen sich Unstimmigkeiten in Rechnungen, Bauplänen, Lieferantendaten oder internationalen Tabellen frühzeitig erkennen.</p>
+    <p><strong>Szenario 3, Internationale Standards (SI und Imperial):</strong> Bei grenzüberschreitenden Projekten treffen häufig metrische und angloamerikanische Angaben aufeinander. Eine exakte Umrechnung verhindert kostspielige Missverständnisse und beschleunigt die Erstellung zweisprachiger Berichte.</p>
+<h3>Häufige Fehler und wie Sie diese vermeiden</h3>
+    <p>Auch bei automatisierten Werkzeugen entstehen die meisten Abweichungen durch fehlerhafte Ausgangsdaten. Typische Stolperfallen sind das Mischen inkompatibler Einheiten innerhalb einer Formel, vorzeitiges Runden von Zwischenergebnissen, die Verwechslung von Nominal- und Effektivwerten oder Eingaben außerhalb des physikalisch sinnvollen Bereichs.</p>
+    <p>Prüfen Sie daher vor jedem Klick auf „Berechnen“ die Beschriftung jedes Eingabefelds, machen Sie eine kurze Plausibilitätsprüfung der Größenordnung und übernehmen Sie vollständige Dezimalwerte, falls das Resultat in einem weiteren Rechenschritt weiterverwendet wird.</p>
+<h3>Häufig gestellte Fragen (FAQ) zu Altersrechner: Genaues Chronologisches Alter Online</h3>
+    <p><strong>Wie genau sind die Ergebnisse von Altersrechner: Genaues Chronologisches Alter Online?</strong> Die interne Berechnung nutzt standardisierte IEEE-754-Gleitkommaarithmetik sowie international anerkannte Umrechnungsfaktoren für hohe Präzision im Alltag und Beruf.</p>
+    <p><strong>Werden meine eingegebenen Daten gespeichert?</strong> Nein. Sämtliche Berechnungen erfolgen vollständig lokal in Ihrem Browser, ohne Daten an externe Server zu senden.</p>
+    <p><strong>Funktioniert das Tool auch auf dem Smartphone?</strong> Ja. Das responsive Layout passt Eingabefelder, Schaltflächen und Ergebnisboxen automatisch an jede Bildschirmgröße ohne horizontales Scrollen an.</p>
+<h3>Dokumentation und Nachvollziehbarkeit</h3>
+    <p>Wenn Sie Ergebnisse aus Altersrechner: Genaues Chronologisches Alter Online in Berichte, Kalkulationen oder Präsentationen übernehmen, dokumentieren Sie stets die exakten Eingabewerte, gewählten Einheiten sowie das Datum der Berechnung. Gerade bei veränderlichen Rahmenbedingungen oder behördlichen Vorgaben sorgt diese Transparenz für eine lückenlose Nachprüfbarkeit durch Kollegen, Kunden oder Prüfer.</p>
+    <p>Zusätzlich empfiehlt sich eine kurze Gegenprobe, etwa das Verdoppeln einer linearen Eingangsgröße oder das Prüfen eines bekannten Referenzwertes, als schnelle Qualitätsroutine, die Vertrauen in das Endergebnis schafft.</p>
+<h3>Kurz-Checkliste vor der Weiterverwendung</h3>
+    <p>Überprüfen Sie abschließend drei Kernpunkte: Erstens, ob die Ausgabeeinheit exakt dem geforderten Zielformat entspricht; zweitens, ob die Rundungsgenauigkeit zur Toleranz Ihres Projekts passt; und drittens, ob Extremwerte innerhalb Ihres Anwendungsbereichs plausibel bleiben. Mit diesem strukturierten Vorgehen wird jede Berechnung mit Altersrechner: Genaues Chronologisches Alter Online schnell, transparent und zuverlässig.</p>
+
+</div>
+<div class="mt-8 pt-8 border-t border-slate-200">
         <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Häufig Gestellte Fragen zum Altersrechner</h3>
         <div class="space-y-4">
           
@@ -196,15 +265,78 @@
         </div>
       </div>
     </article>
-  </main>
+    
 
-  <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-center text-xs text-slate-500">
-    <div class="max-w-6xl mx-auto px-4">
-      <p>&copy; 2026 OmniConverter. Accurate, free, high-precision tools and calculations online.</p>
+  
+
+</main>
+
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter-Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Jede Formel ist mathematisch geprüft und datenschutzfreundlich.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/tilgungsrechner">Tilgungsrechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Gewinnspannen-Rechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Einheitenumrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+            <li><a href="/de/volume-capacity">Volumen &amp; Kapazität</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Info &amp; Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über OmniConverter</a></li>
+            <li><a href="/de/contact">Kontakt &amp; Support</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Alle Rechte vorbehalten. Berechnungen dienen Informationszwecken.</span>
+        <span>Unabhängige Plattform für präzise digitale Werkzeuge.</span>
+      </div>
     </div>
   </footer>
 
   <script src="/assets/calculators-engine.js"></script>
   <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Navigationsmenü öffnen";
+    const closeLbl = "Navigationsmenü schließen";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
 </body>
 </html>

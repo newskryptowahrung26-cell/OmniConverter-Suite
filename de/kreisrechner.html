@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kreisrechner, Radius, Durchmesser, Umfang &amp; Fläche berechnen | OmniConverter</title>
+  <meta name="description" content="Kostenloser Online-Kreisrechner. Berechnen Sie Radius, Durchmesser, Umfang und Flächeninhalt aus jedem bekannten Maß mit Einheitenumrechnung und Schritt-für-Schritt-Formeln.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/kreisrechner">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/circle-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-circulo">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/kreisrechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-circulo">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/circle-calculator">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Kreisrechner",
+  "url": "https://www.omniconverter.co.uk/de/kreisrechner",
+  "description": "Kostenloser Online-Kreisrechner. Berechnen Sie Radius, Durchmesser, Umfang und Flächeninhalt aus jedem bekannten Maß mit Einheitenumrechnung und Schritt-für-Schritt-Formeln.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "de",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://www.omniconverter.co.uk/de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Mathe-Rechner",
+      "item": "https://www.omniconverter.co.uk/de/wissenschaftlicher-rechner"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Kreisrechner",
+      "item": "https://www.omniconverter.co.uk/de/kreisrechner"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie berechnet man die Fläche eines Kreises aus dem Radius?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiplizieren Sie π (ca. 3,14159265) mit dem Quadrat des Radius: A = πr². Ein Kreis mit 5 m Radius hat eine Fläche von π × 25 ≈ 78,5398 m²."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welcher Zusammenhang besteht zwischen Radius und Durchmesser?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Der Durchmesser ist stets genau doppelt so groß wie der Radius (d = 2r), und der Radius entspricht der Hälfte des Durchmessers (r = d / 2)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie berechnet man den Umfang eines Kreises?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Verwenden Sie U = 2πr bei bekanntem Radius oder U = πd bei bekanntem Durchmesser. Beide Formeln liefern exakt denselben Umfang."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie findet man den Radius, wenn nur die Fläche bekannt ist?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Teilen Sie die Fläche durch π und ziehen Sie die Quadratwurzel: r = √(A / π). Daraus folgen sofort Durchmesser und Umfang."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie berechnet man den Radius aus dem Umfang?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Teilen Sie den Umfang durch 2π: r = U / (2π). Der Durchmesser ergibt sich direkt aus d = U / π."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum unterscheiden sich Flächen- und Längenumrechnungen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Flächen sind zweidimensional, daher wird der Umrechnungsfaktor quadriert: 1 m = 100 cm, aber 1 m² = 10.000 cm²; ebenso gilt 1 ft² = 144 in²."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Darf ein Kreis den Radius oder die Fläche null haben?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, ein entarteter Kreis mit Radius 0 entspricht einem einzelnen Punkt mit Durchmesser 0, Umfang 0 und Fläche 0. Negative Maße sind dagegen ungültig."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welchen Wert für π nutzt dieser Kreisrechner?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Alle Zwischenschritte nutzen 64-Bit-Gleitkomma-π (3.141592653589793). Erst das angezeigte Endergebnis wird lesefreundlich gerundet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich Zoll eingeben und Zentimeter ausgeben lassen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Wählen Sie Zoll als Eingabeeinheit und Zentimeter als Ausgabeeinheit. Der Rechner rechnet Längen und Quadratflächen exakt um (1 in = 2,54 cm)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wo werden Kreisberechnungen im Alltag und in der Technik gebraucht?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bei Rohrquerschnitten, runden Tischen, Gartenbeeten, Radumfängen, Architektur-Bögen, Maschinenteilen und beim Flächenvergleich runder Objekte."
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .oc-calc-shell { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .oc-breadcrumb { font-size: 0.88rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero-h1 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); margin: 0 0 0.6rem; line-height: 1.2; color: var(--oc-text, #0f172a); }
+    .oc-hero-intro { font-size: 1.03rem; color: var(--oc-muted, #334155); margin: 0 0 1.4rem; max-width: 78ch; line-height: 1.6; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.4rem; box-shadow: 0 8px 24px rgba(15,23,42,0.06); margin-bottom: 1.5rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.86rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.78rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-input-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1rem 0; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.68rem 1.35rem; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+    .oc-btn-secondary { background: transparent; color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.1rem; font-weight: 600; font-size: 0.92rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.9rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.79rem; color: var(--oc-muted, #475569); margin-bottom: 0.28rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.15rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-steps-box { margin-top: 1rem; background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; font-size: 0.92rem; line-height: 1.6; }
+    .oc-steps-box h3 { margin: 0 0 0.5rem; font-size: 0.98rem; }
+    .oc-steps-box pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section h3 { font-size: 1.1rem; margin: 1.1rem 0 0.45rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul, .oc-content-section ol { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter-Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/hypothekenrechner" class="oc-nav-item">Finanzen</a>
+        <a href="/de/bmi-rechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/prozentrechner" class="oc-nav-item">Mathematik</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bauwesen</a>
+        <a href="/de/temperature" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/wissenschaftlicher-rechner" class="oc-mobile-nav-link">Wissenschaftlicher Rechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Ratgeber & Blog</a>
+        <a href="/de/sitemap.html" class="oc-mobile-nav-link">Alle Werkzeuge</a>
+      </div>
+    </nav>
+  </header>
+  <main class="oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/de/">Startseite</a><span>/</span>
+        <a href="/de/mathematikrechner">Mathematikrechner</a><span>/</span>
+        <span aria-current="page">Kreisrechner</span>
+      </nav>
+      <h1 class="oc-hero-h1">Kreisrechner</h1>
+      <p class="oc-hero-intro">Berechnen Sie Radius, Durchmesser, Umfang und Flächeninhalt eines Kreises aus einer einzigen bekannten Größe. Unterstützt Millimeter, Zentimeter, Meter, Kilometer, Zoll, Fuß, Yards und Meilen mit voller π-Präzision.</p>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <section class="oc-tool-card" aria-label="Kreisrechner">
+      <div id="circError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field"><label for="circMode">Bekannte Größe</label>
+          <select id="circMode">
+            <option value="radius" selected>Radius (r)</option>
+            <option value="diameter">Durchmesser (d)</option>
+            <option value="circumference">Umfang (U)</option>
+            <option value="area">Fläche (A)</option>
+          </select>
+        </div>
+        <div class="oc-field"><label for="circVal">Wert</label><input type="text" inputmode="decimal" id="circVal" value="5"></div>
+        <div class="oc-field"><label for="circInUnit">Eingabeeinheit</label><select id="circInUnit">
+    <option value="mm">mm (mm²)</option>
+    <option value="cm">cm (cm²)</option>
+    <option value="m" selected>m (m²)</option>
+    <option value="km">km (km²)</option>
+    <option value="in">in (in²)</option>
+    <option value="ft">ft (ft²)</option>
+    <option value="yd">yd (yd²)</option>
+    <option value="mi">mi (mi²)</option></select></div>
+        <div class="oc-field"><label for="circOutUnit">Ausgabeeinheit</label><select id="circOutUnit">
+    <option value="mm">mm (mm²)</option>
+    <option value="cm">cm (cm²)</option>
+    <option value="m" selected>m (m²)</option>
+    <option value="km">km (km²)</option>
+    <option value="in">in (in²)</option>
+    <option value="ft">ft (ft²)</option>
+    <option value="yd">yd (yd²)</option>
+    <option value="mi">mi (mi²)</option></select></div>
+      </div>
+      <div class="oc-actions">
+        <button type="button" id="circCalcBtn" class="oc-btn-primary">Kreis berechnen</button>
+        <button type="button" id="circResetBtn" class="oc-btn-secondary">Zurücksetzen</button>
+      </div>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box primary"><div class="oc-result-label">Radius (r)</div><div class="oc-result-value" id="cResR" data-raw="0">0 m</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Durchmesser (d)</div><div class="oc-result-value" id="cResD" data-raw="0">0 m</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Umfang (U)</div><div class="oc-result-value" id="cResC" data-raw="0">0 m</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Fläche (A)</div><div class="oc-result-value" id="cResA" data-raw="0">0 m²</div></div>
+      </div>
+      <div class="oc-steps-box">
+        <h3>Formel &amp; Schritt-für-Schritt-Lösung</h3>
+        <pre id="circSteps"></pre>
+      </div>
+      <p class="oc-disclaimer">Alle Berechnungen verwenden intern IEEE-754-Doppelpräzision für π (3.141592653589793) und normieren Längen- sowie Flächeneinheiten vor der Rundung.</p>
+    </section>
+    <script>
+      (function () {
+        const FACTORS = { mm: 0.001, cm: 0.01, m: 1, km: 1000, in: 0.0254, ft: 0.3048, yd: 0.9144, mi: 1609.344 };
+        const MSG = {"errInvalid":"Bitte geben Sie eine gültige nicht-negative Zahl (0 oder größer) ein. Negative geometrische Maße sind nicht zulässig.","errOverflow":"Der berechnete Wert ist zu groß für eine genaue Darstellung. Bitte geben Sie einen kleineren Wert ein."};
+        function fmtNum(n) {
+          if (n === 0) return '0';
+          const abs = Math.abs(n);
+          if (abs < 1e-6 || abs >= 1e12) return n.toExponential(6);
+          return Number(n.toPrecision(10)).toString();
+        }
+        function setRes(id, val, unit) {
+          const el = document.getElementById(id);
+          el.textContent = fmtNum(val) + ' ' + unit;
+          el.dataset.raw = String(val);
+        }
+        function calc() {
+          const errEl = document.getElementById('circError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const mode = document.getElementById('circMode').value;
+          const rawStr = document.getElementById('circVal').value.trim();
+          const inU = document.getElementById('circInUnit').value;
+          const outU = document.getElementById('circOutUnit').value;
+          if (!FACTORS[inU] || !FACTORS[outU] || rawStr === '') {
+            errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return;
+          }
+          const val = Number(rawStr);
+          if (!Number.isFinite(val) || val < 0) {
+            errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return;
+          }
+          const fIn = FACTORS[inU], fOut = FACTORS[outU];
+          let rMeters = 0;
+          let stepLine = '';
+          if (mode === 'radius') {
+            rMeters = val * fIn;
+            stepLine = 'r = ' + val + ' ' + inU;
+          } else if (mode === 'diameter') {
+            rMeters = (val * fIn) / 2;
+            stepLine = 'r = d / 2 = ' + val + ' / 2';
+          } else if (mode === 'circumference') {
+            rMeters = (val * fIn) / (2 * Math.PI);
+            stepLine = 'r = C / (2π) = ' + val + ' / (2 × 3.1415926536)';
+          } else {
+            const areaM2 = val * (fIn * fIn);
+            rMeters = Math.sqrt(areaM2 / Math.PI);
+            stepLine = 'r = √(A / π) = √(' + val + ' / 3.1415926536)';
+          }
+          const dMeters = 2 * rMeters;
+          const cMeters = 2 * Math.PI * rMeters;
+          const aMeters2 = Math.PI * rMeters * rMeters;
+          const rOut = rMeters / fOut;
+          const dOut = dMeters / fOut;
+          const cOut = cMeters / fOut;
+          const aOut = aMeters2 / (fOut * fOut);
+          if (![rOut, dOut, cOut, aOut].every(Number.isFinite)) {
+            errEl.textContent = MSG.errOverflow; errEl.classList.add('visible'); return;
+          }
+          setRes('cResR', rOut, outU);
+          setRes('cResD', dOut, outU);
+          setRes('cResC', cOut, outU);
+          setRes('cResA', aOut, outU + '²');
+          document.getElementById('circSteps').textContent =
+            '1) ' + stepLine + ' → r = ' + fmtNum(rOut) + ' ' + outU + '\n' +
+            '2) d = 2r = 2 × ' + fmtNum(rOut) + ' = ' + fmtNum(dOut) + ' ' + outU + '\n' +
+            '3) C = 2πr = 2 × π × ' + fmtNum(rOut) + ' = ' + fmtNum(cOut) + ' ' + outU + '\n' +
+            '4) A = πr² = π × (' + fmtNum(rOut) + ')² = ' + fmtNum(aOut) + ' ' + outU + '²';
+        }
+        document.getElementById('circCalcBtn').addEventListener('click', calc);
+        document.getElementById('circResetBtn').addEventListener('click', () => {
+          document.getElementById('circMode').value = 'radius';
+          document.getElementById('circVal').value = '5';
+          document.getElementById('circInUnit').value = 'm';
+          document.getElementById('circOutUnit').value = 'm';
+          calc();
+        });
+        ['circMode', 'circInUnit', 'circOutUnit'].forEach(id => document.getElementById(id).addEventListener('change', calc));
+        calc();
+      })();
+    </script>
+      <article class="oc2-card">
+
+<section class="oc-content-section">
+  <h2>Was ist ein Kreis und wie hängen seine Größen zusammen?</h2>
+  <p>Ein Kreis ist die Menge aller Punkte in einer zweidimensionalen Ebene, die denselben festen Abstand, den Radius, zu einem gemeinsamen Mittelpunkt besitzen. Da alle Kreise geometrisch ähnlich sind, sind die vier zentralen Kreisgrößen (Radius, Durchmesser, Umfang und Flächeninhalt) über die Kreiszahl π (Pi, näherungsweise 3,141592653589793) eindeutig miteinander verknüpft. Sobald eine einzige dieser vier Größen bekannt ist, lassen sich die übrigen drei exakt berechnen.</p>
+  <p>Dieser Kreisrechner verhindert Umformungs- und Einheitenfehler, indem er jede bekannte Größe in metrischen oder imperialen Einheiten akzeptiert. Intern wird jede Eingabe in Meter (bzw. Quadratmeter bei Flächen) normiert, mit voller Gleitkommagenauigkeit berechnet und anschließend sauber in die gewählte Ausgabeeinheit umgerechnet.</p>
+  <h3>Die vier Grundgrößen eines Kreises</h3>
+  <ul>
+    <li><strong>Radius (r):</strong> Geradliniger Abstand vom Mittelpunkt bis zum Kreisrand. Er ist die zentrale Bezugsgröße der meisten Kreisformeln.</li>
+    <li><strong>Durchmesser (d):</strong> Längste Sehne durch den Kreismittelpunkt. Es gilt stets <strong>d = 2r</strong> und <strong>r = d / 2</strong>.</li>
+    <li><strong>Umfang (U):</strong> Gesamte Länge der äußeren Kreislinie. Er ist proportional zum Durchmesser: <strong>U = πd = 2πr</strong>.</li>
+    <li><strong>Flächeninhalt (A):</strong> Eingeschlossene zweidimensionale Fläche in Quadrateinheiten (cm², m², in², ft²). Sie wächst quadratisch mit dem Radius: <strong>A = πr²</strong>.</li>
+  </ul>
+</section>
+<section class="oc-content-section">
+  <h2>Alle Kreisformeln und Schritt-für-Schritt-Herleitungen</h2>
+  <p>Je nach Ausgangsgröße ermittelt der Rechner zuerst den exakten Radius ohne Zwischenrundung und leitet daraus alle weiteren Kennzahlen ab:</p>
+  <ul>
+    <li><strong>Aus dem Radius (r):</strong> Durchmesser d = 2r; Umfang U = 2πr; Fläche A = πr².</li>
+    <li><strong>Aus dem Durchmesser (d):</strong> Radius r = d / 2; Umfang U = πd; Fläche A = π(d / 2)² = (πd²) / 4.</li>
+    <li><strong>Aus dem Umfang (U):</strong> Radius r = U / (2π); Durchmesser d = U / π; Fläche A = U² / (4π).</li>
+    <li><strong>Aus der Fläche (A):</strong> Radius r = √(A / π); Durchmesser d = 2√(A / π); Umfang U = 2√(πA).</li>
+  </ul>
+  <h3>Rechenbeispiel 1: Berechnung aus dem Radius</h3>
+  <p>Angenommen, Sie planen eine runde Terrasse mit 4 Metern Radius. Der Durchmesser beträgt d = 2 × 4 = 8 Meter. Der Umfang für Randsteine liegt bei U = 2 × π × 4 ≈ 25,1327 Meter. Die zu pflasternde Fläche beträgt A = π × 4² = 16π ≈ 50,2655 m². Verdoppelt man den Radius auf 8 Meter, verdoppelt sich der Umfang, während sich die Fläche auf 201,0619 m² vervierfacht.</p>
+  <h3>Rechenbeispiel 2: Berechnung aus der Fläche</h3>
+  <p>Ein rundes Gartenbeet umfasst 100 Quadratfuß. Teilen Sie 100 durch π (≈ 31,8310) und ziehen Sie die Wurzel: r ≈ 5,6419 Fuß. Der Durchmesser beträgt d ≈ 11,2838 Fuß und der Umfang U ≈ 35,4491 Fuß.</p>
+</section>
+<section class="oc-content-section">
+  <h2>Längen- vs. Flächeneinheiten richtig umrechnen</h2>
+  <p>Ein häufiger Fehler bei Geometrie- und Bauprojekten besteht darin, lineare Umrechnungsfaktoren direkt auf Flächen anzuwenden. Da Flächen zwei Dimensionen besitzen, muss jeder Längenfaktor quadriert werden:</p>
+  <ul>
+    <li><strong>Meter in Zentimeter:</strong> 1 m = 100 cm, daher <strong>1 m² = 10.000 cm²</strong>.</li>
+    <li><strong>Fuß in Zoll:</strong> 1 ft = 12 in, daher <strong>1 ft² = 144 in²</strong>.</li>
+    <li><strong>Yards in Fuß:</strong> 1 yd = 3 ft, daher <strong>1 yd² = 9 ft²</strong>.</li>
+    <li><strong>Kilometer in Meter:</strong> 1 km = 1.000 m, daher <strong>1 km² = 1.000.000 m²</strong>.</li>
+    <li><strong>Zoll in Zentimeter:</strong> 1 in = 2,54 cm exakt, daher <strong>1 in² = 6,4516 cm²</strong>.</li>
+  </ul>
+  <p>Unser Kreisrechner normiert jede Eingabe über exakte internationale SI-Faktoren (1 in = 0,0254 m, 1 ft = 0,3048 m, 1 yd = 0,9144 m, 1 mi = 1.609,344 m) auf Meter bzw. Quadratmeter, bevor die Ausgabe in Ihrer Ziel-Einheit erfolgt.</p>
+</section>
+<section class="oc-content-section">
+  <h2>Praxisanwendungen, typische Fehler und Genauigkeitsgrenzen</h2>
+  <p>Kreisberechnungen spielen in Maschinenbau, Bauwesen, Strömungsmechanik, Architektur und Alltag eine Schlüsselrolle, von Rohrquerschnitten (A = πr²) über Radumfänge (U = πd) bis hin zu runden Tischen, Beeten oder dem Flächenvergleich runder Pizzen.</p>
+  <h3>Häufige Fehler vermeiden</h3>
+  <ul>
+    <li><strong>Durchmesser statt Radius quadrieren:</strong> Wird d direkt in A = πr² eingesetzt, entsteht eine vierfach zu große Fläche.</li>
+    <li><strong>Grobe Näherung π ≈ 3,14:</strong> Verursacht rund 0,05 % Abweichung, was bei großen Bauwerken oder technischen Toleranzen ins Gewicht fällt.</li>
+    <li><strong>Frühzeitiges Runden:</strong> Das Runden von Zwischenergebnissen verstärkt den Gesamtfehler beim Quadrieren.</li>
+    <li><strong>Vermischen von Einheiten:</strong> Eine Fläche in m² darf nicht ohne Umrechnung mit einem Radius in cm kombiniert werden.</li>
+  </ul>
+  <h3>Annahmen und Grenzen</h3>
+  <p>Der Rechner geht von einem idealen euklidischen Kreis in einer flachen Ebene aus. Für sehr große geografische Kreise auf der Erdoberfläche ist sphärische Geometrie erforderlich. Negative Eingaben werden abgelehnt, da geometrische Längen und Flächen nicht negativ sein können; der Wert 0 wird als gültiger Punktkreis unterstützt.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Wie sich die Skalierung eines Kreises auf Umfang und Fläche auswirkt</h2>
+  <p>Eine der wichtigsten Gesetzmäßigkeiten der Kreisgeometrie ist der Unterschied zwischen linearer und quadratischer Skalierung. Da der Umfang eine eindimensionale Länge ist (U = 2πr), vergrößern sich Durchmesser und Umfang bei einer Multiplikation des Radius mit dem Faktor k ebenfalls genau um den Faktor k. Der Flächeninhalt hingegen ist eine zweidimensionale Größe (A = πr²) und wächst daher mit dem Faktor k². Schon eine scheinbar kleine Vergrößerung des Durchmessers führt somit zu einer deutlich größeren Fläche.</p>
+  <p>Ein anschauliches Beispiel aus der Technik und dem Alltag: Ein Rohr mit 4 Zoll Innendurchmesser besitzt nicht nur die doppelte Querschnittsfläche eines 2-Zoll-Rohrs, sondern exakt die vierfache Fläche (12,5664 in² gegenüber 3,1416 in²). Erhöht man den Radius einer runden Rasenfläche von 5 Metern auf 7,5 Meter (+50 %), steigt der Flächeninhalt um 125 % (von 78,5398 m² auf 176,7146 m²), sodass mehr als doppelt so viel Saatgut oder Rollrasen benötigt wird.</p>
+  <h3>Schnellübersicht exakter Kreiswerte</h3>
+  <ul>
+    <li><strong>Radius r = 1 Einheit:</strong> Durchmesser = 2, Umfang = 2π ≈ 6,2832, Fläche = π ≈ 3,1416 Quadrat-Einheiten.</li>
+    <li><strong>Radius r = 2 Einheiten:</strong> Durchmesser = 4, Umfang = 4π ≈ 12,5664, Fläche = 4π ≈ 12,5664 Quadrat-Einheiten (einziger positiver Radius mit numerisch gleichem Umfang und Flächeninhalt).</li>
+    <li><strong>Radius r = 5 Einheiten:</strong> Durchmesser = 10, Umfang = 10π ≈ 31,4159, Fläche = 25π ≈ 78,5398 Quadrat-Einheiten.</li>
+    <li><strong>Radius r = 10 Einheiten:</strong> Durchmesser = 20, Umfang = 20π ≈ 62,8319, Fläche = 100π ≈ 314,1593 Quadrat-Einheiten.</li>
+  </ul>
+  <h3>Einsatz der Umkehrformeln in Vermessung, Handwerk und Konstruktion</h3>
+  <p>In der Praxis lässt sich der Radius oft nicht direkt messen, etwa bei einem Baumstamm, einem zylindrischen Tank oder einer Rundsäule. Mit einem Maßband wird stattdessen der Umfang U ermittelt. Über die Umkehrformeln r = U / (2π) und d = U / π liefert der Kreisrechner sofort den exakten Durchmesser und die Querschnittsfläche. Umgekehrt erlaubt die Eingabe einer vorgegebenen Ziel-Fläche A über r = √(A / π) die präzise Absteckung runder Plätze, Teiche oder Pavillons.</p>
+  <h3>Rechengenauigkeit bei sehr kleinen und sehr großen Werten</h3>
+  <p>Ob feinmechanische Bauteile im Millimeterbereich oder großräumige Flächen in Kilometern und Meilen: Durch durchgehende 64-Bit-Gleitkommaberechnung ohne Zwischenrundung bleiben alle Umrechnungen zwischen metrischen und imperialen Längen- sowie Quadrateinheiten konsistent und nachvollziehbar.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Die Kreiszahl Pi (π), Kreissektoren und Praxistipps zum Messen</h2>
+  <p>Die Kreiszahl π (Pi) ist eine irrationale und transzendente Konstante, die das Verhältnis von Kreisumfang zu Kreisdurchmesser beschreibt: π = U / d. Ihre Dezimalentwicklung bricht niemals ab (3,141592653589793…). Während im Schulalltag häufig 3,14 oder 22/7 für Überschlagsrechnungen genutzt wird, überschätzt 22/7 den exakten Wert um rund 0,04 %. In Ingenieurwesen, CNC-Fertigung und Vermessung verhindert volle 64-Bit-Präzision systematische Abweichungen.</p>
+  <p>Sobald Umfang und Gesamtfläche mit diesem Kreisrechner vorliegen, lassen sich auch Kreisteile mühelos ableiten. Ein Halbkreis besitzt die halbe Bogenlänge (πr) und die halbe Fläche (πr² / 2). Ein Viertelkreis hat die Bogenlänge πr / 2 und die Fläche πr² / 4. Allgemein gilt für jeden Kreissektor mit Mittelpunktswinkel θ in Grad: Bogenlänge = (θ / 360) × U und Sektorfläche = (θ / 360) × A.</p>
+  <h3>Praxisnahe Checkliste für genaue Kreismessungen</h3>
+  <ul>
+    <li><strong>Radius und Durchmesser klar trennen:</strong> Ein Messschieber oder Zollstock über die breiteste Stelle eines Rohrs oder Rads misst stets den Durchmesser, nicht den Radius.</li>
+    <li><strong>Eingabe- und Ausgabeeinheit gezielt wählen:</strong> Wenn eine Zeichnung die Fläche in m² angibt, Sie den Radius aber in cm benötigen, wählen Sie Meter als Eingabe- und Zentimeter als Ausgabeeinheit.</li>
+    <li><strong>Verschnitt separat einplanen:</strong> Berechnen Sie bei Pflastersteinen, Stoff oder Rasen zuerst die exakte geometrische Fläche und schlagen Sie anschließend 5 % bis 10 % Verschnitt hinzu.</li>
+    <li><strong>Grenzwerte sauber prüfen:</strong> Die Eingabe 0 liefert für alle vier Größen exakt 0, während negative Eingaben zuverlässig abgewiesen werden.</li>
+  </ul>
+</section>
+
+<section class="oc-content-section">
+  <h2>Kreisberechnungen in Technik, Architektur und Handwerk</h2>
+  <p>In der technischen Praxis begegnet uns der Kreis nahezu überall: bei Rohrleitungen, Lüftungskanälen, Welle-Nabe-Verbindungen, Rundbehältern, Brückenbögen und kreisförmigen Plätzen. Ingenieure nutzen die Querschnittsfläche A = πr², um Durchflussmengen, Strömungsgeschwindigkeiten und Materialquerschnitte zu dimensionieren. Schon eine kleine Änderung des Innendurchmessers verändert die durchströmte Fläche überproportional, da der Radius quadratisch in die Formel eingeht.</p>
+  <p>Im Handwerk und Gartenbau sind dagegen Umfang und Fläche gleichermaßen gefragt. Wer ein rundes Hochbeet, einen Gartenteich oder eine kreisförmige Terrasse anlegt, benötigt den Umfang U = 2πr zur Berechnung von Randsteinen, Einfassungsbändern oder Zäunen und die Fläche A = πr² zur Mengenplanung von Pflastersteinen, Kies, Erde oder Rasen. Da Lieferanten häufig unterschiedliche Maßeinheiten verwenden, etwa Zentimeter für Kantensteine, Meter für Rasenrollen oder Zoll für Rohrleitungen, spart die eingebaute Einheitenumrechnung wertvolle Zeit und verhindert teure Rechenfehler.</p>
+  <h3>Zusammenhang zwischen Radius, Durchmesser und Messgenauigkeit</h3>
+  <p>Wenn Sie ein rundes Objekt mit dem Zollstock oder Messschieber vermessen, bestimmen Sie in der Regel den Durchmesser d. Teilen Sie diesen Wert exakt durch zwei, um den Radius r zu erhalten, oder wählen Sie im Kreisrechner direkt den Modus „Durchmesser (d)“. Der Rechner übernimmt alle weiteren Schritte ohne Zwischenrundung und zeigt Ihnen sowohl die verwendeten Formeln als auch die konkrete Einsetzung Schritt für Schritt an.</p>
+</section>
+      </article>
+    
+
+<section class="oc-faq-section" id="faq"><h2>Häufig gestellte Fragen</h2><div class="oc-faq-list"><details class="oc-faq-item"><summary>Wie berechnet man die Fläche eines Kreises aus dem Radius?</summary><p>Multiplizieren Sie π (ca. 3,14159265) mit dem Quadrat des Radius: A = πr². Ein Kreis mit 5 m Radius hat eine Fläche von π × 25 ≈ 78,5398 m².</p></details>
+<details class="oc-faq-item"><summary>Welcher Zusammenhang besteht zwischen Radius und Durchmesser?</summary><p>Der Durchmesser ist stets genau doppelt so groß wie der Radius (d = 2r), und der Radius entspricht der Hälfte des Durchmessers (r = d / 2).</p></details>
+<details class="oc-faq-item"><summary>Wie berechnet man den Umfang eines Kreises?</summary><p>Verwenden Sie U = 2πr bei bekanntem Radius oder U = πd bei bekanntem Durchmesser. Beide Formeln liefern exakt denselben Umfang.</p></details>
+<details class="oc-faq-item"><summary>Wie findet man den Radius, wenn nur die Fläche bekannt ist?</summary><p>Teilen Sie die Fläche durch π und ziehen Sie die Quadratwurzel: r = √(A / π). Daraus folgen sofort Durchmesser und Umfang.</p></details>
+<details class="oc-faq-item"><summary>Wie berechnet man den Radius aus dem Umfang?</summary><p>Teilen Sie den Umfang durch 2π: r = U / (2π). Der Durchmesser ergibt sich direkt aus d = U / π.</p></details>
+<details class="oc-faq-item"><summary>Warum unterscheiden sich Flächen- und Längenumrechnungen?</summary><p>Flächen sind zweidimensional, daher wird der Umrechnungsfaktor quadriert: 1 m = 100 cm, aber 1 m² = 10.000 cm²; ebenso gilt 1 ft² = 144 in².</p></details>
+<details class="oc-faq-item"><summary>Darf ein Kreis den Radius oder die Fläche null haben?</summary><p>Ja, ein entarteter Kreis mit Radius 0 entspricht einem einzelnen Punkt mit Durchmesser 0, Umfang 0 und Fläche 0. Negative Maße sind dagegen ungültig.</p></details>
+<details class="oc-faq-item"><summary>Welchen Wert für π nutzt dieser Kreisrechner?</summary><p>Alle Zwischenschritte nutzen 64-Bit-Gleitkomma-π (3.141592653589793). Erst das angezeigte Endergebnis wird lesefreundlich gerundet.</p></details>
+<details class="oc-faq-item"><summary>Kann ich Zoll eingeben und Zentimeter ausgeben lassen?</summary><p>Ja. Wählen Sie Zoll als Eingabeeinheit und Zentimeter als Ausgabeeinheit. Der Rechner rechnet Längen und Quadratflächen exakt um (1 in = 2,54 cm).</p></details>
+<details class="oc-faq-item"><summary>Wo werden Kreisberechnungen im Alltag und in der Technik gebraucht?</summary><p>Bei Rohrquerschnitten, runden Tischen, Gartenbeeten, Radumfängen, Architektur-Bögen, Maschinenteilen und beim Flächenvergleich runder Objekte.</p></details></div></section>
+<section class="oc-related-section"><h2>Verwandte Mathematik-Rechner</h2><div class="oc-related-grid"><a class="oc-related-card" href="/de/quadratische-gleichung-rechner"><h3>Quadratische Gleichung Rechner</h3><p>Lösen Sie ax² + bx + c = 0 mit Diskriminante und Schritt-für-Schritt-Lösung.</p></a>
+<a class="oc-related-card" href="/de/wahrscheinlichkeitsrechner"><h3>Wahrscheinlichkeitsrechner</h3><p>Berechnen Sie Grund-, Gegen-, unabhängige, bedingte und Binomialwahrscheinlichkeiten.</p></a>
+<a class="oc-related-card" href="/de/bruchrechner"><h3>Bruchrechner</h3><p>Brüche addieren, subtrahieren, multiplizieren, dividieren und kürzen.</p></a>
+<a class="oc-related-card" href="/de/wissenschaftlicher-rechner"><h3>Wissenschaftlicher Rechner</h3><p>Trigonometrische, logarithmische und algebraische Ausdrücke berechnen.</p></a></div></section>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter-Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Jede Formel ist mathematisch geprüft und datenschutzfreundlich.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/tilgungsrechner">Tilgungsrechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Gewinnspannen-Rechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Einheitenumrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+            <li><a href="/de/volume-capacity">Volumen &amp; Kapazität</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Info &amp; Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über OmniConverter</a></li>
+            <li><a href="/de/contact">Kontakt &amp; Support</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Alle Rechte vorbehalten. Berechnungen dienen Informationszwecken.</span>
+        <span>Unabhängige Plattform für präzise digitale Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Navigationsmenü öffnen";
+    const closeLbl = "Navigationsmenü schließen";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

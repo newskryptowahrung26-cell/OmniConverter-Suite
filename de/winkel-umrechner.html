@@ -1,0 +1,512 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Winkel-Umrechner, Grad, Radiant, Gon, Bogenminuten &amp; Umdrehungen | OmniConverter</title>
+  <meta name="description" content="Rechnen Sie Winkel exakt zwischen Grad (°), Radiant (rad), Gon (grad), Bogenminuten (′), Bogensekunden (″), Umdrehungen und Milliradiant (mrad) um.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/winkel-umrechner">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/angle-converter">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/conversor-angulos">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/winkel-umrechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/conversor-angulos">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/angle-converter">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Winkel-Umrechner — Grad, Radiant, Gon, Bogenminuten &amp; Umdrehungen | OmniConverter">
+  <meta property="og:description" content="Rechnen Sie Winkel exakt zwischen Grad (°), Radiant (rad), Gon (grad), Bogenminuten (′), Bogensekunden (″), Umdrehungen und Milliradiant (mrad) um.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/de/winkel-umrechner">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Winkel-Umrechner — Grad, Radiant, Gon, Bogenminuten &amp; Umdrehungen | OmniConverter">
+  <meta name="twitter:description" content="Rechnen Sie Winkel exakt zwischen Grad (°), Radiant (rad), Gon (grad), Bogenminuten (′), Bogensekunden (″), Umdrehungen und Milliradiant (mrad) um.">
+  <link rel="stylesheet" href="../assets/omni-platform.css">
+  <style>
+  .tool-shell { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .breadcrumb { font-size: 0.9rem; color: #52606d; margin-bottom: 0.75rem; }
+  .breadcrumb a { color: #0f4c81; text-decoration: none; }
+  .tool-hero { margin-bottom: 1.5rem; }
+  .tool-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); margin: 0 0 0.5rem; color: #102a43; line-height: 1.2; }
+  .tool-intro { font-size: 1.05rem; color: #334e68; line-height: 1.6; max-width: 78ch; margin: 0; }
+  .calc-card { background: #ffffff; border: 1px solid #d9e2ec; border-radius: 14px; padding: 1.5rem; box-shadow: 0 6px 20px rgba(16,42,67,0.06); margin: 1.5rem 0; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 0.5rem 0 1rem; }
+  .field-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .field-group label { font-size: 0.9rem; font-weight: 600; color: #334e68; }
+  .calc-select, .calc-input { border: 1px solid #bcccdc; border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 1rem; color: #102a43; background: #fff; width: 100%; box-sizing: border-box; }
+  .calc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+  .btn-primary { background: #0f4c81; color: #fff; border: none; border-radius: 8px; padding: 0.6rem 1.2rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+  .btn-primary:hover { background: #0b3a63; }
+  .btn-secondary { background: #f0f4f8; color: #243b53; border: 1px solid #bcccdc; border-radius: 8px; padding: 0.6rem 1.1rem; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+  .calc-error { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 8px; background: #fff5f5; border: 1px solid #feb2b2; color: #9b2c2c; font-weight: 600; }
+  .results-panel { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #e2e8f0; }
+  .sub-heading { font-size: 1rem; color: #243b53; margin: 1.1rem 0 0.65rem; }
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.85rem; }
+  .res-box { background: #f8fafc; border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  .res-box.res-primary { background: #eef6ff; border-color: #93c5fd; }
+  .res-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; color: #486581; font-weight: 600; }
+  .res-val { font-size: 1.18rem; color: #102a43; word-break: break-word; }
+  .calc-note { margin-top: 0.85rem; font-size: 0.88rem; color: #486581; }
+  .editorial-section { margin: 2rem 0; line-height: 1.7; color: #243b53; }
+  .editorial-section h2 { font-size: 1.45rem; color: #102a43; margin-bottom: 0.75rem; }
+  .editorial-section h3 { font-size: 1.15rem; color: #102a43; margin: 1.2rem 0 0.4rem; }
+  .editorial-section p { margin: 0 0 0.9rem; }
+  .editorial-section ul { margin: 0 0 1rem 1.25rem; }
+  .editorial-section table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.93rem; display: block; overflow-x: auto; }
+  .editorial-section th, .editorial-section td { border: 1px solid #d9e2ec; padding: 0.6rem 0.75rem; text-align: left; }
+  .editorial-section th { background: #f0f4f8; color: #102a43; }
+  .faq-list { display: flex; flex-direction: column; gap: 0.65rem; }
+  .faq-item { border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.85rem 1rem; background: #fff; }
+  .faq-item summary { font-weight: 600; color: #102a43; cursor: pointer; }
+  .faq-answer { margin-top: 0.55rem; color: #334e68; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+  .related-card { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1rem; border: 1px solid #d9e2ec; border-radius: 10px; background: #fff; color: #0f4c81; text-decoration: none; font-weight: 600; }
+  .related-card:hover { background: #f0f4f8; }
+  .oc-ad-buffer { margin: 1.5rem 0; text-align: center; min-height: 90px; overflow: hidden; }
+  @media (max-width: 640px) { .calc-card { padding: 1rem; } }
+</style>
+  
+  <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Winkel-Umrechner","url":"https://www.omniconverter.co.uk/de/winkel-umrechner","description":"Rechnen Sie Winkel exakt zwischen Grad (°), Radiant (rad), Gon (grad), Bogenminuten (′), Bogensekunden (″), Umdrehungen und Milliradiant (mrad) um.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"de","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://www.omniconverter.co.uk/de/"},{"@type":"ListItem","position":2,"name":"Winkel-Umrechner","item":"https://www.omniconverter.co.uk/de/winkel-umrechner"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie rechne ich Grad in Radiant um?","acceptedAnswer":{"@type":"Answer","text":"Multiplizieren Sie Grad mit π / 180 (ca. 0,01745329). Beispiel: 180° = π rad und 90° = π/2 rad."}},{"@type":"Question","name":"Wie rechne ich Radiant in Grad um?","acceptedAnswer":{"@type":"Answer","text":"Multiplizieren Sie Radiant mit 180 / π (ca. 57,2957795). So entspricht 1 rad rund 57,2958° und 2π rad genau 360°."}},{"@type":"Question","name":"Was ist ein Gon (Neugrad) und wo wird es genutzt?","acceptedAnswer":{"@type":"Answer","text":"Ein Gon teilt den Vollkreis in 400 gleiche Teile, sodass ein rechter Winkel exakt 100 gon beträgt. Es ist Standard im Vermessungswesen und Bauingenieurwesen."}},{"@type":"Question","name":"Wie viele Bogenminuten und Bogensekunden hat ein Grad?","acceptedAnswer":{"@type":"Answer","text":"1° entspricht exakt 60 Bogenminuten (60′) und 3.600 Bogensekunden (3.600″)."}},{"@type":"Question","name":"Was bedeutet Milliradiant (mrad)?","acceptedAnswer":{"@type":"Answer","text":"1 mrad = 0,001 rad. In 1.000 m Entfernung entspricht 1 mrad näherungsweise 1 m Breite – ideal für Optik und Vermessung."}},{"@type":"Question","name":"Werden negative Winkel und Winkel über 360° unterstützt?","acceptedAnswer":{"@type":"Answer","text":"Ja. Negative Drehwinkel und Mehrfachumdrehungen (z. B. 720° = 2 Umdrehungen) bleiben mathematisch exakt erhalten."}},{"@type":"Question","name":"Was entspricht genau einer vollen Umdrehung?","acceptedAnswer":{"@type":"Answer","text":"1 Umdrehung = 360° = 2π rad (≈ 6,283185 rad) = 400 gon = 21.600′ = 1.296.000″."}},{"@type":"Question","name":"Warum ist Radiant die SI-Einheit für ebene Winkel?","acceptedAnswer":{"@type":"Answer","text":"In Analysis und Physik gelten Ableitungen von Sinus/Kosinus und die Bogenlänge s = r·θ nur im Bogenmaß ohne Zusatzfaktoren."}},{"@type":"Question","name":"Was ergibt die Eingabe 0?","acceptedAnswer":{"@type":"Answer","text":"0 in jeder Winkeleinheit ergibt exakt 0 in allen anderen Einheiten."}},{"@type":"Question","name":"Wie präzise rechnet der Winkel-Umrechner?","acceptedAnswer":{"@type":"Answer","text":"Alle Zwischenschritte nutzen volle IEEE-754-Doppelpräzision ohne vorzeitige Rundung."}}]}</script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter-Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/hypothekenrechner" class="oc-nav-item">Finanzen</a>
+        <a href="/de/bmi-rechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/prozentrechner" class="oc-nav-item">Mathematik</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bauwesen</a>
+        <a href="/de/temperature" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden="">
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/wissenschaftlicher-rechner" class="oc-mobile-nav-link">Wissenschaftlicher Rechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Ratgeber &amp; Blog</a>
+        <a href="/de/sitemap.html" class="oc-mobile-nav-link">Alle Werkzeuge</a>
+      </div>
+    </nav>
+  </header>
+<main class="tool-shell oc-calc-container oc-fw-main" id="main-content" style="height: auto !important;">
+<nav class="breadcrumb oc-breadcrumb" aria-label="Breadcrumb">
+    <a href="https://www.omniconverter.co.uk/de/">Startseite</a> › <span>Winkel-Umrechner</span>
+  </nav>
+<div class="oc-calc-header">
+  <h1>Winkel-Umrechner</h1>
+    <p class="tool-intro">Rechnen Sie ebene Winkel präzise zwischen Grad (°), Radiant (rad), Neugrad/Gon (gon), Bogenminuten (′), Bogensekunden (″), Umdrehungen und Milliradiant (mrad) auf exakter Radiant-Basis um.</p>
+</div>
+<div class="oc-calc-grid" style="height: auto !important;">
+  <div class="oc-panel-inputs" style="height: auto !important;">
+<div class="tool-hero">
+    
+  </div>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1040px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block; overflow: visible;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:1040px;height:280px;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" width="1040" height="280" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-4766868021895107&amp;output=html&amp;h=280&amp;slotname=8769430001&amp;adk=1249940960&amp;adf=2244756779&amp;pi=t.ma~as.8769430001&amp;abgtt=6&amp;w=1040&amp;fwrn=4&amp;fwrnh=100&amp;lmt=1796373212&amp;rafmt=1&amp;format=1040x280&amp;url=about%3Ablank&amp;fwr=0&amp;fwrattr=true&amp;rpe=1&amp;resp_fmts=3&amp;aiof=14&amp;asro=0&amp;aimartd=4&amp;aieuf=1&amp;aicrs=1&amp;dt=1796373212769&amp;bpp=6&amp;bdt=9013&amp;idt=6&amp;shv=r20261203&amp;mjsv=m202612020101&amp;ptt=9&amp;saldr=aa&amp;abxe=1&amp;prev_fmts=0x0%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1118x280%2C1150x280%2C1200x280%2C1200x280%2C1080x280%2C1200x280%2C1080x280%2C1200x280%2C1200x280%2C1040x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1200x280%2C1200x280%2C1200x280%2C1150x280%2C1094x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1080x280%2C1100x280%2C1100x280%2C1100x280%2C1080x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1200x280%2C1200x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280%2C1040x280%2C1100x280%2C1100x280%2C1100x280%2C1040x280%2C1150x280%2C1094x280%2C1040x280%2C1040x280%2C1040x280%2C1150x280%2C1200x280%2C1200x280%2C1080x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1150x280&amp;nras=1&amp;correlator=6698174728426&amp;frm=20&amp;pv=1&amp;u_tz=300&amp;u_his=1&amp;u_h=720&amp;u_w=1280&amp;u_ah=720&amp;u_aw=1280&amp;u_cd=24&amp;u_sd=1&amp;adx=120&amp;ady=329&amp;biw=1280&amp;bih=720&amp;scr_x=0&amp;scr_y=0&amp;eid=95404669%2C95409688%2C95409938%2C122881369%2C122882387&amp;oid=2&amp;pvsid=2550689236516655&amp;tmod=1182836495&amp;uas=3&amp;nvt=7&amp;fc=1920&amp;brdim=0%2C0%2C0%2C0%2C1280%2C0%2C1280%2C720%2C1280%2C720&amp;vis=1&amp;rsz=%7C%7CoeE%7C&amp;abl=CS&amp;pfx=0&amp;fu=128&amp;bc=23&amp;bz=1&amp;ifi=112&amp;uci=a!34&amp;fsb=1&amp;dtd=54" data-google-container-id="a!34" tabindex="0" title="Advertisement" aria-label="Advertisement"></iframe></div></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+<section class="calc-card" aria-label="Winkel-Umrechner">
+  <div class="calc-grid ">
+    <div class="field-group">
+      <label for="ang-val">Winkelwert</label>
+      <input id="ang-val" type="text" inputmode="decimal" class="calc-input" value="180">
+    </div>
+    <div class="field-group">
+      <label for="ang-from">Ausgangseinheit</label>
+      <select id="ang-from" class="calc-select">
+    <option value="deg">Grad (° / deg)</option>
+    <option value="rad">Radiant (rad)</option>
+    <option value="grad">Gon / Neugrad (grad / gon)</option>
+    <option value="arcmin">Bogenminuten (′)</option>
+    <option value="arcsec">Bogensekunden (″)</option>
+    <option value="rev">Umdrehungen / Vollkreise (rev)</option>
+    <option value="mrad">Milliradiant (mrad)</option></select>
+    </div>
+    <div class="field-group">
+      <label for="ang-to">Zieleinheit</label>
+      <select id="ang-to" class="calc-select">
+    <option value="deg">Grad (° / deg)</option>
+    <option value="rad" selected="">Radiant (rad)</option>
+    <option value="grad">Gon / Neugrad (grad / gon)</option>
+    <option value="arcmin">Bogenminuten (′)</option>
+    <option value="arcsec">Bogensekunden (″)</option>
+    <option value="rev">Umdrehungen / Vollkreise (rev)</option>
+    <option value="mrad">Milliradiant (mrad)</option></select>
+    </div>
+  </div>
+  <div class="calc-actions">
+    <button type="button" id="ang-calc-btn" class="btn-primary">Winkel umrechnen</button>
+    <button type="button" id="ang-swap-btn" class="btn-secondary">Einheiten tauschen</button>
+    <button type="button" id="ang-reset-btn" class="btn-secondary">Zurücksetzen</button>
+  </div>
+  <div id="ang-error" class="calc-error" role="alert" style="display:none;"></div>
+  <div id="ang-results" class="results-panel" aria-live="polite" style="opacity: 1;">
+    <div class="results-grid">
+      <div class="res-box res-primary"><span class="res-label">Umgerechneter Winkel</span><strong id="ang-out-main" class="res-val">3,141593 rad</strong></div>
+      <div class="res-box"><span class="res-label">Verwendete Formel</span><strong id="ang-out-formula" class="res-val" style="font-size:0.95rem;">180° → 3,141593 rad</strong></div>
+    </div>
+    <h3 class="sub-heading">Alle äquivalenten Winkeleinheiten</h3>
+    <div class="results-grid">
+      <div class="res-box"><span class="res-label">deg (°)</span><strong id="ang-out-deg" class="res-val">180°</strong></div>
+      <div class="res-box"><span class="res-label">rad</span><strong id="ang-out-rad" class="res-val">3,141593 rad</strong></div>
+      <div class="res-box"><span class="res-label">gon / grad</span><strong id="ang-out-grad" class="res-val">200 gon</strong></div>
+      <div class="res-box"><span class="res-label">arcmin (′)</span><strong id="ang-out-arcmin" class="res-val">10.800′</strong></div>
+      <div class="res-box"><span class="res-label">arcsec (″)</span><strong id="ang-out-arcsec" class="res-val">648.000″</strong></div>
+      <div class="res-box"><span class="res-label">rev / turns</span><strong id="ang-out-rev" class="res-val">0,5 rev</strong></div>
+      <div class="res-box"><span class="res-label">mrad</span><strong id="ang-out-mrad" class="res-val">3.141,592654 mrad</strong></div>
+    </div>
+    <p class="calc-note">Alle Umrechnungen erfolgen intern über Radiant (1 Vollkreis = 360° = 2π rad = 400 gon) ohne Zwischenrundung. Negative und mehrfache Umdrehungen bleiben exakt erhalten.</p>
+  </div>
+</section>
+  
+<section class="editorial-section">
+  <h2>Winkeleinheiten verstehen: Grad, Radiant, Gon und Bogenmaß</h2>
+  <p>Ein ebener Winkel beschreibt die Drehung zwischen zwei Strahlen mit gemeinsamem Scheitelpunkt. Während <strong>Grad (°)</strong> im Alltag dominiert, nutzen Mathematik, Physik, Geodäsie, Astronomie und Optik spezialisierte Einheiten wie <strong>Radiant (rad)</strong>, <strong>Gon (Neugrad)</strong>, <strong>Bogenminuten (′)</strong>, <strong>Bogensekunden (″)</strong>, <strong>Umdrehungen</strong> und <strong>Milliradiant (mrad)</strong>.</p>
+  <p>Alle Einheiten hängen exakt über den Vollkreis zusammen: <code>1 Umdrehung = 360° = 2π rad = 400 gon = 21.600′ = 1.296.000″</code>. Intern rechnet das Tool über Radiant ohne Zwischenrundung.</p>
+</section>
+<section class="editorial-section">
+  <h2>Referenztabelle häufiger Winkel</h2>
+  <table>
+    <thead><tr><th>Grad (°)</th><th>Radiant (rad)</th><th>Gon (gon)</th><th>Umdrehungen</th><th>Bogenminuten (′)</th></tr></thead>
+    <tbody>
+      <tr><td>0°</td><td>0</td><td>0</td><td>0</td><td>0′</td></tr>
+      <tr><td>30°</td><td>0,523599</td><td>33,3333</td><td>0,083333</td><td>1.800′</td></tr>
+      <tr><td>45°</td><td>0,785398</td><td>50</td><td>0,125</td><td>2.700′</td></tr>
+      <tr><td>90°</td><td>1,570796</td><td>100</td><td>0,25</td><td>5.400′</td></tr>
+      <tr><td>180°</td><td>3,141593</td><td>200</td><td>0,5</td><td>10.800′</td></tr>
+      <tr><td>360°</td><td>6,283185</td><td>400</td><td>1</td><td>21.600′</td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="editorial-section">
+  <h2>Negative Winkel, Mehrfachumdrehungen und Praxisbeispiele</h2>
+  <p>In der Robotik, Mechanik und Signalverarbeitung treten häufig negative Winkel (Drehung im Uhrzeigersinn, z. B. <code>−90° = −π/2 rad</code>) oder Winkel über 360° (<code>720° = 2 Umdrehungen</code>) auf. Der Umrechner bewahrt Vorzeichen und volle Größe unverfälscht.</p>
+  <p><strong>Beispiel 1 (Maschinenbau):</strong> Eine Welle dreht sich um <code>2,5 Umdrehungen</code> – das entspricht exakt <code>900°</code>, <code>1.000 gon</code> und <code>15,707963 rad</code>.</p>
+  <p><strong>Beispiel 2 (Astronomie):</strong> <code>31 Bogenminuten</code> entsprechen <code>0,516667°</code>, <code>1.860″</code> und <code>9,0175 mrad</code>.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Umrechnungsformeln und Konstanten für alle sieben Winkeleinheiten</h2>
+  <p>Die exakte Umrechnung zwischen Winkeleinheiten ist in Mathematik, CAD, Vermessungstechnik, Optik, Astronomie und Robotik unverzichtbar. Während Programmiersprachen und wissenschaftliche Bibliotheken Winkel standardmäßig im <strong>Bogenmaß (Radiant)</strong> erwarten, arbeiten Konstruktionszeichnungen, Kompasse und Winkelmesser meist mit <strong>Grad (°)</strong> oder im Vermessungswesen mit <strong>Gon (Neugrad)</strong>.</p>
+  <h3>Grad ↔ Radiant</h3>
+  <p>Ein Vollkreis umfasst 360° beziehungsweise <code>2π</code> Radiant, ein gestreckter Winkel also 180° oder <code>π</code> Radiant. Daraus folgen die exakten Formeln <code>rad = Grad × (π / 180)</code> und <code>Grad = rad × (180 / π)</code>. Ein Radiant entspricht rund <code>57,2957795°</code>.</p>
+  <h3>Grad ↔ Gon (Neugrad)</h3>
+  <p>Das Gon teilt den Vollkreis in 400 gleiche Teile, sodass ein rechter Winkel exakt <code>100 gon = 90°</code> entspricht. Die Umrechnung ist rein rational: <code>gon = Grad × (10 / 9)</code> und <code>Grad = gon × 0,9</code>. In der Geodäsie, im Straßenbau und bei Tachymeter-Messungen ist Gon wegen seiner dezimalen Teilbarkeit Standard.</p>
+  <h3>Grad ↔ Bogenminuten und Bogensekunden</h3>
+  <p>Ein Grad zerfällt in 60 Bogenminuten (<code>′</code>) und jede Bogenminute in 60 Bogensekunden (<code>″</code>), also <code>1° = 60′ = 3.600″</code>. Auf der Erdoberfläche entspricht eine Bogenminute entlang eines Meridians näherungsweise einer Seemeile (1.852 m), weshalb Schifffahrt, Luftfahrt und Astronomie diese Unterteilung bis heute nutzen.</p>
+  <h3>Milliradiant und Umdrehungen</h3>
+  <p>Ein <strong>Milliradiant (mrad)</strong> ist ein Tausendstel Radiant (<code>0,001 rad</code>; <code>1 Vollkreis ≈ 6.283,185 mrad</code>). Bei kleinen Winkeln entspricht 1 mrad rund 1 Meter Querabweichung auf 1.000 Meter Entfernung – ideal für Laseroptik und Entfernungsmessung. <strong>Umdrehungen (rev)</strong> geben ganze Vollkreise an (<code>1 rev = 360° = 2π rad = 400 gon</code>) und vereinfachen Getriebe-, Schrittmotor- und CNC-Berechnungen.</p>
+</section>
+<section class="editorial-section">
+  <h2>Praxisanwendungen, Genauigkeit und typische Fehlerquellen</h2>
+  <p>In der <strong>Robotik und Mechatronik</strong> werden Gelenkwinkel häufig in Radiant oder Umdrehungen programmiert, während technische Zeichnungen Grad angeben. In der <strong>Vermessung</strong> werden Gon-Werte für GIS-Systeme in Grad oder Radiant überführt. In der <strong>Astronomie</strong> beschreibt man Teleskopauflösungen in Bogensekunden, und in der <strong>Optik</strong> Strahldivergenzen in Milliradiant.</p>
+  <p>Zwei Regeln sichern fehlerfreie Ergebnisse: Erstens niemals Zwischenwerte vorzeitig runden – dieser Umrechner rechnet intern durchgängig in IEEE-754-Doppelpräzision über Radiant. Zweitens Vorzeichen und Mehrfachumdrehungen bewahren, da negative Winkel (z. B. <code>−90°</code>) und Winkel über 360° (z. B. <code>720° = 2 Umdrehungen</code>) reale physikalische Drehrichtungen und Gesamtumdrehungen kodieren. Über die gleichzeitige Anzeige aller sieben Einheiten und die Tausch-Schaltfläche prüfen Sie Hin- und Rückrechnungen sofort und zuverlässig.</p>
+  <p>Ob für Trigonometrie-Hausaufgaben, CNC-Fertigung, Geodäsie oder Lasertechnik: Mit exakten Konstanten und klarer Darstellung ohne unnötige Nachkommastellen liefert der Winkel-Umrechner jederzeit reproduzierbare Resultate.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Praxisszenarien für Winkel-Umrechnungen in Technik, Geodäsie und Software</h2>
+  <p>Konkrete Anwendungsfälle zeigen, wie die sieben Winkeleinheiten im Alltag zusammenspielen und wie sich typische Einheitenfehler zuverlässig vermeiden lassen.</p>
+  <h3>Szenario 1: Navigation und Bogenminuten</h3>
+  <p>Bei einer Kurskorrektur von <code>2° 30′</code> entsprechen 30 Bogenminuten exakt <code>0,5°</code>, insgesamt also <code>2,5°</code>. Im Winkel-Umrechner ergibt <code>2,5°</code> sofort <code>150 Bogenminuten</code>, <code>9.000 Bogensekunden</code>, <code>0,043633 Radiant</code>, <code>43,6332 Milliradiant</code> und <code>2,7778 Gon</code>. Da eine Bogenminute auf einem Meridian rund einer Seemeile entspricht, bedeuten <code>150′</code> etwa 150 Seemeilen Nord-Süd-Distanz.</p>
+  <h3>Szenario 2: Trigonometrie in Programmiersprachen</h3>
+  <p>In JavaScript, Python, Java und C++ erwarten <code>sin()</code>, <code>cos()</code> und <code>tan()</code> grundsätzlich Radiant. Eine Drehung um <code>45°</code> gegen den Uhrzeigersinn entspricht <code>0,785398 rad</code> (<code>π/4</code>); eine Drehung um <code>−135°</code> im Uhrzeigersinn entspricht <code>−2,356194 rad</code> (<code>−3π/4</code>). Durch das Beibehalten des Vorzeichens bleibt die Drehrichtung in Rotationsmatrizen eindeutig.</p>
+  <h3>Szenario 3: Vermessung mit Gon (Neugrad)</h3>
+  <p>In der europäischen Vermessungstechnik beträgt ein rechter Winkel exakt <code>100 gon = 90°</code>, und ein gemessener Brechungswinkel von <code>125,5 gon</code> entspricht exakt <code>112,95°</code> (<code>1,971349 rad</code>). Da das Verhältnis <code>9/10</code> exakt rational ist, entsteht zwischen Grad und Gon keinerlei irrationaler Rundungsfehler.</p>
+  <h3>Szenario 4: Mehrfachumdrehungen bei Antrieben und CNC-Achsen</h3>
+  <p>Ein Schrittmotor dreht eine Spindel um <code>3,75 Umdrehungen</code>. Das entspricht exakt <code>1.350°</code>, <code>23,561945 rad</code> und <code>1.500 gon</code>. Würde ein Umrechner <code>1.350°</code> stillschweigend auf <code>270°</code> reduzieren, gingen drei vollständige Spindelumdrehungen verloren – deshalb bewahrt dieser Rechner stets den vollen Drehwinkel.</p>
+</section>
+<section class="editorial-section">
+  <h2>Typische Fehler bei Winkel-Umrechnungen sicher vermeiden</h2>
+  <ul>
+    <li><strong>Grad und Radiant verwechseln:</strong> <code>sin(90)</code> im Bogenmaß ergibt <code>0,893997</code> statt <code>1</code>. Prüfen Sie vor jeder Berechnung die aktive Einheit.</li>
+    <li><strong>Bogenminuten mit Zeitminuten verwechseln:</strong> Beide nutzen die Basis 60, aber Bogenminuten (<code>′</code>) messen Winkelabstände, keine Zeit.</li>
+    <li><strong>π zu früh runden:</strong> <code>3,14</code> statt voller Maschinengenauigkeit erzeugt 0,05 % Abweichung – auf 1 km Vermessungsstrecke rund 50 cm Fehler.</li>
+    <li><strong>Gon mit Grad gleichsetzen:</strong> Merken Sie sich <code>1 gon = 0,9°</code> und <code>400 gon = 360°</code>.</li>
+  </ul>
+  <p>Dank interner Berechnung in Radiant mit voller IEEE-754-Doppelpräzision, Unterstützung für negative Winkel, Null und Mehrfachumdrehungen sowie paralleler Übersicht aller sieben Einheiten erhalten Sie für Konstruktion, Vermessung, Optik, Astronomie und Studium jederzeit exakte, reproduzierbare Ergebnisse. Mit der Tausch-Schaltfläche überprüfen Sie jede Rückrechnung in Sekundenbruchteilen, ohne Zwischenwerte abschreiben zu müssen.</p>
+  <p>Egal ob Sie kleine Laserdivergenzen in Milliradiant, präzise Teleskopwinkel in Bogensekunden oder komplette Rotorumdrehungen umrechnen: Alle Faktoren beruhen auf exakten mathematischen Definitionen und garantieren gleichbleibende Ergebnisse in allen vier Sprachen.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Schnelle Orientierungswerte für Studium, Vermessung und Konstruktion</h2>
+  <p>Vier markante Referenzwinkel helfen dabei, Umrechnungen im Kopf rasch auf Plausibilität zu prüfen: <code>30° = π/6 rad ≈ 33,33 gon</code>, <code>45° = π/4 rad = 50 gon</code>, <code>90° = π/2 rad = 100 gon</code> und <code>180° = π rad = 200 gon</code>. Mit diesen vier Eckpunkten erkennen Sie sofort, ob ein Ergebnis in einer Tabellenkalkulation, im CAD-Programm oder in einer Physikaufgabe die richtige Größenordnung besitzt.</p>
+  <p>Bei sehr kleinen Winkeln in Optik, Astronomie und Geodäsie ist die exakte Unterteilung entscheidend: Ein Grad umfasst 60 Bogenminuten und 3.600 Bogensekunden; ein Radiant entspricht 1.000 Milliradiant beziehungsweise rund 206.264,8 Bogensekunden. Diese Beziehungen sind im Alltag unverzichtbar, wenn Teleskopauflösungen, Laserdivergenzen, Zieloptiken oder Ausrichtungstoleranzen von Präzisionsmaschinen berechnet werden.</p>
+  <p>Darüber hinaus spielt die eindeutige Behandlung negativer Drehwinkel und mehrfacher Vollkreise eine zentrale Rolle in der Steuerungstechnik. Während viele einfache Taschenrechner Winkel automatisch auf das Intervall 0° bis 360° kürzen, bleiben hier sowohl negative Vorzeichen (Drehung im Uhrzeigersinn) als auch Summenwinkel wie 720° (2 Umdrehungen) oder 1.080° (3 Umdrehungen) vollständig erhalten. Dadurch eignet sich der Winkel-Umrechner gleichermaßen für theoretische Geometrie, Vermessungspraxis, Robotik und industrielle Antriebstechnik.</p>
+  <p>Durch die einheitliche interne Umrechnung über Radiant in voller Gleitkommapräzision lassen sich Hin- und Rückrechnungen ohne schleichende Rundungsfehler überprüfen – ideal für reproduzierbare Ingenieurberichte und internationale Teamarbeit.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Welche Winkeleinheit passt zu welchem Fachgebiet?</h2>
+  <p>Die Wahl der passenden Winkeleinheit zu Beginn eines Projekts spart Rechenarbeit und verhindert Übertragungsfehler. Verwenden Sie <strong>Grad (°)</strong> für Bauzeichnungen, technische Skizzen, Kompasskurse und Benutzeroberflächen, bei denen unmittelbare Lesbarkeit im Vordergrund steht. Verwenden Sie <strong>Radiant (rad)</strong> in Analysis, Physik, Signalverarbeitung und sämtlichen Programmiersprachen, damit trigonometrische Ableitungen und Bogenlängen (<code>s = r · θ</code>) ohne Zusatzfaktoren gelten.</p>
+  <p>Im Vermessungswesen und Tiefbau erleichtern <strong>Gon (Neugrad)</strong> dezimale Berechnungen, weil ein rechter Winkel exakt 100 gon umfasst. In Astronomie, Nautik und Geografie bieten <strong>Bogenminuten (′)</strong> und <strong>Bogensekunden (″)</strong> die erforderliche Feinauflösung. <strong>Milliradiant (mrad)</strong> überzeugen in Laseroptik und Entfernungsmessung, während <strong>Umdrehungen (rev)</strong> vollständige Rotor- und Spindelbewegungen bei Schrittmotoren, Getrieben und CNC-Achsen unmittelbar abbilden.</p>
+  <p>Ein wichtiger Qualitätsvorteil dieses Umrechners ist die transparente Darstellung aller sieben Einheiten auf einen Blick: Egal ob Sie kleine Winkelabweichungen im Bogensekunden-Bereich, negative Drehrichtungen im Uhrzeigersinn oder mehrfache Vollkreise über 360° umrechnen – die interne Radiant-Basis in IEEE-754-Doppelpräzision verhindert schleichende Rundungsfehler zuverlässig.</p>
+  <p>Gerade beim Austausch zwischen Konstruktion, Geodäsie, Softwareentwicklung und Fertigung sorgt eine einheitliche, exakte Referenz dafür, dass Winkelangaben in Zeichnungen, Messprotokollen und Quellcode jederzeit exakt übereinstimmen und sich per Tausch-Schaltfläche sofort in beide Richtungen überprüfen lassen.</p>
+  <h3>Zusammenfassung der wichtigsten Umrechnungsfaktoren</h3>
+  <p>Für die tägliche Kontrolle im Büro, auf der Baustelle oder im Labor lohnt sich eine kompakte Übersicht der exakten Beziehungen: Ein Vollkreis umfasst genau <code>360°</code>, <code>2π rad</code>, <code>400 gon</code>, <code>21.600′</code>, <code>1.296.000″</code> und <code>2000π mrad</code>. Ein Viertelkreis beziehungsweise rechter Winkel entspricht genau <code>90°</code>, <code>π/2 rad</code> und <code>100 gon</code>. Da alle sieben Winkeleinheiten denselben geometrischen Drehwinkel beschreiben, garantiert die verlustfreie interne Umrechnung über Radiant in voller Gleitkommapräzision, dass jede Konvertierung – ob für kleine Bogenminuten in der Navigation, feine Bogensekunden in der Astronomie, Laserdivergenzen in Milliradiant oder mehrfache Motorumdrehungen – stets konsistent, reproduzierbar und frei von Zwischenrundungsfehlern bleibt. Darüber hinaus unterstützt das Werkzeug sowohl Dezimalpunkte als auch Dezimalkommas bei der Eingabe und prüft jede Zahl sofort auf Gültigkeit, sodass leere oder ungültige Texte niemals stillschweigend als Null interpretiert werden. Damit steht Ihnen ein verlässlicher Winkel-Umrechner für Schule, Studium, Werkstatt, Vermessung und Ingenieurpraxis zur Verfügung. Dank exakter Umrechnung zwischen Grad, Radiant, Gon, Bogenminuten, Bogensekunden, Umdrehungen und Milliradiant prüfen Sie jeden Drehwinkel schnell, transparent und fehlerfrei auf Desktop und Smartphone.</p>
+</section>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_1_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1040px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"></div></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+  <section class="editorial-section related-section"><h2>Verwandte Geometrie- &amp; Technik-Tools</h2><div class="related-grid">
+    <a class="related-card" href="/de/frequenz-umrechner">
+      <span class="related-title">Frequenz-Umrechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/dreieck-rechner">
+      <span class="related-title">Dreieck-Rechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/kreisrechner">
+      <span class="related-title">Kreisrechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/volumen-rechner">
+      <span class="related-title">Volumen-Rechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/wissenschaftlicher-rechner">
+      <span class="related-title">Wissenschaftlicher Rechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/zahlensystem-umrechner">
+      <span class="related-title">Zahlensystem-Umrechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a></div></section>
+  </div>
+  <div class="oc-panel-result">
+<div class="oc-result-fallback"><h3>Umgerechnetes Ergebnis</h3><p>Geben Sie links einen Wert ein, um das Ergebnis zu sehen.</p></div>
+  </div>
+</div>
+<article class="oc-panel2-educational-content oc2-card"><h2>Conversion Guide &amp; Formula</h2><p>Use the converter above to calculate accurate values between supported units.</p></article>
+<section class="editorial-section faq-section oc-panel2-faq-section" id="faq"><h2>Häufig gestellte Fragen</h2><div class="faq-list">
+    <details class="faq-item" open="">
+      <summary>Wie rechne ich Grad in Radiant um?</summary>
+      <div class="faq-answer"><p>Multiplizieren Sie Grad mit π / 180 (ca. 0,01745329). Beispiel: 180° = π rad und 90° = π/2 rad.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Wie rechne ich Radiant in Grad um?</summary>
+      <div class="faq-answer"><p>Multiplizieren Sie Radiant mit 180 / π (ca. 57,2957795). So entspricht 1 rad rund 57,2958° und 2π rad genau 360°.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Was ist ein Gon (Neugrad) und wo wird es genutzt?</summary>
+      <div class="faq-answer"><p>Ein Gon teilt den Vollkreis in 400 gleiche Teile, sodass ein rechter Winkel exakt 100 gon beträgt. Es ist Standard im Vermessungswesen und Bauingenieurwesen.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Wie viele Bogenminuten und Bogensekunden hat ein Grad?</summary>
+      <div class="faq-answer"><p>1° entspricht exakt 60 Bogenminuten (60′) und 3.600 Bogensekunden (3.600″).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Was bedeutet Milliradiant (mrad)?</summary>
+      <div class="faq-answer"><p>1 mrad = 0,001 rad. In 1.000 m Entfernung entspricht 1 mrad näherungsweise 1 m Breite – ideal für Optik und Vermessung.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Werden negative Winkel und Winkel über 360° unterstützt?</summary>
+      <div class="faq-answer"><p>Ja. Negative Drehwinkel und Mehrfachumdrehungen (z. B. 720° = 2 Umdrehungen) bleiben mathematisch exakt erhalten.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Was entspricht genau einer vollen Umdrehung?</summary>
+      <div class="faq-answer"><p>1 Umdrehung = 360° = 2π rad (≈ 6,283185 rad) = 400 gon = 21.600′ = 1.296.000″.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Warum ist Radiant die SI-Einheit für ebene Winkel?</summary>
+      <div class="faq-answer"><p>In Analysis und Physik gelten Ableitungen von Sinus/Kosinus und die Bogenlänge s = r·θ nur im Bogenmaß ohne Zusatzfaktoren.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Was ergibt die Eingabe 0?</summary>
+      <div class="faq-answer"><p>0 in jeder Winkeleinheit ergibt exakt 0 in allen anderen Einheiten.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Wie präzise rechnet der Winkel-Umrechner?</summary>
+      <div class="faq-answer"><p>Alle Zwischenschritte nutzen volle IEEE-754-Doppelpräzision ohne vorzeitige Rundung.</p></div>
+    </details></div></section>
+<nav class="oc-related-links" aria-label="Verwandt:">
+  <span><strong>Verwandt:</strong></span> <a href="/de/bmi-rechner">BMI-Rechner</a> <a href="/de/length">Längen-Umrechner</a> <a href="/de/weight-mass">Gewichts-Umrechner</a> <a href="/de/temperature">Temperatur-Umrechner</a>
+</nav>
+</main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter-Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Jede Formel ist mathematisch geprüft und datenschutzfreundlich.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/tilgungsrechner">Tilgungsrechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Gewinnspannen-Rechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Einheitenumrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+            <li><a href="/de/volume-capacity">Volumen &amp; Kapazität</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Info &amp; Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über OmniConverter</a></li>
+            <li><a href="/de/contact">Kontakt &amp; Support</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>© 2026 OmniConverter. Alle Rechte vorbehalten. Berechnungen dienen Informationszwecken.</span>
+        <span>Unabhängige Plattform für präzise digitale Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+<script src="../assets/omni-search.js" defer=""></script>
+<script>
+(function(){
+  const CFG = {"lang":"de","err":"Bitte geben Sie eine gültige endliche Zahl ein. Leere oder ungültige Eingaben werden nicht umgerechnet."};
+  const TO_RAD = {
+    deg: Math.PI / 180,
+    rad: 1,
+    grad: Math.PI / 200,
+    arcmin: Math.PI / (180 * 60),
+    arcsec: Math.PI / (180 * 3600),
+    rev: 2 * Math.PI,
+    mrad: 0.001
+  };
+  const SYM = { deg: '°', rad: ' rad', grad: ' gon', arcmin: '′', arcsec: '″', rev: ' rev', mrad: ' mrad' };
+  const valEl = document.getElementById('ang-val');
+  const fromEl = document.getElementById('ang-from');
+  const toEl = document.getElementById('ang-to');
+  const errEl = document.getElementById('ang-error');
+  const resEl = document.getElementById('ang-results');
+
+  function parseInput(raw) {
+    const s = String(raw || '').trim().replace(/\s+/g, '');
+    if (!s) return NaN;
+    if (/^-?\d+,\d+$/.test(s)) return Number(s.replace(',', '.'));
+    if (/^-?\d+(\.\d+)?(e[+-]?\d+)?$/i.test(s)) return Number(s);
+    return NaN;
+  }
+
+  function fmt(n) {
+    if (!Number.isFinite(n)) return '—';
+    const r = Math.abs(n) < 1e-12 ? 0 : n;
+    if (r !== 0 && (Math.abs(r) >= 1e9 || Math.abs(r) < 1e-5)) return r.toExponential(6);
+    return Number(r.toFixed(6)).toLocaleString(CFG.lang, { maximumFractionDigits: 6 });
+  }
+
+  function calculate() {
+    errEl.style.display = 'none';
+    resEl.style.opacity = '1';
+    const v = parseInput(valEl.value);
+    if (!Number.isFinite(v)) {
+      errEl.textContent = CFG.err;
+      errEl.style.display = 'block';
+      resEl.style.opacity = '0.45';
+      return;
+    }
+    const f = fromEl.value, t = toEl.value;
+    const rad = v * TO_RAD[f];
+    const out = rad / TO_RAD[t];
+    document.getElementById('ang-out-main').textContent = fmt(out) + SYM[t];
+    document.getElementById('ang-out-formula').textContent = fmt(v) + SYM[f] + ' → ' + fmt(out) + SYM[t];
+    for (const k of Object.keys(TO_RAD)) {
+      document.getElementById('ang-out-' + k).textContent = fmt(rad / TO_RAD[k]) + SYM[k];
+    }
+  }
+
+  valEl.addEventListener('input', calculate);
+  fromEl.addEventListener('change', calculate);
+  toEl.addEventListener('change', calculate);
+  document.getElementById('ang-calc-btn').addEventListener('click', calculate);
+  document.getElementById('ang-swap-btn').addEventListener('click', () => {
+    const tmp = fromEl.value; fromEl.value = toEl.value; toEl.value = tmp; calculate();
+  });
+  document.getElementById('ang-reset-btn').addEventListener('click', () => {
+    valEl.value = '180'; fromEl.value = 'deg'; toEl.value = 'rad'; calculate();
+  });
+  calculate();
+})();
+</script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Navigationsmenü öffnen";
+    const closeLbl = "Navigationsmenü schließen";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+
+
+</body><iframe id="google_esf" name="google_esf" src="https://googleads.g.doubleclick.net/pagead/html/r20261203/r20190131/zrt_lookup.html" style="display: none;"></iframe></html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ideal Weight Calculator: Devine, Robinson, Miller & BMI Range</title>
+  <meta name="description" content="Calculate your ideal body weight across 4 clinical formulas (Devine, Robinson, Miller, Hamwi) and compare with the WHO healthy BMI range.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/ideal-weight-calculator.html">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Ideal Weight Calculator",
+  "url": "https://www.omniconverter.co.uk/ideal-weight-calculator.html",
+  "description": "Calculate ideal body weight using Devine, Robinson, Miller, and Hamwi formulas plus WHO healthy BMI weight ranges.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript. Requires HTML5."
+}
+  </script>
+</head>
+<body class="oc-bg-body">
+  <!-- Standard VIP Header Component -->
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <svg class="oc-brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 12c-2-2.5-4-4-6.5-4A4.5 4.5 0 1 0 1 12.5 4.5 4.5 0 0 0 5.5 17c2.5 0 4.5-1.5 6.5-4 2 2.5 4 4 6.5 4a4.5 4.5 0 1 0 4.5-4.5 4.5 4.5 0 0 0-4.5-4.5c-2.5 0-4.5 1.5-6.5 4z"></path>
+        </svg>
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/#finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/#health-calculators" class="oc-nav-item">Health</a>
+        <a href="/#math-calculators" class="oc-nav-item">Math</a>
+        <a href="/#construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/#converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="oc-calc-container">
+    <!-- Breadcrumb Navigation -->
+    <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/#calculators">Health & Fitness</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <span style="color:var(--vip-text-headline); font-weight:600;">Ideal Weight Calculator</span>
+    </nav>
+
+    <!-- Header Section -->
+    <div class="oc-calc-header">
+      <h1 class="oc-calc-title">Ideal Weight Calculator</h1>
+      <p class="oc-calc-desc">Calculate your ideal body weight across 4 clinical formulas (Devine, Robinson, Miller, Hamwi) and compare with the WHO healthy BMI range.</p>
+    </div>
+
+    
+    <!-- Ad Slot 1: Top (8769430001) -->
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Advertisement</span>
+        <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      </div>
+    </div>
+
+    <!-- Calculation Workspace -->
+    <div class="oc-calc-grid">
+      <!-- Hero / Headline -->
+    <div class="text-center mb-8">
+      <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full uppercase tracking-wider mb-2">Health & Fitness</span>
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Ideal Weight Calculator</h1>
+      <p class="mt-2 text-base text-slate-600 max-w-2xl mx-auto">Calculate your ideal body weight across validated clinical formulas and compare with WHO healthy weight guidelines.</p>
+    </div>
+
+    <!-- Ad Slot 1: Top (8769430001) -->
+    
+    <div id="ibw-metric-inputs" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label for="ibw-height-cm" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Height (cm)</label>
+        <input type="number" step="0.1" id="ibw-height-cm" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500" placeholder="e.g. 175" value="175">
+      </div>
+      <div>
+        <label for="ibw-age" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Age (years, optional)</label>
+        <input type="number" id="ibw-age" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500" placeholder="e.g. 30" value="30">
+      </div>
+    </div>
+    <div id="ibw-imperial-inputs" class="grid grid-cols-2 gap-4 hidden">
+      <div>
+        <label for="ibw-height-ft" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Feet</label>
+        <input type="number" id="ibw-height-ft" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500" placeholder="5">
+      </div>
+      <div>
+        <label for="ibw-height-in" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Inches</label>
+        <input type="number" step="0.1" id="ibw-height-in" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500" placeholder="9">
+      </div>
+    </div>
+    <div class="pt-1">
+      <button id="ibw-calc-btn" class="w-full md:w-auto px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors shadow">Calculate Ideal Weight</button>
+    </div>
+  </div>
+  <div id="ibw-output-card" class="mt-6 p-4 rounded-xl bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 hidden">
+    <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Formula Comparison & Healthy Range</h3>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+      <div class="p-3 bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 text-center">
+        <span class="block text-xs text-slate-500 dark:text-slate-400">Devine (1974)</span>
+        <span id="ibw-out-devine" class="text-xl font-bold text-blue-600 dark:text-blue-400">-</span>
+      </div>
+      <div class="p-3 bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 text-center">
+        <span class="block text-xs text-slate-500 dark:text-slate-400">Robinson (1983)</span>
+        <span id="ibw-out-robinson" class="text-xl font-bold text-emerald-600 dark:text-emerald-400">-</span>
+      </div>
+      <div class="p-3 bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 text-center">
+        <span class="block text-xs text-slate-500 dark:text-slate-400">Miller (1983)</span>
+        <span id="ibw-out-miller" class="text-xl font-bold text-indigo-600 dark:text-indigo-400">-</span>
+      </div>
+      <div class="p-3 bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700 text-center">
+        <span class="block text-xs text-slate-500 dark:text-slate-400">Hamwi (1964)</span>
+        <span id="ibw-out-hamwi" class="text-xl font-bold text-amber-600 dark:text-amber-400">-</span>
+      </div>
+    </div>
+    <div class="p-3 bg-white dark:bg-slate-800 rounded-lg border border-slate-100 dark:border-slate-700 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+      <div>WHO Healthy BMI Range (18.5 – 24.9): <strong id="ibw-out-bmi" class="text-slate-900 dark:text-white font-semibold">-</strong></div>
+      <div class="text-xs text-slate-500 dark:text-slate-400">Note: Clinical formulas serve as dosage benchmarks and physiological references. Individual healthy weight varies based on muscle mass, bone density, and frame size.</div>
+    </div>
+  </div>
+
+    </div>
+
+    <!-- Ad Slot 2: Mid Content (1078642244) -->
+    
+
+    <!-- Main Explanatory Prose (800-1200 words) -->
+    </div>
+
+    
+    <!-- Ad Slot 2: Mid Content (1078642244) -->
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Advertisement</span>
+        <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      </div>
+    </div>
+
+    <!-- Explanatory Content & FAQs -->
+    <article class="prose prose-slate max-w-none mb-12 space-y-6 text-slate-700 leading-relaxed text-base">
+      
+  <h2>Understanding Ideal Body Weight (IBW) Formulas and Clinical Reference Standards</h2>
+  <p>Determining an individual's ideal body weight (IBW) is a fundamental physiological exercise utilized across healthcare, dietetics, clinical pharmacology, and sports science. While commercial media frequently depicts ideal weight as a singular aesthetic target, medical professionals evaluate healthy weight through the lens of longevity, metabolic health, surgical risk reduction, and precise therapeutic drug dosing. In reality, no single formula captures the physiological diversity of every human body; rather, clinicians examine a spectrum of validated scientific models alongside the World Health Organization (WHO) body mass index (BMI) healthy weight envelope.</p>
+  <p>Our online Ideal Weight Calculator computes results across the four historically validated clinical equations—the Devine formula, the Robinson formula, the Miller formula, and the Hamwi formula—while cross-referencing your stature with the global WHO healthy weight threshold (BMI 18.5 to 24.9). The computation runs 100% locally in your client browser, guaranteeing that your personal biometrics remain strictly private and unlogged.</p>
+
+  <h3>The Four Major Medical IBW Formulas Compared</h3>
+  <p>Each major formula was developed by clinical researchers to solve specific clinical challenges, establishing a baseline height of 5 feet (60 inches or 152.4 cm) and adding incremental weight for each additional inch of height:</p>
+  <ul>
+    <li><strong>The Devine Formula (1974):</strong> Originally formulated by Dr. B.J. Devine to standardize therapeutic dosages of narrow therapeutic index medications (such as theophylline, digoxin, aminoglycoside antibiotics, and anesthetics). It remains the benchmark standard endorsed by global medical pharmacopeias and intensive care units worldwide:
+      <ul>
+        <li><em>Men:</em> $	ext{IBW (kg)} = 50.0 + 2.3 	imes (	ext{height in inches} - 60)$</li>
+        <li><em>Women:</em> $	ext{IBW (kg)} = 45.5 + 2.3 	imes (	ext{height in inches} - 60)$</li>
+      </ul>
+    </li>
+    <li><strong>The Robinson Formula (1983):</strong> Developed by Dr. J.D. Robinson as a comprehensive empirical revision of Devine's work. Robinson re-analyzed Metropolitan Life Insurance population data to improve accuracy across modern urban adult demographics, yielding slightly higher benchmarks for women and lower targets for taller men:
+      <ul>
+        <li><em>Men:</em> $	ext{IBW (kg)} = 52.0 + 1.9 	imes (	ext{height in inches} - 60)$</li>
+        <li><em>Women:</em> $	ext{IBW (kg)} = 49.0 + 1.7 	imes (	ext{height in inches} - 60)$</li>
+      </ul>
+    </li>
+    <li><strong>The Miller Formula (1983):</strong> Introduced concurrently by Dr. D.R. Miller, this model proposed steeper slope modifications for heights above 5 feet, tending to produce more conservative, lower weight estimates for taller individuals:
+      <ul>
+        <li><em>Men:</em> $	ext{IBW (kg)} = 56.2 + 1.41 	imes (	ext{height in inches} - 60)$</li>
+        <li><em>Women:</em> $	ext{IBW (kg)} = 53.1 + 1.36 	imes (	ext{height in inches} - 60)$</li>
+      </ul>
+    </li>
+    <li><strong>The Hamwi Formula (1964):</strong> Published by Dr. G.J. Hamwi for quick clinical estimations in diabetic outpatient care. Often referred to as the "rule of thumb" in nutrition consultation:
+      <ul>
+        <li><em>Men:</em> $106	ext{ lbs for first 5 feet} + 6	ext{ lbs per additional inch}$</li>
+        <li><em>Women:</em> $100	ext{ lbs for first 5 feet} + 5	ext{ lbs per additional inch}$</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>The WHO Body Mass Index (BMI) Healthy Envelope</h3>
+  <p>In epidemiological population studies, the World Health Organization defines a "normal or healthy weight" as any weight that yields a Body Mass Index between $18.5	ext{ kg/m}^2$ and $24.9	ext{ kg/m}^2$. BMI is calculated as weight in kilograms divided by the square of height in meters ($	ext{BMI} = 	ext{weight} / 	ext{height}^2$). By calculating the lower bound ($18.5 	imes 	ext{height}^2$) and upper bound ($24.9 	imes 	ext{height}^2$), our calculator displays a realistic healthy range spanning roughly 15 to 20 kilograms. This envelope illustrates that healthy weight is a flexible spectrum rather than an unyielding single figure.</p>
+
+  <h3>Clinical Limitations: Muscle Mass, Frame Size, and Body Composition</h3>
+  <p>While mathematical formulas provide indispensable reference points, they exhibit recognized physiological limitations that users must understand:</p>
+  <ul>
+    <li><strong>Skeletal Frame Size:</strong> Individuals with large bone structures (broad wrists, wide pelvic and shoulder girdles) naturally weigh more than petite-framed individuals of the identical height. Clinical dietitians adjust standard IBW up or down by $pm 10%$ to account for small versus large frame sizes.</li>
+    <li><strong>Muscle vs. Adipose Tissue:</strong> None of the classical IBW formulas or BMI models account for lean muscle mass. Athletes, resistance-trained individuals, and rugby players frequently register as "overweight" or "obese" under standard BMI metrics despite possessing single-digit body fat percentages and supreme cardiovascular health.</li>
+    <li><strong>Age and Sarcopenia:</strong> In geriatric populations (adults aged 65 and older), moderate additional body mass (BMI 25 to 27) is clinically correlated with reduced mortality and resilience against frailty, a phenomenon known in gerontology as the "obesity paradox."</li>
+  </ul>
+
+  <h3>Practical Healthcare Applications</h3>
+  <p>In modern hospitals, calculating ideal body weight is not a cosmetic concern but an acute safety protocol:</p>
+  <ul>
+    <li><strong>Mechanical Ventilation:</strong> Tidal volumes in intensive care units (ICUs) are programmed at 6 to 8 mL per kilogram of predicted ideal body weight (using the Devine equation), preventing barotrauma and lung injury in acute respiratory distress syndrome (ARDS).</li>
+    <li><strong>Dialysis and Renal Clearance:</strong> Estimation of glomerular filtration rate (GFR) via the Cockcroft-Gault equation frequently utilizes ideal body weight or adjusted body weight (ABW) to prevent nephrotoxic drug accumulation.</li>
+    <li><strong>Nutritional Support:</strong> Enteral and parenteral feeding prescriptions base daily caloric and protein targets on IBW to avoid refeeding syndrome in malnourished patients.</li>
+  </ul>
+
+    </article>
+  </main>
+
+  <!-- Standard VIP Footer Component -->
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <div class="oc-footer-brand-title">OmniConverter 2.0</div>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Page Scripts (Protected Calculators Engine & UI) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+  <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    // FAQ Accordion Toggle Interaction
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.oc-panel2-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          const answer = btn.nextElementSibling;
+          const icon = btn.querySelector('.faq-icon');
+          
+          btn.setAttribute('aria-expanded', !expanded);
+          if (answer) {
+            answer.classList.toggle('hidden');
+          }
+          if (icon) {
+            icon.textContent = expanded ? '+' : '−';
+            icon.style.transform = expanded ? 'rotate(0deg)' : 'rotate(180deg)';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

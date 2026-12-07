@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Down Payment Calculator, Property Down Payment, Loan Principal &amp; Upfront Cash | OmniConverter</title>
+  <meta name="description" content="Calculate property down payment amount or percentage, remaining loan principal, and optional separate closing/upfront cash estimates cleanly with zero hidden fees.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/down-payment-calculator">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/down-payment-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-pago-inicial">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/eigenkapital-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-entrada-imovel">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/down-payment-calculator">
+  <meta property="og:title" content="Down Payment Calculator — Property Down Payment, Loan Principal &amp; Upfront Cash | OmniConverter">
+  <meta property="og:description" content="Calculate property down payment amount or percentage, remaining loan principal, and optional separate closing/upfront cash estimates cleanly with zero hidden fees.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/down-payment-calculator">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Down Payment Calculator — Property Down Payment, Loan Principal &amp; Upfront Cash | OmniConverter">
+  <meta name="twitter:description" content="Calculate property down payment amount or percentage, remaining loan principal, and optional separate closing/upfront cash estimates cleanly with zero hidden fees.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.15rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.75rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-field input:disabled { background: #f1f5f9; color: #64748b; }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem; margin-bottom: 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.05rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.95rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.8rem; color: var(--oc-muted, #475569); margin-bottom: 0.3rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.26rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-table-wrap { width: 100%; overflow-x: auto; margin-top: 1.25rem; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; }
+    .oc-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 480px; }
+    .oc-table th, .oc-table td { padding: 0.6rem 0.7rem; text-align: left; border-bottom: 1px solid var(--oc-border, #e2e8f0); }
+    .oc-table th { background: var(--oc-surface-alt, #f1f5f9); font-weight: 600; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) {
+      .oc-calc-shell { padding: 1rem 0.75rem 2rem; }
+      .oc-tool-card { padding: 1rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Down Payment Calculator",
+  "url": "https://www.omniconverter.co.uk/down-payment-calculator",
+  "description": "Calculate property down payment amount or percentage, remaining loan principal, and optional separate closing/upfront cash estimates cleanly with zero hidden fees.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.omniconverter.co.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Real Estate & Finance Calculators",
+      "item": "https://www.omniconverter.co.uk/mortgage-calculator"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Down Payment Calculator",
+      "item": "https://www.omniconverter.co.uk/down-payment-calculator"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate a down payment from a percentage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the property purchase price by the down payment percentage divided by 100: Down Payment = Property Price × (Percentage / 100)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find what percentage my cash down payment represents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Switch Active Input Mode to \"Enter Down Payment Amount\" and enter your cash amount. The calculator divides your down payment by the property price and multiplies by 100."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the remaining loan principal calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Loan Principal equals Property Purchase Price minus Down Payment Amount. Optional closing and upfront costs are never added to the loan principal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Loan-to-Value (LTV)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LTV is the percentage of the property price being financed: (Loan Principal ÷ Property Price) × 100. For example, a 20% down payment equals an 80% LTV."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a 20% down payment legally required?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Minimum down payment requirements vary by country, lender, loan program, and property type. This calculator supports any value from 0% to 100%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I enter 0% or 100% down payment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 0%, the down payment is 0 and the loan principal equals 100% of the property price. At 100%, the loan principal is 0 (an all-cash purchase)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are mortgage interest, taxes, or insurance included in this calculation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This tool computes pure down payment, loan principal, and optional user-entered upfront costs without silently adding interest, taxes, or lender fees."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if my down payment amount exceeds the property price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The calculator validates your input and displays a clear error message because a down payment cannot exceed 100% of the purchase price."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are optional closing costs handled?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Optional closing costs and other upfront expenses are displayed separately and added to your down payment only in the \"Total Estimated Upfront Cash\" figure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does changing the display currency affect the numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All calculations are currency-neutral; selecting $, €, £, or R$ only updates the currency symbol."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights & Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/finance-calculators">Finance Calculators</a>
+        <span>/</span>
+        <span>Down Payment Calculator</span>
+      </nav>
+      <header class="oc-hero">
+        <h1>Down Payment Calculator</h1>
+        <p>Calculate your property down payment by percentage or amount, see the remaining loan principal, and optionally estimate separate upfront closing costs.</p>
+      </header>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <section class="oc-tool-card" aria-label="Down Payment Calculator">
+      <div id="dpError" class="oc-error-banner" role="alert"></div>
+      <form id="dpForm" onsubmit="return false;">
+        <div class="oc-form-grid">
+          <div class="oc-field">
+            <label for="propertyPrice">Property Purchase Price</label>
+            <input type="number" id="propertyPrice" value="350000" min="1" step="any">
+          </div>
+          <div class="oc-field">
+            <label for="inputMode">Active Input Mode</label>
+            <select id="inputMode">
+              <option value="percent" selected>Enter Down Payment Percentage (%)</option>
+              <option value="amount">Enter Down Payment Amount</option>
+            </select>
+          </div>
+          <div class="oc-field">
+            <label for="downPercent">Down Payment Percentage (%)</label>
+            <input type="number" id="downPercent" value="20" min="0" max="100" step="any">
+          </div>
+          <div class="oc-field">
+            <label for="downAmount">Down Payment Amount</label>
+            <input type="number" id="downAmount" value="70000" min="0" step="any" disabled>
+          </div>
+          <div class="oc-field">
+            <label for="closingCosts">Optional Closing Costs (user estimate)</label>
+            <input type="number" id="closingCosts" value="0" min="0" step="any">
+          </div>
+          <div class="oc-field">
+            <label for="otherUpfront">Optional Other Upfront Costs (user estimate)</label>
+            <input type="number" id="otherUpfront" value="0" min="0" step="any">
+          </div>
+          <div class="oc-field">
+            <label for="dpCurrency">Display Currency</label>
+            <select id="dpCurrency">
+              <option value="$" selected>$ (USD)</option>
+              <option value="€">€ (EUR)</option>
+              <option value="£">£ (GBP)</option>
+              <option value="R$">R$ (BRL)</option>
+            </select>
+          </div>
+        </div>
+        <div class="oc-actions">
+          <button type="button" id="dpCalcBtn" class="oc-btn-primary">Calculate Down Payment</button>
+          <button type="button" id="dpResetBtn" class="oc-btn-secondary">Reset Defaults</button>
+        </div>
+      </form>
+
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Down Payment Amount</div>
+          <div class="oc-result-value" id="dDownAmt" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Down Payment Percentage</div>
+          <div class="oc-result-value" id="dDownPct" data-raw="0">0.00%</div>
+        </div>
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Remaining Loan Principal</div>
+          <div class="oc-result-value" id="dLoan" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Loan-to-Value (LTV)</div>
+          <div class="oc-result-value" id="dLtv" data-raw="0">0.00%</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Optional Upfront Costs (Separate)</div>
+          <div class="oc-result-value" id="dOptTotal" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Total Estimated Upfront Cash</div>
+          <div class="oc-result-value" id="dTotalCash" data-raw="0">$0.00</div>
+        </div>
+      </div>
+      <p class="oc-disclaimer">Educational estimate only. Down payment percentages are not legally universal and vary by country, lender, and loan program. Optional closing and upfront costs are strictly user-entered estimates kept separate from the base loan principal.</p>
+    </section>
+
+    <script>
+      (function () {
+        const M = {"errPrice":"Property purchase price must be a positive finite number.","errPct":"Down payment percentage must be between 0% and 100%.","errAmt":"Down payment amount cannot be negative or greater than the property price.","errOpt":"Optional closing costs and other upfront costs cannot be negative."};
+        function fmtMoney(sym, n) {
+          return sym + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function syncMode() {
+          const mode = document.getElementById('inputMode').value;
+          document.getElementById('downPercent').disabled = (mode !== 'percent');
+          document.getElementById('downAmount').disabled = (mode !== 'amount');
+        }
+        function calcDp() {
+          const errEl = document.getElementById('dpError');
+          errEl.classList.remove('visible');
+          errEl.textContent = '';
+
+          const rawPrice = document.getElementById('propertyPrice').value.trim();
+          const price = Number(rawPrice);
+          const mode = document.getElementById('inputMode').value;
+          const closing = Number(document.getElementById('closingCosts').value.trim() || '0');
+          const other = Number(document.getElementById('otherUpfront').value.trim() || '0');
+          const sym = document.getElementById('dpCurrency').value;
+
+          if (rawPrice === '' || !Number.isFinite(price) || price <= 0) {
+            errEl.textContent = M.errPrice; errEl.classList.add('visible'); return;
+          }
+          if (!Number.isFinite(closing) || !Number.isFinite(other) || closing < 0 || other < 0) {
+            errEl.textContent = M.errOpt; errEl.classList.add('visible'); return;
+          }
+
+          let downAmt, downPct;
+          if (mode === 'percent') {
+            const rawPct = document.getElementById('downPercent').value.trim();
+            downPct = Number(rawPct);
+            if (rawPct === '' || !Number.isFinite(downPct) || downPct < 0 || downPct > 100) {
+              errEl.textContent = M.errPct; errEl.classList.add('visible'); return;
+            }
+            downAmt = price * (downPct / 100);
+            document.getElementById('downAmount').value = downAmt.toFixed(2);
+          } else {
+            const rawAmt = document.getElementById('downAmount').value.trim();
+            downAmt = Number(rawAmt);
+            if (rawAmt === '' || !Number.isFinite(downAmt) || downAmt < 0 || downAmt > price) {
+              errEl.textContent = M.errAmt; errEl.classList.add('visible'); return;
+            }
+            downPct = (downAmt / price) * 100;
+            document.getElementById('downPercent').value = downPct.toFixed(2);
+          }
+
+          const loan = price - downAmt;
+          const ltv = (loan / price) * 100;
+          const optTotal = closing + other;
+          const totalCash = downAmt + optTotal;
+
+          const setVal = (id, text, raw) => {
+            const el = document.getElementById(id);
+            el.textContent = text;
+            el.setAttribute('data-raw', Number(raw).toFixed(2));
+          };
+          setVal('dDownAmt', fmtMoney(sym, downAmt), downAmt);
+          setVal('dDownPct', downPct.toFixed(2) + '%', downPct);
+          setVal('dLoan', fmtMoney(sym, loan), loan);
+          setVal('dLtv', ltv.toFixed(2) + '%', ltv);
+          setVal('dOptTotal', fmtMoney(sym, optTotal), optTotal);
+          setVal('dTotalCash', fmtMoney(sym, totalCash), totalCash);
+        }
+
+        document.getElementById('inputMode').addEventListener('change', function () { syncMode(); calcDp(); });
+        document.getElementById('dpCalcBtn').addEventListener('click', calcDp);
+        document.getElementById('dpResetBtn').addEventListener('click', function () {
+          document.getElementById('propertyPrice').value = '350000';
+          document.getElementById('inputMode').value = 'percent';
+          document.getElementById('downPercent').value = '20';
+          document.getElementById('downAmount').value = '70000';
+          document.getElementById('closingCosts').value = '0';
+          document.getElementById('otherUpfront').value = '0';
+          document.getElementById('dpCurrency').value = '$';
+          syncMode();
+          calcDp();
+        });
+        ['propertyPrice', 'downPercent', 'downAmount', 'closingCosts', 'otherUpfront', 'dpCurrency'].forEach(id => {
+          document.getElementById(id).addEventListener('change', calcDp);
+        });
+        syncMode();
+        calcDp();
+      })();
+    </script>
+      <article class="oc-main-editorial">
+
+      <section class="oc-content-section oc2-card oc-calc-grid">
+        <h2>How the Down Payment Calculator Works</h2>
+        <p>When purchasing a home, apartment, or investment property, the down payment is the upfront cash portion of the purchase price that you pay directly rather than borrowing. Because the size of your down payment directly determines your initial loan principal, your Loan-to-Value (LTV) ratio, and how much liquid cash you need at closing, calculating these numbers accurately is one of the first steps in responsible property budgeting.</p>
+        <p>This global-first down payment calculator supports two clear, non-conflicting input modes: you can either enter a <strong>Down Payment Percentage (%)</strong> to compute the exact cash amount, or switch to <strong>Down Payment Amount</strong> to compute what percentage of the property price your available savings represent. In both modes, the calculator immediately computes the remaining financed loan principal and LTV percentage. If you also want to budget for buyer closing costs or moving/inspection expenses, two optional user-entered fields are provided and displayed separately so they never silently alter the base down payment or loan principal.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Exact Down Payment and Loan Principal Formulas</h2>
+        <p>Every figure in this calculator follows transparent, currency-neutral arithmetic with zero hidden lender fees, taxes, or mortgage insurance assumptions:</p>
+        <ul>
+          <li><strong>Percentage-to-Amount Mode:</strong> <code>Down Payment Amount = Property Price × (Down Payment % / 100)</code></li>
+          <li><strong>Amount-to-Percentage Mode:</strong> <code>Down Payment % = (Down Payment Amount ÷ Property Price) × 100</code></li>
+          <li><strong>Remaining Loan Principal:</strong> <code>Loan Principal = Property Price − Down Payment Amount</code></li>
+          <li><strong>Loan-to-Value (LTV) Ratio:</strong> <code>LTV % = (Loan Principal ÷ Property Price) × 100 = 100% − Down Payment %</code></li>
+          <li><strong>Total Estimated Upfront Cash (with optional user costs):</strong> <code>Total Upfront Cash = Down Payment Amount + Optional Closing Costs + Optional Other Upfront Costs</code></li>
+        </ul>
+        <p>Boundary cases are handled cleanly: entering <code>0%</code> down payment yields a <code>0</code> down payment and <code>100%</code> LTV (loan principal equals the full property price); entering <code>100%</code> down payment (or an amount equal to the full property price) yields a <code>0</code> loan principal and <code>0%</code> LTV, representing an all-cash purchase.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Worked Examples: 20%, 10%, and Amount-to-Percentage Scenarios</h2>
+        <p>Consider a property priced at <code>$350,000</code> across three common buyer situations:</p>
+        <ul>
+          <li><strong>Example 1, 20% Down Payment:</strong> <code>350,000 × 0.20 = $70,000.00</code> down payment, leaving a <code>$280,000.00</code> loan principal (<code>80.00%</code> LTV). If you add <code>$10,500</code> in user-estimated closing costs and <code>$2,500</code> in moving/inspection costs, total upfront cash is <code>$83,000.00</code> while the loan principal remains <code>$280,000.00</code>.</li>
+          <li><strong>Example 2, 10% Down Payment:</strong> <code>350,000 × 0.10 = $35,000.00</code> down payment, leaving a <code>$315,000.00</code> loan principal (<code>90.00%</code> LTV).</li>
+          <li><strong>Example 3, Fixed Cash Budget ($52,500 available):</strong> Switching to Amount mode and entering <code>$52,500</code> shows that your cash covers exactly <code>15.00%</code> of the purchase price, leaving <code>$297,500.00</code> to finance (<code>85.00%</code> LTV).</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Why No Single Down Payment Percentage Is Universal</h2>
+        <p>Minimum down payment rules vary dramatically across countries, lenders, borrower profiles, and property types. In some markets, first-time buyer or government-backed programs allow down payments as low as 3% to 5%, while conventional loans often highlight 10% to 20% tiers, and investment properties or non-resident mortgages may require 25% to 40% or more. Rather than assuming one percentage is legally required or universally recommended, this calculator lets you model any percentage from 0% to 100% and compare how each tier changes your financed principal and upfront cash requirement.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Separating Down Payment From Closing Costs and Emergency Reserves</h2>
+        <p>One of the most common mistakes first-time buyers make is putting 100% of their liquid savings toward the down payment without reserving cash for transaction costs and post-purchase emergencies. Depending on your country and local jurisdiction, separate upfront expenses can include property transfer taxes or stamp duty, notary and legal fees, title search or land registry charges, appraisal and inspection fees, and moving or immediate repair expenses.</p>
+        <p>By keeping optional closing costs and other upfront costs in dedicated separate fields, this calculator shows both your exact equity contribution toward the property price and the true total cash needed at closing, without ever distorting your loan principal calculation.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>How Your Down Payment Affects Loan-to-Value (LTV) and Borrowing Power</h2>
+        <p>Your Loan-to-Value (LTV) ratio is the mirror image of your down payment percentage: a 20% down payment produces an 80% LTV, whereas a 10% down payment produces a 90% LTV. Lenders around the world use LTV as a primary risk metric. Lower LTV ratios typically reduce lender risk, which can unlock more competitive interest-rate tiers, eliminate or reduce private mortgage insurance requirements in markets where it applies, and lower your monthly principal-and-interest payment because you are borrowing less money from day one.</p>
+        <p>At the same time, putting down a larger percentage is not automatically superior for every household. Draining your emergency fund or delaying a purchase for years while property prices rise carries its own financial trade-offs. Comparing multiple down payment tiers, such as 10%, 15%, 20%, and 25%, helps you balance monthly affordability against healthy post-closing cash reserves.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Common Mistakes to Avoid When Planning a Down Payment</h2>
+        <p>Watch out for four avoidable planning errors: confusing total available savings with the maximum down payment (always subtract closing costs and an emergency reserve first); assuming lender fees, property taxes, or mortgage insurance are automatically included in a basic down payment calculation; testing only a single purchase price instead of comparing your target budget against a 10% lower and 10% higher price range; and ignoring how currency-neutral percentage tiers translate into actual monthly loan payments when paired with a mortgage calculator.</p>
+        <p>Once you have settled on a realistic down payment and loan principal here, take that exact loan principal over to our Mortgage Calculator to compare 15-year, 20-year, and 30-year monthly payment schedules across different interest rates.</p>
+      </section>
+    
+
+      <section class="oc-content-section oc2-card">
+        <h2>Planning Your Down Payment Savings Timeline</h2>
+        <p>Once you calculate your target down payment and estimated closing costs, the next practical step is building a realistic savings timeline. Divide your total upfront cash goal, minus any existing dedicated savings, by your monthly savings capacity to see how many months it will take to reach your target. For example, if your total upfront cash target is <code>$83,000</code>, you already have <code>$35,000</code> saved, and you can set aside <code>$1,500</code> per month, you need <code>$48,000</code> more, which takes <code>32 months</code> before accounting for any interest earned in a high-yield savings account.</p>
+        <p>Because home-purchase timelines of one to three years are relatively short, many buyers keep their down payment fund in liquid, low-volatility vehicles such as insured savings accounts, money-market funds, or short-term certificates of deposit rather than volatile equities. Protecting principal ensures that a sudden market downturn does not delay your closing date just as you find the right property.</p>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>Typical Separate Upfront Costs to Budget Alongside Your Down Payment</h2>
+        <p>Although exact transaction costs vary widely by country, state, and municipality, reviewing a structured checklist before entering numbers into the optional fields helps avoid last-minute surprises at closing:</p>
+        <ul>
+          <li><strong>Transfer Taxes &amp; Stamp Duty:</strong> Government levies on property transfers, which can range from less than 1% to over 5% of the purchase price depending on jurisdiction and first-time-buyer exemptions.</li>
+          <li><strong>Legal, Notary &amp; Title Fees:</strong> Conveyancing, contract review, notary authentication, title search, and land-registry recording charges.</li>
+          <li><strong>Inspection &amp; Appraisal Fees:</strong> Independent structural inspections, pest or roof checks, and lender-ordered property valuations.</li>
+          <li><strong>Moving, Setup &amp; Immediate Repairs:</strong> Movers, utility deposits, locks, basic appliances, and a dedicated post-closing emergency fund for unexpected home maintenance.</li>
+        </ul>
+        <p>Entering your own local estimates for these items into the separate optional fields lets you see the complete cash picture while keeping your down payment percentage and loan principal 100% pure and transparent.</p>
+      </section>
+    
+
+      <section class="oc-content-section oc2-card">
+        <h2>Comparing Multiple Down Payment Scenarios Side by Side</h2>
+        <p>Before locking in a purchase budget, run three quick comparisons in the calculator above using the same target property price: a lower-down-payment scenario (for example, 10%), a mid-tier scenario (15% or 20%), and a higher-equity scenario (25% or 30%). Record both the <strong>Remaining Loan Principal</strong> and the <strong>Total Estimated Upfront Cash</strong> for each tier. Notice how every 5% increase in down payment reduces your loan principal by exactly 5% of the purchase price while increasing your immediate cash outlay by the same amount.</p>
+        <p>This side-by-side comparison clarifies an essential personal-finance trade-off: liquidity today versus lower debt tomorrow. A buyer who anticipates renovations, furniture expenses, or variable self-employment income may value keeping an extra 5% in liquid emergency reserves, whereas a buyer with ample cash reserves and a stable income may prefer a larger down payment to minimize lifetime borrowing. Because this tool keeps every number transparent and free of hidden assumptions, you can weigh both priorities objectively and choose the exact tier that fits your household.</p>
+        <p>Finally, revisit these numbers whenever your savings balance grows, interest rates shift, or you narrow down specific neighborhoods. Even a quick five-minute check before submitting an offer confirms that your down payment, optional closing costs, and remaining loan principal align comfortably with your long-term financial plan. Pairing this transparent breakdown with pre-approval quotes from two or three lenders ensures you negotiate from a position of strength, avoid cash-flow strain after moving in, and keep your housing costs sustainable across changing market conditions. Whether you are buying your first apartment, upgrading to a family home, or evaluating an investment property, accurate upfront math gives you complete clarity from day one.</p>
+      </section>
+    
+      </article>
+    
+
+
+    <section class="oc-faq-section" id="faq">
+      <h2>Frequently Asked Questions About the Down Payment Calculator</h2>
+      <div class="oc-faq-list">
+        <details class="oc-faq-item">
+          <summary>How do I calculate a down payment from a percentage?</summary>
+          <p>Multiply the property purchase price by the down payment percentage divided by 100: Down Payment = Property Price × (Percentage / 100).</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>How do I find what percentage my cash down payment represents?</summary>
+          <p>Switch Active Input Mode to &quot;Enter Down Payment Amount&quot; and enter your cash amount. The calculator divides your down payment by the property price and multiplies by 100.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>How is the remaining loan principal calculated?</summary>
+          <p>Loan Principal equals Property Purchase Price minus Down Payment Amount. Optional closing and upfront costs are never added to the loan principal.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>What is Loan-to-Value (LTV)?</summary>
+          <p>LTV is the percentage of the property price being financed: (Loan Principal ÷ Property Price) × 100. For example, a 20% down payment equals an 80% LTV.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Is a 20% down payment legally required?</summary>
+          <p>No. Minimum down payment requirements vary by country, lender, loan program, and property type. This calculator supports any value from 0% to 100%.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>What happens if I enter 0% or 100% down payment?</summary>
+          <p>At 0%, the down payment is 0 and the loan principal equals 100% of the property price. At 100%, the loan principal is 0 (an all-cash purchase).</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Are mortgage interest, taxes, or insurance included in this calculation?</summary>
+          <p>No. This tool computes pure down payment, loan principal, and optional user-entered upfront costs without silently adding interest, taxes, or lender fees.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>What happens if my down payment amount exceeds the property price?</summary>
+          <p>The calculator validates your input and displays a clear error message because a down payment cannot exceed 100% of the purchase price.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>How are optional closing costs handled?</summary>
+          <p>Optional closing costs and other upfront expenses are displayed separately and added to your down payment only in the &quot;Total Estimated Upfront Cash&quot; figure.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Does changing the display currency affect the numbers?</summary>
+          <p>No. All calculations are currency-neutral; selecting $, €, £, or R$ only updates the currency symbol.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="oc-related-section">
+      <h2>Related Real Estate &amp; Finance Calculators</h2>
+      <div class="oc-related-grid">
+        <a class="oc-related-card" href="/mortgage-calculator">
+          <h3>Mortgage Calculator</h3>
+          <p>Estimate monthly mortgage payments, interest, and amortization.</p>
+        </a>
+        <a class="oc-related-card" href="/loan-calculator">
+          <h3>Loan Calculator</h3>
+          <p>Calculate fixed-rate loan installments and payoff totals.</p>
+        </a>
+        <a class="oc-related-card" href="/percentage-calculator">
+          <h3>Percentage Calculator</h3>
+          <p>Compute percentages, ratios, and price comparisons quickly.</p>
+        </a>
+        <a class="oc-related-card" href="/compound-interest-calculator">
+          <h3>Savings Calculator</h3>
+          <p>Plan how long it takes to save your down payment goal.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

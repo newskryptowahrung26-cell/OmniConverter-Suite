@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Tarjeta de Tiempo, Horas Trabajadas, Descansos y Horas Extras | OmniConverter</title>
+  <meta name="description" content="Calcula horas trabajadas diarias y semanales, descuenta pausas no remuneradas, gestiona turnos nocturnos, calcula horas extras y estima el pago bruto al instante.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/es/calculadora-tarjeta-tiempo">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/time-card-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-tarjeta-tiempo">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/arbeitszeitrechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-cartao-ponto">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/time-card-calculator">
+  <meta property="og:title" content="Calculadora de Tarjeta de Tiempo — Horas Trabajadas, Descansos y Horas Extras | OmniConverter">
+  <meta property="og:description" content="Calcula horas trabajadas diarias y semanales, descuenta pausas no remuneradas, gestiona turnos nocturnos, calcula horas extras y estima el pago bruto al instante.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/es/calculadora-tarjeta-tiempo">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Tarjeta de Tiempo — Horas Trabajadas, Descansos y Horas Extras | OmniConverter">
+  <meta name="twitter:description" content="Calcula horas trabajadas diarias y semanales, descuenta pausas no remuneradas, gestiona turnos nocturnos, calcula horas extras y estima el pago bruto al instante.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-breadcrumb a:hover { text-decoration: underline; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.15rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.75rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-field input:focus, .oc-field select:focus { outline: 2px solid var(--oc-primary, #2563eb); outline-offset: 1px; }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; margin-bottom: 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-primary:hover { filter: brightness(1.06); }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.7rem 1.1rem; font-weight: 600; font-size: 0.93rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.95rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.8rem; color: var(--oc-muted, #475569); margin-bottom: 0.3rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.32rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-table-wrap { width: 100%; overflow-x: auto; margin-top: 1.25rem; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; }
+    .oc-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 520px; }
+    .oc-table th, .oc-table td { padding: 0.6rem 0.7rem; text-align: left; border-bottom: 1px solid var(--oc-border, #e2e8f0); }
+    .oc-table th { background: var(--oc-surface-alt, #f1f5f9); font-weight: 600; }
+    .oc-table input { width: 100%; min-width: 72px; box-sizing: border-box; padding: 0.45rem 0.5rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 8px; font-size: 0.9rem; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    .oc-row-del { background: transparent; border: 1px solid #fecaca; color: #b91c1c; border-radius: 6px; padding: 0.25rem 0.55rem; cursor: pointer; font-weight: 700; }
+    @media (max-width: 640px) {
+      .oc-calc-shell { padding: 1rem 0.75rem 2rem; }
+      .oc-tool-card { padding: 1rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de Tarjeta de Tiempo",
+  "url": "https://www.omniconverter.co.uk/es/calculadora-tarjeta-tiempo",
+  "description": "Calcula horas trabajadas diarias y semanales, descuenta pausas no remuneradas, gestiona turnos nocturnos, calcula horas extras y estima el pago bruto al instante.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "es",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://www.omniconverter.co.uk/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculadoras de Tiempo y Nómina",
+      "item": "https://www.omniconverter.co.uk/es/calculadora-salario"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Calculadora de Tarjeta de Tiempo",
+      "item": "https://www.omniconverter.co.uk/es/calculadora-tarjeta-tiempo"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cómo gestiona la calculadora los turnos nocturnos que cruzan la medianoche?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cuando la hora de salida es anterior a la de entrada (por ejemplo, de 22:00 a 06:30), la herramienta suma automáticamente 24 horas para calcular la duración exacta del turno."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo se descuentan los descansos no remunerados?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Introduce los minutos de descanso no remunerado (como 30 o 45) en cada turno. Se restan directamente de la duración del turno antes de calcular los totales."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuál es la diferencia entre horas HH:MM y horas decimales?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "HH:MM muestra horas y minutos (ej. 8:30), mientras que las horas decimales expresan los minutos como fracción de 60 (ej. 8.50), formato utilizado para multiplicar por la tarifa por hora."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo calculo el pago de horas extras?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Introduce tu tarifa por hora, selecciona umbral semanal o diario, define el límite (por ejemplo, 40 horas semanales u 8 diarias) y el multiplicador (ej. 1.5x)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo añadir más de 5 filas o registrar turnos partidos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Pulsa \"+ Añadir Turno\" para agregar todas las filas necesarias para una semana de 7 días, una quincena o varios turnos en un mismo día."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué formato horario debo usar en Entrada y Salida?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Utiliza formato de 24 horas HH:MM (por ejemplo, 08:30 para las 8:30 AM y 17:00 para las 5:00 PM) para evitar confusiones."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué ocurre si introduzco un descanso mayor que el turno?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La calculadora valida cada fila y muestra un mensaje de error claro si el descanso es negativo o igual/superior a la duración del turno."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Esta herramienta calcula el salario neto después de impuestos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Calcula el pago bruto estimado antes de impuestos, cotizaciones y retenciones personales."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué mi recibo de nómina puede variar unos minutos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Algunas empresas aplican redondeo legal de fichajes (por ejemplo, a 15 minutos). Esta calculadora ofrece el total exacto al minuto como referencia."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Se aplican automáticamente las leyes laborales de mi país o estado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Las normas varían según jurisdicción; el cálculo sigue estrictamente el umbral y multiplicador que configures."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/es/" class="oc-brand" aria-label="OmniConverter Inicio">
+        <img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegación Principal">
+        <a href="/es/calculadora-hipoteca" class="oc-nav-item">Finanzas</a>
+        <a href="/es/calculadora-imc" class="oc-nav-item">Salud</a>
+        <a href="/es/calculadora-porcentajes" class="oc-nav-item">Matemáticas</a>
+        <a href="/es/calculadora-metros-cuadrados" class="oc-nav-item">Construcción</a>
+        <a href="/es/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/es/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar herramientas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar herramientas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegación móvil" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/es/" class="oc-mobile-nav-link">Inicio</a>
+        <a href="/es/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/es/blog" class="oc-mobile-nav-link">Guías y Blog</a>
+        <a href="/es/sitemap.html" class="oc-mobile-nav-link">Directorio de Herramientas</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/es/">Inicio</a>
+        <span>/</span>
+        <a href="/es/calculadoras-financieras">Calculadoras Financieras</a>
+        <span>/</span>
+        <span>Calculadora de Tarjeta de Tiempo</span>
+      </nav>
+      <header class="oc-hero">
+        <h1>Calculadora de Tarjeta de Tiempo</h1>
+        <p>Registra horas diarias y semanales, descuenta descansos no remunerados, gestiona turnos nocturnos y calcula horas regulares, horas extras y pago bruto estimado.</p>
+      </header>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <section class="oc-tool-card" aria-label="Calculadora de Tarjeta de Tiempo">
+      <div id="tcError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field">
+          <label for="hourlyRate">Tarifa por hora (opcional)</label>
+          <input type="number" id="hourlyRate" value="25" min="0" step="0.5">
+        </div>
+        <div class="oc-field">
+          <label for="otMode">Regla de horas extras</label>
+          <select id="otMode">
+            <option value="weekly" selected>Umbral semanal</option>
+            <option value="daily">Umbral diario</option>
+            <option value="none">Sin horas extras</option>
+          </select>
+        </div>
+        <div class="oc-field">
+          <label for="otThreshold">Umbral de horas extras (horas)</label>
+          <input type="number" id="otThreshold" value="40" min="0" step="0.5">
+        </div>
+        <div class="oc-field">
+          <label for="otMultiplier">Multiplicador extra (ej. 1.5x)</label>
+          <input type="number" id="otMultiplier" value="1.5" min="1" max="5" step="0.1">
+        </div>
+      </div>
+
+      <div class="oc-table-wrap">
+        <table class="oc-table" id="tcTable" aria-label="Calculadora de Tarjeta de Tiempo">
+          <thead>
+            <tr>
+              <th>Día / Turno</th>
+              <th>Entrada (HH:MM)</th>
+              <th>Salida (HH:MM)</th>
+              <th>Descanso (min)</th>
+              <th>Trabajado</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tcBody"></tbody>
+        </table>
+      </div>
+
+      <div class="oc-actions" style="margin-top: 1rem;">
+        <button type="button" id="tcCalcBtn" class="oc-btn-primary">Calcular Tarjeta de Tiempo</button>
+        <button type="button" id="tcAddRowBtn" class="oc-btn-secondary">+ Añadir Turno</button>
+        <button type="button" id="tcSampleBtn" class="oc-btn-secondary">Cargar Semana Ejemplo</button>
+        <button type="button" id="tcClearBtn" class="oc-btn-secondary">Limpiar Todo</button>
+      </div>
+
+      <div class="oc-results-grid" id="tcResults" aria-live="polite">
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Total de horas trabajadas</div>
+          <div class="oc-result-value" id="tcTotalHHMM" data-raw="0">0:00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Total en horas decimales</div>
+          <div class="oc-result-value" id="tcTotalDec" data-raw="0">0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Horas regulares</div>
+          <div class="oc-result-value" id="tcRegHours" data-raw="0">0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Horas extras</div>
+          <div class="oc-result-value" id="tcOtHours" data-raw="0">0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Total descansos no remunerados</div>
+          <div class="oc-result-value" id="tcBreaks" data-raw="0">0:00</div>
+        </div>
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Pago bruto estimado</div>
+          <div class="oc-result-value" id="tcGrossPay" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Pago regular</div>
+          <div class="oc-result-value" id="tcRegPay" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Pago horas extras</div>
+          <div class="oc-result-value" id="tcOtPay" data-raw="0">$0.00</div>
+        </div>
+      </div>
+
+      <p class="oc-disclaimer">Las normas sobre horas extras, pausas de comida y redondeo de nómina varían según el país, la región y la política de la empresa. Esta calculadora calcula las horas y el pago bruto estrictamente según el umbral y el multiplicador seleccionados.</p>
+    </section>
+
+    <script>
+      (function () {
+        const DAYS = ["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
+        const MSG = {
+          errTime: "Formato de hora inválido en la fila {row}. Usa formato 24h HH:MM (ej. 08:30 o 17:00).",
+          errBreak: "El descanso no puede ser negativo ni igual o mayor que la duración del turno en la fila {row}.",
+          errRate: "La tarifa por hora, el umbral y el multiplicador deben ser cero o positivos."
+        };
+        const tbody = document.getElementById('tcBody');
+
+        function fmtHHMM(totalMin) {
+          const h = Math.floor(totalMin / 60);
+          const m = Math.round(totalMin % 60);
+          return h + ':' + String(m).padStart(2, '0');
+        }
+        function fmtMoney(n) {
+          return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function parseHHMM(str) {
+          const m = String(str || '').trim().match(/^([01]?\d|2[0-3]):([0-5]\d)$/);
+          if (!m) return null;
+          return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+        }
+
+        function addRow(dayLabel, inVal, outVal, brkVal) {
+          const idx = tbody.children.length;
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td><input type="text" class="tc-day" value="' + (dayLabel || DAYS[idx % 7]) + '" aria-label="Valor de entrada"></td>' +
+            '<td><input type="text" class="tc-in" placeholder="08:30" value="' + (inVal || '') + '" aria-label="08:30"></td>' +
+            '<td><input type="text" class="tc-out" placeholder="17:00" value="' + (outVal || '') + '" aria-label="17:00"></td>' +
+            '<td><input type="number" class="tc-brk" min="0" step="5" value="' + (brkVal !== undefined ? brkVal : 30) + '" aria-label="Valor de entrada"></td>' +
+            '<td class="tc-row-out">0:00 (0.00)</td>' +
+            '<td><button type="button" class="oc-row-del" aria-label="Remove">&times;</button></td>';
+          tr.querySelector('.oc-row-del').addEventListener('click', function () {
+            tr.remove();
+            calculateTC();
+          });
+          tr.querySelectorAll('input').forEach(inp => inp.addEventListener('change', calculateTC));
+          tbody.appendChild(tr);
+        }
+
+        function loadSample() {
+          tbody.innerHTML = '';
+          addRow(DAYS[0], '08:30', '17:00', 30);
+          addRow(DAYS[1], '08:30', '17:00', 30);
+          addRow(DAYS[2], '08:30', '17:00', 30);
+          addRow(DAYS[3], '08:30', '17:00', 30);
+          addRow(DAYS[4], '08:30', '18:30', 30);
+          calculateTC();
+        }
+
+        function calculateTC() {
+          const errEl = document.getElementById('tcError');
+          errEl.classList.remove('visible');
+          errEl.textContent = '';
+
+          const rate = parseFloat(document.getElementById('hourlyRate').value) || 0;
+          const otMode = document.getElementById('otMode').value;
+          const otThreshold = parseFloat(document.getElementById('otThreshold').value) || 0;
+          const otMult = parseFloat(document.getElementById('otMultiplier').value) || 1;
+
+          if (rate < 0 || otThreshold < 0 || otMult < 1) {
+            errEl.textContent = MSG.errRate;
+            errEl.classList.add('visible');
+            return;
+          }
+
+          let totalNetMin = 0;
+          let totalBreakMin = 0;
+          let regMin = 0;
+          let otMin = 0;
+
+          const rows = Array.from(tbody.querySelectorAll('tr'));
+          for (let r = 0; r < rows.length; r++) {
+            const tr = rows[r];
+            const inStr = tr.querySelector('.tc-in').value.trim();
+            const outStr = tr.querySelector('.tc-out').value.trim();
+            const brkVal = parseFloat(tr.querySelector('.tc-brk').value);
+            const outCell = tr.querySelector('.tc-row-out');
+
+            if (!inStr && !outStr) {
+              outCell.textContent = '0:00 (0.00)';
+              continue;
+            }
+            const inMin = parseHHMM(inStr);
+            const outMin = parseHHMM(outStr);
+            if (inMin === null || outMin === null) {
+              errEl.textContent = MSG.errTime.replace('{row}', String(r + 1));
+              errEl.classList.add('visible');
+              outCell.textContent = '—';
+              return;
+            }
+            const brk = Number.isFinite(brkVal) ? brkVal : 0;
+            let grossMin = outMin - inMin;
+            if (grossMin < 0) grossMin += 1440; // overnight cross-midnight shift
+            if (brk < 0 || brk >= grossMin) {
+              errEl.textContent = MSG.errBreak.replace('{row}', String(r + 1));
+              errEl.classList.add('visible');
+              outCell.textContent = '—';
+              return;
+            }
+            const netMin = grossMin - brk;
+            totalNetMin += netMin;
+            totalBreakMin += brk;
+            outCell.textContent = fmtHHMM(netMin) + ' (' + (netMin / 60).toFixed(2) + ')';
+
+            if (otMode === 'daily') {
+              const capMin = otThreshold * 60;
+              regMin += Math.min(netMin, capMin);
+              otMin += Math.max(0, netMin - capMin);
+            }
+          }
+
+          if (otMode === 'weekly') {
+            const capMin = otThreshold * 60;
+            regMin = Math.min(totalNetMin, capMin);
+            otMin = Math.max(0, totalNetMin - capMin);
+          } else if (otMode === 'none') {
+            regMin = totalNetMin;
+            otMin = 0;
+          }
+
+          const totalDec = totalNetMin / 60;
+          const regHours = regMin / 60;
+          const otHours = otMin / 60;
+          const regPay = regHours * rate;
+          const otPay = otHours * rate * otMult;
+          const grossPay = regPay + otPay;
+
+          const setVal = (id, text, raw) => {
+            const el = document.getElementById(id);
+            el.textContent = text;
+            el.setAttribute('data-raw', Number(raw).toFixed(2));
+          };
+          setVal('tcTotalHHMM', fmtHHMM(totalNetMin), totalDec);
+          setVal('tcTotalDec', totalDec.toFixed(2), totalDec);
+          setVal('tcRegHours', regHours.toFixed(2), regHours);
+          setVal('tcOtHours', otHours.toFixed(2), otHours);
+          setVal('tcBreaks', fmtHHMM(totalBreakMin), totalBreakMin);
+          setVal('tcGrossPay', fmtMoney(grossPay), grossPay);
+          setVal('tcRegPay', fmtMoney(regPay), regPay);
+          setVal('tcOtPay', fmtMoney(otPay), otPay);
+        }
+
+        document.getElementById('tcCalcBtn').addEventListener('click', calculateTC);
+        document.getElementById('tcAddRowBtn').addEventListener('click', function () {
+          addRow(DAYS[tbody.children.length % 7], '09:00', '17:00', 30);
+          calculateTC();
+        });
+        document.getElementById('tcSampleBtn').addEventListener('click', loadSample);
+        document.getElementById('tcClearBtn').addEventListener('click', function () {
+          tbody.innerHTML = '';
+          addRow(DAYS[0], '', '', 0);
+          calculateTC();
+        });
+        ['hourlyRate', 'otMode', 'otThreshold', 'otMultiplier'].forEach(id => {
+          document.getElementById(id).addEventListener('change', calculateTC);
+        });
+        loadSample();
+      })();
+    </script>
+      <article class="oc-main-editorial oc2-card">
+
+      <section class="oc-content-section">
+        <h2>Cómo Funciona la Calculadora de Tarjeta de Tiempo</h2>
+        <p>Llevar un control exacto de las horas trabajadas es indispensable para empleados por hora, supervisores de turno, trabajadores independientes y equipos de nómina en pequeñas y medianas empresas. Sumar manualmente horas de entrada y salida durante cinco o siete días suele generar errores frecuentes, ya que los relojes funcionan en base sexagesimal (60 minutos por hora) mientras que los sistemas de nómina y facturación operan en horas decimales (base 10). A esto se suma la resta de descansos no remunerados, el manejo de turnos nocturnos que cruzan la medianoche y la separación entre horas regulares y horas extras. Esta calculadora de tarjeta de tiempo automatiza todo el proceso: convierte cada turno a minutos exactos, resta las pausas no pagadas, suma los totales diarios y semanales y muestra tanto el formato <strong>HH:MM</strong> como las <strong>horas decimales</strong> listas para nómina.</p>
+        <p>Puedes añadir tantas filas de turno como necesites, ya sea para una jornada clásica de lunes a viernes, una rotación de siete días en comercio o salud, o turnos partidos dentro del mismo día. Si introduces una tarifa por hora opcional, la herramienta calcula también el pago regular, el pago por horas extras y el pago bruto estimado según el umbral y el multiplicador elegidos.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Fórmulas Exactas de Horas Trabajadas y Conversión Decimal</h2>
+        <p>Para evitar errores acumulativos de redondeo a lo largo de la semana, el motor convierte cada hora de entrada y salida a minutos transcurridos desde la medianoche (00:00 = 0 minutos, 23:59 = 1,439 minutos):</p>
+        <ul>
+          <li><strong>Turno diurno estándar:</strong> Cuando la hora de salida es posterior a la entrada, <code>Minutos Brutos = Minutos_Salida - Minutos_Entrada</code>.</li>
+          <li><strong>Turno nocturno que cruza la medianoche:</strong> Cuando la salida es anterior a la entrada (por ejemplo, entrada a las <code>22:00</code> y salida a las <code>06:30</code> del día siguiente), la calculadora suma automáticamente 24 horas (1,440 minutos): <code>Minutos Brutos = (Minutos_Salida + 1440) - Minutos_Entrada</code>.</li>
+          <li><strong>Minutos trabajados netos:</strong> Los minutos de descanso no remunerado se restan directamente del turno bruto: <code>Minutos Netos = Minutos Brutos - Minutos_Descanso</code>. Si el descanso es negativo o igual/superior a la duración del turno, la herramienta muestra un aviso de validación en lugar de horas negativas.</li>
+          <li><strong>Conversión a horas decimales:</strong> Para obtener horas decimales de nómina, se dividen los minutos netos entre 60: <code>Horas Decimales = Minutos Netos / 60</code>. Así, 8 horas y 15 minutos equivalen a <code>8.25</code> horas decimales, y 8 horas y 45 minutos a <code>8.75</code>.</li>
+        </ul>
+        <p>Sumar minutos exactos antes de convertir a formato decimal garantiza una precisión impecable incluso cuando los descansos tienen duraciones irregulares como 20, 35 o 45 minutos.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Ejemplo Práctico: Semana Estándar, Turno Nocturno y Horas Extras</h2>
+        <p>Supongamos un técnico que cobra $25.00 por hora bajo una regla semanal de 40 horas con un multiplicador de horas extras de 1.5x:</p>
+        <ul>
+          <li><strong>Lunes a jueves:</strong> Entrada <code>08:30</code>, salida <code>17:00</code>, con 30 minutos de descanso no remunerado. Cada jornada suma <code>8.5 - 0.5 = 8.00 horas</code> (32.00 horas en cuatro días).</li>
+          <li><strong>Viernes:</strong> Entrada <code>08:30</code>, salida <code>18:30</code>, con 30 minutos de descanso. El total del día es <code>9.50 horas</code>.</li>
+          <li><strong>Sábado (turno nocturno de mantenimiento):</strong> Entrada <code>22:00</code>, salida <code>02:30</code>, con 30 minutos de descanso. Al cruzar la medianoche resulta en <code>4.5 - 0.5 = 4.00 horas</code>.</li>
+        </ul>
+        <p>El acumulado semanal es de <code>45.50</code> horas trabajadas (<code>45:30</code> en formato HH:MM) y <code>3:00</code> (180 minutos) de descansos no remunerados. Con el umbral semanal de 40 horas, las primeras <code>40.00</code> horas se pagan a $25.00/h ($1,000.00) y las <code>5.50</code> horas extras a $37.50/h ($206.25), generando un pago bruto estimado de <strong>$1,206.25</strong>.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Umbral Semanal vs. Umbral Diario de Horas Extras</h2>
+        <p>Las reglas de horas extras cambian según la legislación laboral y el convenio de cada empresa. Esta calculadora permite elegir la modalidad adecuada:</p>
+        <ul>
+          <li><strong>Umbral semanal (ej. 40 horas/semana):</strong> Muy extendido en Estados Unidos (FLSA) y en numerosos contratos estándar. Todas las horas hasta el umbral se contabilizan como regulares y el excedente se multiplica por el factor extra (habitualmente 1.5x).</li>
+          <li><strong>Umbral diario (ej. 8 horas/día):</strong> Aplicado en jurisdicciones como California, ciertas provincias canadienses y sectores con turnos regulados. Cada fila de turno se evalúa individualmente frente al límite diario, de modo que un día de 10 horas genera 2 horas extras aunque la semana no supere las 40 horas.</li>
+          <li><strong>Sin horas extras (tarifa plana):</strong> Ideal para freelancers, contratistas independientes o proyectos facturados a una tarifa única por hora.</li>
+        </ul>
+        <p>Dado que algunas legislaciones contemplan tarifas dobles, recargos nocturnos o festivos, el importe mostrado debe interpretarse como una estimación bruta basada estrictamente en el umbral y el multiplicador configurados.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Gestión de Turnos Nocturnos que Cruzan la Medianoche</h2>
+        <p>En hospitales, logística, hotelería, seguridad y soporte técnico son habituales los turnos que comienzan por la noche y terminan a la mañana siguiente. En hojas de cálculo improvisadas, restar <code>22:00</code> de <code>06:00</code> suele producir resultados negativos o errores de fórmula.</p>
+        <p>Nuestra calculadora detecta automáticamente el cruce de medianoche siempre que la hora de salida sea menor que la hora de entrada. Por ejemplo, de <code>23:00</code> a <code>07:30</code> con 30 minutos de descanso arroja exactamente <code>8:00</code> (<code>8.00</code> horas decimales), sin necesidad de dividir manualmente el turno en dos filas distintas.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Tabla Rápida de Conversión de Minutos a Horas Decimales</h2>
+        <p>Al revisar recibos de nómina o facturas por hora, conviene conocer las equivalencias más comunes. Cada cuarto de hora equivale a <code>0.25</code> horas decimales: 15 minutos son <code>0.25</code>, 30 minutos son <code>0.50</code> y 45 minutos son <code>0.75</code>. Cada bloque de 6 minutos equivale exactamente a <code>0.10</code> horas decimales: 6 minutos son <code>0.10</code>, 12 minutos son <code>0.20</code>, 18 minutos son <code>0.30</code> y 24 minutos son <code>0.40</code>. Los minutos que generan decimales periódicos, como 20 minutos (<code>0.3333...</code>) o 40 minutos (<code>0.6667...</code>), se procesan internamente con precisión completa antes de mostrarse redondeados a dos decimales.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Buenas Prácticas para Empleados, Freelancers y Nómina</h2>
+        <p>Mantener hábitos claros de registro horario evita discrepancias y ahorra horas de revisión administrativa:</p>
+        <ul>
+          <li><strong>Registra las horas al finalizar cada turno:</strong> Anotar entradas, salidas y descansos el mismo día evita olvidos al cierre de la semana.</li>
+          <li><strong>Distingue descansos pagados de pausas no remuneradas:</strong> En muchos países las pausas breves son remuneradas y no deben restarse, mientras que la pausa de almuerzo suele ser no remunerada.</li>
+          <li><strong>Comprueba las políticas de redondeo:</strong> Algunas empresas redondean fichajes a bloques de 5, 6 o 15 minutos; usa este cálculo exacto como referencia base.</li>
+          <li><strong>Diferencia entre salario bruto y neto:</strong> El resultado estima el pago bruto antes de impuestos, seguridad social y otras retenciones.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Por Qué la Precisión al Minuto Importa en Pequeñas Empresas</h2>
+        <p>En equipos con personal por hora, pequeños errores diarios se multiplican rápidamente. Un desfase de apenas 15 minutos diarios en un equipo de 10 personas suma 12.5 horas semanales, es decir, 650 horas al año. Utilizar una calculadora estandarizada con deducción transparente de descansos y separación clara de horas extras facilita la verificación previa al cierre de nómina y fortalece la confianza entre empresa y trabajadores.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Uso de la Calculadora para Nómina Quincenal y Facturación Freelance</h2>
+        <p>Aunque la mayoría de los trabajadores registra sus horas en ciclos semanales de lunes a domingo, muchas empresas procesan pagos quincenales (14 días) o semimensuales. Puedes gestionar una tarjeta quincenal fácilmente pulsando <strong>+ Añadir Turno</strong> hasta completar 10 o 14 filas, introduciendo cada entrada, salida y descanso no remunerado. Ten en cuenta que, en legislaciones como la FLSA estadounidense, las horas extras se calculan de forma independiente por cada semana laboral de 7 días y no se promedian sobre 80 horas en dos semanas; por ello, calcular cada semana por separado es la forma más segura de verificar el pago de horas extras.</p>
+        <p>Los trabajadores independientes, consultores y contratistas también aprovechan esta herramienta para auditar horas facturables antes de emitir facturas a clientes. Basta con seleccionar <strong>Sin horas extras</strong>, introducir la tarifa horaria pactada, registrar cada sesión de trabajo o turno partido y trasladar el <strong>Total en horas decimales</strong> directamente al programa de facturación. Contar con un desglose exacto al minuto aporta transparencia total y evita reclamaciones.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Lista de Verificación Rápida Antes de Enviar tu Hoja de Horas</h2>
+        <p>Antes de entregar tu tarjeta de tiempo a recursos humanos o a un cliente, revisa cuatro detalles esenciales durante treinta segundos: confirma que todas las horas estén en formato de 24 horas <code>HH:MM</code> (por ejemplo, <code>17:00</code> en lugar de <code>05:00</code> para salidas vespertinas), verifica que los descansos no remunerados estén en minutos y no en horas (<code>30</code> en vez de <code>0.5</code>), comprueba que los turnos nocturnos tengan una hora de salida anterior a la entrada para activar el cálculo automático de medianoche, y valida el reparto entre horas regulares y horas extras según tu contrato.</p>
+        <p>Además, si trabajas con distintos clientes o departamentos durante la misma semana, resulta muy útil guardar un registro separado por proyecto o anotar el nombre del cliente en la columna de día/turno. De este modo, al finalizar la semana podrás conciliar el total general de horas trabajadas con cada factura o centro de costos sin perder visibilidad sobre tus pausas ni sobre el tiempo acumulado en horas extras.</p>
+      </section>
+    
+      </article>
+    
+
+
+    <section class="oc-faq-section" id="faq">
+      <h2>Preguntas Frecuentes sobre la Calculadora de Tarjeta de Tiempo</h2>
+      <div class="oc-faq-list">
+        <details class="oc-faq-item">
+          <summary>¿Cómo gestiona la calculadora los turnos nocturnos que cruzan la medianoche?</summary>
+          <p>Cuando la hora de salida es anterior a la de entrada (por ejemplo, de 22:00 a 06:30), la herramienta suma automáticamente 24 horas para calcular la duración exacta del turno.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>¿Cómo se descuentan los descansos no remunerados?</summary>
+          <p>Introduce los minutos de descanso no remunerado (como 30 o 45) en cada turno. Se restan directamente de la duración del turno antes de calcular los totales.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>¿Cuál es la diferencia entre horas HH:MM y horas decimales?</summary>
+          <p>HH:MM muestra horas y minutos (ej. 8:30), mientras que las horas decimales expresan los minutos como fracción de 60 (ej. 8.50), formato utilizado para multiplicar por la tarifa por hora.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>¿Cómo calculo el pago de horas extras?</summary>
+          <p>Introduce tu tarifa por hora, selecciona umbral semanal o diario, define el límite (por ejemplo, 40 horas semanales u 8 diarias) y el multiplicador (ej. 1.5x).</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>¿Puedo añadir más de 5 filas o registrar turnos partidos?</summary>
+          <p>Sí. Pulsa &quot;+ Añadir Turno&quot; para agregar todas las filas necesarias para una semana de 7 días, una quincena o varios turnos en un mismo día.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>¿Qué formato horario debo usar en Entrada y Salida?</summary>
+          <p>Utiliza formato de 24 horas HH:MM (por ejemplo, 08:30 para las 8:30 AM y 17:00 para las 5:00 PM) para evitar confusiones.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>¿Qué ocurre si introduzco un descanso mayor que el turno?</summary>
+          <p>La calculadora valida cada fila y muestra un mensaje de error claro si el descanso es negativo o igual/superior a la duración del turno.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>¿Esta herramienta calcula el salario neto después de impuestos?</summary>
+          <p>No. Calcula el pago bruto estimado antes de impuestos, cotizaciones y retenciones personales.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>¿Por qué mi recibo de nómina puede variar unos minutos?</summary>
+          <p>Algunas empresas aplican redondeo legal de fichajes (por ejemplo, a 15 minutos). Esta calculadora ofrece el total exacto al minuto como referencia.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>¿Se aplican automáticamente las leyes laborales de mi país o estado?</summary>
+          <p>No. Las normas varían según jurisdicción; el cálculo sigue estrictamente el umbral y multiplicador que configures.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="oc-related-section">
+      <h2>Calculadoras de Tiempo y Nómina Relacionadas</h2>
+      <div class="oc-related-grid">
+        <a class="oc-related-card" href="/es/calculadora-salario-por-hora">
+          <h3>Calculadora de Salario</h3>
+          <p>Convierte tarifas por hora en ingresos semanales, mensuales y anuales.</p>
+        </a>
+        <a class="oc-related-card" href="/es/calculadora-tiempo">
+          <h3>Calculadora de Tiempo</h3>
+          <p>Suma o resta horas, minutos y segundos con precisión.</p>
+        </a>
+        <a class="oc-related-card" href="/es/calculadora-dias-entre-fechas">
+          <h3>Calculadora de Fechas</h3>
+          <p>Cuenta días laborables e intervalos entre dos fechas.</p>
+        </a>
+        <a class="oc-related-card" href="/es/calculadora-porcentajes">
+          <h3>Calculadora de Porcentajes</h3>
+          <p>Calcula deducciones, bonos y variaciones porcentuales.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/es/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Herramientas y calculadoras precisas, gratuitas y de alta precisión en línea. Cada fórmula está verificada matemáticamente y orientada a la privacidad.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Destacadas</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/es/calculadora-amortizacion">Tabla de Amortización</a></li>
+            <li><a href="/es/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/es/calculadora-porcentajes">Calculadora de Porcentajes</a></li>
+            <li><a href="/es/calculadora-margen">Calculadora de Margen</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/temperature">Convertidor de Temperatura</a></li>
+            <li><a href="/es/currency">Convertidor de Divisas</a></li>
+            <li><a href="/es/length">Convertidor de Longitud</a></li>
+            <li><a href="/es/weight-mass">Peso y Masa</a></li>
+            <li><a href="/es/volume-capacity">Volumen y Capacidad</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Información y Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/about">Acerca de OmniConverter</a></li>
+            <li><a href="/es/contact">Contacto y Soporte</a></li>
+            <li><a href="/es/privacy-policy">Política de Privacidad</a></li>
+            <li><a href="/es/terms">Términos de Servicio</a></li>
+            <li><a href="/es/sitemap">Mapa del Sitio</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Todos los derechos reservados. Cálculos con fines informativos.</span>
+        <span>Plataforma independiente de utilidades digitales de precisión.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menú de navegación";
+    const closeLbl = "Cerrar menú de navegación";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

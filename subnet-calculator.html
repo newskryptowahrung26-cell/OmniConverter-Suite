@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subnet Calculator CIDR: IP Range, Netmask & Broadcast</title>
+  <meta name="description" content="Calculate IPv4 subnet masks, CIDR network prefixes, usable IP host ranges, network IDs, and broadcast addresses online with instant precision.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/subnet-calculator">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/subnet-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-subred">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/subnetzrechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-sub-rede">
+
+  <!-- Approved Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+
+  <!-- GA4 Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+  <link rel="stylesheet" href="/assets/calculators-style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Subnet Calculator CIDR: IP Range, Netmask & Broadcast",
+        "operatingSystem": "All",
+        "applicationCategory": "WebApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Calculate IPv4 subnet masks, CIDR network prefixes, usable IP host ranges, network IDs, and broadcast addresses online with instant precision."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.omniconverter.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Technology",
+            "item": "https://www.omniconverter.co.uk/subnet-calculator"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Subnet Calculator (CIDR) provide?","acceptedAnswer":{"@type":"Answer","text":"Calculate IPv4 subnet masks, CIDR network prefixes, usable IP host ranges, network IDs, and broadcast addresses online with instant precision."}},{"@type":"Question","name":"Is Subnet Calculator (CIDR) free and accurate?","acceptedAnswer":{"@type":"Answer","text":"Yes, Subnet Calculator (CIDR) is 100% free and uses verified standard formulas directly in your browser."}}]}</script>
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights & Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="oc-calc-container oc-fw-main oc2-card">
+    <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/finance-calculators">Networking & IT</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/subnet-calculator" aria-current="page" style="color:var(--vip-text-headline); font-weight:600;">Subnet Calculator (CIDR)</a>
+    </nav>
+
+    <div class="oc-calc-header">
+      <h1 class="oc-calc-title">Subnet Calculator (CIDR)</h1>
+      <p class="oc-calc-desc">Calculate IPv4 subnet masks, CIDR network prefixes, usable IP host ranges, network IDs, and broadcast addresses online with instant precision.</p>
+    </div>
+
+    <!-- Top Monetization Leaderboard Unit (Non-Shifting min-height 90px) -->
+    <div class="oc-ad-slot-buffer" style="text-align: center;">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <div class="oc-calc-grid">
+      <!-- Interactive Calculator Card -->
+    <div class="oc-calc-container oc2-card" id="calculator-app" data-tool="subnet" data-loc="en">
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="oc-input-label">IPv4 Address</label>
+          <input type="text" id="sub-ip" class="oc-input-field" value="192.168.1.1" aria-label="IPv4 Address">
+        </div>
+        <div>
+          <label class="oc-input-label">Subnet Mask / CIDR</label>
+          <select id="sub-cidr" class="oc-input-field" aria-label="Subnet Mask / CIDR">
+            <option value="24" selected>/24 - 255.255.255.0 (254 hosts)</option>
+            <option value="25">/25 - 255.255.255.128 (126 hosts)</option>
+            <option value="26">/26 - 255.255.255.192 (62 hosts)</option>
+            <option value="27">/27 - 255.255.255.224 (30 hosts)</option>
+            <option value="28">/28 - 255.255.255.240 (14 hosts)</option>
+            <option value="29">/29 - 255.255.255.248 (6 hosts)</option>
+            <option value="30">/30 - 255.255.255.252 (2 hosts)</option>
+            <option value="16">/16 - 255.255.0.0 (65,534 hosts)</option>
+            <option value="8">/8 - 255.0.0.0 (16,777,214 hosts)</option>
+          </select>
+        </div>
+      </div>
+      <div class="oc-calc-btn-row">
+        <button type="button" id="sub-calc-btn" class="oc-calc-btn-primary">Calculate Subnet</button>
+      </div>
+      <div class="oc-result-card">
+        <div class="oc-result-title">Network ID & Prefix</div>
+        <div id="sub-result" class="oc-result-val">192.168.1.0 / 24</div>
+        <div id="sub-steps" class="oc-math-steps">Netmask: 255.255.255.0 | Usable Range: 192.168.1.1 - 192.168.1.254 | Broadcast: 192.168.1.255 | Usable Hosts: 254</div>
+      </div>
+    
+    </div>
+    </div>
+
+    <!-- In-Content Monetization Unit -->
+    <div class="oc-ad-slot-buffer" style="text-align: center;">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Educational & Formula Documentation -->
+    <article class="oc-panel2-article">
+      <h2>Understanding IPv4 Subnetting, CIDR Notation, and Network Architecture</h2>
+      <p>Subnetting is the fundamental architectural process in Internet Protocol version 4 (IPv4) networking that subdivides a large physical or logical network into smaller, manageable, and logically segmented broadcast domains known as subnets. Without subnetting, every connected device within an organization would share a single flat broadcast boundary, generating overwhelming traffic congestion, degrading network performance, and introducing severe security risks. The OmniConverter Subnet Calculator provides network engineers, system administrators, and cybersecurity professionals with an automated, browser-based tool to evaluate IPv4 addresses, subnet masks, network identifiers, and broadcast addresses with zero latency and high mathematical fidelity.</p>
+      <p>An IPv4 address consists of 32 binary bits organized into four 8-bit bytes called octets, separated by periods in dotted-decimal format (such as <code>192.168.1.1</code>). Every IPv4 address is split into two distinct components: the network portion, which uniquely identifies the specific network segment, and the host portion, which designates the individual interface or device on that segment. The subnet mask determines where this division occurs by using continuous binary ones for the network portion and binary zeros for the host portion.</p>
+
+      <h2>Classless Inter-Domain Routing (CIDR) Versus Traditional Classful Addressing</h2>
+      <p>In early computer networking, IPv4 addresses were rigidly divided into fixed categories: Class A (/8 prefix, 16 million hosts), Class B (/16 prefix, 65,534 hosts), and Class C (/24 prefix, 254 hosts). This inflexible allocation led to massive address exhaustion, as an organization requiring 300 IP addresses was forced to lease an entire Class B block, wasting over 65,000 addresses. In 1993, the Internet Engineering Task Force introduced Classless Inter-Domain Routing (CIDR) under RFC 1519 to eliminate rigid class boundaries.</p>
+      <p>CIDR notation represents the subnet mask by appending a forward slash followed by the prefix length, which indicates the exact count of contiguous binary ones in the mask. For instance, a traditional Class C subnet mask of <code>255.255.255.0</code> contains 24 binary ones ($8 + 8 + 8 + 0 = 24$), denoted simply as <code>/24</code>. A prefix length of <code>/26</code> indicates 26 binary ones (<code>255.255.255.192</code>), leaving 6 bits for host addressing ($32 - 26 = 6$). CIDR enables variable-length subnet masking (VLSM), allowing network architects to construct custom subnets sized precisely to operational host requirements.</p>
+
+      <h2>Mathematical Formulas for Subnet Calculation and Address Derivations</h2>
+      <p>Our calculation engine executes bitwise logical operations across all four octets using 32-bit unsigned binary arithmetic:</p>
+      <ul>
+        <li><strong>Network Address (ID):</strong> Obtained through a bitwise logical AND operation between the 32-bit IPv4 address and the 32-bit subnet mask:
+          $\text{Network Address} = \text{IP Address} \;\mathbf{AND}\; \text{Subnet Mask}$
+          The network address uniquely represents the subnet wire and cannot be assigned to any individual host interface.</li>
+        <li><strong>Broadcast Address:</strong> Obtained through a bitwise logical OR operation between the 32-bit IPv4 address and the 32-bit wildcard mask (the bitwise NOT of the subnet mask):
+          $\text{Broadcast Address} = \text{IP Address} \;\mathbf{OR}\; (\mathbf{NOT}\; \text{Subnet Mask})$
+          Packets sent to the broadcast address are received by all active hosts within that local subnet.</li>
+        <li><strong>Wildcard Mask:</strong> Formed by subtracting each octet of the subnet mask from 255 (e.g., <code>255.255.255.255 - Subnet Mask</code>). Wildcard masks are widely used in router access control lists (ACLs) and OSPF routing protocols.</li>
+        <li><strong>Total Addresses:</strong> Given a prefix length $P$, the number of available bits in the host portion is $h = 32 - P$. The total address block size is calculated as:
+          $\text{Total Addresses} = 2^{32 - P} = 2^h$</li>
+        <li><strong>Usable Host Range:</strong> In standard subnets ($P \le 30$), the network address and the broadcast address are reserved, meaning the usable host count is:
+          $\text{Usable Hosts} = 2^{32 - P} - 2$
+          The first usable host is $\text{Network Address} + 1$, and the last usable host is $\text{Broadcast Address} - 1$.</li>
+      </ul>
+
+      <h2>Special IPv4 Subnetting Cases: RFC 3021 and Single Host Routes</h2>
+      <p>While the standard formula subtracts two reserved addresses, crucial networking edge cases must be recognized:</p>
+      <ul>
+        <li><strong>Point-to-Point Links (/31 Prefix):</strong> Under RFC 3021, 31-bit prefixes provide exactly two addresses ($2^{32 - 31} = 2$). In modern telecommunication routing and high-speed data center backbones, /31 subnets are assigned to point-to-point router links without reserving a dedicated network or broadcast address. Both IP addresses are fully usable as endpoints, conserving vast amounts of public and private address space.</li>
+        <li><strong>Host Routes (/32 Prefix):</strong> A 32-bit prefix has zero host bits ($2^0 = 1$). Subnet mask <code>255.255.255.255</code> defines an individual endpoint or loopback interface rather than a broadcast segment. The network, broadcast, and host address are all identical.</li>
+        <li><strong>Default Route (/0 Prefix):</strong> A prefix of /0 indicates a wildcard match covering the entire 32-bit IPv4 address space ($2^{32} = 4,294,967,296$ addresses) with a mask of <code>0.0.0.0</code>, representing the default internet gateway route.</li>
+      </ul>
+
+      <h2>Step-by-Step Worked Subnetting Example</h2>
+      <p>To examine the numerical derivation executed by our subnetting engine, consider the assignment of IP address <code>192.168.10.75</code> with a CIDR prefix of <code>/26</code>:</p>
+      <ol>
+        <li><strong>Identify Subnet Mask:</strong> A /26 prefix consists of 26 binary ones followed by 6 binary zeros:
+          $\text{Binary: } 11111111.11111111.11111111.11000000 \rightarrow 255.255.255.192$
+        </li>
+        <li><strong>Calculate Block Size and Wildcard:</strong>
+          $h = 32 - 26 = 6 \text{ bits}, \quad \text{Total Addresses} = 2^6 = 64$
+          $\text{Wildcard Mask} = 255.255.255.255 - 255.255.255.192 = 0.0.0.63$
+        </li>
+        <li><strong>Derive Network Address:</strong> In the fourth octet, the binary representation of 75 is <code>01001011</code>. Applying bitwise AND with 192 (<code>11000000</code>) yields <code>01000000</code>, which is 64:
+          $\text{Network Address} = 192.168.10.64$
+        </li>
+        <li><strong>Derive Broadcast Address:</strong> Adding the wildcard offset ($64 + 63 = 127$):
+          $\text{Broadcast Address} = 192.168.10.127$
+        </li>
+        <li><strong>Establish Usable Host Range:</strong>
+          $\text{First Usable Host} = 192.168.10.65, \quad \text{Last Usable Host} = 192.168.10.126$
+          $\text{Usable Host Count} = 64 - 2 = 62$
+        </li>
+      </ol>
+      <p>This verified procedure ensures that network planning conforms strictly to standard IEEE and IETF internet protocols, eliminating overlapping address blocks in enterprise networks.</p>
+
+      
+
+<div class="oc2-verified-example-section" style="margin:1.75rem 0;">
+  <h3>Verified Worked Example: Subnet Calculator (CIDR)</h3>
+  <div class="gds-formula-dark">Usable Hosts = 2^(32 − CIDR) − 2</div>
+  <ul>
+    <li><strong>Inputs:</strong> Network = 192.168.1.0/24</li>
+    <li><strong>Calculation:</strong> 2^(32 − 24) − 2 = 2^8 − 2 = 256 − 2</li>
+    <li><strong>Verified Result:</strong> 254 usable hosts (Range: 192.168.1.1 – 192.168.1.254 | Mask: 255.255.255.0)</li>
+  </ul>
+  <div class="gds-scenario-box"><strong>Interpretation:</strong> A /24 IPv4 subnet reserves 1 network address and 1 broadcast address, leaving 254 assignable host IPs.</div>
+</div>
+<h3>How to Interpret Results Step by Step</h3>
+    <p>To get the most reliable insights from the Subnet Calculator (CIDR), follow a structured four-step workflow:</p>
+    <ul>
+      <li><strong>1. Verify Inputs:</strong> Double-check that every value is entered in the intended scale with no missing zeros or inverted signs.</li>
+      <li><strong>2. Select Parameters:</strong> Choose the exact units, rates, or intervals that reflect your real-world scenario.</li>
+      <li><strong>3. Review the Primary Output &amp; Breakdown:</strong> Inspect both the headline result and the supporting formula breakdown to understand how each input drives the final number.</li>
+      <li><strong>4. Compare Scenarios:</strong> Run at least two alternative configurations (such as conservative vs. optimistic inputs) to evaluate sensitivity before making a decision.</li>
+    </ul>
+
+</div>
+<div class="mt-8 pt-8 border-t border-slate-200">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
+        <div class="space-y-4">
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Why are two addresses subtracted when calculating usable hosts?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              In standard IPv4 subnets, the first address represents the network identifier itself, and the final address is the broadcast address used to send data to all hosts on the subnet. Because neither address can be configured on an individual device interface, two addresses are subtracted.
+            </div>
+          </div>
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What is a /31 subnet and when is it used?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Under RFC 3021, a /31 subnet provides exactly two addresses with no separate network or broadcast reservation. It is used exclusively on point-to-point router links to conserve IPv4 addresses, allowing both addresses to be assigned to the connected interfaces.
+            </div>
+          </div>
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What is the difference between a subnet mask and a wildcard mask?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              A subnet mask uses binary ones to identify the network portion and zeros for the host portion. A wildcard mask is the exact inverse, using zeros for bits that must match and ones for bits that can vary, commonly used in firewall rules and routing filters.
+            </div>
+          </div>
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Can this subnet calculator evaluate IPv6 addresses?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              No. This calculator is specifically designed for 32-bit IPv4 addressing and CIDR prefixes from /0 to /32. IPv6 uses 128-bit hexadecimal addresses with different prefix allocation rules and does not use traditional broadcast addressing.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200">
+        <h4 class="text-sm font-semibold uppercase text-slate-500 tracking-wider">Related Technical & Mathematical Calculators</h4>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <a href="/scientific-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Scientific Calculator</a>
+          <a href="/percentage-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Percentage Calculator</a>
+          <a href="/file-media" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">File & Media Converter</a>
+          <a href="/speed" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Speed Converter</a>
+        </div>
+      </div>
+    
+    </article>
+    
+
+    
+  
+
+</main>
+
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

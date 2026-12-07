@@ -1,0 +1,586 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversor de Colores, HEX, RGB y HSL con Vista Previa | OmniConverter</title>
+  <meta name="description" content="Convierte colores con precisión entre HEX (#RGB / #RRGGBB), RGB (0–255) y HSL (H°, S%, L%) con vista previa en vivo y copia en un clic.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/es/conversor-colores">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/color-converter">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/conversor-colores">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/farb-umrechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/conversor-cores">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/color-converter">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Conversor de Colores — HEX, RGB y HSL con Vista Previa | OmniConverter">
+  <meta property="og:description" content="Convierte colores con precisión entre HEX (#RGB / #RRGGBB), RGB (0–255) y HSL (H°, S%, L%) con vista previa en vivo y copia en un clic.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/es/conversor-colores">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Conversor de Colores — HEX, RGB y HSL con Vista Previa | OmniConverter">
+  <meta name="twitter:description" content="Convierte colores con precisión entre HEX (#RGB / #RRGGBB), RGB (0–255) y HSL (H°, S%, L%) con vista previa en vivo y copia en un clic.">
+  <link rel="stylesheet" href="../assets/omni-platform.css">
+  <style>
+  .tool-shell { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .breadcrumb { font-size: 0.9rem; color: #52606d; margin-bottom: 0.75rem; }
+  .breadcrumb a { color: #0f4c81; text-decoration: none; }
+  .tool-hero { margin-bottom: 1.5rem; }
+  .tool-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); margin: 0 0 0.5rem; color: #102a43; line-height: 1.2; }
+  .tool-intro { font-size: 1.05rem; color: #334e68; line-height: 1.6; max-width: 78ch; margin: 0; }
+  .calc-card { background: #ffffff; border: 1px solid #d9e2ec; border-radius: 14px; padding: 1.5rem; box-shadow: 0 6px 20px rgba(16,42,67,0.06); margin: 1.5rem 0; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 0.5rem 0 1rem; }
+  .field-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .field-group label, .group-title { font-size: 0.9rem; font-weight: 600; color: #334e68; display: block; margin-bottom: 0.3rem; }
+  .calc-select, .calc-input { border: 1px solid #bcccdc; border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 1rem; color: #102a43; background: #fff; width: 100%; box-sizing: border-box; }
+  .calc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+  .btn-primary { background: #0f4c81; color: #fff; border: none; border-radius: 8px; padding: 0.6rem 1.2rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+  .btn-primary:hover { background: #0b3a63; }
+  .btn-secondary { background: #f0f4f8; color: #243b53; border: 1px solid #bcccdc; border-radius: 8px; padding: 0.6rem 1.1rem; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+  .btn-copy { background: #eef6ff; color: #0f4c81; border: 1px solid #93c5fd; border-radius: 6px; padding: 0.4rem 0.8rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .calc-error { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 8px; background: #fff5f5; border: 1px solid #feb2b2; color: #9b2c2c; font-weight: 600; }
+  .results-panel { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #e2e8f0; }
+  .sub-heading { font-size: 1rem; color: #243b53; margin: 1.1rem 0 0.65rem; }
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; }
+  .res-box { background: #f8fafc; border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  .res-box.res-primary { background: #eef6ff; border-color: #93c5fd; }
+  .res-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; color: #486581; font-weight: 600; display: block; }
+  .res-val { font-size: 1.2rem; color: #102a43; word-break: break-word; }
+  .color-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .color-group { margin-bottom: 1.1rem; }
+  .inline-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .inline-row .calc-input { flex: 1 1 140px; }
+  .triple-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 0.6rem; }
+  .triple-row label { font-size: 0.82rem; font-weight: 600; color: #486581; display: flex; flex-direction: column; gap: 0.25rem; }
+  .color-swatch { width: 100%; height: 120px; border-radius: 12px; border: 1px solid #cbd5e1; margin-bottom: 1rem; }
+  .copy-list { display: flex; flex-direction: column; gap: 0.6rem; }
+  .copy-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; background: #f8fafc; border: 1px solid #d9e2ec; border-radius: 8px; padding: 0.6rem 0.8rem; }
+  .copy-row strong { font-size: 0.98rem; color: #102a43; word-break: break-all; }
+  .calc-note { margin-top: 0.85rem; font-size: 0.88rem; color: #486581; }
+  .editorial-section { margin: 2rem 0; line-height: 1.7; color: #243b53; }
+  .editorial-section h2 { font-size: 1.45rem; color: #102a43; margin-bottom: 0.75rem; }
+  .editorial-section h3 { font-size: 1.15rem; color: #102a43; margin: 1.2rem 0 0.4rem; }
+  .editorial-section p { margin: 0 0 0.9rem; }
+  .editorial-section ul { margin: 0 0 1rem 1.25rem; }
+  .editorial-section table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.93rem; display: block; overflow-x: auto; }
+  .editorial-section th, .editorial-section td { border: 1px solid #d9e2ec; padding: 0.6rem 0.75rem; text-align: left; }
+  .editorial-section th { background: #f0f4f8; color: #102a43; }
+  .faq-list { display: flex; flex-direction: column; gap: 0.65rem; }
+  .faq-item { border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.85rem 1rem; background: #fff; }
+  .faq-item summary { font-weight: 600; color: #102a43; cursor: pointer; }
+  .faq-answer { margin-top: 0.55rem; color: #334e68; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+  .related-card { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1rem; border: 1px solid #d9e2ec; border-radius: 10px; background: #fff; color: #0f4c81; text-decoration: none; font-weight: 600; }
+  .related-card:hover { background: #f0f4f8; }
+  .oc-ad-buffer { margin: 1.5rem 0; text-align: center; min-height: 90px; overflow: hidden; }
+  @media (max-width: 640px) { .calc-card { padding: 1rem; } }
+</style>
+  
+  <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Conversor de Colores (HEX / RGB / HSL)","url":"https://www.omniconverter.co.uk/es/conversor-colores","description":"Convierte colores con precisión entre HEX (#RGB / #RRGGBB), RGB (0–255) y HSL (H°, S%, L%) con vista previa en vivo y copia en un clic.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.omniconverter.co.uk/es/"},{"@type":"ListItem","position":2,"name":"Conversor de Colores (HEX / RGB / HSL)","item":"https://www.omniconverter.co.uk/es/conversor-colores"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo funciona la abreviatura HEX de 3 dígitos como #ABC?","acceptedAnswer":{"@type":"Answer","text":"Cada dígito se duplica para formar el código de 6 dígitos: #ABC se expande a #AABBCC, equivalente a rgb(170, 187, 204)."}},{"@type":"Question","name":"¿Admite este conversor transparencia alfa (RGBA / HSLA)?","acceptedAnswer":{"@type":"Answer","text":"No. Esta herramienta admite exclusivamente colores opacos sRGB para garantizar coherencia total entre HEX, RGB y HSL."}},{"@type":"Question","name":"¿Por qué #000000 equivale a rgb(0, 0, 0) y hsl(0, 0%, 0%)?","acceptedAnswer":{"@type":"Answer","text":"La ausencia total de luz roja, verde y azul produce negro puro, que es acromático (0% saturación y 0% luminosidad)."}},{"@type":"Question","name":"¿Cuál es el valor HSL del blanco puro #FFFFFF?","acceptedAnswer":{"@type":"Answer","text":"El blanco puro rgb(255, 255, 255) corresponde a hsl(0, 0%, 100%): luminosidad máxima y saturación cero."}},{"@type":"Question","name":"¿Por qué una conversión de ida y vuelta HSL → RGB → HSL puede variar en 1 unidad?","acceptedAnswer":{"@type":"Answer","text":"Porque RGB de 8 bits solo dispone de 256 niveles enteros por canal (0–255), produciendo una ligera cuantización al redondear."}},{"@type":"Question","name":"¿Cómo se normalizan los ángulos de tono fuera de 0°–360°?","acceptedAnswer":{"@type":"Answer","text":"Los valores finitos de tono se normalizan módulo 360° en el intervalo [0°, 360°), por lo que 360° equivale a 0°."}},{"@type":"Question","name":"¿Qué ocurre cuando la saturación es 0% en HSL?","acceptedAnswer":{"@type":"Answer","text":"El color es completamente acromático (una escala de grises desde negro en 0% hasta blanco en 100% de luminosidad)."}},{"@type":"Question","name":"¿Por qué el HEX de salida siempre tiene 6 dígitos en mayúsculas?","acceptedAnswer":{"@type":"Answer","text":"El formato #RRGGBB con ceros iniciales garantiza compatibilidad universal en CSS y herramientas de diseño."}},{"@type":"Question","name":"¿Puedo escribir un código HEX sin el símbolo #?","acceptedAnswer":{"@type":"Answer","text":"Sí. El conversor acepta tanto #FF0000 como FF0000 y normaliza siempre la salida con #."}},{"@type":"Question","name":"¿Por qué un mismo código HEX puede verse distinto en dos monitores?","acceptedAnswer":{"@type":"Answer","text":"Cada pantalla tiene diferente brillo, gama cromática y perfil ICC, aunque el valor numérico sRGB sea idéntico."}}]}</script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/es/" class="oc-brand" aria-label="OmniConverter Inicio">
+        <img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegación Principal">
+        <a href="/es/calculadora-hipoteca" class="oc-nav-item">Finanzas</a>
+        <a href="/es/calculadora-imc" class="oc-nav-item">Salud</a>
+        <a href="/es/calculadora-porcentajes" class="oc-nav-item">Matemáticas</a>
+        <a href="/es/calculadora-metros-cuadrados" class="oc-nav-item">Construcción</a>
+        <a href="/es/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/es/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar herramientas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar herramientas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegación móvil" hidden="">
+      <div class="oc-mobile-nav-list">
+        <a href="/es/" class="oc-mobile-nav-link">Inicio</a>
+        <a href="/es/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/es/blog" class="oc-mobile-nav-link">Guías y Blog</a>
+        <a href="/es/sitemap.html" class="oc-mobile-nav-link">Directorio de Herramientas</a>
+      </div>
+    </nav>
+  </header>
+<main class="tool-shell oc-calc-container oc-fw-main" id="main-content" style="height: auto !important;">
+<nav class="breadcrumb oc-breadcrumb" aria-label="Breadcrumb">
+    <a href="https://www.omniconverter.co.uk/es/">Inicio</a> › <span>Conversor de Colores (HEX / RGB / HSL)</span>
+  </nav>
+<div class="oc-calc-header">
+  <h1>Conversor de Colores (HEX / RGB / HSL)</h1>
+    <p class="tool-intro">Convierte colores opacos sRGB con exactitud entre HEX (#RGB y #RRGGBB), RGB (canales 0–255) y HSL (Tono, Saturación, Luminosidad) con muestra visual en tiempo real y botones de copia rápida.</p>
+</div>
+<div class="oc-calc-grid" style="height: auto !important;">
+  <div class="oc-panel-inputs" style="height: auto !important;">
+<div class="tool-hero">
+    
+  </div>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1040px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block; overflow: visible;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:1040px;height:280px;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" width="1040" height="280" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-4766868021895107&amp;output=html&amp;h=280&amp;slotname=8769430001&amp;adk=1249940960&amp;adf=2244756779&amp;pi=t.ma~as.8769430001&amp;abgtt=6&amp;w=1040&amp;fwrn=4&amp;fwrnh=100&amp;lmt=1796373207&amp;rafmt=1&amp;format=1040x280&amp;url=about%3Ablank&amp;fwr=0&amp;fwrattr=true&amp;rpe=1&amp;resp_fmts=3&amp;aiof=14&amp;asro=0&amp;aimartd=4&amp;aieuf=1&amp;aicrs=1&amp;dt=1796373207314&amp;bpp=2&amp;bdt=3558&amp;idt=2&amp;shv=r20261203&amp;mjsv=m202612020101&amp;ptt=9&amp;saldr=aa&amp;abxe=1&amp;prev_fmts=0x0%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1118x280%2C1150x280%2C1200x280%2C1200x280%2C1080x280%2C1200x280%2C1080x280%2C1200x280%2C1200x280%2C1040x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1200x280%2C1200x280%2C1200x280%2C1150x280%2C1094x280%2C1040x280%2C1040x280&amp;nras=1&amp;correlator=6698174728426&amp;frm=20&amp;pv=1&amp;u_tz=300&amp;u_his=1&amp;u_h=720&amp;u_w=1280&amp;u_ah=720&amp;u_aw=1280&amp;u_cd=24&amp;u_sd=1&amp;adx=120&amp;ady=329&amp;biw=1280&amp;bih=720&amp;scr_x=0&amp;scr_y=0&amp;eid=95404669%2C95409688%2C95409938%2C122881369%2C122882387&amp;oid=2&amp;pvsid=2550689236516655&amp;tmod=1182836495&amp;uas=3&amp;nvt=7&amp;fc=1920&amp;brdim=0%2C0%2C0%2C0%2C1280%2C0%2C1280%2C720%2C1280%2C720&amp;vis=1&amp;rsz=%7C%7CoeE%7C&amp;abl=CS&amp;pfx=0&amp;fu=128&amp;bc=23&amp;bz=1&amp;ifi=40&amp;uci=a!14&amp;fsb=1&amp;dtd=23" data-google-container-id="a!14" tabindex="0" title="Advertisement" aria-label="Advertisement"></iframe></div></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+<section class="calc-card" aria-label="Conversor de Colores (HEX / RGB / HSL)">
+  <div class="color-layout">
+    <div class="color-inputs-col">
+      <div class="color-group">
+        <label for="col-hex">Color HEX (#RGB o #RRGGBB)</label>
+        <div class="inline-row">
+          <input id="col-hex" type="text" class="calc-input" value="#0F4C81" autocomplete="off">
+          <button type="button" id="btn-from-hex" class="btn-primary">Convertir desde HEX</button>
+        </div>
+      </div>
+
+      <div class="color-group">
+        <span class="group-title">Canales RGB (0–255)</span>
+        <div class="triple-row">
+          <label>R <input id="col-r" type="number" min="0" max="255" step="1" class="calc-input" value="15"></label>
+          <label>G <input id="col-g" type="number" min="0" max="255" step="1" class="calc-input" value="76"></label>
+          <label>B <input id="col-b" type="number" min="0" max="255" step="1" class="calc-input" value="129"></label>
+        </div>
+        <button type="button" id="btn-from-rgb" class="btn-secondary">Convertir desde RGB</button>
+      </div>
+
+      <div class="color-group">
+        <span class="group-title">Canales HSL (H: 0–360°, S y L: 0–100%)</span>
+        <div class="triple-row">
+          <label>H (°) <input id="col-h" type="number" step="any" class="calc-input" value="208"></label>
+          <label>S (%) <input id="col-s" type="number" min="0" max="100" step="any" class="calc-input" value="79"></label>
+          <label>L (%) <input id="col-l" type="number" min="0" max="100" step="any" class="calc-input" value="28"></label>
+        </div>
+        <div class="calc-actions">
+          <button type="button" id="btn-from-hsl" class="btn-secondary">Convertir desde HSL</button>
+          <button type="button" id="col-reset-btn" class="btn-secondary">Restablecer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="color-preview-col">
+      <span class="group-title">Vista Previa del Color</span>
+      <div id="col-swatch" class="color-swatch" style="background-color:#0F4C81;" aria-label="Vista Previa del Color"></div>
+      <div class="copy-list">
+        <div class="copy-row">
+          <div><span class="res-label">Valor HEX</span><strong id="out-hex">#0F4C81</strong></div>
+          <button type="button" class="btn-copy" data-target="out-hex">Copiar</button>
+        </div>
+        <div class="copy-row">
+          <div><span class="res-label">Valor RGB</span><strong id="out-rgb">rgb(15, 76, 129)</strong></div>
+          <button type="button" class="btn-copy" data-target="out-rgb">Copiar</button>
+        </div>
+        <div class="copy-row">
+          <div><span class="res-label">Valor HSL</span><strong id="out-hsl">hsl(208, 79%, 28%)</strong></div>
+          <button type="button" class="btn-copy" data-target="out-hsl">Copiar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="col-error" class="calc-error" role="alert" style="display:none;"></div>
+  <p class="calc-note">Admite únicamente colores opacos sRGB (sin canal alfa). La conversión HSL a RGB usa cuantización determinista de 8 bits.</p>
+</section>
+  
+<section class="editorial-section">
+  <h2>Cómo Funcionan los Modelos de Color HEX, RGB y HSL</h2>
+  <p>En diseño web, interfaces digitales y desarrollo CSS se utilizan tres formatos principales para representar colores sRGB: <strong>HEX</strong>, <strong>RGB</strong> y <strong>HSL</strong>. Aunque todos describen la misma mezcla aditiva de luz roja, verde y azul en pantalla, cada formato facilita tareas distintas.</p>
+  <p><strong>HEX</strong> codifica los tres canales de 8 bits en hexadecimal compacto (<code>#0F4C81</code>). <strong>RGB</strong> muestra los canales rojo, verde y azul como enteros de 0 a 255 (<code>rgb(15, 76, 129)</code>). <strong>HSL</strong> organiza el color en tono (0°–360°), saturación (0%–100%) y luminosidad (0%–100%), ideal para crear variantes más claras u oscuras de una paleta.</p>
+</section>
+<section class="editorial-section">
+  <h2>Expansión HEX de 3 Dígitos y Fórmulas Exactas</h2>
+  <p>Un código abreviado <code>#RGB</code> se expande duplicando cada dígito: <code>#ABC</code> pasa a <code>#AABBCC</code>. Para convertir RGB a HSL, cada canal se normaliza dividiendo por 255; a partir del máximo y mínimo se obtienen la luminosidad, la saturación y el ángulo de tono. Para HSL a RGB se calcula el croma y el sector de 60°, cuantizando los canales finales a enteros 0–255 mediante redondeo determinista.</p>
+</section>
+<section class="editorial-section">
+  <h2>Tabla de Referencia de Colores</h2>
+  <table>
+    <thead><tr><th>Color</th><th>HEX</th><th>RGB</th><th>HSL</th></tr></thead>
+    <tbody>
+      <tr><td>Negro</td><td>#000000</td><td>rgb(0, 0, 0)</td><td>hsl(0, 0%, 0%)</td></tr>
+      <tr><td>Blanco</td><td>#FFFFFF</td><td>rgb(255, 255, 255)</td><td>hsl(0, 0%, 100%)</td></tr>
+      <tr><td>Rojo puro</td><td>#FF0000</td><td>rgb(255, 0, 0)</td><td>hsl(0, 100%, 50%)</td></tr>
+      <tr><td>Verde puro</td><td>#00FF00</td><td>rgb(0, 255, 0)</td><td>hsl(120, 100%, 50%)</td></tr>
+      <tr><td>Azul puro</td><td>#0000FF</td><td>rgb(0, 0, 255)</td><td>hsl(240, 100%, 50%)</td></tr>
+      <tr><td>Abreviado #ABC</td><td>#AABBCC</td><td>rgb(170, 187, 204)</td><td>hsl(210, 25%, 73%)</td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="editorial-section">
+  <h2>Cuantización de 8 Bits, Limitaciones y Errores Frecuentes</h2>
+  <p>El espacio sRGB de 8 bits contiene 16.777.216 colores discretos. Al convertir desde HSL continuo hacia RGB entero, el redondeo puede introducir una variación máxima de ±1 en la conversión inversa. Evita introducir canales RGB fuera de 0–255, confundir luminosidad HSL con brillo HSB/HSV u olvidar ceros iniciales en HEX. Además, recuerda que los colores de pantalla sRGB no se traducen de forma directa a tinta impresa CMYK sin gestión de perfiles de color.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Cómo Generan el Color las Pantallas Digitales (Modelo Aditivo)</h2>
+  <p>A diferencia de la tinta impresa, que absorbe luz mediante pigmentos sustractivos CMYK, los teléfonos, portátiles y monitores emiten luz utilizando el modelo aditivo <strong>Rojo, Verde y Azul (RGB)</strong>. Cada píxel contiene subpíxeles rojo, verde y azul cuya intensidad varía entre 0 (apagado) y 255 (brillo máximo) en el estándar sRGB de 8 bits. Mezclar rojo y verde al máximo produce amarillo (<code>#FFFF00</code>); activar los tres al máximo genera blanco puro (<code>#FFFFFF</code>); y apagarlos por completo produce negro puro (<code>#000000</code>).</p>
+  <p>Como cada canal 0–255 ocupa exactamente un byte de 8 bits, <strong>HEX</strong> es simplemente la escritura compacta en base 16 de esos tres bytes. Dos dígitos hexadecimales abarcan desde <code>00</code> (0) hasta <code>FF</code> (255). Así, <code>#1E90FF</code> equivale directamente a Rojo = <code>1E₁₆ = 30</code>, Verde = <code>90₁₆ = 144</code> y Azul = <code>FF₁₆ = 255</code>.</p>
+</section>
+<section class="editorial-section">
+  <h2>Por Qué los Diseñadores Prefieren HSL para Paletas y Temas</h2>
+  <p>Aunque HEX y RGB son nativos para el hardware y CSS, resultan poco intuitivos para ajustar tonos a ojo. Si necesitas un estado <em>hover</em> ligeramente más claro o un fondo suave a partir de <code>#0F4C81</code>, modificar canales RGB manualmente suele alterar el matiz percibido. <strong>HSL (Tono, Saturación, Luminosidad)</strong> resuelve esto separando el color base de su intensidad:</p>
+  <ul>
+    <li><strong>Tono (H, 0°–360°):</strong> Posición en el círculo cromático (0° rojo, 60° amarillo, 120° verde, 180° cian, 240° azul, 300° magenta).</li>
+    <li><strong>Saturación (S, 0%–100%):</strong> Viveza del color. En 100% es totalmente puro; en 0% se convierte en gris acromático.</li>
+    <li><strong>Luminosidad (L, 0%–100%):</strong> Claridad entre negro (0%) y blanco (100%), situándose los colores puros en el 50%.</li>
+  </ul>
+  <p>Con HSL puedes mantener fijo el tono en 208° y variar solo la luminosidad del 95% (fondo) al 45% (botón principal) y al 20% (título oscuro), copiando al instante los códigos HEX y RGB exactos con un solo clic.</p>
+</section>
+<section class="editorial-section">
+  <h2>Ejemplos Resueltos Paso a Paso</h2>
+  <h3>Ejemplo 1: Expandir #ABC a RGB y HSL</h3>
+  <p>Partiendo de <code>#ABC</code>, se duplica cada dígito para obtener <code>#AABBCC</code>. Al pasar cada par de hexadecimal a decimal se obtiene <code>AA₁₆ = 170</code>, <code>BB₁₆ = 187</code> y <code>CC₁₆ = 204</code>, es decir, <code>rgb(170, 187, 204)</code>. Normalizando entre 255 resulta <code>r' = 0,6667</code>, <code>g' = 0,7333</code> y <code>b' = 0,8000</code>, con <code>L = 73%</code>, <code>S = 25%</code> y <code>H = 210°</code>, obteniendo <code>hsl(210, 25%, 73%)</code>.</p>
+  <h3>Ejemplo 2: Gris Acromático rgb(128, 128, 128)</h3>
+  <p>Cuando los tres canales RGB son iguales, la diferencia entre máximo y mínimo es cero, lo que fija <code>H = 0°</code> y <code>S = 0%</code>, con <code>L = 50%</code> y código HEX <code>#808080</code>. Todos los grises neutros, el negro y el blanco siguen exactamente esta regla acromática.</p>
+</section>
+<section class="editorial-section">
+  <h2>Buenas Prácticas en CSS, Accesibilidad y Consistencia de Paletas</h2>
+  <p>Antes de publicar una paleta en producción, comprueba tres aspectos clave. Primero, verifica si necesitas colores opacos (<code>#RRGGBB</code>, <code>rgb()</code>, <code>hsl()</code>) o transparencia; esta herramienta se centra exclusivamente en colores opacos sRGB para garantizar compatibilidad total en CSS, SVG y editores gráficos. Segundo, valida siempre el contraste WCAG del texto, ya que dos colores con la misma luminosidad HSL (como amarillo y azul al 50%) tienen brillo percibido muy distinto para el ojo humano. Tercero, guarda una única fuente de verdad en variables CSS para evitar pequeñas desviaciones acumulativas por cuantización de 8 bits al reconvertir repetidamente entre formatos.</p>
+  <p>Además, utiliza siempre la vista previa en vivo para validar visualmente que el código introducido corresponde al tono esperado antes de copiarlo a tu hoja de estilos o sistema de diseño.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Cuándo Usar HEX, RGB o HSL en Proyectos Reales</h2>
+  <p>Cada notación de color brilla en un flujo de trabajo concreto. <strong>HEX</strong> es la opción más compacta para manuales de marca, tokens de diseño, gráficos SVG y hojas de estilo CSS porque un texto breve como <code>#0F4C81</code> se copia y comparte sin ambigüedad. <strong>RGB</strong> resulta indispensable al programar gráficos en HTML5 Canvas, procesar imágenes píxel a píxel o controlar tiras LED donde cada canal corresponde directamente a un byte de 0 a 255.</p>
+  <p><strong>HSL</strong> es el formato más cómodo para construir sistemas de diseño coherentes: permite obtener colores complementarios sumando 180° al tono, armonías análogas variando ±30°, estados deshabilitados reduciendo la saturación y estados interactivos ajustando la luminosidad. Con este conversor puedes experimentar en HSL, verificar los canales exactos en RGB y copiar el código <code>#RRGGBB</code> normalizado en un clic.</p>
+</section>
+<section class="editorial-section">
+  <h2>Validación Estricta, Redondeo Determinista y Errores Comunes</h2>
+  <p>Una herramienta de color fiable debe validar cada entrada antes de actualizar la vista previa. Este conversor acepta códigos HEX de 3 o 6 dígitos (con o sin <code>#</code>), exige enteros entre 0 y 255 para R, G y B, normaliza ángulos de tono finitos módulo 360° y comprueba que Saturación y Luminosidad permanezcan entre 0% y 100%. Además, evita valores negativos como <code>-0</code> en las salidas mostradas.</p>
+  <p>Entre los errores más frecuentes al trabajar con color digital destacan mezclar valores HSL con HSB/HSV (donde el brillo del 100% produce color puro y no blanco), olvidar que el redondeo de 8 bits limita RGB a 256 niveles por canal y asumir que un color sRGB se imprimirá igual en tintas CMYK sin conversión de perfil ICC. Comprobar siempre la muestra visual en pantalla junto con los tres formatos numéricos elimina sorpresas en diseño web y maquetación.</p>
+  <p>Gracias a los botones de copia independientes para HEX, RGB y HSL, puedes trasladar el valor exacto mostrado en pantalla directamente a Figma, CSS, Tailwind o cualquier editor de código sin riesgo de errores tipográficos.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Armonía Cromática, Contraste y Flujo de Trabajo entre Herramientas</h2>
+  <p>Al trasladar colores entre Figma, Adobe XD, Sketch, Tailwind CSS y hojas de estilo CSS nativas, mantener un flujo ordenado evita diferencias visuales sutiles. Comprueba siempre que tu documento de diseño trabaja en el espacio de color estándar sRGB antes de copiar códigos HEX o RGB, ya que los colores de gama amplia (como Display P3) se recortan al pasar a sRGB de 8 bits.</p>
+  <p>Al diseñar modos claro y oscuro (<em>light mode</em> y <em>dark mode</em>), resulta especialmente eficaz partir del valor HSL del color corporativo: manteniendo constante el ángulo de tono y ajustando únicamente la saturación y la luminosidad, se consiguen superficies legibles y coherentes sin perder la identidad de marca. Después, este conversor te muestra de inmediato las equivalencias exactas en HEX (en mayúsculas y con ceros iniciales) y en RGB (enteros 0–255), listas para copiar con un clic y pegar directamente en variables CSS, archivos SVG o documentación técnica.</p>
+  <p>Por último, recuerda verificar siempre las relaciones de contraste WCAG (al menos 4,5:1 para texto normal y 3:1 para texto grande) sobre el fondo real de la interfaz, puesto que la luminosidad matemática de HSL no equivale directamente a la luminancia relativa percibida por el ojo humano. Revisar la muestra visual junto con los tres formatos asegura coherencia total en cada componente web, evitando discrepancias entre el diseño original en Figma y la implementación final en CSS. Guardar tus colores principales con sus equivalencias HEX, RGB y HSL verificadas agiliza cualquier actualización futura del sistema de diseño y garantiza que cada botón, enlace y fondo conserve exactamente el mismo tono en todos los navegadores modernos.</p>
+</section>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_1_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1040px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"></div></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+  <section class="editorial-section related-section"><h2>Conversores Relacionados para Diseño y Desarrollo</h2><div class="related-grid">
+    <a class="related-card" href="/es/convertidor-base-numerica">
+      <span class="related-title">Convertidor de Base Numérica</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/es/convertidor-numeros-romanos">
+      <span class="related-title">Convertidor de Números Romanos</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/es/conversor-consumo-combustible">
+      <span class="related-title">Conversor de Consumo de Combustible</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/es/calculadora-porcentajes">
+      <span class="related-title">Calculadora de Porcentajes</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/es/calculadora-cientifica">
+      <span class="related-title">Calculadora Científica</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/es/calculadora-circulo">
+      <span class="related-title">Calculadora de Círculo</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a></div></section>
+  </div>
+  <div class="oc-panel-result">
+<div class="oc-result-fallback"><h3>Resultado Convertido</h3><p>Ingresa un valor a la izquierda para ver la conversión.</p></div>
+  </div>
+</div>
+<article class="oc-panel2-educational-content oc2-card"><h2>Conversion Guide &amp; Formula</h2><p>Use the converter above to calculate accurate values between supported units.</p></article>
+<section class="editorial-section faq-section oc-panel2-faq-section" id="faq"><h2>Preguntas Frecuentes</h2><div class="faq-list">
+    <details class="faq-item" open="">
+      <summary>¿Cómo funciona la abreviatura HEX de 3 dígitos como #ABC?</summary>
+      <div class="faq-answer"><p>Cada dígito se duplica para formar el código de 6 dígitos: #ABC se expande a #AABBCC, equivalente a rgb(170, 187, 204).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Admite este conversor transparencia alfa (RGBA / HSLA)?</summary>
+      <div class="faq-answer"><p>No. Esta herramienta admite exclusivamente colores opacos sRGB para garantizar coherencia total entre HEX, RGB y HSL.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Por qué #000000 equivale a rgb(0, 0, 0) y hsl(0, 0%, 0%)?</summary>
+      <div class="faq-answer"><p>La ausencia total de luz roja, verde y azul produce negro puro, que es acromático (0% saturación y 0% luminosidad).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Cuál es el valor HSL del blanco puro #FFFFFF?</summary>
+      <div class="faq-answer"><p>El blanco puro rgb(255, 255, 255) corresponde a hsl(0, 0%, 100%): luminosidad máxima y saturación cero.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Por qué una conversión de ida y vuelta HSL → RGB → HSL puede variar en 1 unidad?</summary>
+      <div class="faq-answer"><p>Porque RGB de 8 bits solo dispone de 256 niveles enteros por canal (0–255), produciendo una ligera cuantización al redondear.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Cómo se normalizan los ángulos de tono fuera de 0°–360°?</summary>
+      <div class="faq-answer"><p>Los valores finitos de tono se normalizan módulo 360° en el intervalo [0°, 360°), por lo que 360° equivale a 0°.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Qué ocurre cuando la saturación es 0% en HSL?</summary>
+      <div class="faq-answer"><p>El color es completamente acromático (una escala de grises desde negro en 0% hasta blanco en 100% de luminosidad).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Por qué el HEX de salida siempre tiene 6 dígitos en mayúsculas?</summary>
+      <div class="faq-answer"><p>El formato #RRGGBB con ceros iniciales garantiza compatibilidad universal en CSS y herramientas de diseño.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Puedo escribir un código HEX sin el símbolo #?</summary>
+      <div class="faq-answer"><p>Sí. El conversor acepta tanto #FF0000 como FF0000 y normaliza siempre la salida con #.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Por qué un mismo código HEX puede verse distinto en dos monitores?</summary>
+      <div class="faq-answer"><p>Cada pantalla tiene diferente brillo, gama cromática y perfil ICC, aunque el valor numérico sRGB sea idéntico.</p></div>
+    </details></div></section>
+<nav class="oc-related-links" aria-label="Relacionados:">
+  <span><strong>Relacionados:</strong></span> <a href="/es/calculadora-imc">Calculadora IMC</a> <a href="/es/length">Conversor de Longitud</a> <a href="/es/weight-mass">Conversor de Peso</a> <a href="/es/temperature">Conversor de Temperatura</a>
+</nav>
+</main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/es/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Herramientas y calculadoras precisas, gratuitas y de alta precisión en línea. Cada fórmula está verificada matemáticamente y orientada a la privacidad.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Destacadas</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/es/calculadora-amortizacion">Tabla de Amortización</a></li>
+            <li><a href="/es/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/es/calculadora-porcentajes">Calculadora de Porcentajes</a></li>
+            <li><a href="/es/calculadora-margen">Calculadora de Margen</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/temperature">Convertidor de Temperatura</a></li>
+            <li><a href="/es/currency">Convertidor de Divisas</a></li>
+            <li><a href="/es/length">Convertidor de Longitud</a></li>
+            <li><a href="/es/weight-mass">Peso y Masa</a></li>
+            <li><a href="/es/volume-capacity">Volumen y Capacidad</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Información y Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/about">Acerca de OmniConverter</a></li>
+            <li><a href="/es/contact">Contacto y Soporte</a></li>
+            <li><a href="/es/privacy-policy">Política de Privacidad</a></li>
+            <li><a href="/es/terms">Términos de Servicio</a></li>
+            <li><a href="/es/sitemap">Mapa del Sitio</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>© 2026 OmniConverter. Todos los derechos reservados. Cálculos con fines informativos.</span>
+        <span>Plataforma independiente de utilidades digitales de precisión.</span>
+      </div>
+    </div>
+  </footer>
+<script src="../assets/omni-search.js" defer=""></script>
+<script>
+(function(){
+  const CFG = {"errHex":"Código HEX no válido. Introduce 3 o 6 caracteres hexadecimales (0–9, A–F) con o sin # inicial.","errRgb":"Color RGB no válido. R, G y B deben ser números enteros entre 0 y 255.","errHsl":"Color HSL no válido. El tono debe ser finito (normalizado módulo 360°) y Saturación y Luminosidad deben estar entre 0% y 100%.","copyBtn":"Copiar","copiedBtn":"¡Copiado!"};
+  const hexIn = document.getElementById('col-hex');
+  const rIn = document.getElementById('col-r');
+  const gIn = document.getElementById('col-g');
+  const bIn = document.getElementById('col-b');
+  const hIn = document.getElementById('col-h');
+  const sIn = document.getElementById('col-s');
+  const lIn = document.getElementById('col-l');
+  const swatch = document.getElementById('col-swatch');
+  const outHex = document.getElementById('out-hex');
+  const outRgb = document.getElementById('out-rgb');
+  const outHsl = document.getElementById('out-hsl');
+  const errEl = document.getElementById('col-error');
+
+  const noNegZero = n => (Object.is(n, -0) || n === 0) ? 0 : n;
+  const toHexByte = n => Math.max(0, Math.min(255, Math.round(n))).toString(16).toUpperCase().padStart(2, '0');
+
+  function showErr(msg) {
+    errEl.textContent = msg;
+    errEl.style.display = 'block';
+  }
+  function clearErr() {
+    errEl.textContent = '';
+    errEl.style.display = 'none';
+  }
+
+  function rgbToHsl(r, g, b) {
+    const rn = r / 255, gn = g / 255, bn = b / 255;
+    const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
+    const d = max - min;
+    const l = (max + min) / 2;
+    let h = 0, s = 0;
+    if (d !== 0) {
+      s = d / (1 - Math.abs(2 * l - 1));
+      if (max === rn) h = 60 * (((gn - bn) / d) % 6);
+      else if (max === gn) h = 60 * ((bn - rn) / d + 2);
+      else h = 60 * ((rn - gn) / d + 4);
+      if (h < 0) h += 360;
+    }
+    return {
+      h: noNegZero(Math.round(h) % 360),
+      s: noNegZero(Math.round(s * 100)),
+      l: noNegZero(Math.round(l * 100))
+    };
+  }
+
+  function hslToRgb(h, s, l) {
+    const hn = ((h % 360) + 360) % 360;
+    const sn = s / 100, ln = l / 100;
+    const c = (1 - Math.abs(2 * ln - 1)) * sn;
+    const x = c * (1 - Math.abs(((hn / 60) % 2) - 1));
+    const m = ln - c / 2;
+    let r1 = 0, g1 = 0, b1 = 0;
+    if (hn < 60) [r1, g1, b1] = [c, x, 0];
+    else if (hn < 120) [r1, g1, b1] = [x, c, 0];
+    else if (hn < 180) [r1, g1, b1] = [0, c, x];
+    else if (hn < 240) [r1, g1, b1] = [0, x, c];
+    else if (hn < 300) [r1, g1, b1] = [x, 0, c];
+    else [r1, g1, b1] = [c, 0, x];
+    return {
+      r: noNegZero(Math.max(0, Math.min(255, Math.round((r1 + m) * 255)))),
+      g: noNegZero(Math.max(0, Math.min(255, Math.round((g1 + m) * 255)))),
+      b: noNegZero(Math.max(0, Math.min(255, Math.round((b1 + m) * 255))))
+    };
+  }
+
+  function updateAll(r, g, b, explicitHsl) {
+    clearErr();
+    const hex = '#' + toHexByte(r) + toHexByte(g) + toHexByte(b);
+    const hsl = explicitHsl || rgbToHsl(r, g, b);
+    const rgbStr = 'rgb(' + r + ', ' + g + ', ' + b + ')';
+    const hslStr = 'hsl(' + hsl.h + ', ' + hsl.s + '%, ' + hsl.l + '%)';
+
+    hexIn.value = hex;
+    rIn.value = String(r); gIn.value = String(g); bIn.value = String(b);
+    hIn.value = String(hsl.h); sIn.value = String(hsl.s); lIn.value = String(hsl.l);
+
+    outHex.textContent = hex;
+    outRgb.textContent = rgbStr;
+    outHsl.textContent = hslStr;
+    swatch.style.backgroundColor = hex;
+  }
+
+  function fromHex() {
+    let raw = hexIn.value.trim();
+    if (raw.startsWith('#')) raw = raw.slice(1);
+    if (!/^[0-9a-fA-F]{3}$|^[0-9a-fA-F]{6}$/.test(raw)) return showErr(CFG.errHex);
+    if (raw.length === 3) raw = raw[0] + raw[0] + raw[1] + raw[1] + raw[2] + raw[2];
+    const r = parseInt(raw.slice(0, 2), 16);
+    const g = parseInt(raw.slice(2, 4), 16);
+    const b = parseInt(raw.slice(4, 6), 16);
+    updateAll(r, g, b);
+  }
+
+  function fromRgb() {
+    const vals = [rIn.value.trim(), gIn.value.trim(), bIn.value.trim()];
+    if (vals.some(v => v === '' || !/^-?\d+$/.test(v))) return showErr(CFG.errRgb);
+    const [r, g, b] = vals.map(Number);
+    if ([r, g, b].some(n => !Number.isInteger(n) || n < 0 || n > 255)) return showErr(CFG.errRgb);
+    updateAll(r, g, b);
+  }
+
+  function fromHsl() {
+    const hs = hIn.value.trim(), ss = sIn.value.trim(), ls = lIn.value.trim();
+    if (hs === '' || ss === '' || ls === '') return showErr(CFG.errHsl);
+    const h = Number(hs), s = Number(ss), l = Number(ls);
+    if (![h, s, l].every(Number.isFinite) || s < 0 || s > 100 || l < 0 || l > 100) return showErr(CFG.errHsl);
+    const hNorm = noNegZero(((h % 360) + 360) % 360);
+    const rgb = hslToRgb(hNorm, s, l);
+    updateAll(rgb.r, rgb.g, rgb.b, { h: noNegZero(Math.round(hNorm) % 360), s: noNegZero(Math.round(s)), l: noNegZero(Math.round(l)) });
+  }
+
+  document.getElementById('btn-from-hex').addEventListener('click', fromHex);
+  document.getElementById('btn-from-rgb').addEventListener('click', fromRgb);
+  document.getElementById('btn-from-hsl').addEventListener('click', fromHsl);
+  document.getElementById('col-reset-btn').addEventListener('click', () => updateAll(15, 76, 129));
+
+  document.querySelectorAll('.btn-copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = document.getElementById(btn.dataset.target).textContent;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); document.body.removeChild(ta);
+        }
+        btn.textContent = CFG.copiedBtn;
+        setTimeout(() => { btn.textContent = CFG.copyBtn; }, 1200);
+      } catch {}
+    });
+  });
+
+  updateAll(15, 76, 129);
+})();
+</script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menú de navegación";
+    const closeLbl = "Cerrar menú de navegación";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+
+
+</body><iframe id="google_esf" name="google_esf" src="https://googleads.g.doubleclick.net/pagead/html/r20261203/r20190131/zrt_lookup.html" style="display: none;"></iframe></html>

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Umschuldungsrechner, Break-Even, Ratenersparnis &amp; Gesamtkosten | OmniConverter</title>
+  <meta name="description" content="Vergleichen Sie Ihren bestehenden Kredit mit einer Umschuldung. Berechnet Monatsrate, Break-Even-Monat, bar vs. mitfinanzierte Gebühren und Zinsersparnis.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/umschuldungsrechner">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/refinance-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-refinanciamiento">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/umschuldungsrechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-refinanciamento">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/refinance-calculator">
+  <meta property="og:title" content="Umschuldungsrechner — Break-Even, Ratenersparnis &amp; Gesamtkosten | OmniConverter">
+  <meta property="og:description" content="Vergleichen Sie Ihren bestehenden Kredit mit einer Umschuldung. Berechnet Monatsrate, Break-Even-Monat, bar vs. mitfinanzierte Gebühren und Zinsersparnis.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/de/umschuldungsrechner">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Umschuldungsrechner — Break-Even, Ratenersparnis &amp; Gesamtkosten | OmniConverter">
+  <meta name="twitter:description" content="Vergleichen Sie Ihren bestehenden Kredit mit einer Umschuldung. Berechnet Monatsrate, Break-Even-Monat, bar vs. mitfinanzierte Gebühren und Zinsersparnis.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.15rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.75rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-field input:disabled { background: #f1f5f9; color: #64748b; }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem; margin-bottom: 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.05rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.95rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.8rem; color: var(--oc-muted, #475569); margin-bottom: 0.3rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.22rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Umschuldungsrechner",
+  "url": "https://www.omniconverter.co.uk/de/umschuldungsrechner",
+  "description": "Vergleichen Sie Ihren bestehenden Kredit mit einer Umschuldung. Berechnet Monatsrate, Break-Even-Monat, bar vs. mitfinanzierte Gebühren und Zinsersparnis.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "de",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://www.omniconverter.co.uk/de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Hypotheken- & Kreditrechner",
+      "item": "https://www.omniconverter.co.uk/de/hypothekenrechner"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Umschuldungsrechner",
+      "item": "https://www.omniconverter.co.uk/de/umschuldungsrechner"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie berechnet der Umschuldungsrechner die Monatsrate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nach der Annuitätenformel Rate = P × r / (1 − (1 + r)^−n) für positive Zinsen sowie P / n bei 0% Zins."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was bedeutet der Break-Even-Zeitraum?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Er zeigt, nach wie vielen Monaten die monatliche Ratenersparnis die gesamten Umschuldungskosten ausgleicht."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum gibt es bei kürzerer Laufzeit keinen einfachen Break-Even?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Weil eine kürzere Laufzeit oft eine höhere Monatsrate bedeutet; der echte Vorteil zeigt sich in der Netto-Gesamtersparnis und am Vergleichshorizont."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was ist der Unterschied zwischen bar gezahlten und mitfinanzierten Kosten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Barkosten werden einmalig bezahlt; mitfinanzierte Gebühren erhöhen die neue Kreditsumme und werden über die gesamte Laufzeit verzinst."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie funktioniert der Vergleichshorizont?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Beide Kredite werden monatlich bis zum gewählten Jahr simuliert und inklusive verbleibender Restschuld fair verglichen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann eine niedrigere Monatsrate trotzdem insgesamt teurer sein?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Eine Verlängerung der Restlaufzeit senkt zwar die Monatsrate, erhöht aber oft die gesamten Zinskosten."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Funktioniert der Rechner auch bei 0% Zinsen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Bei 0% Zins wird exakt Kreditbetrag geteilt durch Monate berechnet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie wirkt sich die optionale monatliche Sondertilgung aus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sie reduziert direkt die Restschuld des neuen Kredits, senkt die Zinsen und verkürzt die Laufzeit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Rechnet die Währungsauswahl Wechselkurse um?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Die Berechnung ist währungsneutral; $, €, £ oder R$ ändern nur das Symbol."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Sind Steuern, Versicherungen oder Vorfälligkeitsentschädigungen automatisch enthalten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Geben Sie anfallende Bank- oder Ablösegebühren bitte direkt im Feld für Abschlusskosten ein."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter-Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/hypothekenrechner" class="oc-nav-item">Finanzen</a>
+        <a href="/de/bmi-rechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/prozentrechner" class="oc-nav-item">Mathematik</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bauwesen</a>
+        <a href="/de/temperature" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/wissenschaftlicher-rechner" class="oc-mobile-nav-link">Wissenschaftlicher Rechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Ratgeber & Blog</a>
+        <a href="/de/sitemap.html" class="oc-mobile-nav-link">Alle Werkzeuge</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/de/">Startseite</a><span>/</span>
+        <a href="/de/finanzrechner">Finanzrechner</a><span>/</span>
+        <span>Umschuldungsrechner</span>
+      </nav>
+      <header class="oc-hero"><h1>Umschuldungsrechner</h1><p>Vergleichen Sie Ihren laufenden Kredit mit einem Umschuldungsangebot inklusive Monatsrate, Break-Even, Nebenkosten und Gesamtkostenvergleich.</p></header>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <section class="oc-tool-card" aria-label="Umschuldungsrechner">
+      <div id="refError" class="oc-error-banner" role="alert"></div>
+      <form id="refForm" onsubmit="return false;">
+        <div class="oc-form-grid">
+          <div class="oc-field"><label for="curBalance">Aktuelle Restschuld</label><input type="number" id="curBalance" value="250000" min="1" step="any"></div>
+          <div class="oc-field"><label for="curRate">Aktueller Jahreszins (%)</label><input type="number" id="curRate" value="7" min="0" max="50" step="0.05"></div>
+          <div class="oc-field"><label for="curYears">Aktuelle Restlaufzeit (Jahre)</label><input type="number" id="curYears" value="25" min="0.5" max="50" step="0.5"></div>
+          <div class="oc-field"><label for="newRate">Neuer Jahreszins (%)</label><input type="number" id="newRate" value="5.75" min="0" max="50" step="0.05"></div>
+          <div class="oc-field"><label for="newYears">Neue gewünschte Laufzeit (Jahre)</label><input type="number" id="newYears" value="25" min="0.5" max="50" step="0.5"></div>
+          <div class="oc-field"><label for="cashClosing">Bar gezahlte Abschluss-/Umschuldungskosten</label><input type="number" id="cashClosing" value="4500" min="0" step="100"></div>
+          <div class="oc-field"><label for="financedCosts">Mitfinanzierte Gebühren im neuen Kredit</label><input type="number" id="financedCosts" value="0" min="0" step="100"></div>
+          <div class="oc-field"><label for="extraMonthly">Optionale monatliche Sondertilgung (neu)</label><input type="number" id="extraMonthly" value="0" min="0" step="50"></div>
+          <div class="oc-field"><label for="horizonYears">Vergleichshorizont (Jahre)</label><input type="number" id="horizonYears" value="5" min="0.5" max="50" step="0.5"></div>
+          <div class="oc-field"><label for="refCurrency">Anzeigewährung</label>
+            <select id="refCurrency"><option value="$" selected>$ (USD)</option><option value="€">€ (EUR)</option><option value="£">£ (GBP)</option><option value="R$">R$ (BRL)</option></select>
+          </div>
+        </div>
+        <div class="oc-actions">
+          <button type="button" id="refCalcBtn" class="oc-btn-primary">Umschuldung berechnen</button>
+          <button type="button" id="refResetBtn" class="oc-btn-secondary">Zurücksetzen</button>
+        </div>
+      </form>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box"><div class="oc-result-label">Bisherige Monatsrate</div><div class="oc-result-value" id="rCurPmt" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Neue Monatsrate</div><div class="oc-result-value" id="rNewPmt" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Monatliche Ratenersparnis</div><div class="oc-result-value" id="rMonthlyDiff" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Einfacher Break-Even</div><div class="oc-result-value" id="rBreakEven" data-raw="NA">—</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Restzinsen (alt)</div><div class="oc-result-value" id="rCurInt" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Geschätzte Zinsen (neu)</div><div class="oc-result-value" id="rNewInt" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Netto-Gesamtersparnis (inkl. Kosten)</div><div class="oc-result-value" id="rNetLife" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Nettovorteil am Vergleichshorizont</div><div class="oc-result-value" id="rHorizonNet" data-raw="0">$0.00</div></div>
+      </div>
+      <p class="oc-disclaimer" id="rVerdictNote">Nur zu Informationszwecken, währungsneutrale Berechnung ohne länderspezifische Steuer-, Versicherungs- oder Bankgebührenannahmen. Tatsächliche Konditionen und Vorfälligkeitsentschädigungen können abweichen.</p>
+    </section>
+    <script>
+      (function () {
+        const M = {"errBalance":"Die aktuelle Restschuld muss größer als null sein.","errTerms":"Restlaufzeit, neue Laufzeit und Vergleichshorizont müssen positive Zahlen sein (max. 50 Jahre).","errRates":"Zinssätze, Kosten und Sondertilgungen dürfen nicht negativ sein.","monthsSuffix":"Monate","noBreakEven":"Nicht erreicht (neue Rate nicht niedriger)","verdictBeneficial":"Prognostizierte Nettoersparnis über Gesamtlaufzeit","verdictCaution":"Keine Netto-Gesamtersparnis bei aktuellen Eingaben"};
+        function fmtMoney(sym, n) {
+          const sign = n < 0 ? '-' : '';
+          return sign + sym + Math.abs(Number(n)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function calcPmt(P, annualPct, months) {
+          const r = (annualPct / 100) / 12;
+          if (r === 0) return P / months;
+          return P * r / (1 - Math.pow(1 + r, -months));
+        }
+        function simulateLoan(P, annualPct, months, extra, horizonMonths) {
+          const r = (annualPct / 100) / 12;
+          const basePmt = calcPmt(P, annualPct, months);
+          let bal = P, totalPaid = 0, totalInt = 0, paidAtH = 0, balAtH = P;
+          const maxSteps = Math.max(months, horizonMonths) + 12;
+          for (let m = 1; m <= maxSteps; m++) {
+            if (bal > 1e-8) {
+              const interest = bal * r;
+              let pay = basePmt + extra;
+              if (pay > bal + interest) pay = bal + interest;
+              bal = Math.max(0, bal + interest - pay);
+              totalPaid += pay;
+              totalInt += interest;
+            }
+            if (m === horizonMonths) { paidAtH = totalPaid; balAtH = bal; }
+            if (bal <= 1e-8 && m >= horizonMonths) break;
+          }
+          return { basePmt, totalPaid, totalInt, paidAtH, balAtH };
+        }
+        function calcRef() {
+          const errEl = document.getElementById('refError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const bal = Number(document.getElementById('curBalance').value);
+          const cRate = Number(document.getElementById('curRate').value);
+          const cYrs = Number(document.getElementById('curYears').value);
+          const nRate = Number(document.getElementById('newRate').value);
+          const nYrs = Number(document.getElementById('newYears').value);
+          const cashC = Number(document.getElementById('cashClosing').value) || 0;
+          const finC = Number(document.getElementById('financedCosts').value) || 0;
+          const extra = Number(document.getElementById('extraMonthly').value) || 0;
+          const hYrs = Number(document.getElementById('horizonYears').value);
+          const sym = document.getElementById('refCurrency').value;
+
+          if (!Number.isFinite(bal) || bal <= 0) { errEl.textContent = M.errBalance; errEl.classList.add('visible'); return; }
+          if (!Number.isFinite(cYrs) || !Number.isFinite(nYrs) || !Number.isFinite(hYrs) || cYrs <= 0 || nYrs <= 0 || hYrs <= 0 || cYrs > 50 || nYrs > 50 || hYrs > 50) { errEl.textContent = M.errTerms; errEl.classList.add('visible'); return; }
+          if (!Number.isFinite(cRate) || !Number.isFinite(nRate) || cRate < 0 || nRate < 0 || cashC < 0 || finC < 0 || extra < 0) { errEl.textContent = M.errRates; errEl.classList.add('visible'); return; }
+
+          const cMonths = Math.round(cYrs * 12), nMonths = Math.round(nYrs * 12), hMonths = Math.round(hYrs * 12);
+          const oldSim = simulateLoan(bal, cRate, cMonths, 0, hMonths);
+          const newSim = simulateLoan(bal + finC, nRate, nMonths, extra, hMonths);
+
+          const monthlyDiff = oldSim.basePmt - newSim.basePmt;
+          const totalFees = cashC + finC;
+          const breakEven = (monthlyDiff > 0 && totalFees >= 0) ? (totalFees / monthlyDiff) : null;
+          const netLife = oldSim.totalPaid - (newSim.totalPaid + cashC);
+          const horizonNet = (oldSim.paidAtH + oldSim.balAtH) - (newSim.paidAtH + cashC + newSim.balAtH);
+
+          const setVal = (id, text, raw) => { const el = document.getElementById(id); el.textContent = text; el.setAttribute('data-raw', String(raw)); };
+          setVal('rCurPmt', fmtMoney(sym, oldSim.basePmt), oldSim.basePmt.toFixed(2));
+          setVal('rNewPmt', fmtMoney(sym, newSim.basePmt), newSim.basePmt.toFixed(2));
+          setVal('rMonthlyDiff', fmtMoney(sym, monthlyDiff), monthlyDiff.toFixed(2));
+          setVal('rBreakEven', breakEven !== null ? breakEven.toFixed(1) + ' ' + M.monthsSuffix : M.noBreakEven, breakEven !== null ? breakEven.toFixed(1) : 'NA');
+          setVal('rCurInt', fmtMoney(sym, oldSim.totalInt), oldSim.totalInt.toFixed(2));
+          setVal('rNewInt', fmtMoney(sym, newSim.totalInt), newSim.totalInt.toFixed(2));
+          setVal('rNetLife', fmtMoney(sym, netLife), netLife.toFixed(2));
+          setVal('rHorizonNet', fmtMoney(sym, horizonNet), horizonNet.toFixed(2));
+        }
+        document.getElementById('refCalcBtn').addEventListener('click', calcRef);
+        document.getElementById('refResetBtn').addEventListener('click', function () {
+          document.getElementById('curBalance').value = '250000'; document.getElementById('curRate').value = '7';
+          document.getElementById('curYears').value = '25'; document.getElementById('newRate').value = '5.75';
+          document.getElementById('newYears').value = '25'; document.getElementById('cashClosing').value = '4500';
+          document.getElementById('financedCosts').value = '0'; document.getElementById('extraMonthly').value = '0';
+          document.getElementById('horizonYears').value = '5'; document.getElementById('refCurrency').value = '$';
+          calcRef();
+        });
+        ['curBalance','curRate','curYears','newRate','newYears','cashClosing','financedCosts','extraMonthly','horizonYears','refCurrency'].forEach(id => document.getElementById(id).addEventListener('change', calcRef));
+        calcRef();
+      })();
+    </script>
+      <article class="oc-main-editorial oc2-card">
+
+      <section class="oc-content-section">
+        <h2>Wie der Umschuldungsrechner funktioniert</h2>
+        <p>Bei einer Umschuldung (Refinanzierung) lösen Sie einen bestehenden Kredit oder eine Immobilienfinanzierung durch ein neues Darlehen mit anderem Zinssatz, anderer Laufzeit oder beidem ab. Ein niedrigerer Zinssatz wirkt auf den ersten Blick oft attraktiv, lohnt sich wirtschaftlich jedoch nur, wenn die Zins- und Ratenersparnis sämtliche Umschuldungskosten übersteigt und nicht durch eine zu lange Laufzeitverlängerung aufgezehrt wird.</p>
+        <p>Dieser global nutzbare Umschuldungsrechner vergleicht Alt- und Neukredit vollständig transparent. Sie geben Restschuld, aktuellen Zinssatz und Restlaufzeit zusammen mit dem neuen Zinssatz, der neuen Laufzeit, bar gezahlten Kosten, mitfinanzierten Gebühren, optionaler monatlicher Sondertilgung und einem Vergleichshorizont ein. Sofort erhalten Sie beide Monatsraten, den einfachen Break-Even, die jeweiligen Gesamtzinsen sowie den echten Nettovorteil inklusive verbleibender Restschuld am Vergleichshorizont.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Exakte Annuitäten- und Break-Even-Formeln</h2>
+        <p>Für beide Darlehen gilt die klassische Annuitätenformel mit Kreditbetrag <code>P</code>, Monatszins <code>r = (Jahreszins / 100) / 12</code> und <code>n = Jahre × 12</code> Monatsraten:</p>
+        <ul>
+          <li><strong>Positiver Zinssatz (r &gt; 0):</strong> <code>Monatsrate = P × r / (1 − (1 + r)<sup>−n</sup>)</code></li>
+          <li><strong>Nullzins (r = 0):</strong> <code>Monatsrate = P / n</code> (keine Division durch Null).</li>
+          <li><strong>Neuer Darlehensbetrag:</strong> <code>Neuer Kredit = Restschuld + mitfinanzierte Gebühren</code>. Bar bezahlte Nebenkosten bleiben getrennt.</li>
+          <li><strong>Einfacher Break-Even:</strong> Bei positiver Ratenersparnis gilt <code>Monate = Gesamtkosten / monatliche Ersparnis</code>. Steigt die Rate durch eine kürzere Laufzeit, weist der Rechner klar darauf hin.</li>
+          <li><strong>Nettovorteil am Vergleichshorizont:</strong> Simuliert beide Kredite monatlich bis zum gewählten Horizont und berücksichtigt sowohl Zahlungen als auch verbleibende Restschulden.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Rechenbeispiel: Zinssenkung vs. Laufzeitverlängerung</h2>
+        <p>Bei einer Restschuld von <code>250.000 $</code> zu <code>7,00%</code> über <code>25 Jahre</code> (Rate <code>1.766,95 $</code>, Restzinsen <code>280.084,56 $</code>) und einem neuen Angebot zu <code>5,75%</code> mit <code>4.500 $</code> Barkosten:</p>
+        <ul>
+          <li><strong>Variante A, Gleiche 25 Jahre:</strong> Rate sinkt auf <code>1.572,77 $</code> (<code>194,18 $/Monat</code> Ersparnis), Break-Even nach <code>23,2 Monaten</code>, Netto-Gesamtersparnis <code>53.754,82 $</code>.</li>
+          <li><strong>Variante B, Verlängerung auf 30 Jahre:</strong> Rate sinkt auf <code>1.458,93 $</code>, doch fünf zusätzliche Jahre lassen die Zinsen auf <code>275.215,49 $</code> steigen, Nettoersparnis nur noch <code>369,07 $</code>.</li>
+          <li><strong>Variante C, Verkürzung auf 15 Jahre:</strong> Rate steigt auf <code>2.076,03 $</code>, doch die Zinsen fallen auf <code>123.684,61 $</code>, <code>151.899,95 $</code> Nettoersparnis.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Bar gezahlte vs. mitfinanzierte Umschuldungskosten</h2>
+        <p>Werden Gebühren in den neuen Kredit mitfinanziert, fallen darauf über die gesamte Laufzeit Zinseszinsen an. Die getrennten Eingabefelder zeigen sofort, wie stark sich eine Barzahlung gegenüber der Mitfinanzierung auf Rate und Gesamtkosten auswirkt.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Warum der einfache Break-Even allein nicht ausreicht</h2>
+        <p>Der einfache Break-Even ignoriert unterschiedliche Tilgungsgeschwindigkeiten und die tatsächliche Haltedauer. Über den <strong>Vergleichshorizont</strong> prüfen Sie exakt, ob sich die Umschuldung auch bei einem Verkauf nach 3, 5 oder 7 Jahren lohnt.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Typische Fehler bei der Umschuldung vermeiden</h2>
+        <ul>
+          <li><strong>Nur auf die Monatsrate achten:</strong> Laufzeitverlängerungen können die Gesamtkosten deutlich erhöhen.</li>
+          <li><strong>Vorfälligkeitsentschädigung vergessen:</strong> Tragen Sie etwaige Ablösegebühren in die Umschuldungskosten ein.</li>
+          <li><strong>Haltedauer überschätzen:</strong> Vergleichen Sie Break-Even und Horizont immer mit Ihren realen Plänen.</li>
+          <li><strong>Steuern oder Versicherungen voraussetzen:</strong> Der Rechner arbeitet währungsneutral ohne länderspezifische Steuerannahmen.</li>
+        </ul>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Sondertilgungen gezielt mit einer Umschuldung vergleichen</h2>
+        <p>Bevor Sie mehrere tausend Euro oder Dollar für Notar-, Grundbuch- oder Ablösegebühren zahlen, lohnt sich ein direkter Vergleich mit dem Feld für die <strong>optionale monatliche Sondertilgung</strong>. Testen Sie zunächst, wie stark sich die Gesamtzinsen verringern, wenn Sie zu einem niedrigeren Zinssatz umschulden und die monatliche Ersparnis zusätzlich als Sondertilgung in den neuen Kredit stecken. Prüfen Sie anschließend, ob freiwillige Sondertilgungen auf Ihren <em>bestehenden</em> Kredit ohne jegliche Umschuldungskosten bereits einen Großteil Ihres Ziels erreichen, insbesondere bei kleiner Restschuld oder unter fünf Jahren Restlaufzeit.</p>
+        <p>Fordern Sie bei Bankvergleichen stets eine vollständige Kostenaufstellung an und trennen Sie echte Umschuldungskosten (Bearbeitungs-, Bewertungs-, Notar-, Grundbuchgebühren sowie eine eventuelle Vorfälligkeitsentschädigung) sauber von laufenden Ausgaben wie Gebäudeversicherung oder Grundsteuer, die unabhängig von der Finanzierung anfallen. Nur so liefern Break-Even und Nettovorteil am Vergleichshorizont ein unverfälschtes Bild.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Praxis-Checkliste vor der verbindlichen Kreditzusage</h2>
+        <p>Prüfen Sie vor jeder Umschuldungsentscheidung vier zentrale Punkte: Erstens testen Sie mindestens zwei realistische Vergleichshorizonte, etwa 3 Jahre und 7 Jahre, damit sich die Umschuldung auch bei einem früheren Verkauf oder Umzug rechnet. Zweitens vergleichen Sie immer eine Laufzeit, die nicht länger ist als Ihre bisherige Restlaufzeit, damit keine künstliche Ratenersparnis durch zusätzliche Zinsjahre entsteht. Drittens stellen Sie Barzahlung und Mitfinanzierung der Abschlusskosten direkt nebeneinander. Viertens prüfen Sie vertragliche Sondertilgungsrechte und Zinsbindungsfristen beider Angebote.</p>
+        <p>Indem Sie Monatsrate, Break-Even, verbleibende Restschuld und Gesamtzinsen gemeinsam bewerten, erkennen Sie sofort, ob ein Umschuldungsangebot echten wirtschaftlichen Mehrwert schafft oder lediglich Zahlungen in die Zukunft verschiebt. Diese strukturierte Vorgehensweise schützt zuverlässig vor teuren Fehlentscheidungen und stärkt Ihre Verhandlungsposition gegenüber Banken und Kreditvermittlern.</p>
+        <p>Notieren Sie sich die Ergebnisse Ihrer beiden besten Szenarien und legen Sie sie direkt im Beratungsgespräch vor: Transparente Zahlen zu Restschuld, effektiver Zinsersparnis und realistischem Zeithorizont erleichtern sachliche Vergleiche und führen nachweislich zu besseren Finanzierungskonditionen über die gesamte Laufzeit.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Tilgungsverlauf, Restschuld und echter Vermögensvergleich</h2>
+        <p>Bei jedem klassischen Annuitätendarlehen ist der Zinsanteil in den ersten Jahren besonders hoch, während der Tilgungsanteil zunächst langsam wächst und erst im späteren Verlauf den Großteil der Monatsrate ausmacht. Wer einen bereits mehrere Jahre laufenden Kredit umschuldet und die Laufzeit wieder auf 25 oder 30 Jahre streckt, startet diese zinslastige Anfangsphase erneut. Selbst bei spürbar niedrigerem Zinssatz kann die verbleibende Restschuld nach fünf Jahren dadurch höher liegen als beim unveränderten Altkredit.</p>
+        <p>Genau deshalb berechnet dieser Umschuldungsrechner den <strong>Nettovorteil am Vergleichshorizont</strong>. Durch die monatliche Simulation beider Kredite werden geleistete Zahlungen, bar bezahlte Abschlusskosten und die jeweils verbleibende Restschuld am gewählten Stichtag (etwa nach 5 oder 7 Jahren) gemeinsam ausgewertet. So erkennen Sie sofort, ob das neue Angebot Ihr Nettovermögen tatsächlich verbessert oder lediglich die monatliche Rate auf Kosten höherer Gesamtzinsen senkt. Testen Sie daher zuerst immer eine Laufzeit, die Ihrer bisherigen Restlaufzeit entspricht oder leicht darunter liegt.</p>
+        <p>Prüfen Sie außerdem, ob der neue Kreditvertrag kostenfreie Sondertilgungen zulässt. Schon eine überschaubare monatliche Zusatzzahlung auf den niedrigeren Zinssatz verkürzt die Gesamtlaufzeit deutlich und steigert die Netto-Zinsersparnis erheblich.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Wann sich eine Umschuldung lohnt, und wann Abwarten besser ist</h2>
+        <p>Eine Umschuldung überzeugt vor allem dann, wenn drei Bedingungen zusammentreffen: Der neue Jahreszins liegt spürbar unter dem bisherigen Satz, Sie behalten den Kredit deutlich länger als den einfachen Break-Even-Zeitraum, und die Restlaufzeit wird nicht unnötig verlängert. Umgekehrt lohnt sich oft das Beibehalten des bestehenden Vertrags, eventuell ergänzt um freiwillige Sondertilgungen, wenn die Abschluss- oder Ablösegebühren im Verhältnis zur kleinen Restschuld hoch ausfallen, ein Immobilienverkauf in zwei bis drei Jahren geplant ist oder der Altkredit bereits weit fortgeschritten ist.</p>
+        <p>Vergleichen Sie im Rechner oben ruhig zwei oder drei konkrete Bankangebote mit identischer Restschuld, realistischen Nebenkosten und einheitlichem Vergleichshorizont. So erhalten Sie eine objektive, nachvollziehbare Entscheidungsgrundlage für Ihre Finanzierung, unabhängig von Land, Währung oder individuellem Kreditinstitut, und vermeiden versteckte Kostenfallen über die gesamte Kreditlaufzeit hinweg.</p>
+        <p>Besonders hilfreich ist zudem ein kurzer Sensitivitätstest mit 0% und realistischen Abschlusskosten: So sehen Sie auf einen Blick, wie viele Monate allein für die Gebühren aufgewendet werden und ab welchem Zeitpunkt der echte finanzielle Gewinn beginnt.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Monatsrate, Gesamtersparnis und Restschuld richtig gegeneinander abwägen</h2>
+        <p>In der Praxis werben viele Umschuldungsangebote vor allem mit einer deutlich niedrigeren Monatsrate, weil sich dieser Betrag im Haushaltsbudget sofort bemerkbar macht. Für eine fundierte finanzielle Entscheidung müssen jedoch stets drei Kennzahlen gemeinsam betrachtet werden: die <strong>monatliche Ratenersparnis</strong>, die <strong>Netto-Gesamtersparnis über die volle Laufzeit</strong> sowie der <strong>Nettovorteil am gewählten Vergleichshorizont</strong>. Ist die Monatsrate zwar niedriger, die Netto-Gesamtersparnis aber negativ, wurde die Entlastung allein durch eine teure Laufzeitverlängerung erkauft.</p>
+        <p>Umgekehrt steigt bei einer Laufzeitverkürzung von 25 auf 15 Jahre die monatliche Belastung, während die gesamten Zinskosten drastisch sinken und das Eigenkapital deutlich schneller wächst. Auch kleine Unterschiede bei den Abschluss- oder Notargebühren wirken sich direkt auf den Break-Even aus: Prüfen Sie daher immer sowohl die Barzahlung als auch die Mitfinanzierung der Nebenkosten. Wer zusätzlich eine moderate monatliche Sondertilgung einplant, nutzt den niedrigeren Zinssatz doppelt effektiv und verkürzt die verbleibende Kreditlaufzeit um mehrere Jahre.</p>
+        <p>Wiederholen Sie die Berechnung gerne für jedes vorliegende Bankangebot mit exakt derselben Restschuld und demselben Vergleichshorizont. So entsteht eine sachliche, währungsneutrale Vergleichstabelle, die frei von versteckten Steuer- oder Versicherungsannahmen ist und Ihnen klare Argumente für die Zinsverhandlung liefert.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Umschuldung bei Restlaufzeiten unter zehn Jahren</h2>
+        <p>Bei älteren Darlehen mit weniger als zehn Jahren Restlaufzeit ist der Zinsanteil in jeder Monatsrate bereits deutlich geschrumpft. Deshalb lohnt sich eine Umschuldung in dieser Phase meist nur bei einem spürbaren Zinsabstand und niedrigen Wechselkosten. Testen Sie im Rechner oben direkt Ihre exakte Restlaufzeit gegen eine unveränderte oder kürzere Laufzeit, um auf den Cent genau zu sehen, ob der Wechsel nach Gebühren noch einen klaren Nettovorteil bringt. Beachten Sie dabei auch, dass bei vielen Banken neben dem reinen Sollzins einmalige Grundbuch-, Notar- oder Bearbeitungsgebühren anfallen, die bei kurzer Restlaufzeit stärker ins Gewicht fallen als bei einem 25-Jahres-Darlehen. Prüfen Sie daher stets zuerst, ob eine kostenfreie Sondertilgung beim bestehenden Kreditgeber ein ähnliches Ergebnis ohne Vertragswechsel erzielt. Erst wenn der berechnete Nettovorteil am realistischen Vergleichshorizont klar positiv bleibt, lohnt sich der organisatorische Aufwand einer vollständigen Umschuldung. So treffen Sie eine ruhige, rechnerisch fundierte und dauerhaft tragfähige Finanzierungsentscheidung für Ihr Zuhause, die sowohl Ihre monatliche Liquidität als auch Ihre langfristigen Gesamtkosten zuverlässig schützt und Ihnen beim Vergleich mehrerer Bankangebote jederzeit volle rechnerische Sicherheit, Vergleichbarkeit und Transparenz über alle Laufzeiten und Zinsstufen hinweg bietet.</p>
+      </section>
+    
+      </article>
+    
+
+
+    <section class="oc-faq-section" id="faq">
+      <h2>Häufig gestellte Fragen zum Umschuldungsrechner</h2>
+      <div class="oc-faq-list">
+        <details class="oc-faq-item"><summary>Wie berechnet der Umschuldungsrechner die Monatsrate?</summary><p>Nach der Annuitätenformel Rate = P × r / (1 − (1 + r)^−n) für positive Zinsen sowie P / n bei 0% Zins.</p></details>
+        <details class="oc-faq-item"><summary>Was bedeutet der Break-Even-Zeitraum?</summary><p>Er zeigt, nach wie vielen Monaten die monatliche Ratenersparnis die gesamten Umschuldungskosten ausgleicht.</p></details>
+        <details class="oc-faq-item"><summary>Warum gibt es bei kürzerer Laufzeit keinen einfachen Break-Even?</summary><p>Weil eine kürzere Laufzeit oft eine höhere Monatsrate bedeutet; der echte Vorteil zeigt sich in der Netto-Gesamtersparnis und am Vergleichshorizont.</p></details>
+        <details class="oc-faq-item"><summary>Was ist der Unterschied zwischen bar gezahlten und mitfinanzierten Kosten?</summary><p>Barkosten werden einmalig bezahlt; mitfinanzierte Gebühren erhöhen die neue Kreditsumme und werden über die gesamte Laufzeit verzinst.</p></details>
+        <details class="oc-faq-item"><summary>Wie funktioniert der Vergleichshorizont?</summary><p>Beide Kredite werden monatlich bis zum gewählten Jahr simuliert und inklusive verbleibender Restschuld fair verglichen.</p></details>
+        <details class="oc-faq-item"><summary>Kann eine niedrigere Monatsrate trotzdem insgesamt teurer sein?</summary><p>Ja. Eine Verlängerung der Restlaufzeit senkt zwar die Monatsrate, erhöht aber oft die gesamten Zinskosten.</p></details>
+        <details class="oc-faq-item"><summary>Funktioniert der Rechner auch bei 0% Zinsen?</summary><p>Ja. Bei 0% Zins wird exakt Kreditbetrag geteilt durch Monate berechnet.</p></details>
+        <details class="oc-faq-item"><summary>Wie wirkt sich die optionale monatliche Sondertilgung aus?</summary><p>Sie reduziert direkt die Restschuld des neuen Kredits, senkt die Zinsen und verkürzt die Laufzeit.</p></details>
+        <details class="oc-faq-item"><summary>Rechnet die Währungsauswahl Wechselkurse um?</summary><p>Nein. Die Berechnung ist währungsneutral; $, €, £ oder R$ ändern nur das Symbol.</p></details>
+        <details class="oc-faq-item"><summary>Sind Steuern, Versicherungen oder Vorfälligkeitsentschädigungen automatisch enthalten?</summary><p>Nein. Geben Sie anfallende Bank- oder Ablösegebühren bitte direkt im Feld für Abschlusskosten ein.</p></details>
+      </div>
+    </section>
+
+    <section class="oc-related-section">
+      <h2>Verwandte Hypotheken- &amp; Kreditrechner</h2>
+      <div class="oc-related-grid">
+        <a class="oc-related-card" href="/de/hypothekenrechner"><h3>Hypothekenrechner</h3><p>Berechnen Sie monatliche Raten, Zinsen und Tilgungspläne.</p></a>
+        <a class="oc-related-card" href="/de/eigenkapital-rechner"><h3>Eigenkapital-Rechner</h3><p>Berechnen Sie Anzahlung, Beleihungsauslauf und Eigenbedarf.</p></a>
+        <a class="oc-related-card" href="/de/kredittilgungsrechner"><h3>Kredittilgungsrechner</h3><p>Prüfen Sie den Effekt monatlicher Sondertilgungen.</p></a>
+        <a class="oc-related-card" href="/de/tilgungsrechner"><h3>Tilgungsrechner</h3><p>Vollständige Zins- und Tilgungspläne anzeigen.</p></a>
+      </div>
+    </section>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter-Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Jede Formel ist mathematisch geprüft und datenschutzfreundlich.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/tilgungsrechner">Tilgungsrechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Gewinnspannen-Rechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Einheitenumrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+            <li><a href="/de/volume-capacity">Volumen &amp; Kapazität</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Info &amp; Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über OmniConverter</a></li>
+            <li><a href="/de/contact">Kontakt &amp; Support</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Alle Rechte vorbehalten. Berechnungen dienen Informationszwecken.</span>
+        <span>Unabhängige Plattform für präzise digitale Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Navigationsmenü öffnen";
+    const closeLbl = "Navigationsmenü schließen";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

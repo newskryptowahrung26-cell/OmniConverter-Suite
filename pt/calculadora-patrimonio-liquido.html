@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Patrimônio Líquido, Ativos Menos Passivos | OmniConverter</title>
+  <meta name="description" content="Calcule seu patrimônio líquido somando caixa, poupança, investimentos, previdência, imóveis e veículos menos financiamentos, empréstimos e cartões.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/pt/calculadora-patrimonio-liquido">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/net-worth-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-patrimonio-neto">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/nettovermoegen-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-patrimonio-liquido">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/net-worth-calculator">
+  <meta property="og:title" content="Calculadora de Patrimônio Líquido — Ativos Menos Passivos | OmniConverter">
+  <meta property="og:description" content="Calcule seu patrimônio líquido somando caixa, poupança, investimentos, previdência, imóveis e veículos menos financiamentos, empréstimos e cartões.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/pt/calculadora-patrimonio-liquido">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Patrimônio Líquido — Ativos Menos Passivos | OmniConverter">
+  <meta name="twitter:description" content="Calcule seu patrimônio líquido somando caixa, poupança, investimentos, previdência, imóveis e veículos menos financiamentos, empréstimos e cartões.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.6rem 0.72rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.95rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 0.75rem 0 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.6rem 1rem; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+    .oc-row-del { background: transparent; border: 1px solid #fecaca; color: #b91c1c; border-radius: 6px; padding: 0.25rem 0.55rem; cursor: pointer; font-weight: 700; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.9rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.79rem; color: var(--oc-muted, #475569); margin-bottom: 0.28rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.18rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-table-wrap { width: 100%; overflow-x: auto; margin-top: 0.75rem; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; }
+    .oc-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 480px; }
+    .oc-table th, .oc-table td { padding: 0.55rem 0.65rem; text-align: left; border-bottom: 1px solid var(--oc-border, #e2e8f0); }
+    .oc-table th { background: var(--oc-surface-alt, #f1f5f9); font-weight: 600; }
+    .oc-table input { width: 100%; min-width: 72px; box-sizing: border-box; padding: 0.42rem 0.5rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 8px; font-size: 0.88rem; }
+    .oc-two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul, .oc-content-section ol { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de Patrimônio Líquido",
+  "url": "https://www.omniconverter.co.uk/pt/calculadora-patrimonio-liquido",
+  "description": "Calcule seu patrimônio líquido somando caixa, poupança, investimentos, previdência, imóveis e veículos menos financiamentos, empréstimos e cartões.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "pt-BR",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://www.omniconverter.co.uk/pt/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculadoras de Finanças Pessoais",
+      "item": "https://www.omniconverter.co.uk/pt/calculadora-aposentadoria"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Calculadora de Patrimônio Líquido",
+      "item": "https://www.omniconverter.co.uk/pt/calculadora-patrimonio-liquido"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Qual é a fórmula do patrimônio líquido?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Patrimônio Líquido = Ativos Totais menos Passivos Totais."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O patrimônio líquido pode ser negativo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim, quando seus passivos superam seus ativos, sendo exibido com sinal negativo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Devo informar o valor total do imóvel ou apenas a parte paga?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Informe o valor atual de mercado em Imóveis e o saldo devedor em Financiamento imobiliário para evitar contagem dupla."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que acontece quando ativos ou passivos são zero?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Os percentuais são tratados com segurança sem divisão por zero nem NaN."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso adicionar categorias personalizadas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim, usando os botões de adicionar ativo ou passivo personalizado."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Por que valores negativos não são aceitos nos campos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Passivos devem ser digitados como valores positivos; a calculadora subtrai automaticamente."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qual valor informar para veículos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use sempre o valor estimado atual de revenda."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Alterar a moeda converte câmbio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não; informe todos os saldos na mesma moeda."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Com que frequência recalcular o patrimônio líquido?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trimestral ou semestralmente é o ideal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Impostos futuros sobre investimentos são descontados?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não; o cálculo apresenta o balanço patrimonial antes de impostos."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/pt/" class="oc-brand" aria-label="OmniConverter Início">
+        <img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegação Principal">
+        <a href="/pt/calculadora-hipoteca" class="oc-nav-item">Finanças</a>
+        <a href="/pt/calculadora-imc" class="oc-nav-item">Saúde</a>
+        <a href="/pt/calculadora-porcentagem" class="oc-nav-item">Matemática</a>
+        <a href="/pt/calculadora-metros-quadrados" class="oc-nav-item">Construção</a>
+        <a href="/pt/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/pt/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <a href="/de/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Auf Deutsch wechseln">DE</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar ferramentas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar ferramentas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegação móvel" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/pt/" class="oc-mobile-nav-link">Início</a>
+        <a href="/pt/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/pt/blog" class="oc-mobile-nav-link">Guias e Blog</a>
+        <a href="/pt/sitemap.html" class="oc-mobile-nav-link">Diretório de Ferramentas</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/pt/">Início</a><span>/</span>
+        <a href="/pt/calculadora-aposentadoria">Calculadoras de Finanças Pessoais</a><span>/</span>
+        <span>Calculadora de Patrimônio Líquido</span>
+      </nav>
+      <header class="oc-hero"><h1>Calculadora de Patrimônio Líquido</h1><p>Acompanhe seu balanço patrimonial pessoal somando ativos e passivos com linhas personalizadas, percentuais e relação ativos/passivos.</p></header>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <section class="oc-tool-card" aria-label="Calculadora de Patrimônio Líquido">
+      <div id="nwError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field"><label for="nwCurrency">Moeda de exibição</label>
+          <select id="nwCurrency"><option value="$" selected>$ (USD)</option><option value="€">€ (EUR)</option><option value="£">£ (GBP)</option><option value="R$">R$ (BRL)</option></select>
+        </div>
+      </div>
+      <div class="oc-two-col">
+        <div>
+          <h3 style="margin:0 0 0.5rem;">Ativos (O que você possui)</h3>
+          <div class="oc-table-wrap"><table class="oc-table"><tbody id="assetBody"></tbody></table></div>
+          <div class="oc-actions"><button type="button" id="addAssetBtn" class="oc-btn-secondary">+ Adicionar ativo personalizado</button></div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 0.5rem;">Passivos (O que você deve)</h3>
+          <div class="oc-table-wrap"><table class="oc-table"><tbody id="liabBody"></tbody></table></div>
+          <div class="oc-actions"><button type="button" id="addLiabBtn" class="oc-btn-secondary">+ Adicionar passivo personalizado</button></div>
+        </div>
+      </div>
+      <div class="oc-actions">
+        <button type="button" id="nwCalcBtn" class="oc-btn-primary">Calcular Patrimônio Líquido</button>
+        <button type="button" id="nwResetBtn" class="oc-btn-secondary">Redefinir</button>
+      </div>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box"><div class="oc-result-label">Ativos totais</div><div class="oc-result-value" id="nwAssets" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Passivos totais</div><div class="oc-result-value" id="nwLiabs" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Patrimônio líquido estimado</div><div class="oc-result-value" id="nwNet" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Relação Ativos / Passivos</div><div class="oc-result-value" id="nwRatio" data-raw="0">—</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Maior ativo</div><div class="oc-result-value" id="nwTopA" style="font-size:0.98rem;">—</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Maior passivo</div><div class="oc-result-value" id="nwTopL" style="font-size:0.98rem;">—</div></div>
+      </div>
+      <p class="oc-disclaimer">Estimativa exclusivamente educacional e neutra em moeda, sem conversão cambial nem aconselhamento financeiro profissional.</p>
+    </section>
+    <script>
+      (function () {
+        const DEF_A = [["Caixa e conta corrente",8500],["Poupança e reserva",22000],["Investimentos (ações e fundos)",65000],["Previdência e aposentadoria",95000],["Imóveis",320000],["Veículos",18000],["Participação empresarial",0],["Bens pessoais valiosos",5000],["Outros ativos",0]];
+        const DEF_L = [["Financiamento imobiliário",210000],["Empréstimo com garantia de imóvel",0],["Financiamento de veículo",9500],["Financiamento estudantil",12000],["Faturas de cartão de crédito",2500],["Empréstimos pessoais",0],["Dívidas médicas",0],["Dívidas empresariais",0],["Outros passivos",0]];
+        const M = {"errNeg":"Os valores de ativos e passivos não podem ser negativos. Informe os passivos como saldos positivos."};
+        const aBody = document.getElementById('assetBody'), lBody = document.getElementById('liabBody');
+        function fmtMoney(sym, n) { const s = n < 0 ? '-' : ''; return s + sym + Math.abs(Number(n)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function addRow(tbody, label, val) {
+          const tr = document.createElement('tr');
+          tr.innerHTML = '<td><input type="text" class="nw-lbl" value="' + label + '" aria-label="Valor de entrada"></td><td><input type="number" class="nw-val" min="0" step="any" value="' + val + '" aria-label="Valor de entrada"></td><td><button type="button" class="oc-row-del">&times;</button></td>';
+          tr.querySelector('.oc-row-del').addEventListener('click', () => { tr.remove(); calcNW(); });
+          tr.querySelectorAll('input').forEach(i => i.addEventListener('change', calcNW));
+          tbody.appendChild(tr);
+        }
+        function loadDefaults() {
+          aBody.innerHTML = ''; lBody.innerHTML = '';
+          DEF_A.forEach(r => addRow(aBody, r[0], r[1]));
+          DEF_L.forEach(r => addRow(lBody, r[0], r[1]));
+          calcNW();
+        }
+        function calcNW() {
+          const errEl = document.getElementById('nwError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const sym = document.getElementById('nwCurrency').value;
+          const readList = (tb) => {
+            let cents = 0, topName = '—', topVal = 0;
+            for (const tr of Array.from(tb.querySelectorAll('tr'))) {
+              const raw = tr.querySelector('.nw-val').value.trim();
+              const v = raw === '' ? 0 : Number(raw);
+              if (!Number.isFinite(v) || v < 0) return null;
+              cents += Math.round(v * 100);
+              if (v > topVal) { topVal = v; topName = tr.querySelector('.nw-lbl').value.trim() || 'Item'; }
+            }
+            return { total: cents / 100, topName, topVal };
+          };
+          const A = readList(aBody), L = readList(lBody);
+          if (!A || !L) { errEl.textContent = M.errNeg; errEl.classList.add('visible'); return; }
+          const net = (Math.round(A.total * 100) - Math.round(L.total * 100)) / 100;
+          const setVal = (id, text, raw) => { const el = document.getElementById(id); el.textContent = text; if (raw !== undefined) el.setAttribute('data-raw', Number(raw).toFixed(2)); };
+          setVal('nwAssets', fmtMoney(sym, A.total), A.total);
+          setVal('nwLiabs', fmtMoney(sym, L.total), L.total);
+          setVal('nwNet', fmtMoney(sym, net), net);
+          setVal('nwRatio', L.total > 0 ? (A.total / L.total).toFixed(2) + 'x' : (A.total > 0 ? 'Debt-Free' : '0.00x'), L.total > 0 ? (A.total / L.total) : 0);
+          setVal('nwTopA', A.topVal > 0 ? A.topName + ' (' + ((A.topVal / A.total) * 100).toFixed(1) + '%)' : '—');
+          setVal('nwTopL', L.topVal > 0 ? L.topName + ' (' + ((L.topVal / L.total) * 100).toFixed(1) + '%)' : '—');
+        }
+        document.getElementById('addAssetBtn').addEventListener('click', () => { addRow(aBody, 'Custom Asset', 0); calcNW(); });
+        document.getElementById('addLiabBtn').addEventListener('click', () => { addRow(lBody, 'Custom Liability', 0); calcNW(); });
+        document.getElementById('nwCalcBtn').addEventListener('click', calcNW);
+        document.getElementById('nwResetBtn').addEventListener('click', loadDefaults);
+        document.getElementById('nwCurrency').addEventListener('change', calcNW);
+        loadDefaults();
+      })();
+    </script>
+      <article class="oc-main-editorial oc2-card">
+
+      <section class="oc-content-section">
+        <h2>Como Funciona a Calculadora de Patrimônio Líquido</h2>
+        <p>O <strong>patrimônio líquido</strong> resume sua posição financeira real em um único número: <code>Patrimônio Líquido = Ativos Totais − Passivos Totais</code>. Edite as categorias padrão, adicione ativos ou passivos personalizados e visualize instantaneamente totais, maior ativo, maior passivo e a relação ativos/passivos.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Ativos Líquidos vs. Não Líquidos e Como Evitar Contagem Dupla</h2>
+        <p>Nem todos os ativos possuem a mesma liquidez. <strong>Ativos líquidos</strong>, caixa, conta corrente, poupança e fundos negociados em bolsa, podem ser convertidos em dinheiro rapidamente em uma emergência. <strong>Ativos não líquidos</strong>, imóveis, veículos e participações empresariais, compõem seu patrimônio, mas exigem tempo e custos de venda. Utilize sempre o valor atual justo de mercado (nunca o preço histórico de compra) e evite contagem dupla: se seu imóvel vale <code>$320.000</code> e o financiamento restante é <code>$210.000</code>, informe <code>$320.000</code> em Imóveis e <code>$210.000</code> em Financiamento imobiliário.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Exemplo Prático: Lendo Seu Balanço Patrimonial Pessoal</h2>
+        <p>Nos dados de exemplo acima, os Ativos Totais somam <code>$533.500,00</code> e os Passivos Totais somam <code>$234.000,00</code>, resultando em um <strong>Patrimônio Líquido Estimado de $299.500,00</strong> e uma <strong>Relação Ativos/Passivos de 2,28x</strong>. Imóveis representam o maior ativo (<code>59,98%</code>) e o financiamento imobiliário o maior passivo (<code>89,74%</code>). Analisar esses percentuais revela rapidamente o grau de concentração patrimonial e o tamanho da sua liquidez imediata.</p>
+        <p>Um <strong>patrimônio líquido positivo</strong> mostra que seus bens superam suas dívidas; <strong>zero</strong> indica equilíbrio exato; e um <strong>patrimônio líquido negativo</strong>, comum no início da carreira com financiamentos estudantis ou imóveis recém-financiados, significa que os passivos superam temporariamente os ativos. O mais valioso é acompanhar sua evolução própria trimestre a trimestre.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Erros Comuns e Como Aumentar Seu Patrimônio Líquido</h2>
+        <ul>
+          <li><strong>Contar duas vezes o patrimônio do imóvel:</strong> Lance sempre o valor integral do bem nos ativos e o saldo devedor integral nos passivos.</li>
+          <li><strong>Superestimar itens pessoais comuns:</strong> Móveis e eletrônicos perdem valor rápido; inclua apenas bens valiosos por estimativa conservadora de revenda.</li>
+          <li><strong>Esquecer dívidas pequenas:</strong> Inclua faturas de cartão, parcelamentos, empréstimos pessoais e dívidas médicas para ter um retrato fiel.</li>
+          <li><strong>Misturar moedas diferentes:</strong> Informe todos os saldos na mesma moeda; o seletor de moeda altera apenas o símbolo exibido.</li>
+        </ul>
+        <p>Toda decisão financeira melhora seu patrimônio por dois caminhos: aumentar ativos (poupar e investir) ou reduzir passivos (quitar dívidas). Quitar <code>$10.000</code> em dívidas aumenta seu patrimônio líquido em <code>$10.000</code> exatamente tanto quanto guardar <code>$10.000</code>, além de eliminar juros futuros. Combinar esta calculadora com nossa Calculadora de Quitação de Dívidas e nossa Calculadora de Meta de Poupança oferece um painel completo de finanças pessoais.</p>
+        <p>Atualizar seu balanço patrimonial a cada três ou seis meses torna seu progresso financeiro concreto, ajuda a equilibrar liquidez e investimentos de longo prazo e fortalece cada decisão do orçamento familiar.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Como Montar um Inventário Preciso de Ativos e Passivos</h2>
+        <p>Um balanço patrimonial confiável começa com valores realistas e atualizados. Organize seus ativos do mais líquido ao menos líquido: primeiro caixa, conta corrente e reserva de emergência pelos saldos exatos do dia; depois ações, fundos, renda fixa e previdência pelo valor atual de mercado; em seguida imóveis e veículos por estimativas conservadoras de venda real; e por fim participações empresariais ou bens valiosos apenas quando houver valor de revenda verificável.</p>
+        <p>Na coluna de passivos, liste todas as obrigações vigentes: financiamento imobiliário, empréstimos com garantia, financiamento de veículo, crédito estudantil, faturas de cartão, empréstimos pessoais, dívidas médicas e dívidas empresariais. Digite sempre os passivos como números positivos, a calculadora subtrai automaticamente os Passivos Totais dos Ativos Totais com aritmética exata em centavos, evitando qualquer erro de arredondamento.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Interpretando a Relação Ativos / Passivos e Evoluindo no Longo Prazo</h2>
+        <p>Além do valor absoluto do patrimônio líquido, a <strong>Relação Ativos / Passivos</strong> resume sua solidez financeira imediatamente. Um índice acima de <code>2,0x</code> indica balanço confortável (pelo menos duas unidades de ativos para cada unidade de dívida), enquanto um índice abaixo de <code>1,0x</code> corresponde a patrimônio líquido negativo e sinaliza prioridade para redução de dívidas. Quando os passivos são zero, o cálculo evita divisão por zero de forma limpa.</p>
+        <p>Use as linhas personalizadas para separar contas conjuntas, reservas específicas ou imóveis de renda e registre sua foto patrimonial a cada trimestre. Ver seus passivos encolherem e seus ativos crescerem ao longo do ano transforma suas finanças pessoais em progresso concreto, mensurável e totalmente transparente em qualquer moeda.</p>
+        <p>Integrando este acompanhamento periódico com planos claros de quitação de dívidas e metas de poupança, você constrói estabilidade e independência financeira de forma consistente.</p>
+      </section>
+    
+
+<section class="oc-section-card">
+  <h2>Como interpretar seu patrimônio líquido, a relação ativos/passivos e sua evolução</h2>
+  <p>O patrimônio líquido é um retrato fiel do seu balanço financeiro em uma data específica, calculado pela diferença entre o total de ativos (bens e direitos) e o total de passivos (dívidas e obrigações). Por considerar simultaneamente o que você possui e o que deve, o patrimônio líquido é um indicador muito mais confiável de saúde financeira de longo prazo do que a renda mensal isolada. Uma família com renda alta, mas fortemente endividada, pode ter patrimônio líquido menor do que outra com renda moderada que poupa e investe com disciplina. Acompanhar esse número a cada trimestre ou semestre transforma um dado isolado em uma linha clara de evolução.</p>
+  <p>Além do valor principal do patrimônio líquido, nossa calculadora exibe o total de ativos, o total de passivos e a relação ativos/passivos. Uma relação acima de 2,0x indica que seus bens superam o dobro das suas dívidas, oferecendo uma margem saudável de solvência. Uma relação abaixo de 1,0x representa patrimônio líquido negativo, situação comum no início da carreira ou após financiamentos recentes, mas que melhora continuamente com amortização de dívidas e acúmulo de investimentos.</p>
+  <h3>Boas práticas para avaliar ativos e passivos com precisão</h3>
+  <ul>
+    <li><strong>Use valores de mercado conservadores:</strong> Avalie imóveis com base em transações recentes comparáveis e estime veículos pelo valor real de revenda, já que automóveis sofrem depreciação anual.</li>
+    <li><strong>Diferencie liquidez de patrimônio imobilizado:</strong> Dinheiro em conta, CDBs de liquidez diária e reservas podem ser resgatados rapidamente, enquanto imóveis e previdência envolvem prazos, custos de venda ou tributação.</li>
+    <li><strong>Inclua todas as obrigações em aberto:</strong> Registre o saldo devedor atualizado de financiamentos imobiliários, financiamentos de veículos, cartões de crédito, empréstimos pessoais e parcelamentos.</li>
+    <li><strong>Desconsidere bens de uso pessoal:</strong> Móveis, roupas e eletrônicos raramente possuem valor estável de revenda; deixá-los de fora mantém seu balanço mais realista e conservador.</li>
+    <li><strong>Atualize o cálculo periodicamente:</strong> Revisitar a calculadora a cada três ou seis meses permite verificar se suas decisões de poupança, investimento e quitação de dívidas estão gerando crescimento real.</li>
+  </ul>
+  <h3>Usando o patrimônio líquido para orientar decisões financeiras</h3>
+  <p>Toda grande decisão financeira, quitar dívidas caras, aumentar aportes mensais ou reforçar a reserva de emergência, aparece no seu balanço patrimonial. Ao usar parte do caixa para quitar uma dívida com juros altos, o patrimônio líquido não se altera no primeiro dia, mas passa a crescer mais depressa nos meses seguintes pela eliminação dos juros.</p>
+  <h3>Referências de patrimônio líquido por fase da carreira</h3>
+  <p>Embora cada família tenha realidade e custo de vida próprios, acompanhar o patrimônio líquido em relação à renda anual ajuda a calibrar metas de longo prazo. No início da vida profissional, o objetivo principal costuma ser zerar dívidas de consumo, montar a reserva de emergência e alcançar patrimônio líquido positivo. Na fase intermediária, aportes consistentes em investimentos diversificados e a amortização de financiamentos deslocam o balanço para ativos geradores de renda. Perto da aposentadoria, uma relação ativos/passivos robusta e poucas dívidas fixas oferecem segurança para atravessar ciclos de mercado com tranquilidade.</p>
+</section>
+
+<section class="oc-section-card">
+  <h2>Erros comuns ao calcular o patrimônio líquido e como manter precisão</h2>
+  <p>Ao montar um balanço patrimonial pessoal pela primeira vez, dois erros aparecem com frequência: superestimar o valor de bens pouco líquidos e esquecer dívidas de curto prazo. Registrar um automóvel pelo valor pago na compra em vez do valor atual de mercado infla artificialmente o patrimônio líquido. Da mesma forma, deixar de incluir faturas parceladas no cartão de crédito, financiamentos estudantis ou empréstimos pessoais distorce o total de passivos.</p>
+  <h3>Checklist prático para acompanhar sua evolução patrimonial</h3>
+  <ul>
+    <li><strong>Escolha uma data fixa de referência:</strong> Consulte saldos bancários, corretoras e financiamentos no mesmo dia a cada trimestre para manter uma série histórica comparável.</li>
+    <li><strong>Use uma única moeda:</strong> Se você possui investimentos ou contas no exterior, converta os valores pela taxa de câmbio atual antes de preenchê-los na calculadora.</li>
+    <li><strong>Avalie liquidez separadamente:</strong> Saber quanto do seu patrimônio está em reserva líquida e quanto está imobilizado em imóveis ajuda a evitar aperto financeiro em imprevistos.</li>
+    <li><strong>Conecte o balanço às suas metas:</strong> Utilize o patrimônio líquido para medir o avanço real rumo à independência financeira, à quitação de dívidas ou à compra de um imóvel.</li>
+  </ul>
+  <p>Construir patrimônio líquido sólido depende da combinação entre controlar o endividamento, manter aportes regulares em ativos diversificados e acompanhar os números com consistência ao longo dos anos. Revisar sua planilha patrimonial a cada trimestre permite ajustar rapidamente a alocação entre liquidez, investimentos de longo prazo e amortização antecipada de dívidas, garantindo que seu esforço mensal se traduza em segurança financeira duradoura para você e sua família.</p>
+</section>
+      </article>
+    
+
+<section class="oc-faq-section" id="faq"><h2>Perguntas Frequentes sobre a Calculadora de Patrimônio Líquido</h2><div class="oc-faq-list"><details class="oc-faq-item"><summary>Qual é a fórmula do patrimônio líquido?</summary><p>Patrimônio Líquido = Ativos Totais menos Passivos Totais.</p></details>
+<details class="oc-faq-item"><summary>O patrimônio líquido pode ser negativo?</summary><p>Sim, quando seus passivos superam seus ativos, sendo exibido com sinal negativo.</p></details>
+<details class="oc-faq-item"><summary>Devo informar o valor total do imóvel ou apenas a parte paga?</summary><p>Informe o valor atual de mercado em Imóveis e o saldo devedor em Financiamento imobiliário para evitar contagem dupla.</p></details>
+<details class="oc-faq-item"><summary>O que acontece quando ativos ou passivos são zero?</summary><p>Os percentuais são tratados com segurança sem divisão por zero nem NaN.</p></details>
+<details class="oc-faq-item"><summary>Posso adicionar categorias personalizadas?</summary><p>Sim, usando os botões de adicionar ativo ou passivo personalizado.</p></details>
+<details class="oc-faq-item"><summary>Por que valores negativos não são aceitos nos campos?</summary><p>Passivos devem ser digitados como valores positivos; a calculadora subtrai automaticamente.</p></details>
+<details class="oc-faq-item"><summary>Qual valor informar para veículos?</summary><p>Use sempre o valor estimado atual de revenda.</p></details>
+<details class="oc-faq-item"><summary>Alterar a moeda converte câmbio?</summary><p>Não; informe todos os saldos na mesma moeda.</p></details>
+<details class="oc-faq-item"><summary>Com que frequência recalcular o patrimônio líquido?</summary><p>Trimestral ou semestralmente é o ideal.</p></details>
+<details class="oc-faq-item"><summary>Impostos futuros sobre investimentos são descontados?</summary><p>Não; o cálculo apresenta o balanço patrimonial antes de impostos.</p></details></div></section>
+<section class="oc-related-section"><h2>Calculadoras de Finanças Pessoais Relacionadas</h2><div class="oc-related-grid"><a class="oc-related-card" href="/pt/calculadora-quitacao-dividas"><h3>Calculadora de Quitação de Dívidas</h3><p>Monte um plano Bola de Neve ou Avalanche para eliminar dívidas.</p></a>
+<a class="oc-related-card" href="/pt/calculadora-meta-poupanca"><h3>Calculadora de Meta de Poupança</h3><p>Planeje depósitos periódicos para ampliar seus ativos.</p></a>
+<a class="oc-related-card" href="/pt/calculadora-aposentadoria"><h3>Calculadora de Aposentadoria</h3><p>Projete seu patrimônio de longo prazo.</p></a>
+<a class="oc-related-card" href="/pt/calculadora-entrada-imovel"><h3>Calculadora de Entrada de Imóvel</h3><p>Calcule entrada e financiamento imobiliário.</p></a></div></section>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/pt/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Ferramentas e calculadoras precisas, gratuitas e de alta precisão online. Cada fórmula é verificada matematicamente e focada na privacidade.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Populares</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/pt/calculadora-amortizacao">Tabela de Amortização</a></li>
+            <li><a href="/pt/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/pt/calculadora-porcentagem">Calculadora de Porcentagem</a></li>
+            <li><a href="/pt/calculadora-margem-lucro">Margem de Lucro</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/temperature">Conversor de Temperatura</a></li>
+            <li><a href="/pt/currency">Conversor de Moedas</a></li>
+            <li><a href="/pt/length">Conversor de Comprimento</a></li>
+            <li><a href="/pt/weight-mass">Peso e Massa</a></li>
+            <li><a href="/pt/volume-capacity">Volume e Capacidade</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Informações e Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/about">Sobre o OmniConverter</a></li>
+            <li><a href="/pt/contact">Contato e Suporte</a></li>
+            <li><a href="/pt/privacy-policy">Política de Privacidade</a></li>
+            <li><a href="/pt/terms">Termos de Uso</a></li>
+            <li><a href="/pt/sitemap">Mapa do Site</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Todos os direitos reservados. Cálculos para fins informativos.</span>
+        <span>Plataforma independente de utilitários digitais de precisão.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menu de navegação";
+    const closeLbl = "Fechar menu de navegação";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

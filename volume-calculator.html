@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volume Calculator (3D Shapes), Cube, Sphere, Cylinder, Cone &amp; Prism | OmniConverter</title>
+  <meta name="description" content="Free 3D Volume Calculator for 9 shapes: Cube, Cuboid, Sphere, Cylinder, Cone, Square Pyramid, Rectangular Pyramid, Triangular Prism, and Hemisphere with cubic &amp; litre conversions.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/volume-calculator">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/volume-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-volumen">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/volumen-rechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/calculadora-volume">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/volume-calculator">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Volume Calculator (3D Shapes) — Cube, Sphere, Cylinder, Cone &amp; Prism | OmniConverter">
+  <meta property="og:description" content="Free 3D Volume Calculator for 9 shapes: Cube, Cuboid, Sphere, Cylinder, Cone, Square Pyramid, Rectangular Pyramid, Triangular Prism, and Hemisphere with cubic &amp; litre conversions.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/volume-calculator">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Volume Calculator (3D Shapes) — Cube, Sphere, Cylinder, Cone &amp; Prism | OmniConverter">
+  <meta name="twitter:description" content="Free 3D Volume Calculator for 9 shapes: Cube, Cuboid, Sphere, Cylinder, Cone, Square Pyramid, Rectangular Pyramid, Triangular Prism, and Hemisphere with cubic &amp; litre conversions.">
+  <link rel="stylesheet" href="assets/omni-platform.css">
+  <style>
+  .tool-shell { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .breadcrumb { font-size: 0.9rem; color: #52606d; margin-bottom: 0.75rem; }
+  .breadcrumb a { color: #0f4c81; text-decoration: none; }
+  .tool-hero { margin-bottom: 1.5rem; }
+  .tool-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); margin: 0 0 0.5rem; color: #102a43; line-height: 1.2; }
+  .tool-intro { font-size: 1.05rem; color: #334e68; line-height: 1.6; max-width: 78ch; margin: 0; }
+  .calc-card { background: #ffffff; border: 1px solid #d9e2ec; border-radius: 14px; padding: 1.5rem; box-shadow: 0 6px 20px rgba(16,42,67,0.06); margin: 1.5rem 0; }
+  .calc-toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+  .unit-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.92rem; font-weight: 600; color: #243b53; }
+  .calc-select, .calc-input { border: 1px solid #bcccdc; border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 1rem; color: #102a43; background: #fff; max-width: 100%; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .field-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .field-group label { font-size: 0.9rem; font-weight: 600; color: #334e68; }
+  .formula-bar { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.55rem 0.9rem; font-size: 0.95rem; color: #243b53; margin-bottom: 0.75rem; }
+  .formula-bar code { font-weight: 700; color: #0f4c81; }
+  .calc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+  .btn-primary { background: #0f4c81; color: #fff; border: none; border-radius: 8px; padding: 0.65rem 1.35rem; font-size: 0.98rem; font-weight: 600; cursor: pointer; }
+  .btn-primary:hover { background: #0b3a63; }
+  .btn-secondary { background: #f0f4f8; color: #243b53; border: 1px solid #bcccdc; border-radius: 8px; padding: 0.65rem 1.2rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+  .calc-error { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 8px; background: #fff5f5; border: 1px solid #feb2b2; color: #9b2c2c; font-weight: 600; }
+  .results-panel { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #e2e8f0; }
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; }
+  .res-box { background: #f8fafc; border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  .res-box.res-primary { background: #eef6ff; border-color: #93c5fd; }
+  .res-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; color: #486581; font-weight: 600; }
+  .res-val { font-size: 1.22rem; color: #102a43; word-break: break-word; }
+  .results-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.65rem; margin-top: 1rem; }
+  .detail-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.65rem 0.8rem; display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; font-size: 0.92rem; }
+  .detail-item span { color: #486581; }
+  .calc-note { margin-top: 0.85rem; font-size: 0.88rem; color: #486581; }
+  .editorial-section { margin: 2rem 0; line-height: 1.7; color: #243b53; }
+  .editorial-section h2 { font-size: 1.45rem; color: #102a43; margin-bottom: 0.75rem; }
+  .editorial-section h3 { font-size: 1.15rem; color: #102a43; margin: 1.2rem 0 0.4rem; }
+  .editorial-section p { margin: 0 0 0.9rem; }
+  .editorial-section ul, .editorial-section ol { margin: 0 0 1rem 1.25rem; }
+  .editorial-section table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.93rem; display: block; overflow-x: auto; }
+  .editorial-section th, .editorial-section td { border: 1px solid #d9e2ec; padding: 0.6rem 0.75rem; text-align: left; }
+  .editorial-section th { background: #f0f4f8; color: #102a43; }
+  .faq-list { display: flex; flex-direction: column; gap: 0.65rem; }
+  .faq-item { border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.85rem 1rem; background: #fff; }
+  .faq-item summary { font-weight: 600; color: #102a43; cursor: pointer; }
+  .faq-answer { margin-top: 0.55rem; color: #334e68; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+  .related-card { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1rem; border: 1px solid #d9e2ec; border-radius: 10px; background: #fff; color: #0f4c81; text-decoration: none; font-weight: 600; }
+  .related-card:hover { background: #f0f4f8; }
+  .oc-ad-buffer { margin: 1.5rem 0; text-align: center; min-height: 90px; overflow: hidden; }
+  @media (max-width: 640px) { .calc-card { padding: 1rem; } }
+</style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Volume Calculator (3D Shapes)","url":"https://www.omniconverter.co.uk/volume-calculator","description":"Free 3D Volume Calculator for 9 shapes: Cube, Cuboid, Sphere, Cylinder, Cone, Square Pyramid, Rectangular Pyramid, Triangular Prism, and Hemisphere with cubic & litre conversions.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.omniconverter.co.uk/"},{"@type":"ListItem","position":2,"name":"Volume Calculator (3D Shapes)","item":"https://www.omniconverter.co.uk/volume-calculator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between area and volume?","acceptedAnswer":{"@type":"Answer","text":"Area measures two-dimensional surface space in squared units (such as cm² or m²), while volume measures three-dimensional enclosed space in cubic units (such as cm³, m³, or litres)."}},{"@type":"Question","name":"How do cubic centimetres, litres, and cubic metres convert?","acceptedAnswer":{"@type":"Answer","text":"1 millilitre (mL) equals exactly 1 cm³, 1 litre (L) equals exactly 1,000 cm³, and 1 cubic metre (m³) equals exactly 1,000 litres (1,000,000 cm³)."}},{"@type":"Question","name":"Why does a cone have one-third the volume of a cylinder?","acceptedAnswer":{"@type":"Answer","text":"A cone with the same circular base radius r and perpendicular height h occupies exactly 1/3 the volume of the enclosing cylinder: V = (1/3)πr²h."}},{"@type":"Question","name":"Should I enter perpendicular height or slant height for cones and pyramids?","acceptedAnswer":{"@type":"Answer","text":"Always enter perpendicular (vertical) height measured at 90° from the base to the apex—never the sloped slant height along the outer face."}},{"@type":"Question","name":"What is the volume formula for a sphere and a hemisphere?","acceptedAnswer":{"@type":"Answer","text":"A sphere has volume V = (4/3)πr³, and a hemisphere (exact half-sphere) has volume V = (2/3)πr³."}},{"@type":"Question","name":"How do you calculate the volume of a triangular prism?","acceptedAnswer":{"@type":"Answer","text":"Multiply the triangular base area (½ × base × triangle height) by the prism length: V = ½bh × L."}},{"@type":"Question","name":"How do cubic unit conversions differ from linear conversions?","acceptedAnswer":{"@type":"Answer","text":"Because volume has three dimensions, conversion factors are cubed: 1 m = 100 cm, so 1 m³ = 100³ = 1,000,000 cm³, and 1 ft³ = 12³ = 1,728 in³."}},{"@type":"Question","name":"Can a 3D shape have zero or negative dimensions?","acceptedAnswer":{"@type":"Answer","text":"No. Physical 3D solids require strictly positive dimensions; zero and negative inputs are rejected."}},{"@type":"Question","name":"What value of π does this Volume Calculator use?","acceptedAnswer":{"@type":"Answer","text":"It uses full 64-bit IEEE-754 π (3.141592653589793) internally with no premature rounding."}},{"@type":"Question","name":"Where are 3D volume calculations used in everyday life?","acceptedAnswer":{"@type":"Answer","text":"In shipping box capacity, water tank sizing, concrete pouring, swimming pools, storage silos, and packaging engineering."}}]}</script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights & Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
+  </header>
+<main class="tool-shell oc-fw-main">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="https://www.omniconverter.co.uk/">Home</a> › <span>Volume Calculator (3D Shapes)</span>
+  </nav>
+  <div class="tool-hero">
+    <h1>Volume Calculator (3D Shapes)</h1>
+    <p class="tool-intro">Calculate exact 3D volume for nine common geometric solids, Cube, Rectangular Prism (Cuboid), Sphere, Cylinder, Cone, Square Pyramid, Rectangular Pyramid, Triangular Prism, and Hemisphere, with cubic unit, litre (L), and millilitre (mL) equivalents.</p>
+  </div>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-4766868021895107"
+       data-ad-slot="8769430001"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+<section class="calc-card" aria-label="Volume Calculator (3D Shapes)">
+  <div class="calc-toolbar">
+    <div class="unit-picker">
+      <label for="vol-shape">3D Shape</label>
+      <select id="vol-shape" class="calc-select">
+        <option value="cube" selected>Cube (V = a³)</option>
+        <option value="cuboid">Rectangular Prism / Cuboid (V = l × w × h)</option>
+        <option value="sphere">Sphere (V = 4πr³ / 3)</option>
+        <option value="cylinder">Cylinder (V = πr²h)</option>
+        <option value="cone">Cone (V = πr²h / 3)</option>
+        <option value="sqPyramid">Square Pyramid (V = a²h / 3)</option>
+        <option value="rectPyramid">Rectangular Pyramid (V = lwh / 3)</option>
+        <option value="triPrism">Triangular Prism (V = ½bh × L)</option>
+        <option value="hemisphere">Hemisphere (V = 2πr³ / 3)</option>
+      </select>
+    </div>
+    <div class="unit-picker">
+      <label for="vol-unit">Dimension Unit</label>
+      <select id="vol-unit" class="calc-select"><option value="mm">mm</option><option value="cm" selected>cm</option><option value="m">m</option><option value="km">km</option><option value="in">in</option><option value="ft">ft</option><option value="yd">yd</option></select>
+    </div>
+  </div>
+
+  <div class="formula-bar"><span class="formula-label">Formula &amp; Substitution:</span> <code id="vol-formula">V = a³</code></div>
+
+  <div id="vol-inputs" class="calc-grid oc-calc-grid"></div>
+
+  <div class="calc-actions">
+    <button type="button" id="vol-calc-btn" class="btn-primary">Calculate Volume</button>
+    <button type="button" id="vol-reset-btn" class="btn-secondary">Reset</button>
+  </div>
+
+  <div id="vol-error" class="calc-error" role="alert" style="display:none;"></div>
+
+  <div id="vol-results" class="results-panel" aria-live="polite">
+    <div class="results-grid">
+      <div class="res-box res-primary"><span class="res-label">Volume (Cubic Unit)</span><strong id="vol-out-main" class="res-val">—</strong></div>
+      <div class="res-box"><span class="res-label">Volume in Litres (L)</span><strong id="vol-out-l" class="res-val">—</strong></div>
+      <div class="res-box"><span class="res-label">Volume in Millilitres (mL = cm³)</span><strong id="vol-out-ml" class="res-val">—</strong></div>
+      <div class="res-box"><span class="res-label">Volume in Cubic Metres (m³)</span><strong id="vol-out-m3" class="res-val">—</strong></div>
+    </div>
+    <p class="calc-note">For cones and pyramids, height strictly means perpendicular (vertical) height, never slant height. Cubic conversions use exact SI factors (1 m³ = 1,000 L = 1,000,000 cm³; 1 L = 1,000 mL).</p>
+  </div>
+</section>
+  
+<section class="oc-content-section oc2-card">
+  <h2>What Is Volume and How Do Cubic Units Work?</h2>
+  <p><strong>Volume</strong> measures the three-dimensional space enclosed inside a solid object, expressed in <strong>cubic units</strong> such as mm³, cm³, m³, in³, ft³, yd³, or liquid capacity units like litres (L) and millilitres (mL). Whereas area multiplies two dimensions (length × width), volume multiplies three perpendicular dimensions, which is why cubic conversion factors are raised to the third power (<code>1 m³ = 1,000,000 cm³ = 1,000 L</code>; <code>1 ft³ = 1,728 in³</code>).</p>
+  <p>This 3D Volume Calculator supports all nine essential geometric solids, Cube, Rectangular Prism (Cuboid), Sphere, Cylinder, Cone, Square Pyramid, Rectangular Pyramid, Triangular Prism, and Hemisphere, converting every result simultaneously into your chosen cubic unit, litres, millilitres, and cubic metres.</p>
+</section>
+
+<section class="oc-content-section oc2-card">
+  <h2>All Nine 3D Volume Formulas and Worked Examples</h2>
+  <p>Each three-dimensional solid has its own exact geometric volume equation. Our calculator displays the formula used, substitutes your exact dimensions, and converts the result into cubic units, litres (L), millilitres (mL), and cubic metres (m³):</p>
+  <ul>
+    <li><strong>1. Cube:</strong> <code>V = a³</code>. Example: side a = 3 m → <code>V = 27 m³ = 27,000 L</code>.</li>
+    <li><strong>2. Rectangular Prism / Cuboid:</strong> <code>V = l × w × h</code>. Example: 4 × 3 × 2 cm → <code>24 cm³ = 24 mL</code>.</li>
+    <li><strong>3. Sphere:</strong> <code>V = (4/3)πr³</code>. Example: radius r = 3 m → <code>36π ≈ 113.0973 m³</code>.</li>
+    <li><strong>4. Cylinder:</strong> <code>V = πr²h</code>. Example: r = 2 m, h = 5 m → <code>20π ≈ 62.8319 m³</code>.</li>
+    <li><strong>5. Cone:</strong> <code>V = (1/3)πr²h</code> (perpendicular height h). Example: r = 3 m, h = 4 m → <code>12π ≈ 37.6991 m³</code>.</li>
+    <li><strong>6. Square Pyramid:</strong> <code>V = (1/3)a²h</code> (perpendicular height h). Example: a = 4 m, h = 6 m → <code>32 m³</code>.</li>
+    <li><strong>7. Rectangular Pyramid:</strong> <code>V = (1/3)lwh</code> (perpendicular height h). Example: 6 × 4 × 5 m → <code>40 m³</code>.</li>
+    <li><strong>8. Triangular Prism:</strong> <code>V = ½ × base × triHeight × prismLength</code>. Example: base 4, triHeight 3, length 10 → <code>60 m³</code>.</li>
+    <li><strong>9. Hemisphere:</strong> <code>V = (2/3)πr³</code>. Example: r = 3 m → <code>18π ≈ 56.5487 m³</code> (exactly half of a sphere).</li>
+  </ul>
+  <h3>Perpendicular Height vs. Slant Height (Crucial Distinction)</h3>
+  <p>For cones, square pyramids, and rectangular pyramids, volume always requires the <strong>perpendicular (vertical) height h</strong> measured straight up at 90° from the base plane to the apex. The sloped outer edge or face measurement, known as the <em>slant height</em>, is always longer than the perpendicular height. Plugging slant height directly into <code>V = (1/3)πr²h</code> or <code>V = (1/3)a²h</code> overestimates the true volume. If you only know the slant height s and base radius r of a cone, first recover perpendicular height via the Pythagorean theorem: <code>h = √(s² − r²)</code>.</p>
+  <h3>Cubic Unit Conversions and Practical Applications</h3>
+  <p>Cubic units scale by the cube of the linear factor: <code>1 m³ = 1,000 L = 1,000,000 cm³</code>, <code>1 L = 1,000 mL = 1,000 cm³</code>, and <code>1 ft³ = 1,728 in³</code>. Whether you are sizing a cylindrical water tank, calculating concrete for a rectangular slab, estimating shipping carton volume, or solving homework geometry problems, our converter keeps linear, squared, and cubic units strictly separated so conversion errors never occur.</p>
+</section>
+
+<section class="oc-content-section oc2-card">
+  <h2>Understanding Cubic Scaling, Liquid Capacity, and Real-World Volume Planning</h2>
+  <p>One of the most surprising facts in 3D geometry is how rapidly volume grows when you scale an object's linear dimensions. Because volume is proportional to the <strong>cube</strong> of length, doubling the radius of a sphere or the edge of a cube does not merely double its volume, it multiplies the volume by <strong>2³ = 8 times</strong>! A 2-metre cube holds 8 m³ (8,000 litres), whereas a 1-metre cube holds 1 m³ (1,000 litres). Similarly, tripling a container's linear dimensions multiplies its capacity by 27 times.</p>
+  <p>This cubic scaling rule also explains why converting cubic units requires cubing the linear conversion factor:</p>
+  <ul>
+    <li><strong>Cubic Metres to Litres &amp; Cubic Centimetres:</strong> <code>1 m³ = 1,000 L = 1,000,000 cm³ = 1,000,000 mL</code>.</li>
+    <li><strong>Litres to Millilitres:</strong> <code>1 L = 1,000 mL = 1,000 cm³</code>.</li>
+    <li><strong>Cubic Feet to Cubic Inches:</strong> <code>1 ft³ = 12³ = 1,728 in³</code>.</li>
+    <li><strong>Cubic Yards to Cubic Feet:</strong> <code>1 yd³ = 3³ = 27 ft³</code>.</li>
+    <li><strong>Cubic Inches to Cubic Centimetres:</strong> <code>1 in³ = 2.54³ = 16.387064 cm³</code>.</li>
+  </ul>
+  <h3>Comparing Similar 3D Shapes: Cylinder vs. Cone vs. Sphere vs. Hemisphere</h3>
+  <p>Archimedes famously discovered a remarkable ratio linking three curved solids that share the same radius r and height h = 2r: a <strong>cone</strong> (height 2r), a <strong>sphere</strong> (radius r), and a <strong>cylinder</strong> (radius r, height 2r) have volumes in the exact ratio <strong>1 : 2 : 3</strong>. Likewise, a square pyramid or rectangular pyramid always has exactly one-third the volume of the prism with the same base area and perpendicular height. Knowing these ratios provides an instant sanity check whenever you estimate material quantities.</p>
+  <h3>Practical Checklist for Accurate 3D Volume Measurements</h3>
+  <ul>
+    <li><strong>Measure inside vs. outside dimensions:</strong> For hollow tanks, pools, or shipping boxes, use internal dimensions to find liquid or cargo capacity, and external dimensions to find displaced space.</li>
+    <li><strong>Always use perpendicular height for cones and pyramids:</strong> Never substitute the sloped slant height along the side face for the vertical height h.</li>
+    <li><strong>Keep all input dimensions in the same unit:</strong> Convert mixed measurements (such as diameter in centimetres and length in metres) into one common unit before entering them.</li>
+    <li><strong>Check equivalent capacity in litres:</strong> Every calculation automatically reports cubic units, litres (L), millilitres (mL), and cubic metres (m³) side by side with full double-precision π.</li>
+  </ul>
+</section>
+
+<section class="oc-content-section oc2-card">
+  <h2>Real-World Volume Planning: Tanks, Packaging, Concrete, and Pools</h2>
+  <p>Three-dimensional volume math shows up across everyday home projects, logistics, and engineering. When sizing a cylindrical rainwater tank with radius 1 metre and height 2 metres, <code>V = π × 1² × 2 ≈ 6.2832 m³</code>, which our calculator immediately converts to <strong>6,283.2 litres</strong>. When ordering ready-mix concrete for a rectangular patio slab measuring 5 m × 4 m × 0.15 m, the cuboid formula gives <code>3.00 m³</code> (allowing you to add a sensible 5–10% waste margin separately). When estimating shipping volume for a triangular-prism display box or a spherical storage dome, selecting the exact matching solid eliminates guesswork.</p>
+  <h3>Avoiding Common 3D Geometry Mistakes</h3>
+  <ul>
+    <li><strong>Radius vs. Diameter:</strong> For spheres, hemispheres, cylinders, and cones, always divide a measured diameter by 2 before entering the radius r, using diameter instead of radius inflates spherical volume by 8× and cylindrical volume by 4×!</li>
+    <li><strong>Perpendicular Height vs. Slant Height:</strong> Cones and pyramids always require vertical perpendicular height h at 90° to the base.</li>
+    <li><strong>Linear vs. Cubic Units:</strong> Remember <code>1 m³ = 1,000 L = 1,000,000 cm³</code> and <code>1 ft³ = 1,728 in³</code>. Never multiply cubic volume by a linear conversion factor.</li>
+    <li><strong>Strict Positive Dimensions:</strong> Zero and negative inputs are rejected so every calculated volume represents a physically valid 3D solid without NaN or Infinity.</li>
+  </ul>
+</section>
+
+<section class="oc-content-section oc2-card">
+  <h2>Quick Summary of All 9 3D Shapes and Exact Capacity Conversions</h2>
+  <p>Whether you are comparing a cube against a rectangular prism, sizing a cylindrical tank, checking a conical hopper, calculating a square or rectangular pyramid, measuring a triangular prism, or halving a sphere into a hemisphere, having all nine standard 3D solids in one unified tool saves time and eliminates formula mix-ups. Every single mode displays the exact mathematical formula used, substitutes your entered dimensions, and reports the resulting volume simultaneously in your chosen cubic unit (mm³, cm³, m³, km³, in³, ft³, or yd³) alongside Litres (L), Millilitres (mL = cm³), and Cubic Metres (m³).</p>
+  <h3>Key Formulas &amp; Conversion Reminders</h3>
+  <ul>
+    <li><strong>Prisms &amp; Cylinders:</strong> Volume always equals <code>Base Area × Height/Length</code> (Cube <code>a³</code>, Cuboid <code>lwh</code>, Cylinder <code>πr²h</code>, Triangular Prism <code>½bh × L</code>).</li>
+    <li><strong>Cones &amp; Pyramids:</strong> Volume always equals <code>(1/3) × Base Area × Perpendicular Height</code> (Cone <code>πr²h/3</code>, Square Pyramid <code>a²h/3</code>, Rectangular Pyramid <code>lwh/3</code>).</li>
+    <li><strong>Spheres &amp; Hemispheres:</strong> Sphere <code>(4/3)πr³</code> and Hemisphere <code>(2/3)πr³</code>.</li>
+    <li><strong>Exact Metric Capacity:</strong> <code>1 m³ = 1,000 L = 1,000,000 mL (cm³)</code>; all dimensions must be strictly positive.</li>
+  </ul>
+</section>
+
+<section class="editorial-section">
+  <h2>Practical Volume Estimation Checklist for Engineering, Shipping, and Home Projects</h2>
+  <p>Before ordering bulk materials or finalizing container dimensions, run through a quick verification checklist to eliminate costly volume errors. First, confirm whether every measurement represents an interior cavity or an exterior shell: wall thickness of even 5 mm on a 30 cm tank reduces internal capacity by more than 9%. Second, verify that every dimension is converted into the same linear unit before entering numbers into the calculator, mixing millimetres with centimetres or inches with feet is the single most common source of order-of-magnitude mistakes in job-site estimates.</p>
+  <p>Third, for tapered solids such as cones, square pyramids, and rectangular pyramids, double-check that you have measured the perpendicular vertical height from the base plane to the apex rather than the slant height along a sloping face. If only the slant height is accessible on a physical structure, apply the Pythagorean theorem using half the base width or the base radius to recover the true vertical height first. Fourth, account for practical allowances: concrete pours typically add 5% to 10% overage for uneven subgrades, soil and mulch settle by 10% to 15% after watering, and liquid storage tanks require headspace for thermal expansion. Finally, compare the cubic-unit readout alongside litres, millilitres, and cubic metres so your estimate aligns smoothly with supplier invoices and engineering specifications.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Consistent Unit Scaling and Cross-Checking Volume Results</h2>
+  <p>Because volume scales with the cube of linear length, even a modest unit conversion produces dramatic numerical shifts: 1 metre equals 100 centimetres, yet 1 cubic metre equals 1,000,000 cubic centimetres and 1,000 litres. This calculator converts every input dimension into metres internally using exact SI definitions (including exact international inch 0.0254 m, foot 0.3048 m, and yard 0.9144 m) before computing the volume in cubic metres and deriving cubic units, litres, and millilitres simultaneously, eliminating cumulative rounding drift across all nine 3D solids.</p>
+</section>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-4766868021895107"
+       data-ad-slot="1078642244"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+<section class="editorial-section faq-section" id="faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list">
+
+    <details class="faq-item" open>
+      <summary>What is the difference between area and volume?</summary>
+      <div class="faq-answer"><p>Area measures two-dimensional surface space in squared units (such as cm² or m²), while volume measures three-dimensional enclosed space in cubic units (such as cm³, m³, or litres).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>How do cubic centimetres, litres, and cubic metres convert?</summary>
+      <div class="faq-answer"><p>1 millilitre (mL) equals exactly 1 cm³, 1 litre (L) equals exactly 1,000 cm³, and 1 cubic metre (m³) equals exactly 1,000 litres (1,000,000 cm³).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Why does a cone have one-third the volume of a cylinder?</summary>
+      <div class="faq-answer"><p>A cone with the same circular base radius r and perpendicular height h occupies exactly 1/3 the volume of the enclosing cylinder: V = (1/3)πr²h.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Should I enter perpendicular height or slant height for cones and pyramids?</summary>
+      <div class="faq-answer"><p>Always enter perpendicular (vertical) height measured at 90° from the base to the apex, never the sloped slant height along the outer face.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>What is the volume formula for a sphere and a hemisphere?</summary>
+      <div class="faq-answer"><p>A sphere has volume V = (4/3)πr³, and a hemisphere (exact half-sphere) has volume V = (2/3)πr³.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>How do you calculate the volume of a triangular prism?</summary>
+      <div class="faq-answer"><p>Multiply the triangular base area (½ × base × triangle height) by the prism length: V = ½bh × L.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>How do cubic unit conversions differ from linear conversions?</summary>
+      <div class="faq-answer"><p>Because volume has three dimensions, conversion factors are cubed: 1 m = 100 cm, so 1 m³ = 100³ = 1,000,000 cm³, and 1 ft³ = 12³ = 1,728 in³.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Can a 3D shape have zero or negative dimensions?</summary>
+      <div class="faq-answer"><p>No. Physical 3D solids require strictly positive dimensions; zero and negative inputs are rejected.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>What value of π does this Volume Calculator use?</summary>
+      <div class="faq-answer"><p>It uses full 64-bit IEEE-754 π (3.141592653589793) internally with no premature rounding.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Where are 3D volume calculations used in everyday life?</summary>
+      <div class="faq-answer"><p>In shipping box capacity, water tank sizing, concrete pouring, swimming pools, storage silos, and packaging engineering.</p></div>
+    </details>
+  </div>
+</section>
+  
+<section class="editorial-section related-section">
+  <h2>Related Geometry &amp; Math Calculators</h2>
+  <div class="related-grid">
+
+    <a class="related-card" href="/triangle-calculator">
+      <span class="related-title">Triangle Calculator</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/circle-calculator">
+      <span class="related-title">Circle Calculator</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/scientific-calculator">
+      <span class="related-title">Scientific Calculator</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/quadratic-formula-calculator">
+      <span class="related-title">Quadratic Formula Calculator</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+    
+</main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+<script src="assets/omni-search.js" defer></script>
+<script>
+(function(){
+  const CFG = {"lang":"en","ui":{"shapeLabel":"3D Shape","sCube":"Cube (V = a³)","sCuboid":"Rectangular Prism / Cuboid (V = l × w × h)","sSphere":"Sphere (V = 4πr³ / 3)","sCylinder":"Cylinder (V = πr²h)","sCone":"Cone (V = πr²h / 3)","sSqPyr":"Square Pyramid (V = a²h / 3)","sRectPyr":"Rectangular Pyramid (V = lwh / 3)","sTriPrism":"Triangular Prism (V = ½bh × L)","sHemi":"Hemisphere (V = 2πr³ / 3)","unitLabel":"Dimension Unit","lblD1":"Side / Radius / Length","lblD2":"Width / Perpendicular Height","lblD3":"Perpendicular Height / Prism Length","calcBtn":"Calculate Volume","resetBtn":"Reset","resVol":"Volume (Cubic Unit)","resLiters":"Volume in Litres (L)","resMl":"Volume in Millilitres (mL = cm³)","resM3":"Volume in Cubic Metres (m³)","resFormula":"Formula & Substitution","errInvalid":"Please enter valid positive dimensions (greater than 0). Zero, negative, empty, or non-finite values are not allowed.","disclaimer":"For cones and pyramids, height strictly means perpendicular (vertical) height—never slant height. Cubic conversions use exact SI factors (1 m³ = 1,000 L = 1,000,000 cm³; 1 L = 1,000 mL).","faqTitle":"Frequently Asked Questions","relatedTitle":"Related Geometry & Math Calculators"}};
+  const UI = CFG.ui;
+  const TO_M = { mm: 0.001, cm: 0.01, m: 1, km: 1000, in: 0.0254, ft: 0.3048, yd: 0.9144 };
+  const fmt = (n, dec = 4) => {
+    if (!Number.isFinite(n)) return '—';
+    const r = Math.abs(n) < 1e-12 ? 0 : n;
+    if (r !== 0 && (Math.abs(r) >= 1e9 || Math.abs(r) < 1e-4)) return r.toExponential(4);
+    return Number(r.toFixed(dec)).toLocaleString(CFG.lang, { maximumFractionDigits: dec });
+  };
+
+  const shapeSel = document.getElementById('vol-shape');
+  const unitSel = document.getElementById('vol-unit');
+  const inputsEl = document.getElementById('vol-inputs');
+  const formulaEl = document.getElementById('vol-formula');
+  const errEl = document.getElementById('vol-error');
+  const resEl = document.getElementById('vol-results');
+
+  const SHAPE_DEF = {
+    cube: { formula: 'V = a³', fields: [{ id: 'v-a', label: UI.lblD1, val: '5' }], calc: v => Math.pow(v['v-a'], 3) },
+    cuboid: { formula: 'V = l × w × h', fields: [{ id: 'v-l', label: UI.lblD1, val: '10' }, { id: 'v-w', label: UI.lblD2, val: '4' }, { id: 'v-h', label: UI.lblD3, val: '3' }], calc: v => v['v-l'] * v['v-w'] * v['v-h'] },
+    sphere: { formula: 'V = (4/3) × π × r³', fields: [{ id: 'v-r', label: UI.lblD1, val: '6' }], calc: v => (4 / 3) * Math.PI * Math.pow(v['v-r'], 3) },
+    cylinder: { formula: 'V = π × r² × h', fields: [{ id: 'v-r', label: UI.lblD1, val: '3' }, { id: 'v-h', label: UI.lblD2, val: '10' }], calc: v => Math.PI * v['v-r'] * v['v-r'] * v['v-h'] },
+    cone: { formula: 'V = (1/3) × π × r² × h', fields: [{ id: 'v-r', label: UI.lblD1, val: '3' }, { id: 'v-h', label: UI.lblD2, val: '9' }], calc: v => (1 / 3) * Math.PI * v['v-r'] * v['v-r'] * v['v-h'] },
+    sqPyramid: { formula: 'V = (1/3) × a² × h', fields: [{ id: 'v-a', label: UI.lblD1, val: '6' }, { id: 'v-h', label: UI.lblD2, val: '9' }], calc: v => (1 / 3) * v['v-a'] * v['v-a'] * v['v-h'] },
+    rectPyramid: { formula: 'V = (1/3) × l × w × h', fields: [{ id: 'v-l', label: UI.lblD1, val: '6' }, { id: 'v-w', label: UI.lblD2, val: '4' }, { id: 'v-h', label: UI.lblD3, val: '9' }], calc: v => (1 / 3) * v['v-l'] * v['v-w'] * v['v-h'] },
+    triPrism: { formula: 'V = (1/2) × b × h_tri × L', fields: [{ id: 'v-b', label: UI.lblD1, val: '6' }, { id: 'v-th', label: UI.lblD2, val: '4' }, { id: 'v-L', label: UI.lblD3, val: '10' }], calc: v => 0.5 * v['v-b'] * v['v-th'] * v['v-L'] },
+    hemisphere: { formula: 'V = (2/3) × π × r³', fields: [{ id: 'v-r', label: UI.lblD1, val: '6' }], calc: v => (2 / 3) * Math.PI * Math.pow(v['v-r'], 3) }
+  };
+
+  function renderInputs() {
+    const def = SHAPE_DEF[shapeSel.value];
+    const unit = unitSel.value;
+    formulaEl.textContent = def.formula;
+    inputsEl.innerHTML = def.fields.map(f =>
+      '<div class="field-group">' +
+        '<label for="' + f.id + '">' + f.label + ' (' + unit + ')</label>' +
+        '<input id="' + f.id + '" type="number" step="any" class="calc-input" value="' + f.val + '" inputmode="decimal">' +
+      '</div>'
+    ).join('');
+    inputsEl.querySelectorAll('input').forEach(inp => inp.addEventListener('input', calculate));
+  }
+
+  function showError(msg) {
+    errEl.textContent = msg;
+    errEl.style.display = 'block';
+    resEl.style.opacity = '0.45';
+  }
+  function clearError() {
+    errEl.textContent = '';
+    errEl.style.display = 'none';
+    resEl.style.opacity = '1';
+  }
+
+  function calculate() {
+    clearError();
+    const def = SHAPE_DEF[shapeSel.value];
+    const vals = {};
+    for (const f of def.fields) {
+      const el = document.getElementById(f.id);
+      if (!el || el.value.trim() === '') return showError(UI.errInvalid);
+      const n = Number(el.value);
+      if (!Number.isFinite(n) || n <= 0) return showError(UI.errInvalid);
+      vals[f.id] = n;
+    }
+    const u = unitSel.value;
+    const volUnit = def.calc(vals);
+    const factor = TO_M[u];
+    const volM3 = volUnit * Math.pow(factor, 3);
+    const volL = volM3 * 1000;
+    const volMl = volM3 * 1e6;
+
+    document.getElementById('vol-out-main').textContent = fmt(volUnit) + ' ' + u + '³';
+    document.getElementById('vol-out-l').textContent = fmt(volL) + ' L';
+    document.getElementById('vol-out-ml').textContent = fmt(volMl) + ' mL';
+    document.getElementById('vol-out-m3').textContent = fmt(volM3, 6) + ' m³';
+  }
+
+  shapeSel.addEventListener('change', () => { renderInputs(); calculate(); });
+  unitSel.addEventListener('change', () => { renderInputs(); calculate(); });
+  document.getElementById('vol-calc-btn').addEventListener('click', calculate);
+  document.getElementById('vol-reset-btn').addEventListener('click', () => { renderInputs(); calculate(); });
+
+  renderInputs();
+  calculate();
+})();
+</script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

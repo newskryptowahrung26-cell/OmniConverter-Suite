@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Quitação de Dívidas, Bola de Neve vs. Avalanche | OmniConverter</title>
+  <meta name="description" content="Compare o método Bola de Neve (menor saldo primeiro) com o método Avalanche (maior taxa de juros primeiro). Calcule prazo, ordem de quitação e economia em juros.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/pt/calculadora-quitacao-dividas">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/debt-snowball-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-bola-nieve-deudas">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/schuldenabbau-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-quitacao-dividas">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/debt-snowball-calculator">
+  <meta property="og:title" content="Calculadora de Quitação de Dívidas — Bola de Neve vs. Avalanche | OmniConverter">
+  <meta property="og:description" content="Compare o método Bola de Neve (menor saldo primeiro) com o método Avalanche (maior taxa de juros primeiro). Calcule prazo, ordem de quitação e economia em juros.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/pt/calculadora-quitacao-dividas">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Quitação de Dívidas — Bola de Neve vs. Avalanche | OmniConverter">
+  <meta name="twitter:description" content="Compare o método Bola de Neve (menor saldo primeiro) com o método Avalanche (maior taxa de juros primeiro). Calcule prazo, ordem de quitação e economia em juros.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.6rem 0.72rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.95rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 0.75rem 0 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.6rem 1rem; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+    .oc-row-del { background: transparent; border: 1px solid #fecaca; color: #b91c1c; border-radius: 6px; padding: 0.25rem 0.55rem; cursor: pointer; font-weight: 700; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.9rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.79rem; color: var(--oc-muted, #475569); margin-bottom: 0.28rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.18rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-table-wrap { width: 100%; overflow-x: auto; margin-top: 0.75rem; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; }
+    .oc-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 480px; }
+    .oc-table th, .oc-table td { padding: 0.55rem 0.65rem; text-align: left; border-bottom: 1px solid var(--oc-border, #e2e8f0); }
+    .oc-table th { background: var(--oc-surface-alt, #f1f5f9); font-weight: 600; }
+    .oc-table input { width: 100%; min-width: 72px; box-sizing: border-box; padding: 0.42rem 0.5rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 8px; font-size: 0.88rem; }
+    .oc-two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul, .oc-content-section ol { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de Quitação de Dívidas (Bola de Neve & Avalanche)",
+  "url": "https://www.omniconverter.co.uk/pt/calculadora-quitacao-dividas",
+  "description": "Compare o método Bola de Neve (menor saldo primeiro) com o método Avalanche (maior taxa de juros primeiro). Calcule prazo, ordem de quitação e economia em juros.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "pt-BR",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://www.omniconverter.co.uk/pt/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculadoras de Dívidas e Empréstimos",
+      "item": "https://www.omniconverter.co.uk/pt/calculadora-quitacao-emprestimo"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Calculadora de Quitação de Dívidas",
+      "item": "https://www.omniconverter.co.uk/pt/calculadora-quitacao-dividas"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Qual é a diferença entre Bola de Neve e Avalanche?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bola de Neve prioriza o menor saldo para vitórias rápidas; Avalanche prioriza a maior taxa de juros para reduzir o juro total."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "As duas estratégias usam o mesmo orçamento mensal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. Ambas usam a soma de todos os mínimos iniciais mais o orçamento adicional."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que acontece quando uma dívida é quitada?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Seu pagamento mínimo é somado automaticamente ao orçamento da próxima dívida prioritária."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como são resolvidos empates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bola de Neve desempata pela maior taxa; Avalanche pelo menor saldo, depois ordem de entrada."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "A calculadora aceita dívidas com 0% de juros?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim, amortiza o principal exatamente sem erros."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "E se o mínimo não cobrir os juros mensais?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A simulação para com segurança no limite de 1.200 meses e exibe um alerta claro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso simular apenas uma dívida ou orçamento extra 0?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim, ambos os cenários funcionam normalmente."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Avalanche é sempre melhor que Bola de Neve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Avalanche economiza mais juros matematicamente, mas Bola de Neve ajuda a manter motivação com quitações rápidas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Trocar a moeda faz conversão cambial?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. Os cálculos são neutros em moeda; apenas o símbolo muda."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Multas por atraso ou taxas variáveis entram automaticamente?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. O modelo usa taxas fixas e orçamento mensal constante como estimativa educacional."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/pt/" class="oc-brand" aria-label="OmniConverter Início">
+        <img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegação Principal">
+        <a href="/pt/calculadora-hipoteca" class="oc-nav-item">Finanças</a>
+        <a href="/pt/calculadora-imc" class="oc-nav-item">Saúde</a>
+        <a href="/pt/calculadora-porcentagem" class="oc-nav-item">Matemática</a>
+        <a href="/pt/calculadora-metros-quadrados" class="oc-nav-item">Construção</a>
+        <a href="/pt/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/pt/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <a href="/de/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Auf Deutsch wechseln">DE</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar ferramentas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar ferramentas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegação móvel" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/pt/" class="oc-mobile-nav-link">Início</a>
+        <a href="/pt/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/pt/blog" class="oc-mobile-nav-link">Guias e Blog</a>
+        <a href="/pt/sitemap.html" class="oc-mobile-nav-link">Diretório de Ferramentas</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/pt/">Início</a><span>/</span>
+        <a href="/pt/calculadora-quitacao-emprestimo">Calculadoras de Dívidas e Empréstimos</a><span>/</span>
+        <span>Calculadora de Quitação de Dívidas</span>
+      </nav>
+      <header class="oc-hero"><h1>Calculadora de Quitação de Dívidas (Bola de Neve &amp; Avalanche)</h1><p>Cadastre múltiplas dívidas e compare Bola de Neve versus Avalanche lado a lado com exatamente o mesmo orçamento mensal.</p></header>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <section class="oc-tool-card" aria-label="Calculadora de Quitação de Dívidas (Bola de Neve &amp; Avalanche)">
+      <div id="debtError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field"><label for="extraBudget">Orçamento mensal adicional</label><input type="number" id="extraBudget" value="200" min="0" step="25"></div>
+        <div class="oc-field"><label for="debtCurrency">Moeda de exibição</label>
+          <select id="debtCurrency"><option value="$" selected>$ (USD)</option><option value="€">€ (EUR)</option><option value="£">£ (GBP)</option><option value="R$">R$ (BRL)</option></select>
+        </div>
+      </div>
+      <div class="oc-table-wrap">
+        <table class="oc-table">
+          <thead><tr><th>Nome da dívida</th><th>Saldo</th><th>Taxa anual (%)</th><th>Pagamento mínimo</th><th></th></tr></thead>
+          <tbody id="debtBody"></tbody>
+        </table>
+      </div>
+      <div class="oc-actions">
+        <button type="button" id="debtCalcBtn" class="oc-btn-primary">Comparar estratégias</button>
+        <button type="button" id="debtAddBtn" class="oc-btn-secondary">+ Adicionar dívida</button>
+        <button type="button" id="debtSampleBtn" class="oc-btn-secondary">Carregar exemplo</button>
+      </div>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box"><div class="oc-result-label">Dívida inicial total</div><div class="oc-result-value" id="dStart" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Orçamento mensal total</div><div class="oc-result-value" id="dBudget" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Prazo Bola de Neve</div><div class="oc-result-value" id="dSnowM" data-raw="0">0</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Juros Bola de Neve</div><div class="oc-result-value" id="dSnowI" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Prazo Avalanche</div><div class="oc-result-value" id="dAvalM" data-raw="0">0</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Juros Avalanche</div><div class="oc-result-value" id="dAvalI" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Diferença de juros (Avalanche vs Bola de Neve)</div><div class="oc-result-value" id="dSaved" data-raw="0">$0.00</div></div>
+      </div>
+      <p class="oc-disclaimer">Estimativa exclusivamente educacional com pagamentos mínimos fixos e capitalização mensal (Taxa / 12). Condições bancárias reais podem variar.</p>
+    </section>
+    <script>
+      (function () {
+        const SAMPLE = [["Cartão de Crédito A",2500,22.9,75],["Empréstimo Pessoal",6500,11.5,180],["Financiamento Auto",14000,6.8,320]];
+        const M = {"errNoDebt":"Informe pelo menos uma dívida ativa com saldo positivo.","errNeg":"Saldos, taxas, mínimos e orçamento adicional não podem ser negativos.","errUnpayable":"Aviso: O orçamento mensal não cobre os juros acumulados ou excede o limite de 1.200 meses (100 anos). Aumente o pagamento mensal.","monthsSuffix":"meses"};
+        const tbody = document.getElementById('debtBody');
+        function fmtMoney(sym, n) { const s = n < 0 ? '-' : ''; return s + sym + Math.abs(Number(n)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function addRow(name, bal, apr, min) {
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td><input type="text" class="d-name" value="' + (name || 'Debt') + '" aria-label="Valor de entrada"></td>' +
+            '<td><input type="number" class="d-bal" min="0" step="any" value="' + (bal !== undefined ? bal : 1000) + '" aria-label="Valor de entrada"></td>' +
+            '<td><input type="number" class="d-apr" min="0" max="100" step="0.1" value="' + (apr !== undefined ? apr : 15) + '" aria-label="Valor de entrada"></td>' +
+            '<td><input type="number" class="d-min" min="0" step="any" value="' + (min !== undefined ? min : 50) + '" aria-label="Valor de entrada"></td>' +
+            '<td><button type="button" class="oc-row-del">&times;</button></td>';
+          tr.querySelector('.oc-row-del').addEventListener('click', () => { tr.remove(); calcDebt(); });
+          tr.querySelectorAll('input').forEach(i => i.addEventListener('change', calcDebt));
+          tbody.appendChild(tr);
+        }
+        function loadSample() { tbody.innerHTML = ''; SAMPLE.forEach(s => addRow(s[0], s[1], s[2], s[3])); calcDebt(); }
+        function simulate(debtsIn, extraBudget, strategy) {
+          const debts = debtsIn.map((d, idx) => ({ ...d, idx, rem: d.bal }));
+          const totalBudget = debts.reduce((s, d) => s + d.min, 0) + extraBudget;
+          let months = 0, totalInt = 0, totalPaid = 0;
+          const MAX_MONTHS = 1200;
+          while (debts.some(d => d.rem > 1e-6) && months < MAX_MONTHS) {
+            months++;
+            for (const d of debts) {
+              if (d.rem > 1e-6) {
+                const intr = d.rem * (d.apr / 100 / 12);
+                d.rem += intr;
+                totalInt += intr;
+              }
+            }
+            let budgetLeft = totalBudget;
+            // Pay minimums first
+            for (const d of debts) {
+              if (d.rem > 1e-6) {
+                const pay = Math.min(d.rem, d.min, budgetLeft);
+                d.rem = Math.max(0, d.rem - pay);
+                budgetLeft -= pay;
+                totalPaid += pay;
+              }
+            }
+            // Priority order for remaining budget
+            const active = debts.filter(d => d.rem > 1e-6).sort((a, b) => {
+              if (strategy === 'snowball') return (a.rem - b.rem) || (b.apr - a.apr) || (a.idx - b.idx);
+              return (b.apr - a.apr) || (a.rem - b.rem) || (a.idx - b.idx);
+            });
+            for (const d of active) {
+              if (budgetLeft <= 1e-8) break;
+              const pay = Math.min(d.rem, budgetLeft);
+              d.rem = Math.max(0, d.rem - pay);
+              budgetLeft -= pay;
+              totalPaid += pay;
+            }
+          }
+          const unpayable = debts.some(d => d.rem > 1e-4);
+          return { months, totalInt, totalPaid, unpayable };
+        }
+        function calcDebt() {
+          const errEl = document.getElementById('debtError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const extra = Number(document.getElementById('extraBudget').value);
+          const sym = document.getElementById('debtCurrency').value;
+          if (!Number.isFinite(extra) || extra < 0) { errEl.textContent = M.errNeg; errEl.classList.add('visible'); return; }
+          const debts = [];
+          for (const tr of Array.from(tbody.querySelectorAll('tr'))) {
+            const bal = Number(tr.querySelector('.d-bal').value);
+            const apr = Number(tr.querySelector('.d-apr').value);
+            const min = Number(tr.querySelector('.d-min').value);
+            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(min) || bal < 0 || apr < 0 || min < 0) {
+              errEl.textContent = M.errNeg; errEl.classList.add('visible'); return;
+            }
+            if (bal > 0) debts.push({ name: tr.querySelector('.d-name').value || 'Debt', bal, apr, min });
+          }
+          if (debts.length === 0) { errEl.textContent = M.errNoDebt; errEl.classList.add('visible'); return; }
+          const totalStart = debts.reduce((s, d) => s + d.bal, 0);
+          const totalBudget = debts.reduce((s, d) => s + d.min, 0) + extra;
+          const snow = simulate(debts, extra, 'snowball');
+          const aval = simulate(debts, extra, 'avalanche');
+          if (snow.unpayable || aval.unpayable) {
+            errEl.textContent = M.errUnpayable; errEl.classList.add('visible'); return;
+          }
+          const setVal = (id, text, raw) => { const el = document.getElementById(id); el.textContent = text; el.setAttribute('data-raw', Number(raw).toFixed(2)); };
+          setVal('dStart', fmtMoney(sym, totalStart), totalStart);
+          setVal('dBudget', fmtMoney(sym, totalBudget), totalBudget);
+          setVal('dSnowM', snow.months + ' ' + M.monthsSuffix, snow.months);
+          setVal('dSnowI', fmtMoney(sym, snow.totalInt), snow.totalInt);
+          setVal('dAvalM', aval.months + ' ' + M.monthsSuffix, aval.months);
+          setVal('dAvalI', fmtMoney(sym, aval.totalInt), aval.totalInt);
+          setVal('dSaved', fmtMoney(sym, snow.totalInt - aval.totalInt), snow.totalInt - aval.totalInt);
+        }
+        document.getElementById('debtCalcBtn').addEventListener('click', calcDebt);
+        document.getElementById('debtAddBtn').addEventListener('click', () => { addRow('New Debt', 1500, 14.9, 50); calcDebt(); });
+        document.getElementById('debtSampleBtn').addEventListener('click', loadSample);
+        ['extraBudget', 'debtCurrency'].forEach(id => document.getElementById(id).addEventListener('change', calcDebt));
+        loadSample();
+      })();
+    </script>
+      <article class="oc-main-editorial oc2-card">
+
+      <section class="oc-content-section">
+        <h2>Como Funciona a Calculadora de Quitação de Dívidas</h2>
+        <p>Quando você possui múltiplos cartões ou empréstimos, comparar o método <strong>Bola de Neve</strong> (menor saldo primeiro para vitórias rápidas) com o método <strong>Avalanche</strong> (maior taxa de juros primeiro para economizar mais juros) mostra exatamente qual plano se adapta melhor à sua realidade. Ambas as simulações utilizam exatamente o mesmo orçamento mensal total e redirecionam automaticamente as parcelas liberadas para a próxima dívida prioritária.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Simulação Mensal, Desempate e Limites</h2>
+        <p>A cada mês o simulador calcula juros mensais (<code>Saldo × Taxa / 100 / 12</code>), aloca mínimos sem pagamento em excesso e direciona toda sobra para a dívida prioritária. Empates são resolvidos de forma determinística e dívidas impagáveis são sinalizadas com clareza no limite de 1.200 meses.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Bola de Neve vs. Avalanche: Como Escolher a Melhor Estratégia</h2>
+        <p>A economia comportamental comprova que manter a consistência vale mais do que um plano teoricamente perfeito que é abandonado no terceiro mês. Ao cadastrar seus saldos e taxas reais acima, confira primeiro o quadro <strong>Diferença de juros (Avalanche vs Bola de Neve)</strong>. Se o método Avalanche economizar apenas uma quantia pequena ao longo de anos enquanto o Bola de Neve elimina seu primeiro cartão meses antes, o ganho psicológico de ver contas sumindo pode manter sua disciplina firme. Já se você possui um saldo alto com juros elevados ao lado de um empréstimo pequeno com taxa baixa, o método Avalanche costuma gerar economia expressiva.</p>
+        <p>Teste também o efeito de acrescentar <code>$50</code> ou <code>$100</code> extras ao <strong>Orçamento mensal adicional</strong>: frequentemente, elevar um pouco o valor mensal economiza mais juros e corta mais meses do prazo do que a diferença isolada entre as duas estratégias. Manter uma pequena reserva de emergência durante o plano evita que imprevistos façam você recorrer novamente ao cartão de crédito.</p>
+        <p>Quando a última dívida for zerada, direcione todo esse orçamento mensal liberado para sua meta de poupança ou aposentadoria. Como sua família já está acostumada a viver sem esse valor mensal, a transição de pagar dívidas para construir patrimônio torna-se natural.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Regras da Simulação, Casos Extremos e Checklist Prático</h2>
+        <p>Ambas as simulações utilizam exatamente o mesmo orçamento mensal total (soma dos mínimos iniciais mais o orçamento adicional), sem nunca pagar em excesso nenhuma dívida. A cada mês calculam-se os juros (<code>Saldo × Taxa / 100 / 12</code>), pagam-se os mínimos e direciona-se toda sobra para a dívida prioritária, inclusive repassando eventuais sobras no mesmo mês quando uma dívida termina. Casos como dívida única, taxa 0%, saldos iguais, taxas iguais, orçamento extra zero e dívidas impagáveis (quando o orçamento não cobre os juros mensais) são tratados com total precisão e limite seguro de 1.200 meses, evitando loops infinitos ou <code>NaN</code>.</p>
+        <p>Antes de iniciar o primeiro mês, reúna seus extratos atualizados e confirme quatro dados por contrato: saldo devedor exato, taxa anual vigente, pagamento mínimo mensal e eventual fim de período promocional de juros reduzidos. Atualize a simulação sempre que receber renda extra ou quitar uma conta para manter seu cronograma sempre preciso.</p>
+        <p>Lembre-se de que ambos os métodos pressupõem não adicionar novas compras às dívidas em quitação e reinvestir integralmente cada parcela liberada na próxima dívida da fila. Em contratos com juros muito altos, vale ainda comparar uma troca de dívida na nossa calculadora de refinanciamento para acelerar ainda mais sua liberdade financeira.</p>
+        <p>Por ser totalmente neutra em moeda e transparente nas premissas, esta calculadora permite simular planos de quitação em reais, dólares, euros ou libras com clareza matemática do início ao fim.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Como os Juros Mensais Impactam Cartões e Empréstimos</h2>
+        <p>Entender como os juros mensais incidem sobre o saldo devedor explica por que pagar apenas o mínimo do cartão custa tão caro. Em um saldo de <code>$5.000</code> com taxa de <code>24%</code> ao ano (<code>2%</code> ao mês), acumulam-se <code>$100</code> de juros já no primeiro mês. Se o mínimo for <code>$125</code>, apenas <code>$25</code> reduzem o principal, arrastando a dívida por mais de seis anos. Acrescentar apenas <code>$100/mês</code> extras quintuplica a amortização logo no primeiro mês e corta anos do prazo.</p>
+        <p>Por isso Bola de Neve e Avalanche combinam dois motores poderosos: um orçamento adicional constante acima dos mínimos e o efeito cascata que transfere 100% de cada parcela quitada para a próxima dívida prioritária. Mesmo começando com <code>$50/mês</code> extras, o poder de pagamento mensal cresce continuamente a cada conta encerrada.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Dívidas a 0%, Empates e Planejamento Até Zerar Todas as Contas</h2>
+        <p>Quando existem parcelamentos sem juros (0%) ao lado de cartões com juros altos, o método Avalanche coloca automaticamente as dívidas a 0% no fim da fila para eliminar primeiro as taxas caras, enquanto o método Bola de Neve pode quitá-las antes caso representem o menor saldo. Fique atento a prazos promocionais para evitar juros retroativos.</p>
+        <p>Empates são resolvidos de forma determinística: saldos iguais no Bola de Neve priorizam a maior taxa; taxas iguais no Avalanche priorizam o menor saldo. Nenhuma dívida recebe pagamento acima do saldo devedor, sobras no mês de quitação migram imediatamente para a próxima conta e dívidas impagáveis são sinalizadas com segurança no limite de 1.200 meses.</p>
+        <p>Reúna seus extratos atuais, evite novas compras nos cartões em processo de quitação e revise seus saldos a cada trimestre. Assim que a última dívida for zerada, redirecione exatamente esse valor mensal liberado para metas de poupança ou investimentos, transformando o hábito de pagar dívidas em acúmulo acelerado de patrimônio líquido.</p>
+        <p>Comparar lado a lado prazo, juros totais e economia entre Bola de Neve e Avalanche substitui a incerteza por um cronograma financeiro concreto, transparente e totalmente realizável para sua família.</p>
+      </section>
+    
+
+<section class="oc-section-card">
+  <h2>Pagamentos mínimos, amortização negativa e velocidade de quitação</h2>
+  <p>Um erro muito comum nas finanças pessoais é acreditar que pagar o valor mínimo de cada fatura garante a redução constante da dívida. Na prática, o pagamento mínimo de cartões de crédito e linhas rotativas costuma representar apenas uma pequena fração do saldo. Quando os juros mensais superam o pagamento mínimo definido, ocorre a amortização negativa: os juros não pagos são incorporados ao saldo devedor e a dívida cresce continuamente em vez de diminuir. Nossa Calculadora de Quitação de Dívidas detecta automaticamente essa condição e sinaliza qualquer dívida impagável antes de projetar o cronograma.</p>
+  <p>A velocidade de quitação mede com que rapidez o saldo total cai à medida que cada contrato é encerrado. Tanto no método Bola de Neve quanto no método Avalanche, o orçamento mensal total destinado às dívidas permanece fixo do início ao fim. Assim que a primeira dívida é zerada, o valor da parcela mínima que era pago nela é somado integralmente ao orçamento extra direcionado à próxima dívida prioritária. Esse efeito cascata acelera a amortização do principal de forma exponencial na segunda metade do plano.</p>
+  <h3>Diretrizes práticas para definir o orçamento extra mensal</h3>
+  <ul>
+    <li><strong>Comece com um valor sustentável:</strong> Manter um aporte extra realista todos os meses traz resultados melhores do que estipular um valor alto demais que leve você a recorrer novamente ao crédito rotativo diante de imprevistos.</li>
+    <li><strong>Preserve uma reserva de emergência inicial:</strong> Ter um colchão financeiro líquido evita que despesas médicas ou consertos interrompam a sequência de pagamentos extras.</li>
+    <li><strong>Direcione receitas extraordinárias:</strong> Décimo terceiro salário, restituição de imposto de renda ou bônus podem ser simulados como redução direta do saldo para visualizar quantos meses e quanto de juros são economizados.</li>
+    <li><strong>Atenção às taxas rotativas:</strong> No Brasil, o rotativo do cartão e o cheque especial possuem juros elevados; priorizá-los no método Avalanche costuma gerar a maior economia financeira.</li>
+    <li><strong>Atualize o plano periodicamente:</strong> Renegociações ou mudanças nas taxas devem ser atualizadas na calculadora para manter a projeção sempre fiel à realidade.</li>
+  </ul>
+  <h3>Consolidação de dívidas versus quitação estruturada</h3>
+  <p>Muitas pessoas comparam o método Avalanche com um empréstimo de consolidação. Consolidar reúne várias parcelas em um único contrato com taxa menor, mas só vale a pena quando o Custo Efetivo Total (CET) é inferior aos juros projetados no plano atual e quando os cartões quitados não voltam a acumular novas compras parceladas. Utilize esta calculadora para comparar o total de juros das suas dívidas atuais com uma única linha consolidada antes de assinar qualquer contrato.</p>
+</section>
+
+<section class="oc-section-card">
+  <h2>Erros comuns ao quitar dívidas e como manter a disciplina até o fim</h2>
+  <p>Mesmo um plano matematicamente sólido pode perder ritmo quando despesas sazonais são esquecidas no orçamento. No Brasil, gastos previsíveis como IPVA, IPTU, material escolar e seguros anuais frequentemente levam famílias a recorrer novamente ao parcelamento do cartão ou ao cheque especial. Reservar mensalmente uma pequena fração desses custos anuais protege o seu orçamento extra e impede que novas dívidas surjam enquanto você quita as antigas.</p>
+  <h3>Checklist prático para colocar seu plano em ação</h3>
+  <ul>
+    <li><strong>Reúna os extratos atualizados:</strong> Anote o saldo devedor exato, a taxa de juros anual (CET) e o pagamento mínimo de cada contrato antes de iniciar a simulação.</li>
+    <li><strong>Negocie taxas antes de acelerar:</strong> Muitas instituições oferecem portabilidade de crédito ou descontos para liquidação antecipada; atualizar a taxa na calculadora mostra imediatamente o ganho financeiro.</li>
+    <li><strong>Automatize os pagamentos:</strong> Programe débitos ou transferências logo após o recebimento do salário para garantir que o orçamento extra seja direcionado à dívida prioritária.</li>
+    <li><strong>Comemore cada conta encerrada:</strong> Ao zerar a primeira dívida, transfira imediatamente o valor da parcela antiga para a próxima prioridade, mantendo a bola de neve ou a avalanche em movimento constante.</li>
+  </ul>
+  <p>Quando todas as dívidas forem liquidadas, o hábito de destinar um valor mensal fixo já estará consolidado. Direcionar esse mesmo fluxo para uma reserva de emergência robusta e investimentos de longo prazo acelera diretamente o crescimento do seu patrimônio líquido.</p>
+</section>
+      </article>
+    
+
+<section class="oc-faq-section" id="faq"><h2>Perguntas Frequentes sobre Bola de Neve e Avalanche de Dívidas</h2><div class="oc-faq-list"><details class="oc-faq-item"><summary>Qual é a diferença entre Bola de Neve e Avalanche?</summary><p>Bola de Neve prioriza o menor saldo para vitórias rápidas; Avalanche prioriza a maior taxa de juros para reduzir o juro total.</p></details>
+<details class="oc-faq-item"><summary>As duas estratégias usam o mesmo orçamento mensal?</summary><p>Sim. Ambas usam a soma de todos os mínimos iniciais mais o orçamento adicional.</p></details>
+<details class="oc-faq-item"><summary>O que acontece quando uma dívida é quitada?</summary><p>Seu pagamento mínimo é somado automaticamente ao orçamento da próxima dívida prioritária.</p></details>
+<details class="oc-faq-item"><summary>Como são resolvidos empates?</summary><p>Bola de Neve desempata pela maior taxa; Avalanche pelo menor saldo, depois ordem de entrada.</p></details>
+<details class="oc-faq-item"><summary>A calculadora aceita dívidas com 0% de juros?</summary><p>Sim, amortiza o principal exatamente sem erros.</p></details>
+<details class="oc-faq-item"><summary>E se o mínimo não cobrir os juros mensais?</summary><p>A simulação para com segurança no limite de 1.200 meses e exibe um alerta claro.</p></details>
+<details class="oc-faq-item"><summary>Posso simular apenas uma dívida ou orçamento extra 0?</summary><p>Sim, ambos os cenários funcionam normalmente.</p></details>
+<details class="oc-faq-item"><summary>Avalanche é sempre melhor que Bola de Neve?</summary><p>Avalanche economiza mais juros matematicamente, mas Bola de Neve ajuda a manter motivação com quitações rápidas.</p></details>
+<details class="oc-faq-item"><summary>Trocar a moeda faz conversão cambial?</summary><p>Não. Os cálculos são neutros em moeda; apenas o símbolo muda.</p></details>
+<details class="oc-faq-item"><summary>Multas por atraso ou taxas variáveis entram automaticamente?</summary><p>Não. O modelo usa taxas fixas e orçamento mensal constante como estimativa educacional.</p></details></div></section>
+<section class="oc-related-section"><h2>Calculadoras de Dívidas e Finanças Relacionadas</h2><div class="oc-related-grid"><a class="oc-related-card" href="/pt/calculadora-quitacao-emprestimo"><h3>Calculadora de Quitação de Empréstimo</h3><p>Veja como pagamentos extras aceleram um único contrato.</p></a>
+<a class="oc-related-card" href="/pt/calculadora-refinanciamento"><h3>Calculadora de Refinanciamento</h3><p>Avalie trocar sua dívida por juros menores.</p></a>
+<a class="oc-related-card" href="/pt/calculadora-patrimonio-liquido"><h3>Calculadora de Patrimônio Líquido</h3><p>Acompanhe ativos totais menos passivos totais.</p></a>
+<a class="oc-related-card" href="/pt/calculadora-meta-poupanca"><h3>Calculadora de Meta de Poupança</h3><p>Planeje seus aportes após quitar todas as dívidas.</p></a></div></section>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/pt/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Ferramentas e calculadoras precisas, gratuitas e de alta precisão online. Cada fórmula é verificada matematicamente e focada na privacidade.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Populares</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/pt/calculadora-amortizacao">Tabela de Amortização</a></li>
+            <li><a href="/pt/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/pt/calculadora-porcentagem">Calculadora de Porcentagem</a></li>
+            <li><a href="/pt/calculadora-margem-lucro">Margem de Lucro</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/temperature">Conversor de Temperatura</a></li>
+            <li><a href="/pt/currency">Conversor de Moedas</a></li>
+            <li><a href="/pt/length">Conversor de Comprimento</a></li>
+            <li><a href="/pt/weight-mass">Peso e Massa</a></li>
+            <li><a href="/pt/volume-capacity">Volume e Capacidade</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Informações e Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/about">Sobre o OmniConverter</a></li>
+            <li><a href="/pt/contact">Contato e Suporte</a></li>
+            <li><a href="/pt/privacy-policy">Política de Privacidade</a></li>
+            <li><a href="/pt/terms">Termos de Uso</a></li>
+            <li><a href="/pt/sitemap">Mapa do Site</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Todos os direitos reservados. Cálculos para fins informativos.</span>
+        <span>Plataforma independente de utilitários digitais de precisão.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menu de navegação";
+    const closeLbl = "Fechar menu de navegação";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

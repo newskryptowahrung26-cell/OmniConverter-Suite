@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Net Worth Calculator, Assets Minus Liabilities Balance Sheet | OmniConverter</title>
+  <meta name="description" content="Calculate your personal net worth by listing cash, savings, investments, retirement, real estate, vehicles, and debts. Includes category breakdown and ratio.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/net-worth-calculator">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/net-worth-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-patrimonio-neto">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/nettovermoegen-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-patrimonio-liquido">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/net-worth-calculator">
+  <meta property="og:title" content="Net Worth Calculator — Assets Minus Liabilities Balance Sheet | OmniConverter">
+  <meta property="og:description" content="Calculate your personal net worth by listing cash, savings, investments, retirement, real estate, vehicles, and debts. Includes category breakdown and ratio.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/net-worth-calculator">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Net Worth Calculator — Assets Minus Liabilities Balance Sheet | OmniConverter">
+  <meta name="twitter:description" content="Calculate your personal net worth by listing cash, savings, investments, retirement, real estate, vehicles, and debts. Includes category breakdown and ratio.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.6rem 0.72rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.95rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 0.75rem 0 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.6rem 1rem; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+    .oc-row-del { background: transparent; border: 1px solid #fecaca; color: #b91c1c; border-radius: 6px; padding: 0.25rem 0.55rem; cursor: pointer; font-weight: 700; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.9rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.79rem; color: var(--oc-muted, #475569); margin-bottom: 0.28rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.18rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-table-wrap { width: 100%; overflow-x: auto; margin-top: 0.75rem; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; }
+    .oc-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 480px; }
+    .oc-table th, .oc-table td { padding: 0.55rem 0.65rem; text-align: left; border-bottom: 1px solid var(--oc-border, #e2e8f0); }
+    .oc-table th { background: var(--oc-surface-alt, #f1f5f9); font-weight: 600; }
+    .oc-table input { width: 100%; min-width: 72px; box-sizing: border-box; padding: 0.42rem 0.5rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 8px; font-size: 0.88rem; }
+    .oc-two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul, .oc-content-section ol { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Net Worth Calculator",
+  "url": "https://www.omniconverter.co.uk/net-worth-calculator",
+  "description": "Calculate your personal net worth by listing cash, savings, investments, retirement, real estate, vehicles, and debts. Includes category breakdown and ratio.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.omniconverter.co.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Personal Finance Calculators",
+      "item": "https://www.omniconverter.co.uk/retirement-calculator"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Net Worth Calculator",
+      "item": "https://www.omniconverter.co.uk/net-worth-calculator"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the formula for net worth?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Net Worth = Total Assets minus Total Liabilities. Assets are everything you own with financial value; liabilities are all debts and obligations you owe."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can net worth be negative?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. If your total liabilities exceed your total assets—for example, due to student loans or a new mortgage—your net worth is negative and is displayed cleanly with a minus sign."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I enter home equity or full home value plus mortgage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter the full estimated market value under Real Estate and the full remaining mortgage balance under Mortgage Balances so the calculator computes equity accurately without double-counting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are category percentages calculated when totals are zero?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When Total Assets or Total Liabilities equals zero, percentage shares are reported as 0% / N/A rather than dividing by zero or displaying NaN."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add custom asset or liability categories?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click \"+ Add Custom Asset\" or \"+ Add Custom Liability\" to add as many custom rows as you need."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are negative numbers rejected in asset and liability fields?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Liabilities should be entered as positive balances; the calculator automatically subtracts Total Liabilities from Total Assets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I include vehicles at purchase price or current resale value?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Always use current estimated resale value, because vehicles depreciate over time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does changing the display currency convert exchange rates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Calculations are currency-neutral; enter all values in the same currency."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should I recalculate my net worth?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quarterly or semi-annually is ideal—frequent enough to track progress without reacting to daily market noise."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator account for future capital gains taxes on retirement or brokerage accounts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It computes pre-tax balance-sheet net worth based strictly on the figures you enter."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights & Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span>
+        <a href="/finance-calculators">Finance Calculators</a><span>/</span>
+        <span>Net Worth Calculator</span>
+      </nav>
+      <header class="oc-hero"><h1>Net Worth Calculator</h1><p>Track your personal balance sheet by entering assets and liabilities, with custom rows, category percentage breakdowns, and instant net worth calculation.</p></header>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <section class="oc-tool-card" aria-label="Net Worth Calculator">
+      <div id="nwError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field"><label for="nwCurrency">Display Currency</label>
+          <select id="nwCurrency"><option value="$" selected>$ (USD)</option><option value="€">€ (EUR)</option><option value="£">£ (GBP)</option><option value="R$">R$ (BRL)</option></select>
+        </div>
+      </div>
+      <div class="oc-two-col">
+        <div>
+          <h3 style="margin:0 0 0.5rem;">Assets (What You Own)</h3>
+          <div class="oc-table-wrap"><table class="oc-table"><tbody id="assetBody"></tbody></table></div>
+          <div class="oc-actions"><button type="button" id="addAssetBtn" class="oc-btn-secondary">+ Add Custom Asset</button></div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 0.5rem;">Liabilities (What You Owe)</h3>
+          <div class="oc-table-wrap"><table class="oc-table"><tbody id="liabBody"></tbody></table></div>
+          <div class="oc-actions"><button type="button" id="addLiabBtn" class="oc-btn-secondary">+ Add Custom Liability</button></div>
+        </div>
+      </div>
+      <div class="oc-actions">
+        <button type="button" id="nwCalcBtn" class="oc-btn-primary">Calculate Net Worth</button>
+        <button type="button" id="nwResetBtn" class="oc-btn-secondary">Reset Defaults</button>
+      </div>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box"><div class="oc-result-label">Total Assets</div><div class="oc-result-value" id="nwAssets" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Total Liabilities</div><div class="oc-result-value" id="nwLiabs" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Estimated Net Worth</div><div class="oc-result-value" id="nwNet" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Assets-to-Liabilities Ratio</div><div class="oc-result-value" id="nwRatio" data-raw="0">—</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Largest Asset</div><div class="oc-result-value" id="nwTopA" style="font-size:0.98rem;">—</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Largest Liability</div><div class="oc-result-value" id="nwTopL" style="font-size:0.98rem;">—</div></div>
+      </div>
+      <p class="oc-disclaimer">Educational balance-sheet estimate only, currency-neutral calculation without exchange-rate conversion, tax valuation, or professional financial advice.</p>
+    </section>
+    <script>
+      (function () {
+        const DEF_A = [["Cash & Checking",8500],["Savings Accounts",22000],["Investments (Stocks & Funds)",65000],["Retirement Accounts",95000],["Real Estate",320000],["Vehicles",18000],["Business Ownership",0],["Valuable Personal Property",5000],["Other Assets",0]];
+        const DEF_L = [["Mortgage Balances",210000],["Home Equity Loans",0],["Auto Loans",9500],["Student Loans",12000],["Credit Card Balances",2500],["Personal Loans",0],["Medical Debt",0],["Business Debt",0],["Other Liabilities",0]];
+        const M = {"errNeg":"Asset and liability values cannot be negative. Enter liabilities as positive balances."};
+        const aBody = document.getElementById('assetBody'), lBody = document.getElementById('liabBody');
+        function fmtMoney(sym, n) { const s = n < 0 ? '-' : ''; return s + sym + Math.abs(Number(n)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function addRow(tbody, label, val) {
+          const tr = document.createElement('tr');
+          tr.innerHTML = '<td><input type="text" class="nw-lbl" value="' + label + '" aria-label="Input value"></td><td><input type="number" class="nw-val" min="0" step="any" value="' + val + '" aria-label="Input value"></td><td><button type="button" class="oc-row-del">&times;</button></td>';
+          tr.querySelector('.oc-row-del').addEventListener('click', () => { tr.remove(); calcNW(); });
+          tr.querySelectorAll('input').forEach(i => i.addEventListener('change', calcNW));
+          tbody.appendChild(tr);
+        }
+        function loadDefaults() {
+          aBody.innerHTML = ''; lBody.innerHTML = '';
+          DEF_A.forEach(r => addRow(aBody, r[0], r[1]));
+          DEF_L.forEach(r => addRow(lBody, r[0], r[1]));
+          calcNW();
+        }
+        function calcNW() {
+          const errEl = document.getElementById('nwError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const sym = document.getElementById('nwCurrency').value;
+          const readList = (tb) => {
+            let cents = 0, topName = '—', topVal = 0;
+            for (const tr of Array.from(tb.querySelectorAll('tr'))) {
+              const raw = tr.querySelector('.nw-val').value.trim();
+              const v = raw === '' ? 0 : Number(raw);
+              if (!Number.isFinite(v) || v < 0) return null;
+              cents += Math.round(v * 100);
+              if (v > topVal) { topVal = v; topName = tr.querySelector('.nw-lbl').value.trim() || 'Item'; }
+            }
+            return { total: cents / 100, topName, topVal };
+          };
+          const A = readList(aBody), L = readList(lBody);
+          if (!A || !L) { errEl.textContent = M.errNeg; errEl.classList.add('visible'); return; }
+          const net = (Math.round(A.total * 100) - Math.round(L.total * 100)) / 100;
+          const setVal = (id, text, raw) => { const el = document.getElementById(id); el.textContent = text; if (raw !== undefined) el.setAttribute('data-raw', Number(raw).toFixed(2)); };
+          setVal('nwAssets', fmtMoney(sym, A.total), A.total);
+          setVal('nwLiabs', fmtMoney(sym, L.total), L.total);
+          setVal('nwNet', fmtMoney(sym, net), net);
+          setVal('nwRatio', L.total > 0 ? (A.total / L.total).toFixed(2) + 'x' : (A.total > 0 ? 'Debt-Free' : '0.00x'), L.total > 0 ? (A.total / L.total) : 0);
+          setVal('nwTopA', A.topVal > 0 ? A.topName + ' (' + ((A.topVal / A.total) * 100).toFixed(1) + '%)' : '—');
+          setVal('nwTopL', L.topVal > 0 ? L.topName + ' (' + ((L.topVal / L.total) * 100).toFixed(1) + '%)' : '—');
+        }
+        document.getElementById('addAssetBtn').addEventListener('click', () => { addRow(aBody, 'Custom Asset', 0); calcNW(); });
+        document.getElementById('addLiabBtn').addEventListener('click', () => { addRow(lBody, 'Custom Liability', 0); calcNW(); });
+        document.getElementById('nwCalcBtn').addEventListener('click', calcNW);
+        document.getElementById('nwResetBtn').addEventListener('click', loadDefaults);
+        document.getElementById('nwCurrency').addEventListener('change', calcNW);
+        loadDefaults();
+      })();
+    </script>
+      <article class="oc-main-editorial">
+
+      <section class="oc-content-section oc2-card oc-calc-grid">
+        <h2>How the Net Worth Calculator Works</h2>
+        <p>Your <strong>net worth</strong> is the single clearest snapshot of your overall financial position at a point in time. While income measures how much money flows in each month, net worth measures how much wealth you actually retain after subtracting everything you owe: <code>Net Worth = Total Assets − Total Liabilities</code>. Tracking this figure quarterly or annually shows whether your savings, investments, and debt repayments are genuinely moving you forward.</p>
+        <p>This global-first calculator organizes common asset categories (cash, checking, savings, investments, retirement accounts, real estate, vehicles, business ownership, valuable property, and other assets) alongside common liability categories (mortgages, home equity loans, auto loans, student loans, credit cards, personal loans, medical debt, business debt, and other liabilities). You can edit any value, add custom asset or liability rows, remove unused rows, and immediately inspect total assets, total liabilities, estimated net worth, category percentage shares, your largest asset and liability, and your assets-to-liabilities ratio.</p>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>Liquid vs. Non-Liquid Assets &amp; Avoiding Double-Counting</h2>
+        <p>Not all assets are equally accessible. <strong>Liquid assets</strong>, cash, checking, savings, and publicly traded funds, can be converted to cash quickly. <strong>Non-liquid assets</strong>, real estate, vehicles, and private business equity, contribute to net worth but take time and transaction costs to sell. To keep your balance sheet accurate, always enter current fair market value (not original purchase price) for property and vehicles, and never double-count: if your home is worth <code>$320,000</code> with a <code>$210,000</code> mortgage, enter <code>$320,000</code> under Real Estate and <code>$210,000</code> under Mortgage Balances, do not enter net equity <code>$110,000</code> as an asset while also listing the mortgage.</p>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>Interpreting Positive, Zero, and Negative Net Worth</h2>
+        <p>A <strong>positive net worth</strong> means your assets exceed your liabilities; a <strong>zero net worth</strong> means they are equal; and a <strong>negative net worth</strong> means your liabilities currently exceed your assets (common early in a career with student loans or a newly financed home). Rather than comparing yourself to generic benchmarks, focus on your own trend over time: every debt payment reduces liabilities and every deposit grows assets, moving net worth steadily upward.</p>
+      </section>
+    
+
+      <section class="oc-content-section oc2-card">
+        <h2>Worked Example: Reading Your Personal Balance Sheet</h2>
+        <p>Using the default sample entries above, Total Assets equal <code>$533,500.00</code> (Cash &amp; Checking <code>$8,500</code>, Savings <code>$22,000</code>, Investments <code>$65,000</code>, Retirement <code>$95,000</code>, Real Estate <code>$320,000</code>, Vehicles <code>$18,000</code>, Valuable Property <code>$5,000</code>) and Total Liabilities equal <code>$234,000.00</code> (Mortgage <code>$210,000</code>, Auto Loan <code>$9,500</code>, Student Loans <code>$12,000</code>, Credit Cards <code>$2,500</code>). Subtracting liabilities from assets gives an <strong>Estimated Net Worth of $299,500.00</strong> and an <strong>Assets-to-Liabilities Ratio of 2.28x</strong>. Real Estate is the largest asset (<code>59.98%</code> of total assets), and Mortgage Balances is the largest liability (<code>89.74%</code> of total liabilities).</p>
+        <p>Looking at category percentages immediately highlights concentration risk and liquidity. Even with nearly $300,000 in net worth, only <code>$30,500</code> is held in liquid cash and savings, while the majority sits in real estate and retirement accounts. Seeing both the headline net worth and the underlying category breakdown helps you balance long-term wealth building against short-term emergency liquidity.</p>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>Common Net Worth Calculation Mistakes to Avoid</h2>
+        <ul>
+          <li><strong>Double-Counting Home or Vehicle Equity:</strong> Always list full market value as an asset and full remaining loan balance as a liability, never list net equity alongside the loan.</li>
+          <li><strong>Overvaluing Depreciating Personal Items:</strong> Everyday furniture, electronics, and clothing generally have minimal resale value; include only genuinely valuable items (such as fine art, jewelry, or collectibles) at conservative resale estimates.</li>
+          <li><strong>Using Purchase Price Instead of Fair Market Value:</strong> Update property, vehicle, and investment balances to current realistic values each time you run your snapshot.</li>
+          <li><strong>Forgetting Hidden or Small Debts:</strong> Include buy-now-pay-later balances, medical payment plans, personal loans from family, and business credit lines so your balance sheet is honest and complete.</li>
+        </ul>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>How to Grow Your Net Worth Steadily Over Time</h2>
+        <p>Every financial action improves net worth in one of two ways: increasing assets (saving cash, investing, appreciating property) or decreasing liabilities (paying down credit cards, auto loans, student loans, and mortgages). Because both sides move the exact same formula (<code>Assets − Liabilities</code>), paying off <code>$10,000</code> of high-interest debt increases your net worth by <code>$10,000</code> just as much as adding <code>$10,000</code> to a savings account, while also eliminating future interest drag. Pairing this Net Worth Calculator with our Debt Snowball &amp; Avalanche Calculator and Savings Goal Calculator gives you a complete personal-finance dashboard.</p>
+      </section>
+    
+
+      <section class="oc-content-section oc2-card">
+        <h2>Building an Accurate Asset Inventory</h2>
+        <p>A reliable net worth statement starts with honest, up-to-date asset valuations. Group your holdings from most liquid to least liquid: first, cash, checking accounts, and high-yield savings accounts using exact current statement balances; second, taxable brokerage accounts (stocks, ETFs, bonds, mutual funds) and retirement accounts using current market value; third, real estate and vehicles using conservative, realistic market estimates rather than optimistic wish prices; and fourth, private business ownership or valuable personal property only when a verifiable resale market exists.</p>
+        <p>Using custom asset rows lets you separate joint household accounts from individual accounts, or track specific holdings such as emergency funds, education savings, or rental properties cleanly. Because the calculator uses exact cent-level integer arithmetic internally, adding dozens of decimal entries produces zero floating-point rounding drift.</p>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>Listing Every Liability Without Omissions</h2>
+        <p>On the liability side, include every financial obligation you would have to pay off if you liquidated your balance sheet today: primary and rental mortgages, home equity lines of credit, auto loans, student loans, revolving credit card balances, personal loans, medical payment plans, and business debts. Always enter liabilities as positive numbers, the calculator automatically subtracts Total Liabilities from Total Assets and rejects negative inputs so signs can never be inverted accidentally.</p>
+        <p>Once your snapshot is complete, check your <strong>Assets-to-Liabilities Ratio</strong>. A ratio above <code>2.0x</code> indicates strong balance-sheet resilience (at least two dollars of assets for every dollar of debt), while a ratio below <code>1.0x</code> corresponds to negative net worth and signals that debt reduction should be a top priority. Tracking both your headline net worth and your ratio every quarter turns personal finance from guesswork into measurable progress.</p>
+      </section>
+    
+
+<section class="oc-section-card">
+  <h2>How to Interpret Your Net Worth, Asset-to-Debt Ratio, and Financial Trajectory</h2>
+  <p>Net worth is a snapshot of your balance sheet at a single point in time, calculated by subtracting total liabilities from total assets. Because it captures both what you own and what you owe, net worth is a far more reliable indicator of long-term financial health than annual income alone. A high-earning household carrying heavy consumer debt and minimal investments can easily have a lower net worth than a moderate-income household that saves consistently and keeps debt low. Tracking your net worth quarterly or semi-annually turns an abstract number into a clear trend line.</p>
+  <p>Alongside your headline net worth figure, our calculator reports your total assets, total liabilities, and your asset-to-debt ratio. A ratio above 2.0x indicates that your assets are at least double your liabilities, providing a healthy solvency cushion. A ratio below 1.0x corresponds to negative net worth, which is common early in a career, especially for recent graduates with student loans or new homeowners with small down payments, and improves steadily as debts amortize and savings compound.</p>
+  <h3>Best Practices for Accurate Asset and Liability Valuation</h3>
+  <ul>
+    <li><strong>Use conservative market values for real estate and vehicles:</strong> Estimate your home using recent comparable sales rather than optimistic listing prices, and value cars using realistic private-party resale estimates since vehicles depreciate rapidly.</li>
+    <li><strong>Separate liquid vs. illiquid assets mentally:</strong> Cash, high-yield savings, and brokerage accounts can be accessed quickly, whereas home equity and retirement accounts carry transaction costs, early-withdrawal penalties, or tax consequences.</li>
+    <li><strong>Include every outstanding balance:</strong> Record the exact payoff balance of mortgages, auto loans, student loans, credit cards, buy-now-pay-later plans, and personal loans so your liabilities reflect true obligations.</li>
+    <li><strong>Ignore small personal belongings:</strong> Furniture, electronics, and clothing rarely hold reliable resale value; omitting them keeps your net worth statement grounded and conservative.</li>
+    <li><strong>Account for tax-deferred retirement balances realistically:</strong> Traditional 401(k) and IRA balances are reported at pre-tax market value in standard net worth statements, though you should remember that future withdrawals will be subject to income tax.</li>
+  </ul>
+  <h3>Using Net Worth Tracking to Guide Financial Decisions</h3>
+  <p>Every major financial decision, whether paying down high-interest debt, increasing retirement contributions, buying a home, or building an emergency fund, shows up on your personal balance sheet. Paying $1,000 toward credit card principal reduces cash by $1,000 and liabilities by $1,000, leaving net worth unchanged on day one while accelerating future net worth growth by eliminating ongoing interest charges. By updating your entries in this Net Worth Calculator every few months, you can measure real progress independently of short-term income fluctuations.</p>
+  <h3>Net Worth Benchmarks by Career Stage</h3>
+  <p>While individual goals vary widely by cost of living and family size, financial planners often look at net worth relative to annual income as a practical benchmark. Early in a career, building a positive net worth by clearing consumer debt and establishing an emergency fund is the primary milestone. By mid-career, consistent investing in diversified retirement and brokerage accounts alongside mortgage amortization typically shifts the balance sheet heavily toward appreciating assets. Approaching retirement, a strong asset-to-debt ratio and low fixed liabilities provide the flexibility needed to withdraw sustainably from your portfolio without selling investments during market downturns.</p>
+</section>
+
+      </article>
+    
+
+<section class="oc-faq-section" id="faq"><h2>Frequently Asked Questions About the Net Worth Calculator</h2><div class="oc-faq-list"><details class="oc-faq-item"><summary>What is the formula for net worth?</summary><p>Net Worth = Total Assets minus Total Liabilities. Assets are everything you own with financial value; liabilities are all debts and obligations you owe.</p></details>
+<details class="oc-faq-item"><summary>Can net worth be negative?</summary><p>Yes. If your total liabilities exceed your total assets, for example, due to student loans or a new mortgage, your net worth is negative and is displayed cleanly with a minus sign.</p></details>
+<details class="oc-faq-item"><summary>Should I enter home equity or full home value plus mortgage?</summary><p>Enter the full estimated market value under Real Estate and the full remaining mortgage balance under Mortgage Balances so the calculator computes equity accurately without double-counting.</p></details>
+<details class="oc-faq-item"><summary>How are category percentages calculated when totals are zero?</summary><p>When Total Assets or Total Liabilities equals zero, percentage shares are reported as 0% / N/A rather than dividing by zero or displaying NaN.</p></details>
+<details class="oc-faq-item"><summary>Can I add custom asset or liability categories?</summary><p>Yes. Click &quot;+ Add Custom Asset&quot; or &quot;+ Add Custom Liability&quot; to add as many custom rows as you need.</p></details>
+<details class="oc-faq-item"><summary>Why are negative numbers rejected in asset and liability fields?</summary><p>Liabilities should be entered as positive balances; the calculator automatically subtracts Total Liabilities from Total Assets.</p></details>
+<details class="oc-faq-item"><summary>Should I include vehicles at purchase price or current resale value?</summary><p>Always use current estimated resale value, because vehicles depreciate over time.</p></details>
+<details class="oc-faq-item"><summary>Does changing the display currency convert exchange rates?</summary><p>No. Calculations are currency-neutral; enter all values in the same currency.</p></details>
+<details class="oc-faq-item"><summary>How often should I recalculate my net worth?</summary><p>Quarterly or semi-annually is ideal, frequent enough to track progress without reacting to daily market noise.</p></details>
+<details class="oc-faq-item"><summary>Does this calculator account for future capital gains taxes on retirement or brokerage accounts?</summary><p>No. It computes pre-tax balance-sheet net worth based strictly on the figures you enter.</p></details></div></section>
+<section class="oc-related-section"><h2>Related Personal Finance Calculators</h2><div class="oc-related-grid"><a class="oc-related-card" href="/debt-snowball-calculator"><h3>Debt Snowball &amp; Avalanche Calculator</h3><p>Build a structured payoff plan to eliminate liabilities faster.</p></a>
+<a class="oc-related-card" href="/savings-goal-calculator"><h3>Savings Goal Calculator</h3><p>Plan periodic deposits to grow your liquid assets.</p></a>
+<a class="oc-related-card" href="/retirement-calculator"><h3>Retirement Calculator</h3><p>Project long-term retirement account growth.</p></a>
+<a class="oc-related-card" href="/down-payment-calculator"><h3>Down Payment Calculator</h3><p>Plan property equity and upfront cash requirements.</p></a></div></section>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

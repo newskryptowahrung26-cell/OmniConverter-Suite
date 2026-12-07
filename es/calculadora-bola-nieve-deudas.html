@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Bola de Nieve y Avalancha de Deudas, Comparar Estrategias | OmniConverter</title>
+  <meta name="description" content="Compara el método Bola de Nieve (menor saldo primero) frente a Avalancha (mayor tasa primero). Calcula orden de pago, meses hasta quedar libre de deudas e intereses ahorrados.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/es/calculadora-bola-nieve-deudas">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/debt-snowball-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-bola-nieve-deudas">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/schuldenabbau-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-quitacao-dividas">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/debt-snowball-calculator">
+  <meta property="og:title" content="Calculadora Bola de Nieve y Avalancha de Deudas — Comparar Estrategias | OmniConverter">
+  <meta property="og:description" content="Compara el método Bola de Nieve (menor saldo primero) frente a Avalancha (mayor tasa primero). Calcula orden de pago, meses hasta quedar libre de deudas e intereses ahorrados.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/es/calculadora-bola-nieve-deudas">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora Bola de Nieve y Avalancha de Deudas — Comparar Estrategias | OmniConverter">
+  <meta name="twitter:description" content="Compara el método Bola de Nieve (menor saldo primero) frente a Avalancha (mayor tasa primero). Calcula orden de pago, meses hasta quedar libre de deudas e intereses ahorrados.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.6rem 0.72rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.95rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 0.75rem 0 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.6rem 1rem; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+    .oc-row-del { background: transparent; border: 1px solid #fecaca; color: #b91c1c; border-radius: 6px; padding: 0.25rem 0.55rem; cursor: pointer; font-weight: 700; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.9rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.79rem; color: var(--oc-muted, #475569); margin-bottom: 0.28rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.18rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-table-wrap { width: 100%; overflow-x: auto; margin-top: 0.75rem; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; }
+    .oc-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 480px; }
+    .oc-table th, .oc-table td { padding: 0.55rem 0.65rem; text-align: left; border-bottom: 1px solid var(--oc-border, #e2e8f0); }
+    .oc-table th { background: var(--oc-surface-alt, #f1f5f9); font-weight: 600; }
+    .oc-table input { width: 100%; min-width: 72px; box-sizing: border-box; padding: 0.42rem 0.5rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 8px; font-size: 0.88rem; }
+    .oc-two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul, .oc-content-section ol { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora Bola de Nieve y Avalancha de Deudas",
+  "url": "https://www.omniconverter.co.uk/es/calculadora-bola-nieve-deudas",
+  "description": "Compara el método Bola de Nieve (menor saldo primero) frente a Avalancha (mayor tasa primero). Calcula orden de pago, meses hasta quedar libre de deudas e intereses ahorrados.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "es",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://www.omniconverter.co.uk/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculadoras de Deudas y Préstamos",
+      "item": "https://www.omniconverter.co.uk/es/calculadora-pago-prestamo"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Calculadora Bola de Nieve y Avalancha",
+      "item": "https://www.omniconverter.co.uk/es/calculadora-bola-nieve-deudas"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cuál es la diferencia entre Bola de Nieve y Avalancha?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bola de Nieve ataca primero el menor saldo para obtener victorias rápidas; Avalancha ataca primero la tasa de interés más alta para pagar menos intereses totales."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Ambas estrategias usan exactamente el mismo presupuesto mensual?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Ambas utilizan la suma de todos los mínimos iniciales más tu presupuesto adicional."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué ocurre cuando se liquida una deuda?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Su pago mínimo se transfiere automáticamente a la siguiente deuda prioritaria, acelerando el efecto cascada."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo se resuelven los empates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En Bola de Nieve por mayor tasa; en Avalancha por menor saldo, y luego por orden de entrada."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Admite deudas con 0% de interés?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, las deudas al 0% no generan interés mensual y amortizan capital de forma exacta."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué pasa si el pago mínimo no cubre los intereses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El simulador detecta que la deuda no puede pagarse dentro del límite de 1,200 meses y muestra una advertencia clara."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo calcular una sola deuda o presupuesto extra 0?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, funciona tanto con una sola deuda como con múltiples deudas y presupuesto adicional 0."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Es siempre mejor Avalancha que Bola de Nieve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Avalancha ahorra más intereses matemáticamente, pero Bola de Nieve ayuda a mantener la motivación con cierres tempranos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cambiar la moneda realiza conversión de divisas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Los cálculos son neutrales en moneda; solo cambia el símbolo mostrado."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Incluye comisiones por mora o tasas variables?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Modela tasas fijas y presupuestos mensuales constantes como estimación educativa."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/es/" class="oc-brand" aria-label="OmniConverter Inicio">
+        <img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegación Principal">
+        <a href="/es/calculadora-hipoteca" class="oc-nav-item">Finanzas</a>
+        <a href="/es/calculadora-imc" class="oc-nav-item">Salud</a>
+        <a href="/es/calculadora-porcentajes" class="oc-nav-item">Matemáticas</a>
+        <a href="/es/calculadora-metros-cuadrados" class="oc-nav-item">Construcción</a>
+        <a href="/es/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/es/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar herramientas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar herramientas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegación móvil" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/es/" class="oc-mobile-nav-link">Inicio</a>
+        <a href="/es/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/es/blog" class="oc-mobile-nav-link">Guías y Blog</a>
+        <a href="/es/sitemap.html" class="oc-mobile-nav-link">Directorio de Herramientas</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/es/">Inicio</a><span>/</span>
+        <a href="/es/calculadora-pago-prestamo">Calculadoras de Deudas y Préstamos</a><span>/</span>
+        <span>Calculadora Bola de Nieve y Avalancha</span>
+      </nav>
+      <header class="oc-hero"><h1>Calculadora Bola de Nieve y Avalancha de Deudas</h1><p>Introduce varias deudas y compara Bola de Nieve frente a Avalancha lado a lado con exactamente el mismo presupuesto mensual.</p></header>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <section class="oc-tool-card" aria-label="Calculadora Bola de Nieve y Avalancha de Deudas">
+      <div id="debtError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field"><label for="extraBudget">Presupuesto mensual adicional</label><input type="number" id="extraBudget" value="200" min="0" step="25"></div>
+        <div class="oc-field"><label for="debtCurrency">Moneda de visualización</label>
+          <select id="debtCurrency"><option value="$" selected>$ (USD)</option><option value="€">€ (EUR)</option><option value="£">£ (GBP)</option><option value="R$">R$ (BRL)</option></select>
+        </div>
+      </div>
+      <div class="oc-table-wrap">
+        <table class="oc-table">
+          <thead><tr><th>Nombre de la deuda</th><th>Saldo</th><th>Tasa anual (%)</th><th>Pago mínimo</th><th></th></tr></thead>
+          <tbody id="debtBody"></tbody>
+        </table>
+      </div>
+      <div class="oc-actions">
+        <button type="button" id="debtCalcBtn" class="oc-btn-primary">Comparar estrategias</button>
+        <button type="button" id="debtAddBtn" class="oc-btn-secondary">+ Añadir deuda</button>
+        <button type="button" id="debtSampleBtn" class="oc-btn-secondary">Cargar ejemplo</button>
+      </div>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box"><div class="oc-result-label">Deuda inicial total</div><div class="oc-result-value" id="dStart" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Presupuesto mensual total</div><div class="oc-result-value" id="dBudget" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Tiempo Bola de Nieve</div><div class="oc-result-value" id="dSnowM" data-raw="0">0</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Interés Bola de Nieve</div><div class="oc-result-value" id="dSnowI" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Tiempo Avalancha</div><div class="oc-result-value" id="dAvalM" data-raw="0">0</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Interés Avalancha</div><div class="oc-result-value" id="dAvalI" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Diferencia de interés (Avalancha vs Bola de Nieve)</div><div class="oc-result-value" id="dSaved" data-raw="0">$0.00</div></div>
+      </div>
+      <p class="oc-disclaimer">Estimación únicamente educativa basada en pagos mínimos fijos y capitalización mensual (Tasa / 12). Las condiciones bancarias reales pueden variar.</p>
+    </section>
+    <script>
+      (function () {
+        const SAMPLE = [["Tarjeta de Crédito A",2500,22.9,75],["Préstamo Personal",6500,11.5,180],["Préstamo de Auto",14000,6.8,320]];
+        const M = {"errNoDebt":"Introduce al menos una deuda activa con saldo positivo.","errNeg":"Los saldos, tasas, pagos mínimos y presupuesto adicional no pueden ser negativos.","errUnpayable":"Aviso: El presupuesto mensual no cubre los intereses acumulados o supera el límite de simulación de 1,200 meses (100 años). Aumenta el pago mensual.","monthsSuffix":"meses"};
+        const tbody = document.getElementById('debtBody');
+        function fmtMoney(sym, n) { const s = n < 0 ? '-' : ''; return s + sym + Math.abs(Number(n)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function addRow(name, bal, apr, min) {
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td><input type="text" class="d-name" value="' + (name || 'Debt') + '" aria-label="Valor de entrada"></td>' +
+            '<td><input type="number" class="d-bal" min="0" step="any" value="' + (bal !== undefined ? bal : 1000) + '" aria-label="Valor de entrada"></td>' +
+            '<td><input type="number" class="d-apr" min="0" max="100" step="0.1" value="' + (apr !== undefined ? apr : 15) + '" aria-label="Valor de entrada"></td>' +
+            '<td><input type="number" class="d-min" min="0" step="any" value="' + (min !== undefined ? min : 50) + '" aria-label="Valor de entrada"></td>' +
+            '<td><button type="button" class="oc-row-del">&times;</button></td>';
+          tr.querySelector('.oc-row-del').addEventListener('click', () => { tr.remove(); calcDebt(); });
+          tr.querySelectorAll('input').forEach(i => i.addEventListener('change', calcDebt));
+          tbody.appendChild(tr);
+        }
+        function loadSample() { tbody.innerHTML = ''; SAMPLE.forEach(s => addRow(s[0], s[1], s[2], s[3])); calcDebt(); }
+        function simulate(debtsIn, extraBudget, strategy) {
+          const debts = debtsIn.map((d, idx) => ({ ...d, idx, rem: d.bal }));
+          const totalBudget = debts.reduce((s, d) => s + d.min, 0) + extraBudget;
+          let months = 0, totalInt = 0, totalPaid = 0;
+          const MAX_MONTHS = 1200;
+          while (debts.some(d => d.rem > 1e-6) && months < MAX_MONTHS) {
+            months++;
+            for (const d of debts) {
+              if (d.rem > 1e-6) {
+                const intr = d.rem * (d.apr / 100 / 12);
+                d.rem += intr;
+                totalInt += intr;
+              }
+            }
+            let budgetLeft = totalBudget;
+            // Pay minimums first
+            for (const d of debts) {
+              if (d.rem > 1e-6) {
+                const pay = Math.min(d.rem, d.min, budgetLeft);
+                d.rem = Math.max(0, d.rem - pay);
+                budgetLeft -= pay;
+                totalPaid += pay;
+              }
+            }
+            // Priority order for remaining budget
+            const active = debts.filter(d => d.rem > 1e-6).sort((a, b) => {
+              if (strategy === 'snowball') return (a.rem - b.rem) || (b.apr - a.apr) || (a.idx - b.idx);
+              return (b.apr - a.apr) || (a.rem - b.rem) || (a.idx - b.idx);
+            });
+            for (const d of active) {
+              if (budgetLeft <= 1e-8) break;
+              const pay = Math.min(d.rem, budgetLeft);
+              d.rem = Math.max(0, d.rem - pay);
+              budgetLeft -= pay;
+              totalPaid += pay;
+            }
+          }
+          const unpayable = debts.some(d => d.rem > 1e-4);
+          return { months, totalInt, totalPaid, unpayable };
+        }
+        function calcDebt() {
+          const errEl = document.getElementById('debtError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const extra = Number(document.getElementById('extraBudget').value);
+          const sym = document.getElementById('debtCurrency').value;
+          if (!Number.isFinite(extra) || extra < 0) { errEl.textContent = M.errNeg; errEl.classList.add('visible'); return; }
+          const debts = [];
+          for (const tr of Array.from(tbody.querySelectorAll('tr'))) {
+            const bal = Number(tr.querySelector('.d-bal').value);
+            const apr = Number(tr.querySelector('.d-apr').value);
+            const min = Number(tr.querySelector('.d-min').value);
+            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(min) || bal < 0 || apr < 0 || min < 0) {
+              errEl.textContent = M.errNeg; errEl.classList.add('visible'); return;
+            }
+            if (bal > 0) debts.push({ name: tr.querySelector('.d-name').value || 'Debt', bal, apr, min });
+          }
+          if (debts.length === 0) { errEl.textContent = M.errNoDebt; errEl.classList.add('visible'); return; }
+          const totalStart = debts.reduce((s, d) => s + d.bal, 0);
+          const totalBudget = debts.reduce((s, d) => s + d.min, 0) + extra;
+          const snow = simulate(debts, extra, 'snowball');
+          const aval = simulate(debts, extra, 'avalanche');
+          if (snow.unpayable || aval.unpayable) {
+            errEl.textContent = M.errUnpayable; errEl.classList.add('visible'); return;
+          }
+          const setVal = (id, text, raw) => { const el = document.getElementById(id); el.textContent = text; el.setAttribute('data-raw', Number(raw).toFixed(2)); };
+          setVal('dStart', fmtMoney(sym, totalStart), totalStart);
+          setVal('dBudget', fmtMoney(sym, totalBudget), totalBudget);
+          setVal('dSnowM', snow.months + ' ' + M.monthsSuffix, snow.months);
+          setVal('dSnowI', fmtMoney(sym, snow.totalInt), snow.totalInt);
+          setVal('dAvalM', aval.months + ' ' + M.monthsSuffix, aval.months);
+          setVal('dAvalI', fmtMoney(sym, aval.totalInt), aval.totalInt);
+          setVal('dSaved', fmtMoney(sym, snow.totalInt - aval.totalInt), snow.totalInt - aval.totalInt);
+        }
+        document.getElementById('debtCalcBtn').addEventListener('click', calcDebt);
+        document.getElementById('debtAddBtn').addEventListener('click', () => { addRow('New Debt', 1500, 14.9, 50); calcDebt(); });
+        document.getElementById('debtSampleBtn').addEventListener('click', loadSample);
+        ['extraBudget', 'debtCurrency'].forEach(id => document.getElementById(id).addEventListener('change', calcDebt));
+        loadSample();
+      })();
+    </script>
+      <article class="oc-main-editorial">
+
+      <section class="oc-content-section oc2-card oc-calc-grid">
+        <h2>Cómo Funciona la Calculadora de Bola de Nieve y Avalancha</h2>
+        <p>Cuando pagas varias tarjetas de crédito, préstamos personales o créditos automotrices al mismo tiempo, decidir a qué deuda destinar tu dinero extra cada mes puede ahorrarte miles en intereses. Los dos métodos más reconocidos son la <strong>Bola de Nieve</strong> (prioriza el menor saldo pendiente para lograr victorias rápidas) y la <strong>Avalancha</strong> (prioriza la tasa de interés anual más alta para minimizar el interés total). En ambos métodos pagas los mínimos de todas tus deudas y concentras el presupuesto restante en la deuda prioritaria; al liquidarla, su cuota mínima se suma al presupuesto para acelerar la siguiente.</p>
+        <p>Esta calculadora ejecuta exactamente la misma simulación mes a mes para ambas estrategias usando el mismo presupuesto mensual total, evitando comparaciones sesgadas y mostrando meses hasta quedar libre de deudas, interés total, monto total pagado y orden exacto de liquidación.</p>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>Reglas de Asignación Mensual y Desempate Determinista</h2>
+        <p>En cada ciclo mensual se calcula el interés devengado (<code>Saldo × Tasa / 100 / 12</code>), se cubren los mínimos sin sobrepagar ninguna cuenta y se aplica todo el excedente disponible a la deuda prioritaria. Si una deuda se liquida a mitad de mes, el saldo sobrante del presupuesto pasa inmediatamente a la siguiente deuda en el mismo mes. Los empates en Bola de Nieve se resuelven por mayor tasa; los empates en Avalancha, por menor saldo. Si el presupuesto no alcanza para cubrir los intereses, la simulación se detiene de forma segura en el límite de 1,200 meses y muestra un aviso claro.</p>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>Ejemplo Práctico y Errores Comunes</h2>
+        <p>Con tres deudas que suman <code>$23,000</code>, mínimos de <code>$575/mes</code> y <code>$200/mes</code> adicionales (<code>$775/mes</code> en total), concentrar el efecto cascada liquida todo en aproximadamente 34 meses. Evita gastar las cuotas liberadas al cancelar una tarjeta, vigila deudas cuyo pago mínimo no cubra el interés mensual y no añadas nuevos cargos mientras aplicas el plan.</p>
+      </section>
+    
+
+      <section class="oc-content-section oc2-card">
+        <h2>Bola de Nieve vs. Avalancha: Cómo Elegir la Estrategia Adecuada</h2>
+        <p>La economía conductual demuestra que la constancia vale más que una optimización teórica que se abandona al tercer mes. Al introducir tus saldos y tasas reales en la calculadora superior, observa primero la tarjeta de <strong>Diferencia de interés (Avalancha vs Bola de Nieve)</strong>. Si Avalancha ahorra apenas $100 a lo largo de varios años mientras Bola de Nieve elimina tu primera tarjeta seis meses antes, Bola de Nieve puede darte el impulso psicológico necesario para no rendirte. En cambio, si tienes una tarjeta grande al 24% anual junto a un préstamo pequeño al 6%, Avalancha puede ahorrarte miles de dólares en intereses.</p>
+        <p>Prueba también qué sucede al sumar solo <code>$50</code> o <code>$100</code> adicionales a tu <strong>Presupuesto mensual adicional</strong>: con frecuencia, aumentar ligeramente el presupuesto mensual recorta más meses y ahorra más intereses que la propia diferencia entre estrategias. Mantener un pequeño fondo de emergencia evita que un gasto imprevisto te obligue a endeudarte de nuevo mientras sigues el plan.</p>
+        <p>Cuando liquides la última deuda, redirige ese presupuesto mensual liberado directamente a tus metas de ahorro o inversión. Como tu presupuesto familiar ya está acostumbrado a vivir sin ese dinero, dar el salto de pagar deudas a construir patrimonio resulta natural y sostenible.</p>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>Reglas de Simulación, Casos Extremos y Lista de Verificación</h2>
+        <p>Este simulador maneja con precisión todos los escenarios prácticos: una sola deuda, múltiples deudas con saldos o tasas iguales, deudas al 0% de interés, presupuesto adicional cero, pagos mínimos superiores al saldo (evitando cualquier sobrepago) y deudas impagables donde el presupuesto no cubre el interés mensual. En ese último caso, la simulación se detiene de forma segura al límite de 1,200 meses y emite un aviso claro sin producir bucles infinitos ni errores <code>NaN</code>.</p>
+        <p>Antes de comenzar tu plan, reúne tus estados de cuenta más recientes y verifica cuatro datos por cada obligación: saldo pendiente exacto, tasa anual vigente (APR), pago mínimo mensual y fecha de vencimiento de cualquier tasa promocional al 0%. Actualiza tus números cada trimestre o cuando recibas ingresos extraordinarios para mantener tu orden de pago y fecha libre de deudas siempre al día.</p>
+        <p>Recuerda que tanto Bola de Nieve como Avalancha asumen que no se añaden nuevos cargos a las cuentas en proceso de liquidación y que cada cuota mínima liberada se transfiere íntegramente a la siguiente deuda prioritaria. Mantener esa disciplina mes tras mes es el verdadero motor del efecto cascada que acorta años de intereses bancarios.</p>
+        <p>Asimismo, si alguna de tus deudas presenta una tasa muy elevada, puedes complementar este análisis con nuestra calculadora de refinanciamiento para comprobar si consolidar o reducir la tasa acelera todavía más tu camino hacia la libertad financiera.</p>
+      </section>
+    
+
+      <section class="oc-content-section oc2-card">
+        <h2>Cómo Funciona la Acumulación de Intereses en Tarjetas y Préstamos</h2>
+        <p>Comprender cómo se acumulan los intereses mensuales explica por qué resulta tan difícil liquidar tarjetas de crédito pagando solo el mínimo. Supongamos una tarjeta con saldo de <code>$5,000</code> al <code>24%</code> anual (<code>2%</code> mensual): en el Mes 1 se generan <code>$100</code> de intereses antes de reducir un solo dólar de capital. Si el pago mínimo es <code>$125</code>, apenas <code>$25</code> reducen la deuda real, lo que alarga el pago más de seis años y duplica el costo original. En cambio, añadir solo <code>$100/mes</code> multiplica por cinco la amortización de capital desde el primer mes.</p>
+        <p>Por eso tanto la Bola de Nieve como la Avalancha se apoyan en dos motores simultáneos: un presupuesto mensual adicional constante por encima de los mínimos y el efecto cascada que transfiere el 100% de cada cuota liberada a la siguiente deuda prioritaria. Incluso empezando con <code>$50/mes</code> adicionales, la fuerza de pago mensual crece con cada cuenta saldada hasta acelerar drásticamente la fecha libre de deudas.</p>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>Deudas al 0%, Empates y Planificación sin Sorpresas</h2>
+        <p>Si tienes una compra a meses sin intereses (0% APR) junto con tarjetas al 20% anual, la estrategia Avalancha coloca automáticamente la deuda al 0% al final de la fila mientras ataca las tasas caras primero. En cambio, la Bola de Nieve puede liquidarla antes si es el saldo más pequeño. Revisa siempre si alguna promoción sin intereses tiene fecha límite con intereses diferidos para evitar cargos retroactivos.</p>
+        <p>Cuando dos deudas tienen el mismo saldo en Bola de Nieve, el simulador prioriza la de mayor tasa; cuando tienen la misma tasa en Avalancha, prioriza la de menor saldo. Además, el simulador verifica que ninguna deuda reciba pagos por encima de su saldo restante y detecta automáticamente configuraciones impagables donde el presupuesto mensual no alcanza para cubrir los intereses devengados.</p>
+        <p>Combinar este plan con un presupuesto doméstico claro, evitar nuevos cargos en tarjetas en liquidación y revisar tus saldos cada trimestre te ofrece una ruta transparente, medible y realista para recuperar tu tranquilidad financiera. Una vez canceladas todas tus obligaciones, redirigir exactamente la misma cantidad mensual hacia ahorros e inversiones acelera la construcción de tu patrimonio neto sin exigir ningún sacrificio adicional en tu estilo de vida diario.</p>
+        <p>Compara ambos métodos con tus números reales hoy mismo: conocer con exactitud cuántos meses y cuántos dólares de interés separan la Bola de Nieve de la Avalancha convierte la ansiedad financiera en un calendario concreto y alcanzable.</p>
+      </section>
+    
+
+<section class="oc-section-card">
+  <h2>Pagos mínimos, amortización negativa y velocidad de liquidación</h2>
+  <p>Un error muy frecuente en las finanzas personales es suponer que abonar el pago mínimo de cada estado de cuenta garantiza una reducción constante del saldo. En la práctica, muchos emisores fijan el pago mínimo en un pequeño porcentaje del capital más los intereses del mes, o en una cuota fija reducida. Si una cuenta tiene una tasa anual efectiva (TAE / APR) elevada y el pago mínimo resulta inferior al interés mensual generado, se produce amortización negativa: el interés no cubierto se suma al capital y la deuda crece mes tras mes en lugar de disminuir. Nuestra Calculadora de Bola de Nieve y Avalancha detecta automáticamente esta situación y alerta sobre cualquier deuda impagable antes de proyectar el calendario.</p>
+  <p>La velocidad de liquidación describe qué tan rápido cae su deuda total conforme cierra cada cuenta individual. Tanto en el método Bola de Nieve como en el método Avalancha, su presupuesto mensual total para deudas permanece constante de principio a fin. En cuanto la primera deuda llega a cero, su antiguo pago mínimo se suma al presupuesto extra destinado a la siguiente cuenta prioritaria. Este efecto cascada acelera el pago del capital de forma compuesta: aunque los primeros meses parezcan lentos, en el tramo final del plan el capital se reduce varias veces más rápido que al inicio.</p>
+  <h3>Consejos prácticos para definir su presupuesto extra mensual</h3>
+  <ul>
+    <li><strong>Elija una cifra sostenible:</strong> Aportar una cantidad extra realista cada mes produce mejores resultados que fijar una meta demasiado agresiva que le obligue a usar de nuevo la tarjeta ante cualquier imprevisto.</li>
+    <li><strong>Mantenga un fondo de emergencia inicial:</strong> Contar con una reserva líquida básica evita que una reparación o gasto médico interrumpa la cadena de pagos adicionales.</li>
+    <li><strong>Aproveche ingresos extraordinarios:</strong> Devoluciones fiscales, bonos o ingresos adicionales pueden simularse reduciendo el saldo inicial para comprobar cuántos meses y cuánto interés ahorra.</li>
+    <li><strong>Vigile las promociones al 0%:</strong> Si dispone de una transferencia de saldo con tasa promocional temporal, verifique que su estrategia liquide esa cuenta antes de que comience el interés ordinario.</li>
+    <li><strong>Actualice las tasas variables:</strong> Revisar el calendario cada trimestre le permite adaptar el plan si cambian las tasas de interés de sus tarjetas o líneas de crédito.</li>
+  </ul>
+  <h3>Consolidación de deudas frente a un plan estructurado</h3>
+  <p>Muchas personas comparan el método Avalancha con un préstamo de consolidación. Consolidar simplifica la gestión en una sola cuota mensual y puede reducir la tasa promedio ponderada, pero solo conviene si las comisiones de apertura son inferiores al ahorro en intereses y si evita volver a endeudarse en las tarjetas liquidadas. Puede ingresar sus deudas actuales y luego compararlas con una sola fila consolidada en esta calculadora para verificar el ahorro real antes de contratar un nuevo crédito.</p>
+</section>
+
+      </article>
+    
+
+<section class="oc-faq-section" id="faq"><h2>Preguntas Frecuentes sobre Bola de Nieve y Avalancha de Deudas</h2><div class="oc-faq-list"><details class="oc-faq-item"><summary>¿Cuál es la diferencia entre Bola de Nieve y Avalancha?</summary><p>Bola de Nieve ataca primero el menor saldo para obtener victorias rápidas; Avalancha ataca primero la tasa de interés más alta para pagar menos intereses totales.</p></details>
+<details class="oc-faq-item"><summary>¿Ambas estrategias usan exactamente el mismo presupuesto mensual?</summary><p>Sí. Ambas utilizan la suma de todos los mínimos iniciales más tu presupuesto adicional.</p></details>
+<details class="oc-faq-item"><summary>¿Qué ocurre cuando se liquida una deuda?</summary><p>Su pago mínimo se transfiere automáticamente a la siguiente deuda prioritaria, acelerando el efecto cascada.</p></details>
+<details class="oc-faq-item"><summary>¿Cómo se resuelven los empates?</summary><p>En Bola de Nieve por mayor tasa; en Avalancha por menor saldo, y luego por orden de entrada.</p></details>
+<details class="oc-faq-item"><summary>¿Admite deudas con 0% de interés?</summary><p>Sí, las deudas al 0% no generan interés mensual y amortizan capital de forma exacta.</p></details>
+<details class="oc-faq-item"><summary>¿Qué pasa si el pago mínimo no cubre los intereses?</summary><p>El simulador detecta que la deuda no puede pagarse dentro del límite de 1,200 meses y muestra una advertencia clara.</p></details>
+<details class="oc-faq-item"><summary>¿Puedo calcular una sola deuda o presupuesto extra 0?</summary><p>Sí, funciona tanto con una sola deuda como con múltiples deudas y presupuesto adicional 0.</p></details>
+<details class="oc-faq-item"><summary>¿Es siempre mejor Avalancha que Bola de Nieve?</summary><p>Avalancha ahorra más intereses matemáticamente, pero Bola de Nieve ayuda a mantener la motivación con cierres tempranos.</p></details>
+<details class="oc-faq-item"><summary>¿Cambiar la moneda realiza conversión de divisas?</summary><p>No. Los cálculos son neutrales en moneda; solo cambia el símbolo mostrado.</p></details>
+<details class="oc-faq-item"><summary>¿Incluye comisiones por mora o tasas variables?</summary><p>No. Modela tasas fijas y presupuestos mensuales constantes como estimación educativa.</p></details></div></section>
+<section class="oc-related-section"><h2>Calculadoras de Deudas y Finanzas Relacionadas</h2><div class="oc-related-grid"><a class="oc-related-card" href="/es/calculadora-pago-prestamo"><h3>Calculadora de Pago de Préstamo</h3><p>Comprueba cómo los abonos extras aceleran un préstamo.</p></a>
+<a class="oc-related-card" href="/es/calculadora-refinanciamiento"><h3>Calculadora de Refinanciamiento</h3><p>Compara refinanciar a una tasa menor o plazo más corto.</p></a>
+<a class="oc-related-card" href="/es/calculadora-patrimonio-neto"><h3>Calculadora de Patrimonio Neto</h3><p>Calcula activos totales menos pasivos totales.</p></a>
+<a class="oc-related-card" href="/es/calculadora-meta-ahorro"><h3>Calculadora de Meta de Ahorro</h3><p>Planifica tus ahorros al terminar de pagar tus deudas.</p></a></div></section>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/es/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Herramientas y calculadoras precisas, gratuitas y de alta precisión en línea. Cada fórmula está verificada matemáticamente y orientada a la privacidad.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Destacadas</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/es/calculadora-amortizacion">Tabla de Amortización</a></li>
+            <li><a href="/es/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/es/calculadora-porcentajes">Calculadora de Porcentajes</a></li>
+            <li><a href="/es/calculadora-margen">Calculadora de Margen</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/temperature">Convertidor de Temperatura</a></li>
+            <li><a href="/es/currency">Convertidor de Divisas</a></li>
+            <li><a href="/es/length">Convertidor de Longitud</a></li>
+            <li><a href="/es/weight-mass">Peso y Masa</a></li>
+            <li><a href="/es/volume-capacity">Volumen y Capacidad</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Información y Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/about">Acerca de OmniConverter</a></li>
+            <li><a href="/es/contact">Contacto y Soporte</a></li>
+            <li><a href="/es/privacy-policy">Política de Privacidad</a></li>
+            <li><a href="/es/terms">Términos de Servicio</a></li>
+            <li><a href="/es/sitemap">Mapa del Sitio</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Todos los derechos reservados. Cálculos con fines informativos.</span>
+        <span>Plataforma independiente de utilidades digitales de precisión.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menú de navegación";
+    const closeLbl = "Cerrar menú de navegación";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

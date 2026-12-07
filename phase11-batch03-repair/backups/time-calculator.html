@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Calculator: Add & Subtract Hours, Minutes and Seconds</title>
+  <meta name="description" content="Add and subtract hours, minutes, and seconds online. Calculate total durations, time cards, and elapsed times with our free time calculator.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/time-calculator">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.omniconverter.co.uk/time-calculator#webpage",
+        "url": "https://www.omniconverter.co.uk/time-calculator",
+        "name": "Time Calculator: Add & Subtract Hours, Minutes and Seconds",
+        "isPartOf": {
+          "@id": "https://www.omniconverter.co.uk/#website"
+        },
+        "inLanguage": "en-GB",
+        "dateModified": "2026-11-27"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://www.omniconverter.co.uk/time-calculator#app",
+        "name": "Time Calculator",
+        "url": "https://www.omniconverter.co.uk/time-calculator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": "Time Calculator; client-side precision calculations, zero server storage, complete privacy",
+        "publisher": {
+          "@id": "https://www.omniconverter.co.uk/#organization"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.omniconverter.co.uk/time-calculator#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.omniconverter.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Time Calculator"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="oc-bg-body">
+  <!-- Standard VIP Header Component -->
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <svg class="oc-brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 12c-2-2.5-4-4-6.5-4A4.5 4.5 0 1 0 1 12.5 4.5 4.5 0 0 0 5.5 17c2.5 0 4.5-1.5 6.5-4 2 2.5 4 4 6.5 4a4.5 4.5 0 1 0 4.5-4.5 4.5 4.5 0 0 0-4.5-4.5c-2.5 0-4.5 1.5-6.5 4z"></path>
+        </svg>
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/#finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/#health-calculators" class="oc-nav-item">Health</a>
+        <a href="/#math-calculators" class="oc-nav-item">Math</a>
+        <a href="/#construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/#converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="oc-calc-container">
+    <!-- Breadcrumb Navigation -->
+    <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/#calculators">Date & Time</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <span style="color:var(--vip-text-headline); font-weight:600;">Time Calculator</span>
+    </nav>
+
+    <!-- Header Section -->
+    <div class="oc-calc-header">
+      <h1 class="oc-calc-title">Time Calculator</h1>
+      <p class="oc-calc-desc">Add and subtract hours, minutes, and seconds online. Calculate total durations, time cards, and elapsed times with our free time calculator.</p>
+    </div>
+
+    
+    <!-- Ad Slot 1: Top (8769430001) -->
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Advertisement</span>
+        <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      </div>
+    </div>
+
+    <!-- Calculation Workspace -->
+    <div class="oc-calc-grid">
+      <div class="calc-container" id="calculator-app" data-tool="time" data-loc="en">
+      <div id="time-rows-container">
+        <div class="time-entry-row flex items-center gap-2 mb-2">
+          <select class="time-op oc-input-field" style="width: 70px;">
+            <option value="+" selected>+</option>
+          </select>
+          <input type="number" class="time-h oc-input-field" placeholder="0" min="0" value="2" style="flex:1;">
+          <span class="text-xs text-slate-500">h</span>
+          <input type="number" class="time-m oc-input-field" placeholder="0" min="0" max="59" value="30" style="flex:1;">
+          <span class="text-xs text-slate-500">m</span>
+          <input type="number" class="time-s oc-input-field" placeholder="0" min="0" max="59" value="0" style="flex:1;">
+          <span class="text-xs text-slate-500">s</span>
+        </div>
+        <div class="time-entry-row flex items-center gap-2 mb-2">
+          <select class="time-op oc-input-field" style="width: 70px;">
+            <option value="+" selected>+</option>
+            <option value="-">&minus;</option>
+          </select>
+          <input type="number" class="time-h oc-input-field" placeholder="0" min="0" value="1" style="flex:1;">
+          <span class="text-xs text-slate-500">h</span>
+          <input type="number" class="time-m oc-input-field" placeholder="0" min="0" max="59" value="45" style="flex:1;">
+          <span class="text-xs text-slate-500">m</span>
+          <input type="number" class="time-s oc-input-field" placeholder="0" min="0" max="59" value="0" style="flex:1;">
+          <span class="text-xs text-slate-500">s</span>
+        </div>
+      </div>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button type="button" id="time-add-row-btn" class="oc-btn-secondary text-xs">+ Add Time Row</button>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button type="button" id="time-calc-btn" class="oc-btn-primary">Calculate Total Duration</button>
+        <button type="button" id="time-reset-btn" class="oc-btn-secondary">Reset</button>
+      </div>
+      <div class="mt-6 p-4 bg-slate-100 rounded-lg border border-slate-200">
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">Total Accumulated Time</span>
+        <div id="time-result" class="text-2xl sm:text-3xl font-extrabold text-indigo-600">—</div>
+        <div id="time-steps"></div>
+      </div>
+    </div>
+
+    
+    <!-- Batch 8.6 Expansion A: Hours to Days & Decimal Hours Converter -->
+    <div class="mt-8 p-6 bg-white rounded-xl shadow-sm border border-slate-200">
+      <div class="flex items-center space-x-2 mb-3">
+        <span class="px-2 py-0.5 text-xs font-bold bg-indigo-100 text-indigo-700 rounded-full">New Feature</span>
+        <h3 class="text-lg font-bold text-slate-900">Hours to Days & Decimal Hours Preset</h3>
+      </div>
+      <p class="text-xs text-slate-600 mb-4">Quickly convert cumulative work hours, overtime logs, or project durations into standard working days (8h or 24h spans) and fractional decimal hours.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="hours-input" class="block text-xs font-semibold text-slate-700 mb-1">Total Hours (supports fractions/decimals)</label>
+          <input type="number" step="any" id="hours-input" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm font-mono" placeholder="e.g. 84.5" value="40">
+        </div>
+        <div>
+          <label for="hours-day-span" class="block text-xs font-semibold text-slate-700 mb-1">Work Day Definition</label>
+          <select id="hours-day-span" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm">
+            <option value="8" selected>Standard Workday (8 hours / day)</option>
+            <option value="24">Calendar Day (24 hours / day)</option>
+            <option value="7.5">UK Standard Shift (7.5 hours / day)</option>
+          </select>
+        </div>
+      </div>
+      <div class="mt-4">
+        <button type="button" id="hours-calc-btn" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg text-sm transition shadow">Convert Hours</button>
+      </div>
+      <div id="hours-output-card" class="mt-5 p-4 bg-slate-50 rounded-lg border border-slate-200 hidden">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-center">
+          <div class="p-2 bg-white rounded border border-slate-100">
+            <span class="block text-xs text-slate-500">Days Equivalent</span>
+            <span id="hours-out-days" class="text-xl font-bold text-indigo-600">-</span>
+          </div>
+          <div class="p-2 bg-white rounded border border-slate-100">
+            <span class="block text-xs text-slate-500">Remainder Hours</span>
+            <span id="hours-out-remainder" class="text-xl font-bold text-slate-800">-</span>
+          </div>
+          <div class="p-2 bg-white rounded border border-slate-100 col-span-2 sm:col-span-1">
+            <span class="block text-xs text-slate-500">Total Minutes</span>
+            <span id="hours-out-minutes" class="text-xl font-bold text-emerald-600">-</span>
+          </div>
+        </div>
+        <div class="mt-2 text-xs text-slate-600 text-center">
+          Formatted Breakdown: <strong id="hours-out-formatted" class="text-slate-900">-</strong>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- AdSense Mid/Bottom Banner -->
+    
+
+    <!-- Educational & Formula Documentation -->
+    </div>
+
+    
+    <!-- Ad Slot 2: Mid Content (1078642244) -->
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Advertisement</span>
+        <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      </div>
+    </div>
+
+    <!-- Explanatory Content & FAQs -->
+    <article class="oc-prose mt-8">
+      
+      <h2>Principles of Sexagesimal Time Arithmetic and Duration Calculations</h2>
+      <p>Time calculation represents a specialized branch of applied mathematics governed by the sexagesimal (base-60) numerical system. Unlike modern decimal metrics where units transition by factors of ten, sixty seconds form one minute and sixty minutes constitute one hour. Adding and subtracting durations requires handling base-60 carries and borrows across multiple sequential time intervals.</p>
+      
+      <p>A critical operational distinction must be maintained between clock times and elapsed durations. A clock time pinpoints a specific instant within a 24-hour solar day (such as 14:30:00 UTC). Conversely, an elapsed time duration measures the exact physical span of time that elapses between two points or accumulates across activities (such as working a shift of 7 hours, 45 minutes, and 20 seconds). Durations routinely exceed 24 hours without cycling back to zero.</p>
+
+      <p>Tracking time spans accurately is vital across various industries including logistics tracking, aviation flight planning, multimedia audio editing, and payroll timesheet management. Performing mental base-60 additions often leads to errors when minutes or seconds exceed sixty. Automating this math ensures consistent precision across all records.</p>
+
+      <h2>Mathematical Mechanics of Duration Arithmetic</h2>
+      <p>The most reliable mathematical method for adding and subtracting multi-interval durations involves converting each individual entry into total uniform seconds before performing arithmetic operations:</p>
+      
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        S_total = Σ [ (±) × ( (Hours × 3600) + (Minutes × 60) + Seconds ) ]
+      </div>
+
+      <p>Once the cumulative net seconds S_total are calculated, the final duration is reconstituted back into standard sexagesimal units using integer division and modulo arithmetic:</p>
+      <ul>
+        <li><strong>Hours:</strong> H = Math.floor(|S_total| / 3600)</li>
+        <li><strong>Minutes:</strong> M = Math.floor((|S_total| % 3600) / 60)</li>
+        <li><strong>Seconds:</strong> S = Math.round(|S_total| % 60)</li>
+      </ul>
+
+      <p>Decimal conversion of the final result is equally straightforward: decimal hours are obtained by dividing total seconds by 3,600 (H_dec = S_total / 3600), and decimal days are computed by dividing by 86,400 (D_dec = S_total / 86400). When subtractions exceed additions, the result is flagged with a negative sign while preserving correct absolute time components.</p>
+
+      <h2>Step-by-Step Practical Time Addition Example</h2>
+      <p>Consider a project manager tracking three sequential tasks over a workday to verify total billable hours:</p>
+      
+      <ul>
+        <li>Task 1: 2 hours, 45 minutes, 30 seconds</li>
+        <li>Task 2: 3 hours, 25 minutes, 45 seconds</li>
+        <li>Task 3: 1 hour, 50 minutes, 15 seconds</li>
+      </ul>
+
+      <p>First, convert each task duration into uniform seconds:</p>
+      <ul>
+        <li>Task 1: (2 × 3600) + (45 × 60) + 30 = 7,200 + 2,700 + 30 = 9,930 seconds</li>
+        <li>Task 2: (3 × 3600) + (25 × 60) + 45 = 10,800 + 1,500 + 45 = 12,345 seconds</li>
+        <li>Task 3: (1 × 3600) + (50 × 60) + 15 = 3,600 + 3,000 + 15 = 6,615 seconds</li>
+      </ul>
+
+      <p>Summing the three values yields: 9,930 + 12,345 + 6,615 = 28,890 total seconds. To reconstitute this sum into hours, minutes, and seconds: divide 28,890 by 3,600 to get 8 hours with a remainder of 90 seconds. Dividing 90 seconds by 60 gives 1 minute with 30 seconds remaining. The final total duration is exactly 8 hours, 1 minute, and 30 seconds (or 8.0250 decimal hours).</p>
+
+      <h2>Practical Applications in Timesheet Management and Billing</h2>
+      <p>In professional workplaces, converting sexagesimal time records into decimal representations is standard practice for payroll processing. An employee working 7 hours and 30 minutes must be billed as 7.5 hours, whereas working 7 hours and 45 minutes corresponds to 7.75 hours.</p>
+
+      <p>Confusing minutes with decimal fractions is a frequent administrative error. For example, recording 45 minutes as 0.45 hours underpays an employee by 18 minutes of earned wage. Our tool provides both standard sexagesimal output and decimal conversions to prevent payroll discrepancies.</p>
+
+      <h2>Practical Applications: Shift Scheduling, Aviation, and Scientific Timing</h2>
+      <p>Accurate time duration arithmetic is essential in operational environments where schedules are maintained with exact minute and second granularity. In modern healthcare and manufacturing facilities, shift workers rotate across non-standard schedules where individual shifts must be aggregated across pay cycles to verify compliance with statutory maximum working time directives.</p>
+
+      <p>In aviation and maritime logistics, flight plans and voyage logs operate strictly on elapsed durations tracked in Universal Time. Flight crews must log precise flight intervals, block times, and mandatory rest periods to satisfy international safety regulations. A calculation discrepancy of even a few minutes can lead to regulatory non-compliance or unexpected crew scheduling conflicts.</p>
+
+      <h2>Audio, Video, and Multimedia Production Timecodes</h2>
+      <p>Digital media editing represents another discipline that relies heavily on sexagesimal arithmetic. Film editors, sound engineers, and broadcast producers work with timecodes divided into hours, minutes, seconds, and frames (such as the standard SMPTE timecode format: HH:MM:SS:FF).</p>
+
+      <p>When compiling multiple audio stems, musical recordings, or broadcast commercials into a final master track, editors must add the runtimes of individual clips to verify that the total broadcast duration satisfies strict transmission slot boundaries. Utilizing automated duration math eliminates rounding errors and ensures frame-accurate alignment across multi-track editing projects.</p>
+
+      <h2>Scientific and High-Precision Time Standards: TAI, UTC, and Leap Seconds</h2>
+      <p>While consumer timekeeping divides days into standard 86,400-second cycles, high-precision scientific operations account for irregularities in Earth's rotational speed. International Atomic Time (TAI) measures time utilizing synchronized cesium atomic clocks, providing a continuous, uniform timescale free from astronomical variations.</p>
+
+      <p>Coordinated Universal Time (UTC) combines atomic precision with astronomical solar day measurements, periodically introducing leap seconds to keep atomic time synchronized within 0.9 seconds of Earth's rotation. Our client-side time calculation engine operates on strict deterministic elapsed durations, ensuring mathematical purity for industrial and commercial operations.</p>
+
+      <!-- FAQ Section -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
+        <div class="space-y-4">
+          
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>How do you convert sexagesimal minutes and seconds into decimal hours?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Divide the minutes by 60 and the seconds by 3,600, then add both values to the whole hours. For example, 2 hours, 15 minutes, and 36 seconds equals 2 + (15/60) + (36/3600) = 2 + 0.25 + 0.01 = 2.26 decimal hours.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Can this calculator handle durations longer than 24 hours?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Yes. Elapsed time durations do not reset at midnight. The calculator totals hours cumulatively, easily supporting multi-day durations such as 48, 72, or 100+ hours.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>How are negative duration results represented?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              If subtracted intervals exceed added intervals, the calculator displays a clear leading negative sign followed by the correct absolute hours, minutes, and seconds (such as -1h 15m 00s).
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Does this tool calculate time zone conversions or local clock times?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              No. This tool is designed strictly for mathematical elapsed duration arithmetic (adding and subtracting hours, minutes, and seconds). For world clock differences or UTC offsets, use our dedicated Time Zone converter.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Tools Grid -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg font-bold text-slate-900 mb-3">Related Calculators & Tools</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          
+          <a href="/salary-to-hourly" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Salary to Hourly</a>
+
+          <a href="/pace-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Pace Calculator</a>
+
+          <a href="/time-duration" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Time Converter</a>
+
+          <a href="/time-zone" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Time Zone Converter</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Standard VIP Footer Component -->
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <div class="oc-footer-brand-title">OmniConverter 2.0</div>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Page Scripts (Protected Calculators Engine & UI) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+  <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+  <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    // FAQ Accordion Toggle Interaction
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.oc-panel2-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const answer = btn.nextElementSibling;
+          if (answer) {
+            const isVisible = answer.style.display === 'block';
+            answer.style.display = isVisible ? 'none' : 'block';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,762 @@
+/* ==========================================================================
+   OmniConverter 2.0 — Design 2.0 Permanent Visual & Structural Foundation
+   Strictly scoped to body.oc-fullwidth-pilot (zero impact on 4 homepages
+   and 4 BMI master reference pages)
+   ========================================================================== */
+
+:root {
+  --oc2-bg: #f8fafc;
+  --oc2-surface: #ffffff;
+  --oc2-surface-alt: #f1f5f9;
+  --oc2-border: #e2e8f0;
+  --oc2-border-strong: #cbd5e1;
+  --oc2-ink: #0f172a;
+  --oc2-ink-muted: #475569;
+  --oc2-accent: #4f46e5;
+  --oc2-accent-hover: #4338ca;
+  --oc2-accent-soft: #eef2ff;
+  --oc2-success: #059669;
+  --oc2-warning: #d97706;
+  --oc2-danger: #dc2626;
+  --oc2-radius-sm: 8px;
+  --oc2-radius-md: 12px;
+  --oc2-radius-lg: 16px;
+  --oc2-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --oc2-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --oc2-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body.oc-fullwidth-pilot {
+  background-color: var(--oc2-bg) !important;
+  color: var(--oc2-ink);
+  font-family: var(--oc2-font-sans);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+/* Shared Header & Navigation — unified BMI Master glassmorphic bar */
+body.oc-fullwidth-pilot header,
+body.oc-fullwidth-pilot header.oc-header {
+  min-height: 69px;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--oc2-border) !important;
+  box-shadow: var(--oc2-shadow-sm) !important;
+}
+
+body.oc-fullwidth-pilot header img[src*="logo.png"],
+body.oc-fullwidth-pilot footer img[src*="logo.png"] {
+  height: auto;
+  max-height: 36px;
+  width: auto;
+}
+
+/* Shared Main Container */
+body.oc-fullwidth-pilot main.oc-fw-main {
+  overflow-x: clip;
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+}
+
+/* Shared Breadcrumbs */
+body.oc-fullwidth-pilot .oc-breadcrumb,
+body.oc-fullwidth-pilot nav[aria-label="Breadcrumb"] {
+  font-size: 0.875rem;
+  color: var(--oc2-ink-muted);
+  margin-bottom: 1rem;
+}
+
+/* Elevated Design 2.0 Surface Cards (Blog Articles, Calculators, Converters, Hubs) */
+body.oc-fullwidth-pilot main.oc-fw-main .oc2-card,
+body.oc-fullwidth-pilot main.oc-fw-main article.oc2-card,
+body.oc-fullwidth-pilot main.oc-fw-main .calculator-card,
+body.oc-fullwidth-pilot main.oc-fw-main .converter-card {
+  background: var(--oc2-surface) !important;
+  border: 1px solid var(--oc2-border) !important;
+  border-radius: var(--oc2-radius-lg) !important;
+  box-shadow: var(--oc2-shadow-md) !important;
+  padding: 1.75rem !important;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Prevent unnecessary nested double-card wrappers (e.g. .tool-tab-content.active > .converter-card) */
+body.oc-fullwidth-pilot main.oc-fw-main .tool-tab-content.active {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main .oc2-card .oc2-card,
+body.oc-fullwidth-pilot main.oc-fw-main .oc2-card .converter-card,
+body.oc-fullwidth-pilot main.oc-fw-main .oc2-card .calculator-card,
+body.oc-fullwidth-pilot main.oc-fw-main .converter-card .oc2-card,
+body.oc-fullwidth-pilot main.oc-fw-main .calculator-card .oc2-card {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* Typography & Readability inside Design 2.0 Surfaces */
+body.oc-fullwidth-pilot main.oc-fw-main h1 {
+  color: var(--oc2-ink);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main h2 {
+  color: var(--oc2-ink);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main h3 {
+  color: var(--oc2-ink);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main article.oc2-card p,
+body.oc-fullwidth-pilot main.oc-fw-main article.oc2-card li {
+  color: #334155;
+  line-height: 1.7;
+}
+
+/* Shared Form Controls & Buttons */
+body.oc-fullwidth-pilot main.oc-fw-main input[type="text"],
+body.oc-fullwidth-pilot main.oc-fw-main input[type="number"],
+body.oc-fullwidth-pilot main.oc-fw-main input[type="date"],
+body.oc-fullwidth-pilot main.oc-fw-main input[type="search"],
+body.oc-fullwidth-pilot main.oc-fw-main select,
+body.oc-fullwidth-pilot main.oc-fw-main textarea {
+  min-height: 44px;
+  max-width: 100%;
+  border-radius: var(--oc2-radius-md);
+  border: 1.5px solid var(--oc2-border-strong);
+  background-color: var(--oc2-surface);
+  color: var(--oc2-ink);
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main input:focus,
+body.oc-fullwidth-pilot main.oc-fw-main select:focus,
+body.oc-fullwidth-pilot main.oc-fw-main textarea:focus {
+  border-color: var(--oc2-accent);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+  outline: none;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main button {
+  min-height: 44px;
+  border-radius: var(--oc2-radius-md);
+  font-family: inherit;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main :focus-visible {
+  outline: 2px solid var(--oc2-accent);
+  outline-offset: 2px;
+}
+
+/* Shared Numeric Readouts */
+body.oc-fullwidth-pilot main.oc-fw-main .result-value,
+body.oc-fullwidth-pilot main.oc-fw-main .oc-result-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Grid & Overflow Protection */
+body.oc-fullwidth-pilot main.oc-fw-main .oc-calc-grid > * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main table {
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+body.oc-fullwidth-pilot .oc2-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Badges & Primary Buttons */
+body.oc-fullwidth-pilot .oc2-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  background: var(--oc2-accent-soft);
+  color: var(--oc2-accent);
+}
+
+body.oc-fullwidth-pilot .oc2-btn-primary {
+  background: var(--oc2-accent);
+  color: #ffffff;
+  border: none;
+  font-weight: 700;
+  padding: 0.65rem 1.25rem;
+  cursor: pointer;
+}
+body.oc-fullwidth-pilot .oc2-btn-primary:hover {
+  background: var(--oc2-accent-hover);
+}
+
+/* Shared Footer */
+body.oc-fullwidth-pilot footer,
+body.oc-fullwidth-pilot footer.oc-footer {
+  background: var(--oc2-surface);
+  border-top: 1px solid var(--oc2-border);
+  color: var(--oc2-ink-muted);
+}
+
+/* Responsive Mobile Polish */
+@media (max-width: 640px) {
+  body.oc-fullwidth-pilot main.oc-fw-main .oc2-card,
+  body.oc-fullwidth-pilot main.oc-fw-main article.oc2-card,
+  body.oc-fullwidth-pilot main.oc-fw-main .calculator-card,
+  body.oc-fullwidth-pilot main.oc-fw-main .converter-card {
+    padding: 1.15rem !important;
+    border-radius: var(--oc2-radius-md) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.oc-fullwidth-pilot *,
+  body.oc-fullwidth-pilot *::before,
+  body.oc-fullwidth-pilot *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+
+/* ==========================================================================
+   Design 2.0 Converter Workspace, Mode Toggles, Swap Controls & Tables
+   (Fixes legacy unstyled converter controls on all 88 converter pages)
+   ========================================================================== */
+
+body.oc-fullwidth-pilot .breadcrumb,
+body.oc-fullwidth-pilot nav.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--oc2-ink-muted);
+  margin: 0 0 1.25rem 0;
+  padding: 0;
+}
+body.oc-fullwidth-pilot .breadcrumb a {
+  color: var(--oc2-accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+body.oc-fullwidth-pilot .breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* Mode Toggle Buttons (e.g. Absolute Temperature vs Temperature Difference) */
+body.oc-fullwidth-pilot main.oc-fw-main .mode-toggle,
+body.oc-fullwidth-pilot main.oc-fw-main .temp-mode-toggle,
+body.oc-fullwidth-pilot main.oc-fw-main .mode-buttons {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.75rem 0 1rem;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main .mode-btn,
+body.oc-fullwidth-pilot main.oc-fw-main .temp-mode-btn,
+body.oc-fullwidth-pilot main.oc-fw-main button[data-mode] {
+  background: var(--oc2-surface) !important;
+  color: var(--oc2-ink) !important;
+  border: 1.5px solid var(--oc2-border-strong) !important;
+  border-radius: 10px !important;
+  padding: 0.5rem 1rem !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main .mode-btn.active,
+body.oc-fullwidth-pilot main.oc-fw-main .temp-mode-btn.active,
+body.oc-fullwidth-pilot main.oc-fw-main button[data-mode].active,
+body.oc-fullwidth-pilot main.oc-fw-main button[aria-pressed="true"] {
+  background: var(--oc2-accent) !important;
+  color: #ffffff !important;
+  border-color: var(--oc2-accent) !important;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
+}
+
+/* Quick Milestone / Preset Chips */
+body.oc-fullwidth-pilot main.oc-fw-main .quick-presets,
+body.oc-fullwidth-pilot main.oc-fw-main .preset-buttons,
+body.oc-fullwidth-pilot main.oc-fw-main .milestones-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.25rem;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main .preset-btn,
+body.oc-fullwidth-pilot main.oc-fw-main .milestone-btn,
+body.oc-fullwidth-pilot main.oc-fw-main .quick-btn {
+  background: var(--oc2-surface-alt) !important;
+  color: var(--oc2-ink) !important;
+  border: 1px solid var(--oc2-border) !important;
+  border-radius: 999px !important;
+  padding: 0.4rem 0.9rem !important;
+  min-height: 36px !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+body.oc-fullwidth-pilot main.oc-fw-main .preset-btn:hover,
+body.oc-fullwidth-pilot main.oc-fw-main .milestone-btn:hover,
+body.oc-fullwidth-pilot main.oc-fw-main .quick-btn:hover {
+  background: var(--oc2-accent-soft) !important;
+  color: var(--oc2-accent) !important;
+  border-color: #c7d2fe !important;
+}
+
+/* Swap Button */
+body.oc-fullwidth-pilot main.oc-fw-main .swap-btn,
+body.oc-fullwidth-pilot main.oc-fw-main #swap-btn,
+body.oc-fullwidth-pilot main.oc-fw-main #temp-swap,
+body.oc-fullwidth-pilot main.oc-fw-main button[id*="swap"],
+body.oc-fullwidth-pilot main.oc-fw-main button[class*="swap"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto !important;
+  min-width: 48px !important;
+  max-width: 140px !important;
+  padding: 0.5rem 1rem !important;
+  background: var(--oc2-accent-soft) !important;
+  color: var(--oc2-accent) !important;
+  border: 1.5px solid #c7d2fe !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  font-size: 1.05rem !important;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+body.oc-fullwidth-pilot main.oc-fw-main .swap-btn:hover,
+body.oc-fullwidth-pilot main.oc-fw-main button[id*="swap"]:hover,
+body.oc-fullwidth-pilot main.oc-fw-main button[class*="swap"]:hover {
+  background: var(--oc2-accent) !important;
+  color: #ffffff !important;
+  border-color: var(--oc2-accent) !important;
+}
+
+/* Converter Result & Multi-Scale Cards */
+body.oc-fullwidth-pilot main.oc-fw-main .result-box,
+body.oc-fullwidth-pilot main.oc-fw-main .conversion-result,
+body.oc-fullwidth-pilot main.oc-fw-main .result-display {
+  background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%) !important;
+  border: 1.5px solid #c7d2fe !important;
+  border-radius: var(--oc2-radius-lg) !important;
+  padding: 1.25rem 1.5rem !important;
+  margin: 1.25rem 0 !important;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main .multi-scale-grid,
+body.oc-fullwidth-pilot main.oc-fw-main .scales-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0 1.5rem;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main .scale-card,
+body.oc-fullwidth-pilot main.oc-fw-main .unit-result-card {
+  background: var(--oc2-surface) !important;
+  border: 1px solid var(--oc2-border) !important;
+  border-radius: var(--oc2-radius-md) !important;
+  padding: 1rem 1.15rem !important;
+  box-shadow: var(--oc2-shadow-sm);
+}
+
+/* Design 2.0 Data Tables */
+body.oc-fullwidth-pilot main.oc-fw-main table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.94rem;
+  border: 1px solid var(--oc2-border);
+  border-radius: var(--oc2-radius-md);
+  overflow: hidden;
+}
+body.oc-fullwidth-pilot main.oc-fw-main table th {
+  background: var(--oc2-surface-alt);
+  color: var(--oc2-ink);
+  font-weight: 700;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 1.5px solid var(--oc2-border);
+}
+body.oc-fullwidth-pilot main.oc-fw-main table td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--oc2-border);
+  color: #334155;
+}
+body.oc-fullwidth-pilot main.oc-fw-main table tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* Active Mode Buttons & Primary/Secondary Action Buttons */
+body.oc-fullwidth-pilot main.oc-fw-main button.active,
+body.oc-fullwidth-pilot main.oc-fw-main button[aria-selected="true"] {
+  background: var(--oc2-accent) !important;
+  color: #ffffff !important;
+  border: 1.5px solid var(--oc2-accent) !important;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main button[type="submit"],
+body.oc-fullwidth-pilot main.oc-fw-main .convert-btn,
+body.oc-fullwidth-pilot main.oc-fw-main .btn-primary,
+body.oc-fullwidth-pilot main.oc-fw-main button[id*="convert"] {
+  background: var(--oc2-accent) !important;
+  color: #ffffff !important;
+  border: 1.5px solid var(--oc2-accent) !important;
+  padding: 0.6rem 1.35rem !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+}
+body.oc-fullwidth-pilot main.oc-fw-main button[type="submit"]:hover,
+body.oc-fullwidth-pilot main.oc-fw-main .convert-btn:hover,
+body.oc-fullwidth-pilot main.oc-fw-main .btn-primary:hover {
+  background: var(--oc2-accent-hover) !important;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main .reset-btn,
+body.oc-fullwidth-pilot main.oc-fw-main .clear-btn,
+body.oc-fullwidth-pilot main.oc-fw-main .btn-secondary,
+body.oc-fullwidth-pilot main.oc-fw-main button[id*="reset"],
+body.oc-fullwidth-pilot main.oc-fw-main button[id*="clear"] {
+  background: var(--oc2-surface-alt) !important;
+  color: var(--oc2-ink) !important;
+  border: 1.5px solid var(--oc2-border-strong) !important;
+  padding: 0.6rem 1.25rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+
+/* ==========================================================================
+   Design 2.0 Converter Workspace Grid, Typography & Result Card
+   Strictly scoped to .converter-card / .converter-grid (zero impact on
+   blog articles, calculators, homepages, or BMI master reference pages)
+   ========================================================================== */
+
+body.oc-fullwidth-pilot main.oc-fw-main .converter-card .converter-title {
+  font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+  font-weight: 800;
+  color: var(--oc2-ink);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main .converter-card .converter-grid,
+body.oc-fullwidth-pilot main.oc-fw-main .converter-card .converter-grid.oc-calc-grid {
+  display: grid !important;
+  grid-template-columns: minmax(180px, 1.25fr) minmax(180px, 1fr) auto minmax(180px, 1fr) !important;
+  align-items: end !important;
+  gap: 1rem !important;
+  margin: 1.25rem 0 0 0 !important;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main .converter-grid .input-group {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.45rem !important;
+  min-width: 0;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main .converter-grid .input-group label {
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  color: var(--oc2-ink) !important;
+  margin: 0 !important;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main .converter-grid .input-field,
+body.oc-fullwidth-pilot main.oc-fw-main .converter-grid .select-field {
+  width: 100% !important;
+  min-height: 48px !important;
+  padding: 0.65rem 0.95rem !important;
+  font-size: 1.05rem !important;
+  font-weight: 600 !important;
+  color: var(--oc2-ink) !important;
+  background-color: var(--oc2-surface) !important;
+  border: 1.5px solid var(--oc2-border-strong) !important;
+  border-radius: var(--oc2-radius-md) !important;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main .converter-grid .btn-swap {
+  height: 48px !important;
+  min-width: 48px !important;
+  padding: 0 0.9rem !important;
+  align-self: end !important;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main .button-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  margin: 1.25rem 0 !important;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main .btn-convert {
+  background: var(--oc2-accent) !important;
+  color: #ffffff !important;
+  border: 1.5px solid var(--oc2-accent) !important;
+  border-radius: var(--oc2-radius-md) !important;
+  padding: 0.7rem 1.75rem !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
+}
+body.oc-fullwidth-pilot main.oc-fw-main .btn-convert:hover {
+  background: var(--oc2-accent-hover) !important;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main .btn-clear {
+  background: var(--oc2-surface-alt) !important;
+  color: var(--oc2-ink) !important;
+  border: 1.5px solid var(--oc2-border-strong) !important;
+  border-radius: var(--oc2-radius-md) !important;
+  padding: 0.7rem 1.35rem !important;
+  font-size: 0.96rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+/* Prominent Converter Result Card */
+body.oc-fullwidth-pilot main.oc-fw-main .result-container {
+  background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%) !important;
+  border: 1.5px solid #c7d2fe !important;
+  border-radius: var(--oc2-radius-lg) !important;
+  padding: 1.35rem 1.5rem !important;
+  margin-top: 1.25rem !important;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main .result-main {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 1rem !important;
+  margin-bottom: 0.85rem !important;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main .result-label {
+  display: block;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--oc2-accent) !important;
+  margin-bottom: 0.25rem;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main .result-container .result-value {
+  font-size: clamp(1.75rem, 3vw, 2.35rem) !important;
+  font-weight: 800 !important;
+  color: var(--oc2-ink) !important;
+  line-height: 1.15 !important;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main .btn-copy {
+  background: var(--oc2-surface) !important;
+  color: var(--oc2-accent) !important;
+  border: 1.5px solid #c7d2fe !important;
+  border-radius: 10px !important;
+  padding: 0.55rem 1.1rem !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+}
+body.oc-fullwidth-pilot main.oc-fw-main .btn-copy:hover {
+  background: var(--oc2-accent) !important;
+  color: #ffffff !important;
+}
+
+body.oc-fullwidth-pilot main.oc-fw-main .formula-box,
+body.oc-fullwidth-pilot main.oc-fw-main .explanation-box {
+  font-size: 0.94rem !important;
+  color: #334155 !important;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--oc2-border);
+  border-radius: 10px;
+  padding: 0.65rem 0.95rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 900px) {
+  body.oc-fullwidth-pilot main.oc-fw-main .converter-card .converter-grid,
+  body.oc-fullwidth-pilot main.oc-fw-main .converter-card .converter-grid.oc-calc-grid {
+    grid-template-columns: 1fr !important;
+  }
+  body.oc-fullwidth-pilot main.oc-fw-main .converter-card .converter-grid .btn-swap {
+    justify-self: start !important;
+  }
+}
+
+
+/* ==========================================================================
+   P1 Batch 01 — Scoped Calculator Header & Description Left-Alignment Fix
+   Strictly scoped to body.oc2-p1-align-fix (zero impact on homepages or
+   unselected calculators)
+   ========================================================================== */
+body.oc2-p1-align-fix main.oc-fw-main .oc-hero,
+body.oc2-p1-align-fix main.oc-fw-main .oc-hero h1,
+body.oc2-p1-align-fix main.oc-fw-main .oc-hero p,
+body.oc2-p1-align-fix main.oc-fw-main .oc-hero-section,
+body.oc2-p1-align-fix main.oc-fw-main .oc-hero-section p,
+body.oc2-p1-align-fix main.oc-fw-main .oc-panel1-hero-text,
+body.oc2-p1-align-fix main.oc-fw-main .oc-panel1-hero-text p,
+body.oc2-p1-align-fix main.oc-fw-main .oc-calc-header,
+body.oc2-p1-align-fix main.oc-fw-main .oc-calc-header h1,
+body.oc2-p1-align-fix main.oc-fw-main .oc-calc-header p,
+body.oc2-p1-align-fix main.oc-fw-main .oc-calc-desc,
+body.oc2-p1-align-fix main.oc-fw-main > p,
+body.oc2-p1-align-fix main.oc-fw-main > div:first-of-type p,
+body.oc2-p1-align-fix main.oc-fw-main > section:first-of-type p {
+  text-align: left !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  max-width: 100% !important;
+}
+
+
+/* ==========================================================================
+   GL-P2 Batch 01 — Scoped Centered UL/OL List Left-Alignment Fix
+   Strictly scoped to body.oc2-gl-list-left (zero impact on unselected pages)
+   ========================================================================== */
+body.oc2-gl-list-left main.oc-fw-main ul,
+body.oc2-gl-list-left main.oc-fw-main ol {
+  text-align: left !important;
+  list-style-position: outside;
+}
+
+
+/* ==========================================================================
+   GL-P2 Related Tools Batch 01 (GL-P2-BATCH-03) — Scoped Related-Tools Cards
+   Strictly scoped to body.oc2-gl-rel-cards (zero impact on unselected pages)
+   ========================================================================== */
+body.oc2-gl-rel-cards main.oc-fw-main [class*="related"] {
+  background: var(--oc2-surface);
+  border: 1px solid var(--oc2-border);
+  border-radius: var(--oc2-radius-lg);
+  padding: 1.25rem 1.5rem;
+  margin-top: 2rem;
+  box-shadow: var(--oc2-shadow-sm);
+}
+
+body.oc2-gl-rel-cards main.oc-fw-main [class*="related"] a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.95rem;
+  margin: 0.35rem 0.45rem 0.35rem 0;
+  background: var(--oc2-surface-alt);
+  border: 1px solid var(--oc2-border);
+  border-radius: 10px;
+  color: var(--oc2-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+body.oc2-gl-rel-cards main.oc-fw-main [class*="related"] a:hover,
+body.oc2-gl-rel-cards main.oc-fw-main [class*="related"] a:focus-visible {
+  background: var(--oc2-accent-soft);
+  border-color: var(--oc2-accent);
+  color: var(--oc2-accent);
+  outline: 2px solid var(--oc2-accent);
+  outline-offset: 2px;
+}
+
+
+/* Permanent Fix: Prevent .oc-calc-grid from turning editorial/article sections into 2-column grids */
+body.oc-fullwidth-pilot main.oc-fw-main article.oc-main-editorial,
+body.oc-fullwidth-pilot main.oc-fw-main article.oc-main-editorial .oc-content-section,
+body.oc-fullwidth-pilot main.oc-fw-main article.oc-main-editorial .oc-calc-grid,
+body.oc-fullwidth-pilot main.oc-fw-main section.oc-content-section.oc-calc-grid,
+body.oc-fullwidth-pilot main.oc-fw-main section.oc-content-section.oc2-card {
+  display: block !important;
+  grid-template-columns: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  text-align: left !important;
+}
+
+
+/* Permanent Fix: Eliminate remaining 61 raw browser buttons & 2 centered article prose gaps */
+body.oc-fullwidth-pilot main article p {
+  text-align: left !important;
+}
+
+body.oc-fullwidth-pilot main button {
+  font-family: inherit;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+body.oc-fullwidth-pilot main button[type="submit"],
+body.oc-fullwidth-pilot main button:not([class]) {
+  background: #2563eb;
+  color: #ffffff;
+  border: 1px solid #2563eb;
+  padding: 10px 18px;
+  font-weight: 600;
+}
+
+body.oc-fullwidth-pilot main button[type="submit"]:hover,
+body.oc-fullwidth-pilot main button:not([class]):hover {
+  background: #1d4ed8;
+}
+
+
+/* Permanent Fix: Prevent .oc-panel2-workspace from being squished into 50% of .oc-calc-grid */
+.oc-calc-grid:has(> .oc-panel2-workspace) {
+  display: block !important;
+  grid-template-columns: 1fr !important;
+}
+
+.oc-calc-grid > .oc-panel2-workspace {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 24px !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 768px) {
+  .oc-calc-grid > .oc-panel2-workspace {
+    grid-template-columns: 1fr !important;
+  }
+}

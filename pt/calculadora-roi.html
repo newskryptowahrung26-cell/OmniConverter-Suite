@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de ROI (Retorno sobre Investimento) Online Grátis | OmniConverter</title>
+  <meta name="description" content="Calcule o ROI (Retorno sobre Investimento), lucro líquido e ROI anualizado (CAGR) com fórmulas exatas, exemplos práticos e análise clara em português.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/pt/calculadora-roi">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/roi-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-retorno-inversion-roi">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/roi-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-roi">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/roi-calculator">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Calculadora de ROI (Retorno sobre Investimento) Online Grátis | OmniConverter">
+  <meta property="og:description" content="Calcule o ROI (Retorno sobre Investimento), lucro líquido e ROI anualizado (CAGR) com fórmulas exatas, exemplos práticos e análise clara em português.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/pt/calculadora-roi">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Calculadora de ROI (Retorno sobre Investimento) Online Grátis | OmniConverter">
+  <meta name="twitter:description" content="Calcule o ROI (Retorno sobre Investimento), lucro líquido e ROI anualizado (CAGR) com fórmulas exatas, exemplos práticos e análise clara em português.">
+  <link rel="stylesheet" href="../assets/omni-platform.css">
+  <style>
+  .tool-shell { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .breadcrumb { font-size: 0.9rem; color: #52606d; margin-bottom: 0.75rem; }
+  .breadcrumb a { color: #0f4c81; text-decoration: none; }
+  .tool-hero { margin-bottom: 1.5rem; }
+  .tool-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); margin: 0 0 0.5rem; color: #102a43; line-height: 1.2; }
+  .tool-intro { font-size: 1.05rem; color: #334e68; line-height: 1.6; max-width: 78ch; margin: 0; }
+  .calc-card { background: #ffffff; border: 1px solid #d9e2ec; border-radius: 14px; padding: 1.5rem; box-shadow: 0 6px 20px rgba(16,42,67,0.06); margin: 1.5rem 0; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 0.5rem 0 1rem; }
+  .field-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .field-group label { font-size: 0.9rem; font-weight: 600; color: #334e68; }
+  .calc-input { border: 1px solid #bcccdc; border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 1rem; color: #102a43; background: #fff; width: 100%; box-sizing: border-box; }
+  .calc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+  .btn-primary { background: #0f4c81; color: #fff; border: none; border-radius: 8px; padding: 0.6rem 1.25rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+  .btn-secondary { background: #f0f4f8; color: #243b53; border: 1px solid #bcccdc; border-radius: 8px; padding: 0.6rem 1.1rem; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+  .calc-error { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 8px; background: #fff5f5; border: 1px solid #feb2b2; color: #9b2c2c; font-weight: 600; }
+  .results-panel { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #e2e8f0; }
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; }
+  .res-box { background: #f8fafc; border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  .res-box.res-primary { background: #eef6ff; border-color: #93c5fd; }
+  .res-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; color: #486581; font-weight: 600; }
+  .res-val { font-size: 1.2rem; color: #102a43; word-break: break-word; }
+  .calc-note { margin-top: 0.85rem; font-size: 0.88rem; color: #486581; }
+  .editorial-section { margin: 2rem 0; line-height: 1.7; color: #243b53; }
+  .editorial-section h2 { font-size: 1.45rem; color: #102a43; margin-bottom: 0.75rem; }
+  .editorial-section p { margin: 0 0 0.9rem; }
+  .editorial-section ul, .editorial-section ol { margin: 0 0 1rem 1.25rem; }
+  .editorial-section table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.93rem; display: block; overflow-x: auto; }
+  .editorial-section th, .editorial-section td { border: 1px solid #d9e2ec; padding: 0.6rem 0.75rem; text-align: left; }
+  .editorial-section th { background: #f0f4f8; color: #102a43; }
+  .faq-list { display: flex; flex-direction: column; gap: 0.65rem; }
+  .faq-item { border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.85rem 1rem; background: #fff; }
+  .faq-item summary { font-weight: 600; color: #102a43; cursor: pointer; }
+  .faq-answer { margin-top: 0.55rem; color: #334e68; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+  .related-card { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1rem; border: 1px solid #d9e2ec; border-radius: 10px; background: #fff; color: #0f4c81; text-decoration: none; font-weight: 600; }
+  .oc-ad-buffer { margin: 1.5rem 0; text-align: center; min-height: 90px; overflow: hidden; }
+  @media (max-width: 640px) { .calc-card { padding: 1rem; } }
+</style>
+  
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de ROI","url":"https://www.omniconverter.co.uk/pt/calculadora-roi","description":"Calcule o ROI (Retorno sobre Investimento), lucro líquido e ROI anualizado (CAGR) com fórmulas exatas, exemplos práticos e análise clara em português.","applicationCategory":"FinanceApplication","operatingSystem":"All","inLanguage":"pt-BR","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.omniconverter.co.uk/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de ROI","item":"https://www.omniconverter.co.uk/pt/calculadora-roi"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O que significa ROI?","acceptedAnswer":{"@type":"Answer","text":"ROI é a sigla em inglês para Return on Investment (Retorno sobre Investimento). Ele mede o ganho ou prejuízo percentual obtido em relação ao valor inicialmente investido."}},{"@type":"Question","name":"Qual é a fórmula exata do ROI?","acceptedAnswer":{"@type":"Answer","text":"A fórmula padrão é ROI (%) = ((Valor Final − Investimento Inicial) / Investimento Inicial) × 100. O lucro líquido é dado por Valor Final − Investimento Inicial."}},{"@type":"Question","name":"O que significa um ROI negativo?","acceptedAnswer":{"@type":"Answer","text":"Um ROI negativo indica prejuízo: o valor final obtido foi menor do que o capital inicialmente aplicado. Por exemplo, investir R$ 1.000 e terminar com R$ 800 gera lucro líquido de −R$ 200 e ROI de −20%."}},{"@type":"Question","name":"O que é ROI anualizado (CAGR)?","acceptedAnswer":{"@type":"Answer","text":"O ROI anualizado converte o retorno acumulado em uma taxa composta equivalente por ano usando ((Valor Final / Investimento Inicial)^(1 / anos) − 1) × 100, permitindo comparar investimentos com prazos diferentes."}},{"@type":"Question","name":"Por que o investimento inicial não pode ser zero ou negativo?","acceptedAnswer":{"@type":"Answer","text":"Como a fórmula divide o lucro líquido pelo investimento inicial, um valor inicial igual a zero causaria divisão por zero (indefinida), e um investimento inicial negativo não representa capital aplicado válido."}},{"@type":"Question","name":"Qual a diferença entre lucro líquido e ROI?","acceptedAnswer":{"@type":"Answer","text":"O lucro líquido mostra o ganho absoluto em dinheiro (por exemplo, R$ 2.500), enquanto o ROI expressa esse ganho como percentual do capital investido (por exemplo, 25%), facilitando comparar projetos de tamanhos diferentes."}},{"@type":"Question","name":"O ROI considera impostos, taxas ou inflação automaticamente?","acceptedAnswer":{"@type":"Answer","text":"Não. Para obter o ROI líquido real, inclua corretagens, taxas administrativas, impostos e custos operacionais no valor investido ou desconte-os do valor final antes de calcular."}},{"@type":"Question","name":"O ROI sozinho basta para escolher um investimento?","acceptedAnswer":{"@type":"Answer","text":"Não. O ROI não mede risco, volatilidade, liquidez nem o prazo do investimento. Dois projetos com o mesmo ROI de 30% têm atratividades muito diferentes se um leva 1 ano e o outro leva 5 anos."}},{"@type":"Question","name":"Posso usar esta calculadora para campanhas de marketing e negócios?","acceptedAnswer":{"@type":"Answer","text":"Sim. Basta informar o custo total da campanha como investimento inicial e a receita atribuída como valor final para medir o retorno percentual da ação."}},{"@type":"Question","name":"Posso digitar valores com vírgula ou ponto decimal?","acceptedAnswer":{"@type":"Answer","text":"Sim. A calculadora aceita vírgula ou ponto decimal na entrada e realiza todos os cálculos em precisão dupla IEEE-754 sem arredondamento prematuro."}}]}</script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/pt/" class="oc-brand" aria-label="OmniConverter Início">
+        <img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegação Principal">
+        <a href="/pt/calculadora-hipoteca" class="oc-nav-item">Finanças</a>
+        <a href="/pt/calculadora-imc" class="oc-nav-item">Saúde</a>
+        <a href="/pt/calculadora-porcentagem" class="oc-nav-item">Matemática</a>
+        <a href="/pt/calculadora-metros-quadrados" class="oc-nav-item">Construção</a>
+        <a href="/pt/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/pt/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <a href="/de/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Auf Deutsch wechseln">DE</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar ferramentas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar ferramentas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegação móvel" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/pt/" class="oc-mobile-nav-link">Início</a>
+        <a href="/pt/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/pt/blog" class="oc-mobile-nav-link">Guias e Blog</a>
+        <a href="/pt/sitemap.html" class="oc-mobile-nav-link">Diretório de Ferramentas</a>
+      </div>
+    </nav>
+  </header>
+<main class="tool-shell oc-fw-main">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="https://www.omniconverter.co.uk/pt/">Início</a> › <span>Calculadora de ROI</span>
+  </nav>
+  <div class="tool-hero">
+    <h1>Calculadora de ROI (Retorno sobre Investimento)</h1>
+    <p class="tool-intro">Calcule com exatidão o Retorno sobre Investimento (ROI), o lucro ou prejuízo líquido, o múltiplo do capital e o ROI anualizado (CAGR) para investimentos financeiros, negócios e campanhas de marketing.</p>
+  </div>
+  <div class="oc-ad-buffer" aria-label="Advertisement"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+  <section class="calc-card oc2-card" aria-label="Calculadora de ROI">
+    <div class="calc-grid">
+      <div class="field-group">
+        <label for="roi-initial">Investimento Inicial (R$)</label>
+        <input id="roi-initial" type="text" inputmode="decimal" class="calc-input" value="10000">
+      </div>
+      <div class="field-group">
+        <label for="roi-final">Valor Final / Retorno (R$)</label>
+        <input id="roi-final" type="text" inputmode="decimal" class="calc-input" value="13500">
+      </div>
+      <div class="field-group">
+        <label for="roi-years">Prazo em Anos (Opcional)</label>
+        <input id="roi-years" type="text" inputmode="decimal" class="calc-input" value="2">
+      </div>
+    </div>
+    <div class="calc-actions">
+      <button type="button" id="roi-calc-btn" class="btn-primary">Calcular ROI</button>
+      <button type="button" id="roi-reset-btn" class="btn-secondary">Redefinir</button>
+    </div>
+    <div id="roi-error" class="calc-error" role="alert" style="display:none;"></div>
+    <div id="roi-results" class="results-panel" aria-live="polite">
+      <div class="results-grid">
+        <div class="res-box res-primary"><span class="res-label">ROI Total (%)</span><strong id="roi-out-pct" class="res-val">—</strong></div>
+        <div class="res-box"><span class="res-label">Lucro / Prejuízo Líquido</span><strong id="roi-out-profit" class="res-val">—</strong></div>
+        <div class="res-box"><span class="res-label">ROI Anualizado (CAGR)</span><strong id="roi-out-ann" class="res-val">—</strong></div>
+        <div class="res-box"><span class="res-label">Múltiplo de Capital</span><strong id="roi-out-mult" class="res-val">—</strong></div>
+      </div>
+      <p class="calc-note">Fórmula: ROI (%) = ((Valor Final − Investimento Inicial) ÷ Investimento Inicial) × 100. Ferramenta informativa; não substitui aconselhamento financeiro ou tributário.</p>
+    </div>
+  </section>
+  
+<section class="editorial-section">
+  <h2>O Que Significa ROI (Retorno sobre Investimento)</h2>
+  <p>O <strong>ROI</strong> (<em>Return on Investment</em>, ou Retorno sobre Investimento) é um dos indicadores financeiros mais utilizados no mundo para medir a eficiência de uma aplicação de capital. Ele expressa, em forma de porcentagem, quanto dinheiro um investimento, projeto empresarial ou campanha de marketing gerou de lucro ou prejuízo em relação ao valor originalmente investido.</p>
+  <p>Por ser um índice adimensional e expresso em percentual, o ROI permite comparar alternativas de portes completamente diferentes em uma mesma régua: você pode confrontar um investimento de R$ 5.000 em renda fixa, a compra de um equipamento de R$ 40.000 para sua empresa ou uma campanha digital de R$ 2.000 com total clareza matemática.</p>
+</section>
+<section class="editorial-section">
+  <h2>Como Funciona a Fórmula do ROI e do ROI Anualizado</h2>
+  <p>O cálculo do retorno total segue duas etapas diretas e exatas:</p>
+  <ul>
+    <li><strong>Lucro Líquido:</strong> <code>Lucro Líquido = Valor Final − Investimento Inicial</code></li>
+    <li><strong>ROI Total (%):</strong> <code>ROI (%) = (Lucro Líquido ÷ Investimento Inicial) × 100</code></li>
+  </ul>
+  <p>Quando o prazo do investimento é informado em anos (<code>t &gt; 0</code>) e o valor final é positivo, a calculadora também determina o <strong>ROI Anualizado</strong> (equivalente à taxa composta de crescimento anual, ou CAGR): <code>ROI Anualizado (%) = ((Valor Final ÷ Investimento Inicial)<sup>1/t</sup> − 1) × 100</code>. Essa métrica é essencial porque um retorno total de 50% obtido em 1 ano representa um desempenho muito superior a 50% acumulados ao longo de 5 anos (que equivalem a cerca de 8,45% ao ano).</p>
+</section>
+<section class="editorial-section">
+  <h2>Como Usar Esta Calculadora de ROI Passo a Passo</h2>
+  <ol>
+    <li><strong>Informe o Investimento Inicial:</strong> digite o total aplicado no início do projeto ou aplicação (deve ser estritamente maior que zero). Inclua custos diretos como taxas de corretagem, instalação ou verba de mídia para obter um resultado mais realista.</li>
+    <li><strong>Informe o Valor Final Retornado:</strong> digite o montante total recuperado ao final do período (capital inicial + ganhos, ou receita total atribuída). Valores positivos, zero (perda total) ou menores que o investimento inicial são tratados com precisão.</li>
+    <li><strong>Informe o Prazo em Anos (Opcional):</strong> se desejar comparar investimentos de durações diferentes, informe o prazo em anos (por exemplo, <code>2,5</code> para dois anos e meio) para visualizar imediatamente o ROI anualizado.</li>
+    <li><strong>Analise os Resultados:</strong> confira simultaneamente o ROI percentual, o lucro ou prejuízo líquido, o múltiplo de capital (<code>Valor Final ÷ Investimento Inicial</code>) e a taxa anualizada.</li>
+  </ol>
+</section>
+<section class="editorial-section">
+  <h2>Interpretando ROI Positivo, Zero e Negativo</h2>
+  <p>A leitura do resultado é imediata e objetiva:</p>
+  <ul>
+    <li><strong>ROI Positivo (&gt; 0%):</strong> o valor final superou o capital investido, indicando lucro líquido. Um ROI de <code>+25%</code> significa que cada R$ 1,00 investido retornou R$ 1,25 (R$ 0,25 de ganho).</li>
+    <li><strong>ROI Zero (0%):</strong> ponto de equilíbrio (<em>break-even</em>). O valor recuperado foi exatamente igual ao valor aplicado, sem lucro nem prejuízo.</li>
+    <li><strong>ROI Negativo (&lt; 0%):</strong> o retorno ficou abaixo do valor investido, configurando prejuízo. Um ROI de <code>−15%</code> significa perda de R$ 0,15 para cada R$ 1,00 aplicado.</li>
+  </ul>
+</section>
+<section class="editorial-section">
+  <h2>Exemplos Práticos de ROI em Finanças Pessoais, Negócios e Marketing</h2>
+  <table>
+    <thead><tr><th>Cenário</th><th>Investimento Inicial</th><th>Valor Final</th><th>Prazo</th><th>Lucro Líquido</th><th>ROI Total</th><th>ROI Anualizado</th></tr></thead>
+    <tbody>
+      <tr><td>Ação / ETF</td><td>R$ 10.000</td><td>R$ 13.500</td><td>2 anos</td><td>+R$ 3.500</td><td>+35,00%</td><td>+16,19% / ano</td></tr>
+      <tr><td>Campanha Digital</td><td>R$ 4.000</td><td>R$ 10.000</td><td>—</td><td>+R$ 6.000</td><td>+150,00%</td><td>—</td></tr>
+      <tr><td>Ponto de Equilíbrio</td><td>R$ 5.000</td><td>R$ 5.000</td><td>1 ano</td><td>R$ 0</td><td>0,00%</td><td>0,00% / ano</td></tr>
+      <tr><td>Projeto com Prejuízo</td><td>R$ 8.000</td><td>R$ 6.400</td><td>1 ano</td><td>−R$ 1.600</td><td>−20,00%</td><td>−20,00% / ano</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Exemplo 1 (Investimento Pessoal):</strong> Você aplica <code>R$ 10.000</code> em um fundo e resgata <code>R$ 13.500</code> após 2 anos. O lucro líquido é <code>13.500 − 10.000 = R$ 3.500</code>, o ROI total é <code>(3.500 ÷ 10.000) × 100 = 35%</code>, e o ROI anualizado é <code>((1,35)<sup>0,5</sup> − 1) × 100 ≈ 16,19% ao ano</code>.</p>
+  <p><strong>Exemplo 2 (Equipamento Empresarial):</strong> Uma oficina investe <code>R$ 25.000</code> em uma máquina nova que gera <code>R$ 32.500</code> de margem adicional líquida em 1,5 ano. O ganho líquido é <code>R$ 7.500</code>, o ROI total é <code>30%</code> e o ROI anualizado é aproximadamente <code>19,11% ao ano</code>.</p>
+</section>
+<section class="editorial-section">
+  <h2>Diferença entre ROI, Lucro Líquido, Margem e Taxa de Retorno</h2>
+  <p>Embora relacionados, esses conceitos respondem a perguntas distintas na gestão financeira. O <strong>lucro líquido</strong> mede o resultado absoluto em moeda; duas empresas podem lucrar igualmente R$ 50.000, mas aquela que precisou investir R$ 100.000 (ROI de 50%) foi muito mais eficiente do que a que precisou investir R$ 500.000 (ROI de 10%). Já a <strong>margem de lucro</strong> relaciona o lucro à receita de vendas, enquanto o <strong>ROI</strong> relaciona o lucro ao capital total investido.</p>
+  <p>Em investimentos financeiros de longo prazo com aportes mensais ou fluxos irregulares, indicadores complementares como a <strong>TIR (Taxa Interna de Retorno)</strong> e o <strong>VPL (Valor Presente Líquido)</strong> capturam o valor do dinheiro no tempo com maior profundidade. Ainda assim, o ROI simples e o ROI anualizado permanecem como o primeiro filtro indispensável para triagem rápida de oportunidades.</p>
+</section>
+<section class="editorial-section">
+  <h2>Limitações do ROI e Erros Comuns ao Calcular</h2>
+  <p>Para tomar decisões financeiras sólidas, é fundamental reconhecer o que o ROI <em>não</em> mede sozinho: ele não incorpora o nível de risco ou volatilidade do ativo, não mede a liquidez (facilidade de resgate), não desconta automaticamente a inflação (poder de compra) e não considera o custo de oportunidade em relação a alternativas seguras como títulos públicos ou CDI.</p>
+  <ul>
+    <li><strong>Esquecer custos ocultos:</strong> deixar de somar impostos, frete, manutenção, taxas de plataforma ou horas de equipe superestima artificialmente o ROI.</li>
+    <li><strong>Comparar prazos diferentes sem anualizar:</strong> um ROI de 40% em 4 anos (~8,78% ao ano) rende menos por ano do que 25% em 2 anos (~11,80% ao ano).</li>
+    <li><strong>Confundir faturamento com valor líquido no marketing:</strong> em campanhas de e-commerce, usar receita bruta sem descontar o custo do produto vendido (CMV) infla o ROI real da operação.</li>
+    <li><strong>Dividir pelo valor final em vez do investimento inicial:</strong> o denominador do ROI é sempre o capital inicialmente investido, nunca o valor final.</li>
+  </ul>
+  <p>Utilize esta calculadora como ferramenta de análise e simulação transparente. Todos os cálculos são executados localmente no seu navegador em dupla precisão IEEE-754, sem arredondamento intermediário, preservando a exatidão matemática em investimentos pequenos, médios ou corporativos. Para decisões patrimoniais complexas ou planejamento tributário, consulte sempre um profissional qualificado.</p>
+  <p>Ao combinar o cálculo exato do ROI total, do lucro líquido e do ROI anualizado com uma visão realista de custos, prazos e riscos, você avalia projetos empresariais, campanhas comerciais e aplicações pessoais com muito mais disciplina e clareza.</p>
+</section>
+<section class="editorial-section">
+  <h2>ROI em Marketing Digital, Vendas e Projetos Empresariais</h2>
+  <p>No ambiente corporativo e no marketing de performance, o ROI é uma das métricas mais acompanhadas por gestores, agências e empreendedores, mas também uma das mais confundidas com indicadores superficiais. Um erro recorrente em lojas virtuais e negócios digitais é tratar o <strong>ROAS (Retorno sobre Investimento em Anúncios)</strong> como se fosse sinônimo de ROI. Enquanto o ROAS divide apenas a receita bruta gerada pelo valor gasto em mídia paga, o ROI verdadeiro exige considerar todos os custos diretos e indiretos necessários para entregar aquela venda ou concluir aquele projeto.</p>
+  <p>Para calcular um ROI empresarial confiável em uma campanha de aquisição, some ao investimento inicial não apenas o orçamento de anúncios, mas também a produção criativa, ferramentas de automação, comissões de plataforma, frete subsidiado, impostos sobre a nota fiscal e o <strong>Custo da Mercadoria Vendida (CMV)</strong>. Suponha que uma loja invista R$ 5.000 em mídia e fature R$ 20.000. O ROAS aparenta ser de 4x, mas se o CMV, impostos e logística consumirem R$ 13.000, o valor líquido retornado sobre a operação é bem menor, revelando se a campanha realmente gerou caixa ou apenas movimentou volume sem margem sustentável.</p>
+  <p>Em projetos internos de tecnologia, automação de processos ou compra de maquinário, o retorno nem sempre aparece como nova receita direta: muitas vezes ele se manifesta como <strong>redução recorrente de custos</strong>, economia de horas da equipe, queda na taxa de retrabalho ou aumento na capacidade produtiva. Nesses casos, converta os ganhos operacionais mensais em reais de forma conservadora e compare o total acumulado ao longo da vida útil do projeto com o desembolso total de implantação, treinamento e manutenção.</p>
+</section>
+<section class="editorial-section">
+  <h2>Como Interpretar o ROI no Contexto Brasileiro: Inflação, CDI e Custo de Oportunidade</h2>
+  <p>Avaliar se um ROI é "bom" ou "ruim" depende sempre de uma referência de comparação, chamada de <strong>custo de oportunidade</strong>. No Brasil, onde as taxas básicas de juros (Selic e CDI) historicamente ocupam patamares elevados em relação a outras economias, um projeto empresarial ou investimento de risco que entrega 10% ao ano pode ser pouco atrativo se uma aplicação conservadora de renda fixa com liquidez diária oferecer retorno semelhante ou superior com volatilidade muito menor.</p>
+  <p>Outro fator indispensável é a diferença entre <strong>ROI nominal</strong> e <strong>ROI real</strong>. O cálculo padrão desta ferramenta mostra o retorno nominal em moeda corrente. Contudo, em períodos longos, a inflação medida por índices como o IPCA corrói o poder de compra do dinheiro. Se uma aplicação rendeu 20% em dois anos, mas a inflação acumulada no mesmo intervalo foi de 10%, o ganho real de poder de compra foi próximo de 9,09%, calculado pela relação <code>((1 + 0,20) ÷ (1 + 0,10)) − 1</code>. Sempre que analisar horizontes superiores a um ano, compare o ROI anualizado com a inflação esperada e com o rendimento líquido de alternativas livres de risco.</p>
+  <h3>Checklist Prático Antes de Aprovar um Investimento</h3>
+  <ul>
+    <li><strong>Verifique a base de custos completa:</strong> todos os tributos, taxas, corretagens, manutenção e capital de giro foram incluídos no investimento inicial?</li>
+    <li><strong>Normalize o horizonte temporal:</strong> informe o prazo em anos para comparar o ROI anualizado (CAGR) entre alternativas de durações diferentes.</li>
+    <li><strong>Avalie o cenário conservador:</strong> simule uma queda de 15% a 25% no valor final esperado para testar se o projeto continua positivo sob estresse.</li>
+    <li><strong>Considere liquidez e prazo de recuperação (Payback):</strong> um ROI alto que imobiliza caixa por vários anos pode comprometer a saúde financeira no curto prazo.</li>
+    <li><strong>Compare com o benchmark líquido:</strong> após descontar imposto de renda e inflação, o retorno esperado compensa o risco adicional assumido?</li>
+  </ul>
+</section>
+  <div class="oc-ad-buffer" aria-label="Advertisement"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+  <section class="editorial-section faq-section" id="faq"><h2>Perguntas Frequentes</h2><div class="faq-list"><details class="faq-item" open><summary>O que significa ROI?</summary><div class="faq-answer"><p>ROI é a sigla em inglês para Return on Investment (Retorno sobre Investimento). Ele mede o ganho ou prejuízo percentual obtido em relação ao valor inicialmente investido.</p></div></details>
+<details class="faq-item"><summary>Qual é a fórmula exata do ROI?</summary><div class="faq-answer"><p>A fórmula padrão é ROI (%) = ((Valor Final − Investimento Inicial) / Investimento Inicial) × 100. O lucro líquido é dado por Valor Final − Investimento Inicial.</p></div></details>
+<details class="faq-item"><summary>O que significa um ROI negativo?</summary><div class="faq-answer"><p>Um ROI negativo indica prejuízo: o valor final obtido foi menor do que o capital inicialmente aplicado. Por exemplo, investir R$ 1.000 e terminar com R$ 800 gera lucro líquido de −R$ 200 e ROI de −20%.</p></div></details>
+<details class="faq-item"><summary>O que é ROI anualizado (CAGR)?</summary><div class="faq-answer"><p>O ROI anualizado converte o retorno acumulado em uma taxa composta equivalente por ano usando ((Valor Final / Investimento Inicial)^(1 / anos) − 1) × 100, permitindo comparar investimentos com prazos diferentes.</p></div></details>
+<details class="faq-item"><summary>Por que o investimento inicial não pode ser zero ou negativo?</summary><div class="faq-answer"><p>Como a fórmula divide o lucro líquido pelo investimento inicial, um valor inicial igual a zero causaria divisão por zero (indefinida), e um investimento inicial negativo não representa capital aplicado válido.</p></div></details>
+<details class="faq-item"><summary>Qual a diferença entre lucro líquido e ROI?</summary><div class="faq-answer"><p>O lucro líquido mostra o ganho absoluto em dinheiro (por exemplo, R$ 2.500), enquanto o ROI expressa esse ganho como percentual do capital investido (por exemplo, 25%), facilitando comparar projetos de tamanhos diferentes.</p></div></details>
+<details class="faq-item"><summary>O ROI considera impostos, taxas ou inflação automaticamente?</summary><div class="faq-answer"><p>Não. Para obter o ROI líquido real, inclua corretagens, taxas administrativas, impostos e custos operacionais no valor investido ou desconte-os do valor final antes de calcular.</p></div></details>
+<details class="faq-item"><summary>O ROI sozinho basta para escolher um investimento?</summary><div class="faq-answer"><p>Não. O ROI não mede risco, volatilidade, liquidez nem o prazo do investimento. Dois projetos com o mesmo ROI de 30% têm atratividades muito diferentes se um leva 1 ano e o outro leva 5 anos.</p></div></details>
+<details class="faq-item"><summary>Posso usar esta calculadora para campanhas de marketing e negócios?</summary><div class="faq-answer"><p>Sim. Basta informar o custo total da campanha como investimento inicial e a receita atribuída como valor final para medir o retorno percentual da ação.</p></div></details>
+<details class="faq-item"><summary>Posso digitar valores com vírgula ou ponto decimal?</summary><div class="faq-answer"><p>Sim. A calculadora aceita vírgula ou ponto decimal na entrada e realiza todos os cálculos em precisão dupla IEEE-754 sem arredondamento prematuro.</p></div></details></div></section>
+  <section class="editorial-section related-section"><h2>Calculadoras Financeiras Relacionadas</h2><div class="related-grid"><a class="related-card" href="/pt/calculadora-margem-markup"><span>Calculadora de Margem e Markup</span><span aria-hidden="true">→</span></a>
+<a class="related-card" href="/pt/calculadora-desconto"><span>Calculadora de Desconto</span><span aria-hidden="true">→</span></a>
+<a class="related-card" href="/pt/calculadora-juros-compostos"><span>Calculadora de Juros Compostos</span><span aria-hidden="true">→</span></a>
+<a class="related-card" href="/pt/calculadora-patrimonio-liquido"><span>Calculadora de Patrimônio Líquido</span><span aria-hidden="true">→</span></a>
+<a class="related-card" href="/pt/calculadora-meta-poupanca"><span>Calculadora de Meta de Poupança</span><span aria-hidden="true">→</span></a>
+<a class="related-card" href="/pt/calculadora-porcentagem"><span>Calculadora de Porcentagem</span><span aria-hidden="true">→</span></a></div></section>
+
+    
+</main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/pt/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Ferramentas e calculadoras precisas, gratuitas e de alta precisão online. Cada fórmula é verificada matematicamente e focada na privacidade.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Populares</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/pt/calculadora-amortizacao">Tabela de Amortização</a></li>
+            <li><a href="/pt/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/pt/calculadora-porcentagem">Calculadora de Porcentagem</a></li>
+            <li><a href="/pt/calculadora-margem-lucro">Margem de Lucro</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/temperature">Conversor de Temperatura</a></li>
+            <li><a href="/pt/currency">Conversor de Moedas</a></li>
+            <li><a href="/pt/length">Conversor de Comprimento</a></li>
+            <li><a href="/pt/weight-mass">Peso e Massa</a></li>
+            <li><a href="/pt/volume-capacity">Volume e Capacidade</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Informações e Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/about">Sobre o OmniConverter</a></li>
+            <li><a href="/pt/contact">Contato e Suporte</a></li>
+            <li><a href="/pt/privacy-policy">Política de Privacidade</a></li>
+            <li><a href="/pt/terms">Termos de Uso</a></li>
+            <li><a href="/pt/sitemap">Mapa do Site</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Todos os direitos reservados. Cálculos para fins informativos.</span>
+        <span>Plataforma independente de utilitários digitais de precisão.</span>
+      </div>
+    </div>
+  </footer>
+<script src="../assets/omni-search.js" defer></script>
+<script>
+(function(){
+  const initEl = document.getElementById('roi-initial');
+  const finEl = document.getElementById('roi-final');
+  const yrsEl = document.getElementById('roi-years');
+  const errEl = document.getElementById('roi-error');
+  const resEl = document.getElementById('roi-results');
+
+  function parseNum(raw) {
+    const s = String(raw || '').trim().replace(/\s+/g, '');
+    if (!s) return NaN;
+    if (/^-?\d+,\d+$/.test(s)) return Number(s.replace(',', '.'));
+    if (/^-?\d+(\.\d+)?$/.test(s)) return Number(s);
+    return NaN;
+  }
+
+  function fmtNum(n, dec = 2) {
+    const r = Math.abs(n) < 1e-12 ? 0 : n;
+    return Number(r.toFixed(dec)).toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+
+  function calculate() {
+    errEl.style.display = 'none';
+    resEl.style.opacity = '1';
+    const inv = parseNum(initEl.value);
+    const fin = parseNum(finEl.value);
+    const yrsRaw = yrsEl.value.trim();
+    const yrs = yrsRaw === '' ? null : parseNum(yrsRaw);
+
+    if (!Number.isFinite(inv) || inv <= 0 || !Number.isFinite(fin) || fin < 0 || (yrs !== null && (!Number.isFinite(yrs) || yrs <= 0))) {
+      errEl.textContent = 'Informe um Investimento Inicial maior que 0, um Valor Final válido (≥ 0) e, se preenchido, um Prazo em anos maior que 0.';
+      errEl.style.display = 'block';
+      resEl.style.opacity = '0.45';
+      return;
+    }
+
+    const profit = fin - inv;
+    const roiPct = (profit / inv) * 100;
+    const mult = fin / inv;
+    let annStr = '—';
+    if (yrs !== null && fin > 0) {
+      const cagr = (Math.pow(fin / inv, 1 / yrs) - 1) * 100;
+      annStr = fmtNum(cagr, 2) + '% / ano';
+    } else if (yrs !== null && fin === 0) {
+      annStr = '-100,00% / ano';
+    }
+
+    document.getElementById('roi-out-pct').textContent = fmtNum(roiPct, 2) + '%';
+    document.getElementById('roi-out-profit').textContent = 'R$ ' + fmtNum(profit, 2);
+    document.getElementById('roi-out-ann').textContent = annStr;
+    document.getElementById('roi-out-mult').textContent = fmtNum(mult, 2) + 'x';
+  }
+
+  [initEl, finEl, yrsEl].forEach(el => el.addEventListener('input', calculate));
+  document.getElementById('roi-calc-btn').addEventListener('click', calculate);
+  document.getElementById('roi-reset-btn').addEventListener('click', () => {
+    initEl.value = '10000'; finEl.value = '13500'; yrsEl.value = '2'; calculate();
+  });
+  calculate();
+})();
+</script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menu de navegação";
+    const closeLbl = "Fechar menu de navegação";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

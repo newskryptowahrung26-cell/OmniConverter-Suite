@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GCF & LCM Calculator: Greatest Common Factor & Least Common Multiple</title>
+  <meta name="description" content="Calculate the Greatest Common Factor (GCF) and Least Common Multiple (LCM) of two or more integers with step-by-step prime factorizations online.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/gcf-and-lcm">
+
+  <!-- App Icons & Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/logo.png">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.omniconverter.co.uk/gcf-and-lcm#webpage",
+        "url": "https://www.omniconverter.co.uk/gcf-and-lcm",
+        "name": "GCF & LCM Calculator: Greatest Common Factor & Least Common Multiple",
+        "isPartOf": {
+          "@id": "https://www.omniconverter.co.uk/#website"
+        },
+        "inLanguage": "en-GB",
+        "dateModified": "2026-11-27"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://www.omniconverter.co.uk/gcf-and-lcm#app",
+        "name": "GCF & LCM Calculator",
+        "url": "https://www.omniconverter.co.uk/gcf-and-lcm",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": "GCF & LCM Calculator; client-side precision calculations, zero server storage, complete privacy",
+        "publisher": {
+          "@id": "https://www.omniconverter.co.uk/#organization"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.omniconverter.co.uk/gcf-and-lcm#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.omniconverter.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "GCF & LCM Calculator"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex flex-col justify-between">
+
+  <!-- Header & Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2">
+          <img src="/logo.png" alt="OmniConverter" class="h-8 w-8 object-contain">
+          <span class="font-bold text-lg text-slate-800">OmniConverter</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-4">
+        <nav class="hidden md:flex items-center gap-4 text-sm font-medium text-slate-600">
+          <a href="/" class="hover:text-indigo-600">Home</a>
+          <a href="/blog" class="hover:text-indigo-600">Blog</a>
+          <span class="text-indigo-600 font-semibold">GCF & LCM Calculator</span>
+        </nav>
+        
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+    
+    <!-- Title Section -->
+    <div class="mb-6 text-center">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">GCF & LCM Calculator</h1>
+      <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl mx-auto">Find the Greatest Common Factor and Least Common Multiple of integers with complete step-by-step prime factorizations.</p>
+    </div>
+
+    <!-- AdSense Top Banner -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Interactive Calculator App -->
+    
+    <div class="calc-container" id="calculator-app" data-tool="gcf-and-lcm" data-loc="en">
+      <div class="grid grid-cols-1 gap-4">
+        <div>
+          <label class="oc-input-label">Enter Integers (Separated by Commas or Spaces)</label>
+          <input type="text" id="gcflcm-numbers" class="oc-input-field" value="12, 18, 24" placeholder="e.g. 12, 18, 24">
+        </div>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button type="button" id="gcflcm-calc-btn" class="oc-btn-primary">Calculate GCF & LCM</button>
+        <button type="button" id="gcflcm-reset-btn" class="oc-btn-secondary">Reset</button>
+      </div>
+      <div class="mt-6 p-4 bg-slate-100 rounded-lg border border-slate-200">
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">Calculated Common Values</span>
+        <div id="gcflcm-result" class="text-2xl sm:text-3xl font-extrabold text-indigo-600">—</div>
+        <div id="gcflcm-steps"></div>
+      </div>
+    </div>
+
+    <!-- AdSense Mid/Bottom Banner -->
+    <div class="my-6 text-center">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Educational & Formula Documentation -->
+    <article class="oc-prose mt-8">
+      
+      <h2>Number Theory Foundations of Common Divisors and Common Multiples</h2>
+      <p>The Greatest Common Factor (GCF), also referred to as the Greatest Common Divisor (GCD), and the Least Common Multiple (LCM) represent two fundamental pillars of elementary number theory and arithmetic. These concepts provide the algebraic foundation for simplifying fractional expressions, finding common denominators in rational equations, solving modular congruences, and synchronizing periodic cycles.</p>
+      
+      <p>The Greatest Common Factor of a set of positive integers is defined as the largest positive integer that divides each member of the set without leaving a remainder. For instance, the integer divisors of 12 are 1, 2, 3, 4, 6, and 12, whereas the divisors of 18 are 1, 2, 3, 6, 9, and 18. Their shared common divisors are 1, 2, 3, and 6, making 6 the Greatest Common Factor.</p>
+
+      <p>Conversely, the Least Common Multiple represents the smallest positive integer that is divisible by every number in the given set. The multiples of 12 include 12, 24, 36, 48, 60, and 72, while the multiples of 18 include 18, 36, 54, and 72. The smallest integer appearing on both lists is 36, establishing 36 as their Least Common Multiple.</p>
+
+      <h2>Mathematical Algorithms for Multi-Integer GCF and LCM</h2>
+      <p>Two primary mathematical techniques exist for evaluating GCF and LCM: the Euclidean Algorithm and the Prime Factorization Method. For two positive integers a and b, the Euclidean Algorithm evaluates repeated division remainders: gcd(a, b) = gcd(b, a mod b) until the remainder equals zero.</p>
+      
+      <p>The foundational relationship connecting the product of two numbers to their GCF and LCM is expressed as:</p>
+      <div class="my-4 p-4 bg-slate-100 border-l-4 border-indigo-500 rounded font-mono text-sm sm:text-base">
+        a × b = gcd(a, b) × lcm(a, b)  ⇒  lcm(a, b) = |a × b| / gcd(a, b)
+      </div>
+
+      <p>When extending the calculation to three or more integers {a, b, c, ...}, associativity allows sequential pairwise resolution:</p>
+      <ul>
+        <li><strong>Multi-Integer GCF:</strong> gcd(a, b, c) = gcd(gcd(a, b), c)</li>
+        <li><strong>Multi-Integer LCM:</strong> lcm(a, b, c) = lcm(lcm(a, b), c)</li>
+      </ul>
+
+      <p>Under the Prime Factorization method (governed by the Fundamental Theorem of Arithmetic), each integer is broken down into its prime powers: n = p1^e1 × p2^e2 × ... × pk^ek. The GCF takes the minimum exponent of each common prime factor, whereas the LCM takes the maximum exponent across all identified prime factors.</p>
+
+      <h2>Representative Worked Step-by-Step Example</h2>
+      <p>Consider calculating the GCF and LCM of three integers: 12, 18, and 24:</p>
+      
+      <ul>
+        <li>Prime Factorization of 12: 2² × 3¹</li>
+        <li>Prime Factorization of 18: 2¹ × 3²</li>
+        <li>Prime Factorization of 24: 2³ × 3¹</li>
+      </ul>
+
+      <p>To determine the Greatest Common Factor, identify the common prime bases (2 and 3) and select the lowest exponent present in all three factorizations: for base 2, min(2, 1, 3) = 1 (giving 2¹ = 2); for base 3, min(1, 2, 1) = 1 (giving 3¹ = 3). Multiplying these minimum powers yields: GCF = 2¹ × 3¹ = 6.</p>
+
+      <p>To determine the Least Common Multiple, take the highest exponent for each prime base present in any factorization: for base 2, max(2, 1, 3) = 3 (giving 2³ = 8); for base 3, max(1, 2, 1) = 2 (giving 3² = 9). Multiplying these maximum powers yields: LCM = 2³ × 3² = 8 × 9 = 72.</p>
+
+      <h2>Handling Boundary Conditions: Negative Numbers and Zeros</h2>
+      <p>In rigorous mathematical applications, negative integers are handled by utilizing their absolute values, because divisibility is symmetric across positive and negative factors: gcd(-a, b) = gcd(|a|, |b|).</p>
+
+      <p>Special consideration applies to zero. The GCF of zero and a non-zero integer x is |x|, because every non-zero integer divides zero (0 = 0 × x). If all input numbers are simultaneously zero, the GCF and LCM are formally defined as 0 to maintain arithmetic consistency without division-by-zero exceptions.</p>
+
+      <h2>Practical Applications: Rational Fraction Arithmetic and Cyclic Synchronization</h2>
+      <p>The Greatest Common Factor and Least Common Multiple find frequent application in engineering, scheduling, and mathematical simplification. In elementary algebra, reducing a complex rational fraction to its lowest terms requires dividing both the numerator and denominator by their GCF. Finding their shared divisor ensures that the resulting fraction contains co-prime terms, simplifying downstream polynomial operations and numerical analysis.</p>
+
+      <p>Conversely, the Least Common Multiple governs the synchronization of periodic events and recurring cycles. For example, if two automated manufacturing gears rotate with periods of 12 seconds and 18 seconds respectively, the point where their alignment notches meet simultaneously coincides precisely with their LCM (36 seconds). Similar synchronization principles apply to traffic light intervals, orbital resonances in celestial mechanics, and digital signal sampling rates.</p>
+
+      <h2>The Extended Euclidean Algorithm and Cryptographic Modular Inverses</h2>
+      <p>In advanced computational number theory and computer science, the Euclidean Algorithm is extended to express the Greatest Common Divisor as a linear combination of the input integers (Bézout's identity): ax + by = gcd(a, b). This extended formulation allows software engineers to compute integer coefficients x and y efficiently.</p>
+
+      <p>This capability is fundamental in modern public-key cryptography (such as the RSA encryption algorithm). In RSA key generation, computing the modular multiplicative inverse of the public exponent requires verifying that the exponent and Euler's totient function are co-prime (gcd = 1) and executing the Extended Euclidean Algorithm to derive the private decryption key.</p>
+
+      <!-- FAQ Section -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
+        <div class="space-y-4">
+          
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What is the difference between GCF and LCM?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              The GCF is the largest factor that divides evenly into all input numbers (always less than or equal to the smallest number). The LCM is the smallest multiple that is divisible by all input numbers (always greater than or equal to the largest number).
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>How does the calculator handle three or more numbers?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              The calculator applies iterative pairwise reduction using associativity: it computes the GCF of the first two numbers, then finds the GCF of that result and the third number, continuing across all inputs.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Can GCF and LCM be calculated for negative numbers?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Yes. By mathematical convention, factors and multiples are evaluated using the absolute values of negative integers, producing positive GCF and LCM results.
+            </div>
+          </div>
+
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What is the result if all input numbers are zero?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              When all inputs are zero, the Greatest Common Factor and Least Common Multiple are defined as zero to avoid mathematical division-by-zero operations.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Tools Grid -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg font-bold text-slate-900 mb-3">Related Calculators & Tools</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          
+          <a href="/fraction-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Fraction Calculator</a>
+
+          <a href="/factor-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Factor Calculator</a>
+
+          <a href="/ratio-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Ratio Calculator</a>
+
+          <a href="/percentage-calculator" class="p-3 bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors font-medium">Percentage Calculator</a>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4">
+      <p>&copy; 2026 OmniConverter. Accurate, free, high-precision tools and calculations online.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    // FAQ Accordion Toggle Interaction
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.oc-panel2-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const answer = btn.nextElementSibling;
+          if (answer) {
+            const isVisible = answer.style.display === 'block';
+            answer.style.display = isVisible ? 'none' : 'block';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

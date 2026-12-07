@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sparziel-Rechner, Erforderliche Sparrate &amp; Spardauer | OmniConverter</title>
+  <meta name="description" content="Berechnen Sie die benötigte Sparrate oder Spardauer für Ihr Sparziel mit Zinseszins, flexiblen Sparintervallen und vorschüssiger oder nachschüssiger Einzahlung.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/sparziel-rechner">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/savings-goal-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-meta-ahorro">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/sparziel-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-meta-poupanca">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/savings-goal-calculator">
+  <meta property="og:title" content="Sparziel-Rechner — Erforderliche Sparrate &amp; Spardauer | OmniConverter">
+  <meta property="og:description" content="Berechnen Sie die benötigte Sparrate oder Spardauer für Ihr Sparziel mit Zinseszins, flexiblen Sparintervallen und vorschüssiger oder nachschüssiger Einzahlung.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/de/sparziel-rechner">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sparziel-Rechner — Erforderliche Sparrate &amp; Spardauer | OmniConverter">
+  <meta name="twitter:description" content="Berechnen Sie die benötigte Sparrate oder Spardauer für Ihr Sparziel mit Zinseszins, flexiblen Sparintervallen und vorschüssiger oder nachschüssiger Einzahlung.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.15rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.75rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-field input:disabled { background: #f1f5f9; color: #64748b; }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem; margin-bottom: 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.05rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.95rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.8rem; color: var(--oc-muted, #475569); margin-bottom: 0.3rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.22rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sparziel-Rechner",
+  "url": "https://www.omniconverter.co.uk/de/sparziel-rechner",
+  "description": "Berechnen Sie die benötigte Sparrate oder Spardauer für Ihr Sparziel mit Zinseszins, flexiblen Sparintervallen und vorschüssiger oder nachschüssiger Einzahlung.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "de",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://www.omniconverter.co.uk/de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Spar- & Anlagerechner",
+      "item": "https://www.omniconverter.co.uk/de/zinseszins-rechner"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Sparziel-Rechner",
+      "item": "https://www.omniconverter.co.uk/de/sparziel-rechner"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Was ist der Unterschied zwischen Modus A und Modus B?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Modus A berechnet die erforderliche Sparrate für eine feste Laufzeit; Modus B berechnet die benötigte Zeit bei einer festen Sparrate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welche Sparfrequenzen werden unterstützt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Monatlich (12/Jahr), Wöchentlich (52/Jahr), Alle 2 Wochen (26/Jahr), Vierteljährlich (4/Jahr) und Jährlich (1/Jahr)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was unterscheidet vorschüssige von nachschüssigen Einzahlungen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vorschüssige Einzahlungen werden sofort ab Periodenbeginn verzinst und senken die benötigte Sparrate leicht."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was passiert bei 0% Zinssatz?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Der Rechner nutzt exakt FV = PV + PMT × N ohne Zinsen und ohne Rechenfehler."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was passiert, wenn mein Startguthaben das Ziel bereits erreicht?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es werden 100% Fortschritt sowie 0 benötigte Einzahlungen bzw. 0 Jahre angezeigt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ein Ziel mit 0 Sparrate erreicht werden?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja — bei positivem Startguthaben und positivem Zins berechnet Modus B die reine Zinseszins-Laufzeit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was passiert bei 0% Zins und 0 Sparrate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Der Rechner meldet klar, dass das Ziel ohne Einzahlungen oder Zinsen nicht erreichbar ist."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Rechnet die Währungsauswahl Kurse um?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Die Berechnung ist währungsneutral; $, €, £ oder R$ ändern nur das Symbol."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Werden Steuern oder Kontogebühren automatisch abgezogen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Geben Sie für konservative Planungen einfach einen geschätzten Nettozinssatz ein."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie wird der aktuelle Fortschritt berechnet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fortschritt = (Startguthaben / Sparziel) × 100, begrenzt auf 100%."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter-Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/hypothekenrechner" class="oc-nav-item">Finanzen</a>
+        <a href="/de/bmi-rechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/prozentrechner" class="oc-nav-item">Mathematik</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bauwesen</a>
+        <a href="/de/temperature" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/wissenschaftlicher-rechner" class="oc-mobile-nav-link">Wissenschaftlicher Rechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Ratgeber & Blog</a>
+        <a href="/de/sitemap.html" class="oc-mobile-nav-link">Alle Werkzeuge</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/de/">Startseite</a><span>/</span>
+        <a href="/de/finanzrechner">Finanzrechner</a><span>/</span>
+        <span>Sparziel-Rechner</span>
+      </nav>
+      <header class="oc-hero"><h1>Sparziel-Rechner</h1><p>Berechnen Sie die erforderliche periodische Sparrate, oder die benötigte Zeit, um Ihr finanzielles Sparziel mit Zinseszins zu erreichen.</p></header>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <section class="oc-tool-card" aria-label="Sparziel-Rechner">
+      <div id="savError" class="oc-error-banner" role="alert"></div>
+      <form id="savForm" onsubmit="return false;">
+        <div class="oc-form-grid">
+          <div class="oc-field"><label for="savMode">Berechnungsmodus</label>
+            <select id="savMode"><option value="contrib" selected>Modus A: Erforderliche Sparrate</option><option value="time">Modus B: Benötigte Zeit bis zum Ziel</option></select>
+          </div>
+          <div class="oc-field"><label for="targetAmount">Gewünschtes Sparziel</label><input type="number" id="targetAmount" value="50000" min="1" step="any"></div>
+          <div class="oc-field"><label for="currentSavings">Aktuelles Startguthaben</label><input type="number" id="currentSavings" value="10000" min="0" step="any"></div>
+          <div class="oc-field"><label for="savRate">Erwarteter Jahreszins (%)</label><input type="number" id="savRate" value="5" min="0" max="50" step="0.1"></div>
+          <div class="oc-field"><label for="savFreq">Spar- und Zinsfrequenz</label>
+            <select id="savFreq">
+              <option value="12" selected>Monatlich (12/Jahr)</option>
+              <option value="52">Wöchentlich (52/Jahr)</option>
+              <option value="26">Alle 2 Wochen (26/Jahr)</option>
+              <option value="4">Vierteljährlich (4/Jahr)</option>
+              <option value="1">Jährlich (1/Jahr)</option>
+            </select>
+          </div>
+          <div class="oc-field"><label for="savTiming">Einzahlungszeitpunkt</label>
+            <select id="savTiming"><option value="end" selected>Nachschüssig (Periodenende)</option><option value="beginning">Vorschüssig (Periodenanfang)</option></select>
+          </div>
+          <div class="oc-field"><label for="desiredYears">Gewünschte Spardauer (Jahre)</label><input type="number" id="desiredYears" value="3" min="0.1" max="100" step="0.5"></div>
+          <div class="oc-field"><label for="plannedContrib">Geplante periodische Sparrate</label><input type="number" id="plannedContrib" value="1000" min="0" step="any" disabled></div>
+          <div class="oc-field"><label for="savCurrency">Anzeigewährung</label>
+            <select id="savCurrency"><option value="$" selected>$ (USD)</option><option value="€">€ (EUR)</option><option value="£">£ (GBP)</option><option value="R$">R$ (BRL)</option></select>
+          </div>
+        </div>
+        <div class="oc-actions">
+          <button type="button" id="savCalcBtn" class="oc-btn-primary">Sparplan berechnen</button>
+          <button type="button" id="savResetBtn" class="oc-btn-secondary">Zurücksetzen</button>
+        </div>
+      </form>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box primary"><div class="oc-result-label">Erforderliche Sparrate</div><div class="oc-result-value" id="sReqContrib" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Geschätzte Zeit bis zum Ziel</div><div class="oc-result-value" id="sTimeGoal" data-raw="0">0.00 Jahre</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Verbleibender Betrag bis zum Ziel</div><div class="oc-result-value" id="sRemaining" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Gesamte eigene Einzahlungen</div><div class="oc-result-value" id="sTotalContrib" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Geschätzte Zinserträge</div><div class="oc-result-value" id="sInterest" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Aktueller Ziel-Fortschritt</div><div class="oc-result-value" id="sProgress" data-raw="0">0.00%</div></div>
+      </div>
+      <p class="oc-disclaimer">Nur zu Informationszwecken, währungsneutrale Berechnung mit konstantem Nominalzins. Tatsächliche Zinsen, Gebühren und Steuern können abweichen.</p>
+    </section>
+    <script>
+      (function () {
+        const M = {"errTarget":"Das Sparziel muss größer als null sein.","errNeg":"Startguthaben, Zinssatz, Laufzeit und Sparrate dürfen nicht negativ sein.","errTimeZero":"Die gewünschte Spardauer muss größer als null sein.","errImpossible":"Bei 0% Zins und 0 Sparrate kann das Sparziel nicht erreicht werden.","yearsSuffix":"Jahre","alreadyMet":"Sparziel bereits erreicht (0 Einzahlungen nötig)"};
+        function fmtMoney(sym, n) {
+          return sym + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function syncMode() {
+          const m = document.getElementById('savMode').value;
+          document.getElementById('desiredYears').disabled = (m !== 'contrib');
+          document.getElementById('plannedContrib').disabled = (m !== 'time');
+        }
+        function calcSav() {
+          const errEl = document.getElementById('savError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+
+          const mode = document.getElementById('savMode').value;
+          const FV = Number(document.getElementById('targetAmount').value);
+          const PV = Number(document.getElementById('currentSavings').value);
+          const ratePct = Number(document.getElementById('savRate').value);
+          const m = Number(document.getElementById('savFreq').value);
+          const timing = document.getElementById('savTiming').value;
+          const yearsIn = Number(document.getElementById('desiredYears').value);
+          const pmtIn = Number(document.getElementById('plannedContrib').value);
+          const sym = document.getElementById('savCurrency').value;
+
+          if (!Number.isFinite(FV) || FV <= 0) { errEl.textContent = M.errTarget; errEl.classList.add('visible'); return; }
+          if (!Number.isFinite(PV) || !Number.isFinite(ratePct) || PV < 0 || ratePct < 0 || (mode === 'time' && (!Number.isFinite(pmtIn) || pmtIn < 0))) { errEl.textContent = M.errNeg; errEl.classList.add('visible'); return; }
+          if (mode === 'contrib' && (!Number.isFinite(yearsIn) || yearsIn <= 0)) { errEl.textContent = M.errTimeZero; errEl.classList.add('visible'); return; }
+
+          const setVal = (id, text, raw) => { const el = document.getElementById(id); el.textContent = text; el.setAttribute('data-raw', Number(raw).toFixed(2)); };
+          const remaining = Math.max(0, FV - PV);
+          const progress = Math.min(100, (PV / FV) * 100);
+          setVal('sRemaining', fmtMoney(sym, remaining), remaining);
+          setVal('sProgress', progress.toFixed(2) + '%', progress);
+
+          if (PV >= FV) {
+            setVal('sReqContrib', fmtMoney(sym, 0), 0);
+            setVal('sTimeGoal', '0.00 ' + M.yearsSuffix, 0);
+            setVal('sTotalContrib', fmtMoney(sym, PV), PV);
+            setVal('sInterest', fmtMoney(sym, 0), 0);
+            return;
+          }
+
+          const i = (ratePct / 100) / m;
+          const tFactor = timing === 'beginning' ? (1 + i) : 1;
+
+          if (mode === 'contrib') {
+            const N = yearsIn * m;
+            let pmt;
+            if (i === 0) {
+              pmt = (FV - PV) / N;
+            } else {
+              const growthPV = PV * Math.pow(1 + i, N);
+              if (growthPV >= FV) { pmt = 0; }
+              else {
+                const annFactor = ((Math.pow(1 + i, N) - 1) / i) * tFactor;
+                pmt = (FV - growthPV) / annFactor;
+              }
+            }
+            const totalContrib = PV + pmt * N;
+            const interest = Math.max(0, FV - totalContrib);
+            setVal('sReqContrib', fmtMoney(sym, pmt), pmt);
+            setVal('sTimeGoal', yearsIn.toFixed(2) + ' ' + M.yearsSuffix, yearsIn);
+            setVal('sTotalContrib', fmtMoney(sym, totalContrib), totalContrib);
+            setVal('sInterest', fmtMoney(sym, interest), interest);
+          } else {
+            if (i === 0 && pmtIn === 0) { errEl.textContent = M.errImpossible; errEl.classList.add('visible'); return; }
+            let N;
+            if (i === 0) {
+              N = (FV - PV) / pmtIn;
+            } else if (pmtIn === 0) {
+              if (PV === 0) { errEl.textContent = M.errImpossible; errEl.classList.add('visible'); return; }
+              N = Math.log(FV / PV) / Math.log(1 + i);
+            } else {
+              const num = FV * i + pmtIn * tFactor;
+              const den = PV * i + pmtIn * tFactor;
+              N = Math.log(num / den) / Math.log(1 + i);
+            }
+            const yrs = N / m;
+            const totalContrib = PV + pmtIn * N;
+            const interest = Math.max(0, FV - totalContrib);
+            setVal('sReqContrib', fmtMoney(sym, pmtIn), pmtIn);
+            setVal('sTimeGoal', yrs.toFixed(2) + ' ' + M.yearsSuffix, yrs);
+            setVal('sTotalContrib', fmtMoney(sym, totalContrib), totalContrib);
+            setVal('sInterest', fmtMoney(sym, interest), interest);
+          }
+        }
+        document.getElementById('savMode').addEventListener('change', function () { syncMode(); calcSav(); });
+        document.getElementById('savCalcBtn').addEventListener('click', calcSav);
+        document.getElementById('savResetBtn').addEventListener('click', function () {
+          document.getElementById('savMode').value = 'contrib'; document.getElementById('targetAmount').value = '50000';
+          document.getElementById('currentSavings').value = '10000'; document.getElementById('savRate').value = '5';
+          document.getElementById('savFreq').value = '12'; document.getElementById('savTiming').value = 'end';
+          document.getElementById('desiredYears').value = '3'; document.getElementById('plannedContrib').value = '1000';
+          document.getElementById('savCurrency').value = '$';
+          syncMode(); calcSav();
+        });
+        ['targetAmount','currentSavings','savRate','savFreq','savTiming','desiredYears','plannedContrib','savCurrency'].forEach(id => document.getElementById(id).addEventListener('change', calcSav));
+        syncMode(); calcSav();
+      })();
+    </script>
+      <article class="oc-main-editorial oc2-card">
+
+      <section class="oc-content-section">
+        <h2>Wie der Sparziel-Rechner funktioniert</h2>
+        <p>Ob Notgroschen, Eigenkapital für eine Immobilie, Urlaub oder Ausbildung, ein klarer Sparplan macht jedes finanzielle Ziel greifbar. <strong>Modus A</strong> berechnet die exakte periodische Sparrate, um Ihr Ziel in der gewünschten Zeit zu erreichen; <strong>Modus B</strong> ermittelt, wie lange Sie mit einer geplanten Sparrate bis zum Ziel benötigen.</p>
+        <p>Unterstützt werden fünf Frequenzen, <strong>Monatlich (12/Jahr)</strong>, <strong>Wöchentlich (52/Jahr)</strong>, <strong>Alle 2 Wochen (26/Jahr)</strong>, <strong>Vierteljährlich (4/Jahr)</strong> und <strong>Jährlich (1/Jahr)</strong>, sowie vorschüssige und nachschüssige Einzahlungen, 0%-Zins-Szenarien und währungsneutrale Ausgabe.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Exakte Sparziel-Formeln (Modus A &amp; Modus B)</h2>
+        <p>Mit Startkapital <code>PV</code>, Sparziel <code>FV</code>, <code>m</code> Einzahlungen pro Jahr, Periodenzins <code>i = (Jahreszins / 100) / m</code> und <code>N = Jahre × m</code> Perioden:</p>
+        <ul>
+          <li><strong>Nachschüssig (i &gt; 0):</strong> <code>FV = PV(1 + i)<sup>N</sup> + PMT × (((1 + i)<sup>N</sup> − 1) / i)</code></li>
+          <li><strong>Vorschüssig (i &gt; 0):</strong> Der Sparratenanteil wird zusätzlich mit <code>(1 + i)</code> multipliziert.</li>
+          <li><strong>Nullzins (i = 0):</strong> <code>FV = PV + PMT × N</code>, ohne Division durch Null oder ungültige Logarithmen.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Rechenbeispiele: Positiver Zins vs. 0% Zins</h2>
+        <ul>
+          <li><strong>Modus A (5% monatlich, 3 Jahre):</strong> Ziel <code>50.000 $</code>, Start <code>10.000 $</code> → <code>990,50 $/Monat</code> (<code>4.342,00 $</code> Zinsertrag).</li>
+          <li><strong>Modus A (0% Zins, 3 Jahre):</strong> Exakt <code>1.111,11 $/Monat</code>.</li>
+          <li><strong>Modus B (Spardauer):</strong> Mit <code>10.000 $</code> Start und <code>1.000 $/Monat</code> zu 5% erreichen Sie <code>50.000 $</code> in <code>2,97 Jahren</code>.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Sparfrequenz, Einzahlungszeitpunkt und typische Fehler</h2>
+        <p>Richten Sie die Sparfrequenz an Ihrem Gehaltseingang aus und nutzen Sie vorschüssige Überweisungen am Monatsanfang, um jede Einzahlung eine Periode länger zu verzinsen. Berücksichtigen Sie bei mehrjährigen Zielen Inflation sowie etwaige Kapitalertragsteuern.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Wie Sparfrequenz und Automatisierung Ihr Sparziel beschleunigen</h2>
+        <p>Klare Routinen entscheiden darüber, ob ein mehrjähriges Sparziel zuverlässig erreicht wird. Ein automatischer Dauerauftrag direkt am Tag des Gehaltseingangs entspricht praktisch der <strong>vorschüssigen Einzahlung (Periodenanfang)</strong> und sorgt dafür, dass jeder Euro sofort ab dem ersten Tag Zinsen erwirtschaftet. Durch den Wechsel zwischen wöchentlicher, zweiwöchentlicher, monatlicher, vierteljährlicher und jährlicher Frequenz passen Sie den Sparplan exakt an Ihren persönlichen Zahlungsrhythmus an.</p>
+        <p>Bei kurz- bis mittelfristigen Zielen von ein bis drei Jahren, etwa Notgroschen, Urlaub oder Eigenkapital für eine Immobilie, steht der Kapitalerhalt im Vordergrund. Testen Sie daher eine realistische Tages- oder Festgeldverzinsung (z. B. 3% bis 5%) und vergleichen Sie diese mit einem konservativen 0%-Szenario, damit Ihr Plan auch bei sinkenden Zinsen stabil bleibt.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Große Sparziele in realistische Meilensteine zerlegen</h2>
+        <p>Große Zielbeträge wie <code>50.000 $</code> oder <code>100.000 $</code> wirken deutlich greifbarer, wenn Sie vierteljährliche Zwischenziele definieren. Verfolgen Sie Ihren <strong>aktuellen Ziel-Fortschritt (%)</strong> regelmäßig und aktualisieren Sie den Rechner bei Gehaltserhöhungen, Boni oder Steuerrückzahlungen. Jede einmalige Sonderzahlung auf Ihr Startguthaben senkt sofort die erforderliche Sparrate in Modus A und verkürzt die Spardauer in Modus B spürbar.</p>
+        <p>Liegt die in Modus A berechnete Sparrate über Ihrem aktuellen Monatsbudget, probieren Sie drei einfache Stellschrauben aus: Verlängern Sie die gewünschte Spardauer um 6 bis 12 Monate, wechseln Sie in Modus B mit Ihrer maximal komfortablen Sparrate für ein realistisches Zieldatum, oder unterteilen Sie das Gesamtziel in zwei überschaubare Etappen.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Vergleich: 0%-Girokonto gegen verzinstes Sparkonto</h2>
+        <p>Wer Rücklagen über mehrere Jahre unverzinst zu 0% auf dem Girokonto liegen lässt, muss 100% des Sparziels ausschließlich aus eigenen Einzahlungen aufbringen. Ein einziger Klick von <code>0%</code> auf <code>4%</code> oder <code>5%</code> im Rechner oben zeigt unmittelbar, wie viel Zinsertrag Ihnen der Zinseszins abnimmt, ganz ohne Börsenschwankungen. Über drei bis fünf Jahre summiert sich dieser Effekt rasch auf mehrere tausend Euro bzw. Dollar weniger Eigenaufwand.</p>
+        <p>Die transparente Gegenüberstellung von Startguthaben, verbleibendem Zielbetrag, gesamten eigenen Einzahlungen, geschätzten Zinserträgen und Endguthaben liefert Ihnen jederzeit volle Kontrolle über Ihren Sparfortschritt. So wird aus einem abstrakten Wunsch ein strukturierter, überprüfbarer und motivierender Finanzplan für den Alltag.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Modus A vs. Modus B in der praktischen Finanzplanung</h2>
+        <p>Unterschiedliche Lebensziele erfordern unterschiedliche Planungsansätze. Ziele mit festem Datum, wie eine Hochzeit in 18 Monaten, ein Studienbeginn in 5 Jahren oder der geplante Immobilienkauf in 3 Jahren, passen ideal zu <strong>Modus A (Erforderliche Sparrate)</strong>, weil der Zeithorizont feststeht und Sie die genaue wöchentliche, zweiwöchentliche, monatliche, vierteljährliche oder jährliche Rate kennen möchten. Offene Ziele, etwa der Aufbau eines sechsmonatigen Notgroschens mit einer fest eingeplanten Monatsrate, passen ideal zu <strong>Modus B (Benötigte Zeit)</strong>.</p>
+        <p>Der Wechsel zwischen beiden Modi verleiht Ihrer Planung maximale Flexibilität: Zeigt Modus A, dass <code>60.000 $</code> in 2 Jahren Ihr aktuelles Budget übersteigen, liefert Modus B mit Ihrer realistischen Sparrate sofort die exakte erreichbare Laufzeit, etwa 2,8 Jahre, ohne Ihren Alltag finanziell zu überlasten.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Sensitivitätsprüfung: Startkapital, Zinssatz und Sparintervall</h2>
+        <p>Jeder Sparplan wird von drei Stellschrauben gesteuert: Ihr <strong>Startguthaben</strong> profitiert über die gesamte Laufzeit vom Zinseszins, Ihre <strong>periodische Sparrate</strong> sorgt für kontinuierlichen Kapitalaufbau, und der <strong>Jahreszins</strong> verstärkt beide Effekte mit zunehmender Spardauer. Bei kurzen Zielen von einem Jahr dominiert klar die Sparrate; über fünf bis zehn Jahre übernimmt der Zinseszins einen spürbaren Anteil am Endkapital.</p>
+        <p>Testen Sie zur Sicherheit stets drei Zinssätze, etwa 0%, 3% und 5%, sowie vorschüssige gegen nachschüssige Einzahlungen. So bleiben Ihre Erwartungen realistisch und robust gegenüber Zinsänderungen. Prüfen Sie Ihren Fortschritt einmal im Quartal, passen Sie die Rate bei Gehaltssteigerungen oder Einmalzahlungen an und nutzen Sie die klare Trennung von Startkapital, eigenen Einzahlungen und Zinserträgen als dauerhafte Orientierung.</p>
+        <p>Da sämtliche Formeln vollständig währungsneutral arbeiten, können Sie jedes private oder geschäftliche Sparziel in Euro, Dollar, Pfund oder einer anderen Währung präzise, transparent und ohne versteckte Gebühren- oder Steuerannahmen durchrechnen.</p>
+        <p>Auch Grenzfälle wie 0% Zins, 0 Startguthaben, bereits erreichte Sparziele oder sehr große Zielbeträge werden sauber verarbeitet, sodass Sie sich in jeder Lebensphase auf exakte, fehlerfreie Ergebnisse verlassen können.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Das passende Sparkonto für Ihren Zeithorizont wählen</h2>
+        <p>Ebenso wichtig wie die Berechnung der Sparrate ist die Wahl eines passenden Anlagevehikels für Ihren Zeitrahmen. Bei kurzfristigen Sparzielen von ein bis drei Jahren, etwa Notgroschen, Autokauf oder Eigenkapital für eine Immobilie, stehen Sicherheit und tägliche Verfügbarkeit im Vordergrund; hier eignen sich konservative Zinssätze von Tagesgeld, Geldmarktfonds oder kurzfristigem Festgeld. Bei langfristigen Zielen von fünf bis zehn Jahren oder mehr prüfen manche Sparer breit gestreute Portfolios, wobei reale Kapitalmarktrenditen schwanken und nicht konstant bleiben.</p>
+        <p>Zerlegen Sie große Ziele bewusst in erreichbare Etappen von 25%, 50% und 75%. Sobald Sie eine Prämie, Steuerrückzahlung oder Gehaltserhöhung erhalten, tragen Sie das neue <strong>Startguthaben</strong> einfach im Rechner ein und sehen sofort, wie stark Ihre erforderliche Sparrate in Modus A sinkt oder wie viele Monate Sie in Modus B einsparen.</p>
+        <p>Ein automatischer Dauerauftrag direkt am Gehaltstag verhindert, dass am Monatsende nichts mehr übrig bleibt. Und selbst wenn sich Ihre finanzielle Situation vorübergehend ändert, genügt ein kurzer Blick in Modus B, um mit einer angepassten Rate das neue realistische Zieldatum zu ermitteln, ohne den Sparplan abzubrechen.</p>
+        <p>Durch die exakte Unterstützung aller fünf Sparintervalle (monatlich, wöchentlich, zweiwöchentlich, vierteljährlich und jährlich), die wahlweise vorschüssige oder nachschüssige Verzinsung sowie die fehlerfreie Berechnung bei 0% Zins erhalten Sie ein verlässliches Planungswerkzeug für kleine Rücklagen ebenso wie für große Lebensziele.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Praxis-Tipps für dauerhafte Spardisziplin im Alltag</h2>
+        <p>Bewährt haben sich drei einfache Gewohnheiten: Führen Sie für jedes größere Sparziel ein separates Unterkonto, damit die Rücklage nicht versehentlich im laufenden Zahlungsverkehr verschwindet; erhöhen Sie Ihre Sparrate bei jeder Gehaltsanpassung um einige Prozentpunkte; und kontrollieren Sie Ihren Fortschritt einmal im Quartal statt täglich. So bleibt Ihr Sparplan entspannt, planbar und dauerhaft erfolgreich, ganz ohne komplizierte Tabellenkalkulationen.</p>
+        <p>Planen Sie ein gemeinsames Ziel mit Partner oder Familie, etwa für Eigenkapital, eine größere Reise oder Rücklagen für Kinder, schafft der transparente Überblick über Zielbetrag, Startguthaben, gesamte eigene Einzahlungen und Zinserträge eine hervorragende Gesprächsgrundlage. Alle Beteiligten sehen sofort, wie stark sich eine kleine Erhöhung der monatlichen oder zweiwöchentlichen Rate auf das Zieldatum auswirkt. Gleichzeitig hilft der Vergleich verschiedener Szenarien (z. B. 0%, 3% und 5% Jahreszins), realistische Erwartungen zu setzen und bei Zinsänderungen der Banken rechtzeitig nachzusteuern.</p>
+        <p>Achten Sie bei langfristigen Sparzielen außerdem darauf, die Zielsumme einmal pro Jahr an mögliche Preissteigerungen anzupassen. Wenn Sie diesen Sparziel-Rechner regelmäßig als Kontrollinstrument nutzen, behalten Sie vom ersten Euro bis zum vollständigen Erreichen Ihres Ziels jederzeit die volle finanzielle Klarheit, vermeiden unrealistische Annahmen und bauen systematisch genau das Vermögen auf, das Sie für Ihre persönlichen Pläne benötigen. Ob kleiner Notgroschen oder großes Lebensprojekt: Strukturierte Zahlen machen den Unterschied zwischen Wunschdenken und zuverlässiger Zielerreichung. Nutzen Sie Modus A und Modus B regelmäßig für neue Sparziele, vergleichen Sie verschiedene Sparintervalle und prüfen Sie Ihre Zinsannahmen mindestens einmal pro Jahr, damit Ihr persönlicher Vermögensaufbau stets realistisch, transparent und nachhaltig bleibt. So behalten Sie Zielbetrag, Startkapital, laufende Sparraten, Zinserträge und voraussichtliches Zieldatum über alle fünf Sparintervalle hinweg dauerhaft im Griff, ob für den privaten Notgroschen, eine größere Anschaffung oder langfristige finanzielle Unabhängigkeit im Alltag, transparent, präzise und verlässlich für jede Lebensphase. Ein weiterer Vorteil besteht darin, dass Sie vor dem Abschluss eines Sparvertrags oder Tagesgeldkontos unterschiedliche Zinssätze und Einzahlungsintervalle direkt nebeneinander vergleichen können. Schon kleine Unterschiede beim Zinssatz oder bei der Wahl zwischen vorschüssiger und nachschüssiger Einzahlung machen über drei, fünf oder zehn Jahre einen spürbaren Betrag aus. Indem Sie sämtliche Eingaben flexibel anpassen, vom Startkapital über die gewünschte Zielsumme bis zur genauen Sparfrequenz, entsteht ein realistischer, leicht nachvollziehbarer Finanzplan, der sich jederzeit an veränderte Einkommen, Sonderzahlungen oder neue Lebensziele anpassen lässt, ohne dass Sie komplexe Formeln von Hand nachrechnen müssen.</p>
+      </section>
+    
+      </article>
+    
+
+
+    <section class="oc-faq-section" id="faq">
+      <h2>Häufig gestellte Fragen zum Sparziel-Rechner</h2>
+      <div class="oc-faq-list">
+        <details class="oc-faq-item"><summary>Was ist der Unterschied zwischen Modus A und Modus B?</summary><p>Modus A berechnet die erforderliche Sparrate für eine feste Laufzeit; Modus B berechnet die benötigte Zeit bei einer festen Sparrate.</p></details>
+        <details class="oc-faq-item"><summary>Welche Sparfrequenzen werden unterstützt?</summary><p>Monatlich (12/Jahr), Wöchentlich (52/Jahr), Alle 2 Wochen (26/Jahr), Vierteljährlich (4/Jahr) und Jährlich (1/Jahr).</p></details>
+        <details class="oc-faq-item"><summary>Was unterscheidet vorschüssige von nachschüssigen Einzahlungen?</summary><p>Vorschüssige Einzahlungen werden sofort ab Periodenbeginn verzinst und senken die benötigte Sparrate leicht.</p></details>
+        <details class="oc-faq-item"><summary>Was passiert bei 0% Zinssatz?</summary><p>Der Rechner nutzt exakt FV = PV + PMT × N ohne Zinsen und ohne Rechenfehler.</p></details>
+        <details class="oc-faq-item"><summary>Was passiert, wenn mein Startguthaben das Ziel bereits erreicht?</summary><p>Es werden 100% Fortschritt sowie 0 benötigte Einzahlungen bzw. 0 Jahre angezeigt.</p></details>
+        <details class="oc-faq-item"><summary>Kann ein Ziel mit 0 Sparrate erreicht werden?</summary><p>Ja, bei positivem Startguthaben und positivem Zins berechnet Modus B die reine Zinseszins-Laufzeit.</p></details>
+        <details class="oc-faq-item"><summary>Was passiert bei 0% Zins und 0 Sparrate?</summary><p>Der Rechner meldet klar, dass das Ziel ohne Einzahlungen oder Zinsen nicht erreichbar ist.</p></details>
+        <details class="oc-faq-item"><summary>Rechnet die Währungsauswahl Kurse um?</summary><p>Nein. Die Berechnung ist währungsneutral; $, €, £ oder R$ ändern nur das Symbol.</p></details>
+        <details class="oc-faq-item"><summary>Werden Steuern oder Kontogebühren automatisch abgezogen?</summary><p>Nein. Geben Sie für konservative Planungen einfach einen geschätzten Nettozinssatz ein.</p></details>
+        <details class="oc-faq-item"><summary>Wie wird der aktuelle Fortschritt berechnet?</summary><p>Fortschritt = (Startguthaben / Sparziel) × 100, begrenzt auf 100%.</p></details>
+      </div>
+    </section>
+
+    <section class="oc-related-section">
+      <h2>Verwandte Spar- &amp; Finanzrechner</h2>
+      <div class="oc-related-grid">
+        <a class="oc-related-card" href="/de/zinseszins-rechner"><h3>Zinseszinsrechner</h3><p>Berechnen Sie das langfristige Wachstum Ihrer Anlagen.</p></a>
+        <a class="oc-related-card" href="/de/eigenkapital-rechner"><h3>Eigenkapital-Rechner</h3><p>Planen Sie Ihre Immobilien-Anzahlung und Nebenkosten.</p></a>
+        <a class="oc-related-card" href="/de/investitionsrechner"><h3>Investitionsrechner</h3><p>Schätzen Sie die Portfolioentwicklung bei verschiedenen Renditen.</p></a>
+        <a class="oc-related-card" href="/de/inflationsrechner"><h3>Inflationsrechner</h3><p>Prüfen Sie den Kaufkraftverlust über die Zeit.</p></a>
+      </div>
+    </section>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter-Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Jede Formel ist mathematisch geprüft und datenschutzfreundlich.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/tilgungsrechner">Tilgungsrechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Gewinnspannen-Rechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Einheitenumrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+            <li><a href="/de/volume-capacity">Volumen &amp; Kapazität</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Info &amp; Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über OmniConverter</a></li>
+            <li><a href="/de/contact">Kontakt &amp; Support</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Alle Rechte vorbehalten. Berechnungen dienen Informationszwecken.</span>
+        <span>Unabhängige Plattform für präzise digitale Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Navigationsmenü öffnen";
+    const closeLbl = "Navigationsmenü schließen";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Depreciação de Veículo, Valor Futuro e Perda Anual | OmniConverter</title>
+  <meta name="description" content="Estime a depreciação de um veículo pelo modelo de saldo decrescente. Calcule valor atual, valor futuro, perda acumulada, percentual restante e tabela ano a ano.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/pt/calculadora-depreciacao-veiculo">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/car-depreciation-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-depreciacion-auto">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/wertverlust-auto-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-depreciacao-veiculo">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/car-depreciation-calculator">
+  <meta property="og:title" content="Calculadora de Depreciação de Veículo — Valor Futuro e Perda Anual | OmniConverter">
+  <meta property="og:description" content="Estime a depreciação de um veículo pelo modelo de saldo decrescente. Calcule valor atual, valor futuro, perda acumulada, percentual restante e tabela ano a ano.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/pt/calculadora-depreciacao-veiculo">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Depreciação de Veículo — Valor Futuro e Perda Anual | OmniConverter">
+  <meta name="twitter:description" content="Estime a depreciação de um veículo pelo modelo de saldo decrescente. Calcule valor atual, valor futuro, perda acumulada, percentual restante e tabela ano a ano.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.15rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.75rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-field input:disabled { background: #f1f5f9; color: #64748b; }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem; margin-bottom: 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.05rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.95rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.8rem; color: var(--oc-muted, #475569); margin-bottom: 0.3rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.26rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-table-wrap { width: 100%; overflow-x: auto; margin-top: 1.25rem; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; }
+    .oc-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 480px; }
+    .oc-table th, .oc-table td { padding: 0.6rem 0.7rem; text-align: left; border-bottom: 1px solid var(--oc-border, #e2e8f0); }
+    .oc-table th { background: var(--oc-surface-alt, #f1f5f9); font-weight: 600; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) {
+      .oc-calc-shell { padding: 1rem 0.75rem 2rem; }
+      .oc-tool-card { padding: 1rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de Depreciação de Veículo",
+  "url": "https://www.omniconverter.co.uk/pt/calculadora-depreciacao-veiculo",
+  "description": "Estime a depreciação de um veículo pelo modelo de saldo decrescente. Calcule valor atual, valor futuro, perda acumulada, percentual restante e tabela ano a ano.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "pt-BR",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://www.omniconverter.co.uk/pt/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculadoras de Veículos e Finanças",
+      "item": "https://www.omniconverter.co.uk/pt/calculadora-financiamento-veiculo"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Calculadora de Depreciação de Veículo",
+      "item": "https://www.omniconverter.co.uk/pt/calculadora-depreciacao-veiculo"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Qual fórmula esta calculadora de depreciação de veículo utiliza?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Utiliza a fórmula padrão de saldo decrescente: Valor Futuro = Valor Original × (1 − Taxa Anual)^Anos, acompanhada de tabela ano a ano."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "A calculadora sabe o valor exato de mercado ou Tabela FIPE do meu carro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. Ela fornece uma projeção matemática transparente baseada na taxa informada. O preço real depende de marca, modelo, quilometragem, conservação e mercado local."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qual taxa anual de depreciação costuma ser testada?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Varia conforme o segmento e o país, mas muitos compradores simulam entre 10% e 20% ao ano para comparar cenários conservadores e mais rápidos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que acontece ao informar 0% ou 100% de depreciação?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Com 0% o veículo mantém 100% do valor original. Com 100% em qualquer prazo positivo, o valor futuro vai para 0 com 100% de perda."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como a idade atual e o horizonte futuro funcionam juntos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A idade atual calcula o valor estimado hoje a partir do preço original, e a soma da idade com o horizonte projeta o valor ao fim do período."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Por que um carro perde mais dinheiro no Ano 1 do que no Ano 5?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No saldo decrescente, o mesmo percentual incide sobre uma base menor a cada ano — 15% de $35.000 no Ano 1 é bem maior que 15% do saldo residual no Ano 5."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso usar este resultado para depreciação fiscal ou contábil?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. A depreciação fiscal segue normas legais específicas; consulte um contador para escrituração ou imposto de renda."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Alterar a moeda de exibição muda o cálculo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. Os cálculos são neutros em relação à moeda; escolher $, €, £ ou R$ altera apenas o símbolo exibido."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Por que a quilometragem não entra em uma fórmula fixa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O impacto da quilometragem varia muito conforme modelo e região. Em vez de criar precisão artificial, você ajusta a taxa anual diretamente."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como essa projeção ajuda em um financiamento de veículo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Permite comparar o valor estimado nos primeiros anos com o saldo devedor do financiamento para planejar uma entrada mais segura."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/pt/" class="oc-brand" aria-label="OmniConverter Início">
+        <img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegação Principal">
+        <a href="/pt/calculadora-hipoteca" class="oc-nav-item">Finanças</a>
+        <a href="/pt/calculadora-imc" class="oc-nav-item">Saúde</a>
+        <a href="/pt/calculadora-porcentagem" class="oc-nav-item">Matemática</a>
+        <a href="/pt/calculadora-metros-quadrados" class="oc-nav-item">Construção</a>
+        <a href="/pt/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/pt/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <a href="/de/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Auf Deutsch wechseln">DE</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar ferramentas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar ferramentas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegação móvel" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/pt/" class="oc-mobile-nav-link">Início</a>
+        <a href="/pt/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/pt/blog" class="oc-mobile-nav-link">Guias e Blog</a>
+        <a href="/pt/sitemap.html" class="oc-mobile-nav-link">Diretório de Ferramentas</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/pt/">Início</a>
+        <span>/</span>
+        <a href="/pt/calculadoras-financeiras">Calculadoras Financeiras</a>
+        <span>/</span>
+        <span>Calculadora de Depreciação de Veículo</span>
+      </nav>
+      <header class="oc-hero">
+        <h1>Calculadora de Depreciação de Veículo</h1>
+        <p>Estime o valor futuro do seu veículo, a depreciação acumulada, o percentual de valor restante e a projeção anual pelo modelo de saldo decrescente.</p>
+      </header>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <section class="oc-tool-card" aria-label="Calculadora de Depreciação de Veículo">
+      <div id="carError" class="oc-error-banner" role="alert"></div>
+      <form id="carForm" onsubmit="return false;">
+        <div class="oc-form-grid">
+          <div class="oc-field">
+            <label for="purchasePrice">Preço original de compra / Valor inicial</label>
+            <input type="number" id="purchasePrice" value="35000" min="1" step="any">
+          </div>
+          <div class="oc-field">
+            <label for="currentAge">Idade atual do veículo (anos)</label>
+            <input type="number" id="currentAge" value="0" min="0" max="50" step="1">
+          </div>
+          <div class="oc-field">
+            <label for="horizonYears">Horizonte futuro de posse (anos)</label>
+            <input type="number" id="horizonYears" value="5" min="0" max="50" step="1">
+          </div>
+          <div class="oc-field">
+            <label for="annualRate">Taxa anual de depreciação (%)</label>
+            <input type="number" id="annualRate" value="15" min="0" max="100" step="0.1">
+          </div>
+          <div class="oc-field">
+            <label for="currency">Moeda de exibição</label>
+            <select id="currency">
+              <option value="$" selected>$ (USD)</option>
+              <option value="€">€ (EUR)</option>
+              <option value="£">£ (GBP)</option>
+              <option value="R$">R$ (BRL)</option>
+            </select>
+          </div>
+        </div>
+        <div class="oc-actions">
+          <button type="button" id="carCalcBtn" class="oc-btn-primary">Calcular Depreciação</button>
+          <button type="button" id="carResetBtn" class="oc-btn-secondary">Redefinir</button>
+        </div>
+      </form>
+
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box">
+          <div class="oc-result-label">Valor atual estimado</div>
+          <div class="oc-result-value" id="cCurrentVal" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Valor futuro estimado</div>
+          <div class="oc-result-value" id="cFutureVal" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Depreciação total acumulada</div>
+          <div class="oc-result-value" id="cTotalDep" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Percentual de valor perdido</div>
+          <div class="oc-result-value" id="cPctLost" data-raw="0">0.00%</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Percentual de valor restante</div>
+          <div class="oc-result-value" id="cPctRem" data-raw="0">0.00%</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Depreciação anual média</div>
+          <div class="oc-result-value" id="cAvgAnnual" data-raw="0">$0.00</div>
+        </div>
+      </div>
+
+      <div class="oc-table-wrap">
+        <table class="oc-table" aria-label="Projeção Ano a Ano de Depreciação do Veículo">
+          <thead>
+            <tr>
+              <th>Ano</th>
+              <th>Valor inicial</th>
+              <th>Depreciação anual</th>
+              <th>Valor final</th>
+              <th>% Restante</th>
+            </tr>
+          </thead>
+          <tbody id="carTableBody"></tbody>
+        </table>
+      </div>
+      <p class="oc-disclaimer">Estimativa matemática baseada em modelo constante de saldo decrescente, não constitui avaliação oficial de mercado (como Tabela FIPE) nem depreciação contábil/fiscal. O valor real de revenda depende de marca, modelo, quilometragem, estado de conservação e demanda regional.</p>
+    </section>
+
+    <script>
+      (function () {
+        const M = {"errPrice":"O preço original de compra deve ser um número positivo válido.","errYears":"A idade atual e o horizonte futuro devem ser zero ou positivos (máximo 50 anos no total).","errRate":"A taxa anual de depreciação deve estar entre 0% e 100%."};
+        function fmtMoney(sym, n) {
+          return sym + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function calcCar() {
+          const errEl = document.getElementById('carError');
+          errEl.classList.remove('visible');
+          errEl.textContent = '';
+
+          const rawP = document.getElementById('purchasePrice').value.trim();
+          const rawA = document.getElementById('currentAge').value.trim();
+          const rawH = document.getElementById('horizonYears').value.trim();
+          const rawR = document.getElementById('annualRate').value.trim();
+          const price = Number(rawP), age = Number(rawA), horizon = Number(rawH), ratePct = Number(rawR);
+          const sym = document.getElementById('currency').value;
+
+          if (rawP === '' || !Number.isFinite(price) || price <= 0) {
+            errEl.textContent = M.errPrice; errEl.classList.add('visible'); return;
+          }
+          if (rawA === '' || rawH === '' || !Number.isFinite(age) || !Number.isFinite(horizon) || age < 0 || horizon < 0 || (age + horizon) > 50) {
+            errEl.textContent = M.errYears; errEl.classList.add('visible'); return;
+          }
+          if (rawR === '' || !Number.isFinite(ratePct) || ratePct < 0 || ratePct > 100) {
+            errEl.textContent = M.errRate; errEl.classList.add('visible'); return;
+          }
+
+          const r = ratePct / 100;
+          const totalYears = age + horizon;
+          const currentVal = price * Math.pow(1 - r, age);
+          const futureVal = price * Math.pow(1 - r, totalYears);
+          const totalDep = price - futureVal;
+          const pctLost = (totalDep / price) * 100;
+          const pctRem = (futureVal / price) * 100;
+          const avgAnnual = totalYears > 0 ? (totalDep / totalYears) : 0;
+
+          const setVal = (id, text, raw) => {
+            const el = document.getElementById(id);
+            el.textContent = text;
+            el.setAttribute('data-raw', Number(raw).toFixed(2));
+          };
+          setVal('cCurrentVal', fmtMoney(sym, currentVal), currentVal);
+          setVal('cFutureVal', fmtMoney(sym, futureVal), futureVal);
+          setVal('cTotalDep', fmtMoney(sym, totalDep), totalDep);
+          setVal('cPctLost', pctLost.toFixed(2) + '%', pctLost);
+          setVal('cPctRem', pctRem.toFixed(2) + '%', pctRem);
+          setVal('cAvgAnnual', fmtMoney(sym, avgAnnual), avgAnnual);
+
+          const rows = [];
+          let prev = price;
+          const intYears = Math.floor(totalYears);
+          for (let y = 1; y <= intYears; y++) {
+            const end = price * Math.pow(1 - r, y);
+            const dep = prev - end;
+            rows.push('<tr><td>' + y + '</td><td>' + fmtMoney(sym, prev) + '</td><td>' + fmtMoney(sym, dep) + '</td><td><strong>' + fmtMoney(sym, end) + '</strong></td><td>' + ((end / price) * 100).toFixed(2) + '%</td></tr>');
+            prev = end;
+          }
+          document.getElementById('carTableBody').innerHTML = rows.join('');
+        }
+        document.getElementById('carCalcBtn').addEventListener('click', calcCar);
+        document.getElementById('carResetBtn').addEventListener('click', function () {
+          document.getElementById('purchasePrice').value = '35000';
+          document.getElementById('currentAge').value = '0';
+          document.getElementById('horizonYears').value = '5';
+          document.getElementById('annualRate').value = '15';
+          document.getElementById('currency').value = '$';
+          calcCar();
+        });
+        ['purchasePrice', 'currentAge', 'horizonYears', 'annualRate', 'currency'].forEach(id => {
+          document.getElementById(id).addEventListener('change', calcCar);
+        });
+        calcCar();
+      })();
+    </script>
+      <article class="oc-main-editorial oc2-card">
+
+      <section class="oc-content-section">
+        <h2>Como Funciona a Calculadora de Depreciação de Veículo</h2>
+        <p>A depreciação, a redução gradual do valor de revenda de um automóvel ao longo do tempo, costuma ser o maior custo oculto de manter um carro, superando muitas vezes combustível, seguro e manutenção somados. Seja ao comparar um carro zero-quilômetro com um seminovo de três anos, planejar o custo total de propriedade ou decidir o melhor momento para trocar de veículo, compreender como o valor cai ano a ano garante decisões financeiras muito mais conscientes.</p>
+        <p>Esta calculadora global aplica um <strong>modelo transparente de depreciação por saldo decrescente (exponencial)</strong>. Você informa o preço original de compra, a idade atual do veículo (0 para compra nova), o horizonte futuro de posse em anos e a taxa anual estimada de depreciação. A ferramenta retorna imediatamente o valor atual estimado, o valor futuro projetado, a perda total acumulada, o percentual perdido, o percentual restante, a média anual e a tabela ano a ano.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>A Fórmula de Depreciação por Saldo Decrescente</h2>
+        <p>Ao contrário da depreciação linear, que subtrai exatamente o mesmo valor monetário todos os anos, veículos reais perdem quantias absolutas maiores nos primeiros anos e valores menores à medida que envelhecem. O modelo de saldo decrescente captura essa curva de forma clara:</p>
+        <p><code>Valor Futuro = Valor Original × (1 − r)<sup>t</sup></code></p>
+        <ul>
+          <li><strong>Valor Original:</strong> Preço inicial de compra ou valor de referência no Ano 0.</li>
+          <li><strong>r (Taxa anual de depreciação):</strong> Percentual anual em forma decimal (por exemplo, 15% = <code>0,15</code>).</li>
+          <li><strong>t (Total de anos):</strong> Soma da idade atual com o horizonte futuro de posse.</li>
+          <li><strong>Valor Atual Estimado:</strong> <code>Valor Original × (1 − r)<sup>Idade Atual</sup></code>.</li>
+          <li><strong>Depreciação Total:</strong> <code>Valor Original − Valor Futuro</code>.</li>
+          <li><strong>Percentual perdido e restante:</strong> <code>(Depreciação Total / Valor Original) × 100</code> e <code>(Valor Futuro / Valor Original) × 100</code>.</li>
+          <li><strong>Depreciação Anual Média:</strong> <code>Depreciação Total / Total de Anos</code> (ou <code>0</code> quando o total de anos é zero).</li>
+        </ul>
+        <p>Casos extremos também funcionam sem falhas: com <code>0%</code> de depreciação o veículo mantém 100% do valor inicial; com <code>100%</code> em qualquer prazo positivo, o valor futuro vai diretamente para <code>0</code> sem gerar <code>NaN</code> ou erro.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Exemplos Práticos: Depreciação de 10% vs. 20% ao Ano</h2>
+        <p>Comparar dois veículos com o mesmo preço inicial de <code>$35.000</code> evidencia o peso da taxa anual:</p>
+        <ul>
+          <li><strong>Cenário A, 10% ao ano em 3 anos:</strong> <code>35.000 × (1 − 0,10)<sup>3</sup> = $25.515,00</code>. A depreciação total é de <code>$9.485,00</code> (<code>27,10%</code> de perda, <code>72,90%</code> restante), com média de <code>$3.161,67</code> ao ano.</li>
+          <li><strong>Cenário B, 20% ao ano em 5 anos:</strong> <code>35.000 × (1 − 0,20)<sup>5</sup> = $11.468,80</code>. A depreciação total chega a <code>$23.531,20</code> (<code>67,23%</code> de perda, <code>32,77%</code> restante), média de <code>$4.706,24</code> por ano. O Ano 1 perde <code>$7.000,00</code>, enquanto o Ano 5 perde apenas <code>$2.867,20</code>.</li>
+        </ul>
+        <p>Essa curva acentuada nos primeiros anos explica por que adquirir um seminovo bem conservado de 2 a 4 anos reduz drasticamente a perda patrimonial em comparação a um carro zero.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Depreciação Estimada vs. Avaliação de Mercado e Contabilidade Fiscal</h2>
+        <p>É importante distinguir quatro conceitos diferentes ao pesquisar preços de veículos:</p>
+        <ul>
+          <li><strong>Depreciação matemática estimada (esta calculadora):</strong> Projeção transparente de saldo decrescente para planejamento financeiro e comparação de cenários.</li>
+          <li><strong>Valor real de revenda:</strong> Preço efetivamente pago por comprador particular ou concessionária na data da venda.</li>
+          <li><strong>Tabelas de referência de mercado:</strong> Índices regionais baseados em transações reais por marca, modelo, versão e ano.</li>
+          <li><strong>Depreciação fiscal ou contábil:</strong> Regras legais de amortização de bens empresariais definidas pela autoridade tributária; consulte um contador para fins fiscais.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Fatores Reais que Determinam o Valor de Revenda</h2>
+        <p>Como nenhuma fórmula conhece o preço exato de mercado de um carro específico, ajuste a taxa anual considerando fatores reais:</p>
+        <ul>
+          <li><strong>Marca, modelo e confiabilidade:</strong> Veículos com boa liquidez e manutenção acessível tendem a desvalorizar menos do que modelos de luxo com reparos caros.</li>
+          <li><strong>Quilometragem anual:</strong> Uso muito acima da média acelera o desgaste e eleva a taxa real de depreciação.</li>
+          <li><strong>Conservação e histórico de revisões:</strong> Revisões em dia e ausência de sinistros preservam melhor o valor na revenda.</li>
+          <li><strong>Evolução tecnológica:</strong> Mudanças em híbridos, elétricos, consumo de combustível e normas ambientais alteram a demanda por usados.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Estratégias Práticas para Reduzir a Perda com Depreciação</h2>
+        <p>Quatro práticas simples economizam valores relevantes ao longo de 5 a 10 anos: comparar a projeção de um carro novo com um seminovo de 3 anos; permanecer mais tempo com veículos confiáveis aproveitando a queda menor em reais nos anos seguintes; evitar acessórios caros que pouco agregam na revenda; e manter comprovantes de todas as revisões. Em financiamentos com entrada baixa, compare também o valor projetado nos anos 1 a 3 com o saldo devedor para evitar ficar com dívida maior que o valor do bem.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Erros Comuns ao Estimar a Depreciação Automotiva</h2>
+        <p>Evite quatro equívocos frequentes: adotar depreciação linear constante; esquecer impostos e taxas iniciais não recuperáveis no custo total; aplicar uma única taxa genérica sem testar faixas de sensibilidade (como 10%, 15% e 20%); e confundir projeção matemática com proposta garantida de compra. Simular cenários conservadores e acelerados lado a lado proporciona uma referência realista para planejar orçamento, financiamento e troca do veículo com segurança.</p>
+        <p>Ao analisar a tabela ano a ano, observe não apenas o valor final, mas também quanto cada ano adicional de permanência custa em perda patrimonial: essa visão prática ajuda a decidir se vale mais a pena manter o carro atual por mais dois anos ou antecipar a substituição antes de manutenções maiores.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Comparando Carro Novo vs. Seminovo pela Tabela Ano a Ano</h2>
+        <p>A tabela ano a ano acima é especialmente útil na escolha entre comprar um veículo zero-quilômetro ou um seminovo de três anos. Imagine um carro novo de <code>$40.000</code> com depreciação anual de <code>15%</code>. Ao final do Ano 3, seu valor estimado cai para <code>$24.565,00</code>, ou seja, o primeiro proprietário absorveu <code>$15.435,00</code> de depreciação em apenas três anos (média de <code>$5.145,00</code> por ano). Se um segundo comprador adquire esse mesmo veículo no Ano 3 por <code>$24.565,00</code> e o utiliza do Ano 4 ao Ano 6 sob a mesma taxa de 15%, o valor estimado no Ano 6 será <code>$15.085,98</code>, representando perda de <code>$9.479,02</code> (<code>$3.159,67</code> por ano), economia de quase <code>$6.000</code> apenas em depreciação.</p>
+        <p>Naturalmente, a depreciação é apenas uma fatia do custo total de propriedade. Carros mais antigos podem exigir troca de pneus, freios, bateria ou revisões fora da garantia, e as taxas de financiamento para usados às vezes são um pouco mais altas. Comparar a economia de depreciação calculada aqui com os custos estimados de manutenção e financiamento oferece uma decisão financeira equilibrada e objetiva.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Venda Particular vs. Troca em Concessionária e Melhor Momento</h2>
+        <p>Na hora de vender, o canal escolhido também impacta diretamente o valor recebido. Entregar o carro na troca em concessionária traz praticidade e rapidez, mas normalmente paga valor de repasse para cobrir revisão, garantia e margem de revenda. Já a venda particular exige mais tempo, higienização, fotos, anúncios e visitas, porém costuma aproximar o valor obtido do preço real de mercado.</p>
+        <p>Sazonalidade e lançamentos de novas gerações também influenciam: quando uma montadora anuncia reestilização importante ou redução de preço no modelo zero-quilômetro, versões anteriores tendem a sofrer ajuste adicional nos usados. Usar esta calculadora como referência matemática e consultar anúncios locais de veículos com quilometragem e versão equivalentes fortalece sua negociação.</p>
+        <p>Por fim, manter notas fiscais de revisões, manual carimbado, documentação regularizada e pequenos reparos estéticos em dia aumenta a confiança do comprador e ajuda a preservar o valor de revenda acima da média do segmento.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Interpretando Percentual Perdido e Valor Restante em Horizontes Longos</h2>
+        <p>Ao planejar ficar com um veículo por sete a dez anos, analisar juntos o <strong>Percentual de valor perdido</strong> e o <strong>Percentual de valor restante</strong> esclarece o equilíbrio real entre manter ou trocar de carro. Sob uma taxa decrescente de 15% ao ano, o veículo preserva cerca de 44,37% do valor original no Ano 5, 32,06% no Ano 7 e 19,69% no Ano 10. Embora a perda acumulada pareça alta no décimo ano, o valor perdido naquele único ano é apenas uma pequena fração da desvalorização do primeiro ano de um carro novo.</p>
+        <p>Enquanto os reparos anuais fora de rotina permanecerem bem abaixo da depreciação inicial de um veículo substituto, manter um carro seguro e confiável costuma ser a escolha financeiramente mais vantajosa. Além disso, usar a depreciação anual média como referência para formar uma reserva mensal dedicada à troca futura ajuda a reduzir a dependência de financiamentos longos com juros elevados.</p>
+        <p>Dividir a depreciação anual média por doze também revela o custo mensal silencioso do automóvel, facilitando comparar de forma justa um carro zero, um seminovo, um modelo mais econômico ou até alternativas de mobilidade urbana no seu orçamento familiar. Revisar essa projeção antes de assinar um financiamento ou escolher o prazo ideal de permanência com o carro evita surpresas financeiras e ajuda a proteger seu patrimônio ao longo dos anos. Sempre que avaliar um novo modelo ou renegociar um seguro, consulte a tabela anual para acompanhar o valor residual estimado.</p>
+      </section>
+    
+      </article>
+    
+
+
+    <section class="oc-faq-section" id="faq">
+      <h2>Perguntas Frequentes sobre a Calculadora de Depreciação de Veículo</h2>
+      <div class="oc-faq-list">
+        <details class="oc-faq-item">
+          <summary>Qual fórmula esta calculadora de depreciação de veículo utiliza?</summary>
+          <p>Utiliza a fórmula padrão de saldo decrescente: Valor Futuro = Valor Original × (1 − Taxa Anual)^Anos, acompanhada de tabela ano a ano.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>A calculadora sabe o valor exato de mercado ou Tabela FIPE do meu carro?</summary>
+          <p>Não. Ela fornece uma projeção matemática transparente baseada na taxa informada. O preço real depende de marca, modelo, quilometragem, conservação e mercado local.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Qual taxa anual de depreciação costuma ser testada?</summary>
+          <p>Varia conforme o segmento e o país, mas muitos compradores simulam entre 10% e 20% ao ano para comparar cenários conservadores e mais rápidos.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>O que acontece ao informar 0% ou 100% de depreciação?</summary>
+          <p>Com 0% o veículo mantém 100% do valor original. Com 100% em qualquer prazo positivo, o valor futuro vai para 0 com 100% de perda.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Como a idade atual e o horizonte futuro funcionam juntos?</summary>
+          <p>A idade atual calcula o valor estimado hoje a partir do preço original, e a soma da idade com o horizonte projeta o valor ao fim do período.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Por que um carro perde mais dinheiro no Ano 1 do que no Ano 5?</summary>
+          <p>No saldo decrescente, o mesmo percentual incide sobre uma base menor a cada ano, 15% de $35.000 no Ano 1 é bem maior que 15% do saldo residual no Ano 5.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Posso usar este resultado para depreciação fiscal ou contábil?</summary>
+          <p>Não. A depreciação fiscal segue normas legais específicas; consulte um contador para escrituração ou imposto de renda.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Alterar a moeda de exibição muda o cálculo?</summary>
+          <p>Não. Os cálculos são neutros em relação à moeda; escolher $, €, £ ou R$ altera apenas o símbolo exibido.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Por que a quilometragem não entra em uma fórmula fixa?</summary>
+          <p>O impacto da quilometragem varia muito conforme modelo e região. Em vez de criar precisão artificial, você ajusta a taxa anual diretamente.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Como essa projeção ajuda em um financiamento de veículo?</summary>
+          <p>Permite comparar o valor estimado nos primeiros anos com o saldo devedor do financiamento para planejar uma entrada mais segura.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="oc-related-section">
+      <h2>Calculadoras de Veículos e Finanças Relacionadas</h2>
+      <div class="oc-related-grid">
+        <a class="oc-related-card" href="/pt/calculadora-financiamento-veiculos">
+          <h3>Calculadora de Financiamento de Veículo</h3>
+          <p>Estime parcelas mensais e juros totais de financiamento automotivo.</p>
+        </a>
+        <a class="oc-related-card" href="/pt/calculadora-porcentagem">
+          <h3>Calculadora de Porcentagem</h3>
+          <p>Calcule descontos, variações percentuais e perdas de valor.</p>
+        </a>
+        <a class="oc-related-card" href="/pt/calculadora-emprestimo">
+          <h3>Calculadora de Empréstimo</h3>
+          <p>Compare prazos e custos totais de financiamentos.</p>
+        </a>
+        <a class="oc-related-card" href="/pt/conversor-energia">
+          <h3>Conversor de Consumo de Combustível</h3>
+          <p>Converta km/L, L/100 km e MPG para custos de uso.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/pt/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Ferramentas e calculadoras precisas, gratuitas e de alta precisão online. Cada fórmula é verificada matematicamente e focada na privacidade.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Populares</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/pt/calculadora-amortizacao">Tabela de Amortização</a></li>
+            <li><a href="/pt/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/pt/calculadora-porcentagem">Calculadora de Porcentagem</a></li>
+            <li><a href="/pt/calculadora-margem-lucro">Margem de Lucro</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/temperature">Conversor de Temperatura</a></li>
+            <li><a href="/pt/currency">Conversor de Moedas</a></li>
+            <li><a href="/pt/length">Conversor de Comprimento</a></li>
+            <li><a href="/pt/weight-mass">Peso e Massa</a></li>
+            <li><a href="/pt/volume-capacity">Volume e Capacidade</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Informações e Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/about">Sobre o OmniConverter</a></li>
+            <li><a href="/pt/contact">Contato e Suporte</a></li>
+            <li><a href="/pt/privacy-policy">Política de Privacidade</a></li>
+            <li><a href="/pt/terms">Termos de Uso</a></li>
+            <li><a href="/pt/sitemap">Mapa do Site</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Todos os direitos reservados. Cálculos para fins informativos.</span>
+        <span>Plataforma independente de utilitários digitais de precisão.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menu de navegação";
+    const closeLbl = "Fechar menu de navegação";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

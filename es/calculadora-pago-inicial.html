@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Pago Inicial, Enganche, Monto a Financiar y Efectivo Total | OmniConverter</title>
+  <meta name="description" content="Calcula el pago inicial (enganche) por porcentaje o monto, el capital restante del préstamo, la relación LTV y costos iniciales opcionales por separado.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/es/calculadora-pago-inicial">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/down-payment-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-pago-inicial">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/eigenkapital-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-entrada-imovel">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/down-payment-calculator">
+  <meta property="og:title" content="Calculadora de Pago Inicial — Enganche, Monto a Financiar y Efectivo Total | OmniConverter">
+  <meta property="og:description" content="Calcula el pago inicial (enganche) por porcentaje o monto, el capital restante del préstamo, la relación LTV y costos iniciales opcionales por separado.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/es/calculadora-pago-inicial">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Pago Inicial — Enganche, Monto a Financiar y Efectivo Total | OmniConverter">
+  <meta name="twitter:description" content="Calcula el pago inicial (enganche) por porcentaje o monto, el capital restante del préstamo, la relación LTV y costos iniciales opcionales por separado.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.15rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.75rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-field input:disabled { background: #f1f5f9; color: #64748b; }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem; margin-bottom: 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.05rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.95rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.8rem; color: var(--oc-muted, #475569); margin-bottom: 0.3rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.26rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-table-wrap { width: 100%; overflow-x: auto; margin-top: 1.25rem; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; }
+    .oc-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 480px; }
+    .oc-table th, .oc-table td { padding: 0.6rem 0.7rem; text-align: left; border-bottom: 1px solid var(--oc-border, #e2e8f0); }
+    .oc-table th { background: var(--oc-surface-alt, #f1f5f9); font-weight: 600; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) {
+      .oc-calc-shell { padding: 1rem 0.75rem 2rem; }
+      .oc-tool-card { padding: 1rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de Pago Inicial",
+  "url": "https://www.omniconverter.co.uk/es/calculadora-pago-inicial",
+  "description": "Calcula el pago inicial (enganche) por porcentaje o monto, el capital restante del préstamo, la relación LTV y costos iniciales opcionales por separado.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "es",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://www.omniconverter.co.uk/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculadoras de Inmuebles y Finanzas",
+      "item": "https://www.omniconverter.co.uk/es/calculadora-hipoteca"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Calculadora de Pago Inicial",
+      "item": "https://www.omniconverter.co.uk/es/calculadora-pago-inicial"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cómo se calcula el pago inicial a partir de un porcentaje?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiplica el precio de la propiedad por el porcentaje dividido entre 100: Pago Inicial = Precio × (Porcentaje / 100)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo sé qué porcentaje representa el dinero que tengo ahorrado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cambia el Modo de entrada activo a \"Introducir monto de pago inicial\" e ingresa tu monto; la calculadora lo divide entre el precio y multiplica por 100."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo se calcula el capital restante a financiar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es el Precio de la Propiedad menos el Monto del Pago Inicial. Los costos opcionales de cierre nunca se suman al capital del préstamo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué significa la relación Préstamo-Valor (LTV)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Indica qué porcentaje del precio se financia: (Capital ÷ Precio) × 100. Un pago inicial del 20% equivale a un LTV del 80%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Es obligatorio dar el 20% de pago inicial?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Los requisitos varían según país, banco y programa crediticio. Puedes calcular cualquier valor entre 0% y 100%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué ocurre con 0% o 100% de pago inicial?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Con 0%, el pago inicial es 0 y el préstamo cubre el 100% del precio. Con 100%, el préstamo es 0 (compra al contado)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Incluye intereses hipotecarios, impuestos o seguros automáticamente?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Calcula únicamente el pago inicial puro, el capital financiado y los gastos opcionales que tú ingreses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué pasa si el pago inicial supera el precio de la propiedad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La calculadora valida la entrada y muestra un mensaje de error claro porque el pago inicial no puede superar el 100% del precio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo se tratan los costos de cierre opcionales?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Se muestran por separado y solo se suman al pago inicial dentro del \"Efectivo inicial total estimado\"."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cambiar la moneda afecta los resultados numéricos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Los cálculos son neutrales respecto a la moneda; elegir $, €, £ o R$ solo cambia el símbolo."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/es/" class="oc-brand" aria-label="OmniConverter Inicio">
+        <img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegación Principal">
+        <a href="/es/calculadora-hipoteca" class="oc-nav-item">Finanzas</a>
+        <a href="/es/calculadora-imc" class="oc-nav-item">Salud</a>
+        <a href="/es/calculadora-porcentajes" class="oc-nav-item">Matemáticas</a>
+        <a href="/es/calculadora-metros-cuadrados" class="oc-nav-item">Construcción</a>
+        <a href="/es/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/es/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar herramientas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar herramientas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegación móvil" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/es/" class="oc-mobile-nav-link">Inicio</a>
+        <a href="/es/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/es/blog" class="oc-mobile-nav-link">Guías y Blog</a>
+        <a href="/es/sitemap.html" class="oc-mobile-nav-link">Directorio de Herramientas</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/es/">Inicio</a>
+        <span>/</span>
+        <a href="/es/calculadoras-financieras">Calculadoras Financieras</a>
+        <span>/</span>
+        <span>Calculadora de Pago Inicial</span>
+      </nav>
+      <header class="oc-hero">
+        <h1>Calculadora de Pago Inicial</h1>
+        <p>Calcula tu pago inicial por porcentaje o monto en efectivo, obtén el capital restante a financiar (LTV) y estima costos de cierre opcionales por separado.</p>
+      </header>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <section class="oc-tool-card" aria-label="Calculadora de Pago Inicial">
+      <div id="dpError" class="oc-error-banner" role="alert"></div>
+      <form id="dpForm" onsubmit="return false;">
+        <div class="oc-form-grid">
+          <div class="oc-field">
+            <label for="propertyPrice">Precio de compra de la propiedad</label>
+            <input type="number" id="propertyPrice" value="350000" min="1" step="any">
+          </div>
+          <div class="oc-field">
+            <label for="inputMode">Modo de entrada activo</label>
+            <select id="inputMode">
+              <option value="percent" selected>Introducir porcentaje de pago inicial (%)</option>
+              <option value="amount">Introducir monto de pago inicial</option>
+            </select>
+          </div>
+          <div class="oc-field">
+            <label for="downPercent">Porcentaje de pago inicial (%)</label>
+            <input type="number" id="downPercent" value="20" min="0" max="100" step="any">
+          </div>
+          <div class="oc-field">
+            <label for="downAmount">Monto de pago inicial</label>
+            <input type="number" id="downAmount" value="70000" min="0" step="any" disabled>
+          </div>
+          <div class="oc-field">
+            <label for="closingCosts">Costos de cierre opcionales (estimación propia)</label>
+            <input type="number" id="closingCosts" value="0" min="0" step="any">
+          </div>
+          <div class="oc-field">
+            <label for="otherUpfront">Otros gastos iniciales opcionales (estimación propia)</label>
+            <input type="number" id="otherUpfront" value="0" min="0" step="any">
+          </div>
+          <div class="oc-field">
+            <label for="dpCurrency">Moneda de visualización</label>
+            <select id="dpCurrency">
+              <option value="$" selected>$ (USD)</option>
+              <option value="€">€ (EUR)</option>
+              <option value="£">£ (GBP)</option>
+              <option value="R$">R$ (BRL)</option>
+            </select>
+          </div>
+        </div>
+        <div class="oc-actions">
+          <button type="button" id="dpCalcBtn" class="oc-btn-primary">Calcular Pago Inicial</button>
+          <button type="button" id="dpResetBtn" class="oc-btn-secondary">Restablecer</button>
+        </div>
+      </form>
+
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Monto del pago inicial</div>
+          <div class="oc-result-value" id="dDownAmt" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Porcentaje del pago inicial</div>
+          <div class="oc-result-value" id="dDownPct" data-raw="0">0.00%</div>
+        </div>
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Capital restante a financiar</div>
+          <div class="oc-result-value" id="dLoan" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Relación Préstamo-Valor (LTV)</div>
+          <div class="oc-result-value" id="dLtv" data-raw="0">0.00%</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Gastos iniciales opcionales (separados)</div>
+          <div class="oc-result-value" id="dOptTotal" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Efectivo inicial total estimado</div>
+          <div class="oc-result-value" id="dTotalCash" data-raw="0">$0.00</div>
+        </div>
+      </div>
+      <p class="oc-disclaimer">Estimación únicamente educativa. Los porcentajes de pago inicial no son universalmente obligatorios y varían según país, banco y tipo de crédito. Los costos de cierre y gastos opcionales son estimaciones ingresadas por el usuario y se mantienen separados del capital del préstamo.</p>
+    </section>
+
+    <script>
+      (function () {
+        const M = {"errPrice":"El precio de la propiedad debe ser un número positivo válido.","errPct":"El porcentaje de pago inicial debe estar entre 0% y 100%.","errAmt":"El monto del pago inicial no puede ser negativo ni superar el precio de la propiedad.","errOpt":"Los costos de cierre y otros gastos iniciales no pueden ser negativos."};
+        function fmtMoney(sym, n) {
+          return sym + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function syncMode() {
+          const mode = document.getElementById('inputMode').value;
+          document.getElementById('downPercent').disabled = (mode !== 'percent');
+          document.getElementById('downAmount').disabled = (mode !== 'amount');
+        }
+        function calcDp() {
+          const errEl = document.getElementById('dpError');
+          errEl.classList.remove('visible');
+          errEl.textContent = '';
+
+          const rawPrice = document.getElementById('propertyPrice').value.trim();
+          const price = Number(rawPrice);
+          const mode = document.getElementById('inputMode').value;
+          const closing = Number(document.getElementById('closingCosts').value.trim() || '0');
+          const other = Number(document.getElementById('otherUpfront').value.trim() || '0');
+          const sym = document.getElementById('dpCurrency').value;
+
+          if (rawPrice === '' || !Number.isFinite(price) || price <= 0) {
+            errEl.textContent = M.errPrice; errEl.classList.add('visible'); return;
+          }
+          if (!Number.isFinite(closing) || !Number.isFinite(other) || closing < 0 || other < 0) {
+            errEl.textContent = M.errOpt; errEl.classList.add('visible'); return;
+          }
+
+          let downAmt, downPct;
+          if (mode === 'percent') {
+            const rawPct = document.getElementById('downPercent').value.trim();
+            downPct = Number(rawPct);
+            if (rawPct === '' || !Number.isFinite(downPct) || downPct < 0 || downPct > 100) {
+              errEl.textContent = M.errPct; errEl.classList.add('visible'); return;
+            }
+            downAmt = price * (downPct / 100);
+            document.getElementById('downAmount').value = downAmt.toFixed(2);
+          } else {
+            const rawAmt = document.getElementById('downAmount').value.trim();
+            downAmt = Number(rawAmt);
+            if (rawAmt === '' || !Number.isFinite(downAmt) || downAmt < 0 || downAmt > price) {
+              errEl.textContent = M.errAmt; errEl.classList.add('visible'); return;
+            }
+            downPct = (downAmt / price) * 100;
+            document.getElementById('downPercent').value = downPct.toFixed(2);
+          }
+
+          const loan = price - downAmt;
+          const ltv = (loan / price) * 100;
+          const optTotal = closing + other;
+          const totalCash = downAmt + optTotal;
+
+          const setVal = (id, text, raw) => {
+            const el = document.getElementById(id);
+            el.textContent = text;
+            el.setAttribute('data-raw', Number(raw).toFixed(2));
+          };
+          setVal('dDownAmt', fmtMoney(sym, downAmt), downAmt);
+          setVal('dDownPct', downPct.toFixed(2) + '%', downPct);
+          setVal('dLoan', fmtMoney(sym, loan), loan);
+          setVal('dLtv', ltv.toFixed(2) + '%', ltv);
+          setVal('dOptTotal', fmtMoney(sym, optTotal), optTotal);
+          setVal('dTotalCash', fmtMoney(sym, totalCash), totalCash);
+        }
+
+        document.getElementById('inputMode').addEventListener('change', function () { syncMode(); calcDp(); });
+        document.getElementById('dpCalcBtn').addEventListener('click', calcDp);
+        document.getElementById('dpResetBtn').addEventListener('click', function () {
+          document.getElementById('propertyPrice').value = '350000';
+          document.getElementById('inputMode').value = 'percent';
+          document.getElementById('downPercent').value = '20';
+          document.getElementById('downAmount').value = '70000';
+          document.getElementById('closingCosts').value = '0';
+          document.getElementById('otherUpfront').value = '0';
+          document.getElementById('dpCurrency').value = '$';
+          syncMode();
+          calcDp();
+        });
+        ['propertyPrice', 'downPercent', 'downAmount', 'closingCosts', 'otherUpfront', 'dpCurrency'].forEach(id => {
+          document.getElementById(id).addEventListener('change', calcDp);
+        });
+        syncMode();
+        calcDp();
+      })();
+    </script>
+      <article class="oc-main-editorial oc2-card">
+
+      <section class="oc-content-section">
+        <h2>Cómo Funciona la Calculadora de Pago Inicial</h2>
+        <p>Al comprar una casa, departamento o propiedad de inversión, el pago inicial (también llamado enganche o pie) es la parte del precio de compra que cubres en efectivo desde el principio en lugar de financiarla mediante un préstamo. Como el tamaño del pago inicial determina directamente el capital prestado, tu relación Préstamo-Valor (LTV) y la liquidez necesaria al firmar, calcular estas cifras con exactitud es el primer paso de una planificación inmobiliaria sólida.</p>
+        <p>Esta calculadora global ofrece dos modos de entrada claros sin conflictos circulares: puedes introducir un <strong>Porcentaje de pago inicial (%)</strong> para obtener el monto exacto en efectivo, o cambiar a <strong>Monto de pago inicial</strong> para descubrir qué porcentaje del precio cubre tu ahorro disponible. Además, incluye dos campos opcionales para costos de cierre y otros gastos iniciales que se muestran por separado sin alterar nunca el capital base del préstamo.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Fórmulas Exactas del Pago Inicial y Capital a Financiar</h2>
+        <p>Todos los resultados utilizan aritmética transparente y neutral respecto a la moneda, sin añadir intereses hipotecarios, impuestos ni seguros ocultos:</p>
+        <ul>
+          <li><strong>De porcentaje a monto:</strong> <code>Pago Inicial = Precio de la Propiedad × (Porcentaje / 100)</code></li>
+          <li><strong>De monto a porcentaje:</strong> <code>Porcentaje = (Pago Inicial ÷ Precio de la Propiedad) × 100</code></li>
+          <li><strong>Capital restante del préstamo:</strong> <code>Capital = Precio de la Propiedad − Pago Inicial</code></li>
+          <li><strong>Relación Préstamo-Valor (LTV):</strong> <code>LTV % = (Capital ÷ Precio) × 100 = 100% − % Pago Inicial</code></li>
+          <li><strong>Efectivo inicial total estimado:</strong> <code>Efectivo Total = Pago Inicial + Costos de Cierre + Otros Gastos Iniciales</code></li>
+        </ul>
+        <p>Los casos límite funcionan limpiamente: con <code>0%</code> el préstamo cubre el 100% del precio (LTV 100%); con <code>100%</code> el capital financiado es <code>0</code> (compra al contado).</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Ejemplos Prácticos: 20%, 10% y Conversión de Monto a Porcentaje</h2>
+        <p>Consideremos una propiedad de <code>$350,000</code> en tres escenarios habituales:</p>
+        <ul>
+          <li><strong>Ejemplo 1, 20% de pago inicial:</strong> <code>350,000 × 0.20 = $70,000.00</code> de pago inicial y <code>$280,000.00</code> a financiar (<code>80.00%</code> LTV). Si añades <code>$10,500</code> en costos de cierre y <code>$2,500</code> en mudanza/inspección, el efectivo inicial total es <code>$83,000.00</code> mientras el préstamo sigue siendo <code>$280,000.00</code>.</li>
+          <li><strong>Ejemplo 2, 10% de pago inicial:</strong> <code>$35,000.00</code> de pago inicial y <code>$315,000.00</code> a financiar (<code>90.00%</code> LTV).</li>
+          <li><strong>Ejemplo 3, Presupuesto fijo ($52,500 disponibles):</strong> En modo Monto, <code>$52,500</code> equivale exactamente al <code>15.00%</code> del precio, dejando <code>$297,500.00</code> de capital financiado (<code>85.00%</code> LTV).</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Por Qué Ningún Porcentaje de Pago Inicial Es Universal</h2>
+        <p>Los requisitos mínimos de pago inicial cambian notablemente entre países, entidades financieras y programas de vivienda. En algunos mercados existen planes para primeros compradores con 3% a 5%, mientras que los créditos convencionales suelen destacarse en tramos del 10% al 20% y las propiedades de inversión pueden exigir 25% o más. Por eso esta calculadora permite modelar libremente cualquier porcentaje entre 0% y 100%.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Separar el Pago Inicial de los Costos de Cierre y Reservas</h2>
+        <p>Un error frecuente consiste en destinar el 100% del ahorro líquido al pago inicial sin reservar efectivo para escrituración, impuestos de transmisión, notaría, avalúo, inspección o mudanza. Al mantener los costos opcionales en campos separados, visualizas tanto tu aporte directo al precio del inmueble como el desembolso real necesario para cerrar la operación sin distorsionar el monto del préstamo.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Impacto del Pago Inicial en el LTV y la Capacidad de Endeudamiento</h2>
+        <p>Un mayor pago inicial reduce el LTV, disminuye el capital sobre el que se calculan intereses y puede mejorar las condiciones ofrecidas por los bancos. Sin embargo, vaciar por completo tu fondo de emergencia tampoco es recomendable. Comparar tramos del 10%, 15%, 20% y 25% te permite equilibrar cuota mensual y liquidez de respaldo.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Errores Comunes al Planificar un Pago Inicial</h2>
+        <p>Evita cuatro tropiezos habituales: confundir ahorro total con pago inicial máximo sin restar gastos de cierre; asumir que impuestos o seguros vienen incluidos automáticamente; evaluar un único precio sin comparar márgenes de ±10%; y olvidar trasladar el capital resultante a una calculadora de hipoteca para comprobar la cuota mensual real. Combinar ambas herramientas ofrece una visión financiera completa antes de comprometerte con una oferta.</p>
+        <p>Además, si estás ahorrando para tu pago inicial a 12, 24 o 36 meses vista, revisar periódicamente cómo varía el monto requerido frente a distintos precios objetivo te ayuda a mantener metas de ahorro realistas y protegidas frente a imprevistos del mercado inmobiliario.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Cómo Planificar el Plazo de Ahorro para tu Pago Inicial</h2>
+        <p>Una vez que calculas tu pago inicial objetivo y tus costos de cierre estimados, el siguiente paso práctico consiste en trazar un calendario realista de ahorro. Resta tu ahorro actual dedicado a la compra del efectivo inicial total y divide el faltante entre tu capacidad mensual de ahorro. Por ejemplo, si tu objetivo total es <code>$83,000</code>, ya cuentas con <code>$35,000</code> y ahorras <code>$1,500</code> al mes, te faltan <code>$48,000</code>, lo que equivale a <code>32 meses</code> antes de sumar cualquier rendimiento generado en una cuenta remunerada.</p>
+        <p>Dado que un horizonte de compra de uno a tres años es relativamente corto, muchos compradores prefieren mantener el fondo del pago inicial en instrumentos líquidos y de baja volatilidad, como cuentas de ahorro de alto rendimiento o depósitos a plazo, en lugar de activos bursátiles volátiles. Proteger el capital evita que una caída puntual del mercado retrase tu compra justo cuando encuentras la propiedad ideal.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Lista Práctica de Gastos Iniciales Separados a Considerar</h2>
+        <p>Aunque los costos de compraventa cambian mucho según el país y la región, repasar esta lista antes de llenar los campos opcionales evita sorpresas de última hora en la firma:</p>
+        <ul>
+          <li><strong>Impuestos de transmisión patrimonial:</strong> Tributos locales o estatales sobre la compra de inmuebles, con posibles exenciones para primera vivienda.</li>
+          <li><strong>Notaría, registro y asesoría legal:</strong> Escrituración pública, revisión contractual, inscripción en el registro de la propiedad y certificados registrales.</li>
+          <li><strong>Avalúo e inspección técnica:</strong> Valoración profesional del inmueble e inspección estructural o de instalaciones antes del cierre.</li>
+          <li><strong>Mudanza y reserva post-compra:</strong> Traslado, altas de suministros, cambios de cerraduras y un fondo de emergencia para reparaciones inmediatas.</li>
+        </ul>
+        <p>Introducir tus propias estimaciones locales en los campos opcionales separados te muestra el desembolso real en efectivo manteniendo intactos el porcentaje de pago inicial, el capital financiado y la relación LTV.</p>
+        <p>Además, probar varios escenarios de precio y porcentaje, por ejemplo, comparando una vivienda de precio moderado con 20% de entrada frente a otra de mayor precio con 10% o 15%, permite evaluar con claridad qué alternativa protege mejor tu flujo de caja mensual y tu tranquilidad financiera a largo plazo.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Cómo Comparar Múltiples Escenarios de Pago Inicial Lado a Lado</h2>
+        <p>Antes de definir tu presupuesto definitivo de compra, realiza tres simulaciones rápidas en la calculadora superior manteniendo fijo el precio del inmueble: un escenario de entrada moderada (por ejemplo, 10%), un escenario intermedio (15% o 20%) y un escenario de mayor capital propio (25% o 30%). Anota en cada caso el <strong>Capital restante a financiar</strong>, la relación <strong>LTV</strong> y el <strong>Efectivo inicial total estimado</strong> sumando tus gastos de cierre locales.</p>
+        <p>Verás con claridad que cada 5% adicional de pago inicial reduce exactamente en un 5% el monto del préstamo, pero incrementa en la misma proporción el efectivo que debes desembolsar el día de la firma. Este ejercicio expone el equilibrio real entre liquidez inmediata y menor endeudamiento futuro: quien prevé reformas, amueblamiento o ingresos variables suele valorar conservar una reserva líquida más holgada, mientras que quien cuenta con amplio respaldo financiero puede preferir reducir el préstamo al mínimo.</p>
+        <p>Al mantener separados los costos de cierre opcionales y ofrecer resultados neutrales respecto a la moneda, esta herramienta te permite comparar ofertas inmobiliarias, ajustar tu meta de ahorro y negociar tu hipoteca con total claridad numérica.</p>
+      </section>
+      <section class="oc-content-section">
+        <h2>Cómo Preparar tu Capital Antes de Presentar una Oferta</h2>
+        <p>Cuando te acerques al momento de presentar una oferta formal por una vivienda, asegúrate de que tu efectivo destinado al pago inicial y a los gastos de cierre esté disponible en una cuenta líquida y fácil de verificar. Muchas entidades financieras solicitan estados de cuenta recientes para confirmar el origen de los fondos y evitar movimientos inusuales justo antes del cierre. Revisar por última vez tu precio objetivo, tu porcentaje de pago inicial, tus costos opcionales y el capital resultante a financiar te da seguridad total al negociar condiciones con vendedores y bancos.</p>
+        <p>Recuerda también que comprar una propiedad implica compromisos recurrentes posteriores al cierre, como mantenimiento, impuestos prediales y seguros, ; conservar un colchón financiero saludable tras pagar tu entrada protege tu tranquilidad desde el primer día en tu nuevo hogar. Comparar además ofertas preaprobadas de dos o tres entidades financieras usando exactamente el mismo capital principal calculado aquí te permite identificar con precisión qué banco ofrece mejores condiciones reales, menor costo total de financiamiento y mayor flexibilidad ante posibles cambios de ingresos o tasas de interés en el futuro. De este modo tomas una decisión inmobiliaria informada, transparente y sostenible. Tanto si adquieres tu primera vivienda como si evalúas una propiedad de inversión, conocer exactamente tu pago inicial, tus gastos de cierre y tu capital financiado te da control total desde el primer día y te ayuda a planificar tu compra inmobiliaria con serenidad y respaldo financiero.</p>
+      </section>
+    
+      </article>
+    
+
+
+    <section class="oc-faq-section" id="faq">
+      <h2>Preguntas Frecuentes sobre la Calculadora de Pago Inicial</h2>
+      <div class="oc-faq-list">
+        <details class="oc-faq-item">
+          <summary>¿Cómo se calcula el pago inicial a partir de un porcentaje?</summary>
+          <p>Multiplica el precio de la propiedad por el porcentaje dividido entre 100: Pago Inicial = Precio × (Porcentaje / 100).</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>¿Cómo sé qué porcentaje representa el dinero que tengo ahorrado?</summary>
+          <p>Cambia el Modo de entrada activo a &quot;Introducir monto de pago inicial&quot; e ingresa tu monto; la calculadora lo divide entre el precio y multiplica por 100.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>¿Cómo se calcula el capital restante a financiar?</summary>
+          <p>Es el Precio de la Propiedad menos el Monto del Pago Inicial. Los costos opcionales de cierre nunca se suman al capital del préstamo.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>¿Qué significa la relación Préstamo-Valor (LTV)?</summary>
+          <p>Indica qué porcentaje del precio se financia: (Capital ÷ Precio) × 100. Un pago inicial del 20% equivale a un LTV del 80%.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>¿Es obligatorio dar el 20% de pago inicial?</summary>
+          <p>No. Los requisitos varían según país, banco y programa crediticio. Puedes calcular cualquier valor entre 0% y 100%.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>¿Qué ocurre con 0% o 100% de pago inicial?</summary>
+          <p>Con 0%, el pago inicial es 0 y el préstamo cubre el 100% del precio. Con 100%, el préstamo es 0 (compra al contado).</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>¿Incluye intereses hipotecarios, impuestos o seguros automáticamente?</summary>
+          <p>No. Calcula únicamente el pago inicial puro, el capital financiado y los gastos opcionales que tú ingreses.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>¿Qué pasa si el pago inicial supera el precio de la propiedad?</summary>
+          <p>La calculadora valida la entrada y muestra un mensaje de error claro porque el pago inicial no puede superar el 100% del precio.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>¿Cómo se tratan los costos de cierre opcionales?</summary>
+          <p>Se muestran por separado y solo se suman al pago inicial dentro del &quot;Efectivo inicial total estimado&quot;.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>¿Cambiar la moneda afecta los resultados numéricos?</summary>
+          <p>No. Los cálculos son neutrales respecto a la moneda; elegir $, €, £ o R$ solo cambia el símbolo.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="oc-related-section">
+      <h2>Calculadoras de Inmuebles y Finanzas Relacionadas</h2>
+      <div class="oc-related-grid">
+        <a class="oc-related-card" href="/es/calculadora-hipoteca">
+          <h3>Calculadora de Hipoteca</h3>
+          <p>Estima cuotas mensuales, intereses y amortización hipotecaria.</p>
+        </a>
+        <a class="oc-related-card" href="/es/calculadora-prestamos">
+          <h3>Calculadora de Préstamos</h3>
+          <p>Calcula cuotas fijas y costo total de financiamiento.</p>
+        </a>
+        <a class="oc-related-card" href="/es/calculadora-porcentajes">
+          <h3>Calculadora de Porcentajes</h3>
+          <p>Calcula porcentajes, razones y comparaciones de precios.</p>
+        </a>
+        <a class="oc-related-card" href="/es/calculadora-interes-compuesto">
+          <h3>Calculadora de Ahorro</h3>
+          <p>Planifica cuánto tiempo necesitas para reunir tu pago inicial.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/es/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Herramientas y calculadoras precisas, gratuitas y de alta precisión en línea. Cada fórmula está verificada matemáticamente y orientada a la privacidad.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Destacadas</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/es/calculadora-amortizacion">Tabla de Amortización</a></li>
+            <li><a href="/es/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/es/calculadora-porcentajes">Calculadora de Porcentajes</a></li>
+            <li><a href="/es/calculadora-margen">Calculadora de Margen</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/temperature">Convertidor de Temperatura</a></li>
+            <li><a href="/es/currency">Convertidor de Divisas</a></li>
+            <li><a href="/es/length">Convertidor de Longitud</a></li>
+            <li><a href="/es/weight-mass">Peso y Masa</a></li>
+            <li><a href="/es/volume-capacity">Volumen y Capacidad</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Información y Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/about">Acerca de OmniConverter</a></li>
+            <li><a href="/es/contact">Contacto y Soporte</a></li>
+            <li><a href="/es/privacy-policy">Política de Privacidad</a></li>
+            <li><a href="/es/terms">Términos de Servicio</a></li>
+            <li><a href="/es/sitemap">Mapa del Sitio</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Todos los derechos reservados. Cálculos con fines informativos.</span>
+        <span>Plataforma independiente de utilidades digitales de precisión.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menú de navegación";
+    const closeLbl = "Cerrar menú de navegación";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

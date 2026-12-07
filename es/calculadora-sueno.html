@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Sueño, Ciclos de Sueño, Hora de Dormir y Despertar | OmniConverter</title>
+  <meta name="description" content="Calculadora de ciclos de sueño gratuita en línea. Estima horarios sugeridos para acostarse, despertarse y duración del sueño con latencia y formato 12h/24h.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/es/calculadora-sueno">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/sleep-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-sueno">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/schlafrechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-sono">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/sleep-calculator">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de Sueño",
+  "url": "https://www.omniconverter.co.uk/es/calculadora-sueno",
+  "description": "Calculadora de ciclos de sueño gratuita en línea. Estima horarios sugeridos para acostarse, despertarse y duración del sueño con latencia y formato 12h/24h.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "es",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://www.omniconverter.co.uk/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculadoras de Salud",
+      "item": "https://www.omniconverter.co.uk/es/calculadora-imc"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Calculadora de Sueño",
+      "item": "https://www.omniconverter.co.uk/es/calculadora-sueno"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cuánto dura un ciclo de sueño promedio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Suele estimarse en unos 90 minutos en adultos, aunque en la práctica oscila entre 70 y 120 minutos según cada persona y el momento de la noche."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué es la latencia del sueño?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es el tiempo necesario para quedarse dormido tras acostarse (por defecto 15 minutos). Se suma o resta una sola vez para distinguir tiempo en cama y tiempo dormido."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo calcula la hora de acostarse a partir de la hora de despertar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Resta (ciclos × duración del ciclo) y la latencia a la hora deseada de despertar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo calcula la hora de despertar desde la hora de acostarse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Suma la latencia una vez para estimar el inicio del sueño y luego añade los ciclos elegidos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo maneja el cruce de medianoche?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Si la hora final es menor que la inicial (por ejemplo, 23:30 a 07:00), suma automáticamente 24 horas para calcular el intervalo nocturno real."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuál es la diferencia entre tiempo en cama y tiempo dormido?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El tiempo en cama es el intervalo total de reloj; el tiempo dormido descuenta la latencia inicial."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuántos ciclos suelen completar los adultos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Generalmente entre 5 ciclos (unos 7,5 horas a 90 min) y 6 ciclos (9 horas), según necesidades individuales."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Despertar al final de un ciclo de 90 minutos garantiza sentirse descansado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Es una estimación orientativa, ya que los ciclos reales varían cada noche."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo cambiar la duración del ciclo de 90 minutos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, puedes configurarla entre 70 y 120 minutos para explorar distintos horarios."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Sirve esta calculadora para diagnosticar trastornos del sueño?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Es una herramienta educativa de planificación; consulta a un profesional sanitario ante problemas persistentes de sueño."
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .oc-calc-shell { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .oc-breadcrumb { font-size: 0.88rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero-h1 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); margin: 0 0 0.6rem; line-height: 1.2; color: var(--oc-text, #0f172a); }
+    .oc-hero-intro { font-size: 1.03rem; color: var(--oc-muted, #334155); margin: 0 0 1.4rem; max-width: 78ch; line-height: 1.6; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.4rem; box-shadow: 0 8px 24px rgba(15,23,42,0.06); margin-bottom: 1.5rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.86rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.78rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-input-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1rem 0; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.68rem 1.35rem; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+    .oc-btn-secondary { background: transparent; color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.1rem; font-weight: 600; font-size: 0.92rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.9rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.79rem; color: var(--oc-muted, #475569); margin-bottom: 0.28rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.15rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-table-wrap { width: 100%; overflow-x: auto; margin-top: 1rem; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; }
+    .oc-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 420px; }
+    .oc-table th, .oc-table td { padding: 0.55rem 0.7rem; text-align: left; border-bottom: 1px solid var(--oc-border, #e2e8f0); }
+    .oc-table th { background: var(--oc-surface-alt, #f1f5f9); font-weight: 600; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section h3 { font-size: 1.1rem; margin: 1.1rem 0 0.45rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul, .oc-content-section ol { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/es/" class="oc-brand" aria-label="OmniConverter Inicio">
+        <img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegación Principal">
+        <a href="/es/calculadora-hipoteca" class="oc-nav-item">Finanzas</a>
+        <a href="/es/calculadora-imc" class="oc-nav-item">Salud</a>
+        <a href="/es/calculadora-porcentajes" class="oc-nav-item">Matemáticas</a>
+        <a href="/es/calculadora-metros-cuadrados" class="oc-nav-item">Construcción</a>
+        <a href="/es/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/es/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar herramientas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar herramientas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegación móvil" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/es/" class="oc-mobile-nav-link">Inicio</a>
+        <a href="/es/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/es/blog" class="oc-mobile-nav-link">Guías y Blog</a>
+        <a href="/es/sitemap.html" class="oc-mobile-nav-link">Directorio de Herramientas</a>
+      </div>
+    </nav>
+  </header>
+  <main class="oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/es/">Inicio</a><span>/</span>
+        <a href="/es/calculadoras-salud">Calculadoras de Salud</a><span>/</span>
+        <span aria-current="page">Calculadora de Sueño</span>
+      </nav>
+      <h1 class="oc-hero-h1">Calculadora de Sueño</h1>
+      <p class="oc-hero-intro">Planifica horarios sugeridos para acostarte o despertarte y calcula la duración nocturna del sueño con duración de ciclo configurable (predeterminado 90 minutos, rango 70–120 minutos) y latencia de sueño.</p>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <section class="oc-tool-card" aria-label="Calculadora de Sueño">
+      <div id="sleepError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field"><label for="sleepMode">Modo de cálculo</label>
+          <select id="sleepMode">
+            <option value="wake" selected>Hora de despertar → Horarios para acostarse</option>
+            <option value="bed">Hora de acostarse → Horarios para despertar</option>
+            <option value="duration">Duración del sueño (Inicio y fin)</option>
+          </select>
+        </div>
+        <div class="oc-field"><label for="sleepTime1">Hora objetivo (HH:MM, 24h)</label><input type="text" id="sleepTime1" value="07:00" placeholder="HH:MM"></div>
+        <div class="oc-field" id="sleepEndWrap" style="display:none;"><label for="sleepTime2">Hora de despertar / fin (HH:MM, 24h)</label><input type="text" id="sleepTime2" value="07:00" placeholder="HH:MM"></div>
+        <div class="oc-field"><label for="sleepLatency">Tiempo para conciliar el sueño / Latencia (min)</label><input type="number" id="sleepLatency" value="15" min="0" max="180" step="1"></div>
+        <div class="oc-field"><label for="sleepCycleDur">Duración del ciclo de sueño (70–120 min)</label><input type="number" id="sleepCycleDur" value="90" min="70" max="120" step="1"></div>
+        <div class="oc-field" id="sleepCyclesWrap"><label for="sleepCycles">Ciclos de sueño preferidos (1–10)</label><input type="number" id="sleepCycles" value="5" min="1" max="10" step="1"></div>
+        <div class="oc-field"><label for="sleepFmt">Formato de hora</label>
+          <select id="sleepFmt">
+            <option value="24" selected>24 horas (HH:MM)</option>
+            <option value="12">12 horas (AM/PM)</option>
+          </select>
+        </div>
+      </div>
+      <div class="oc-actions">
+        <button type="button" id="sleepCalcBtn" class="oc-btn-primary">Calcular horario de sueño</button>
+        <button type="button" id="sleepResetBtn" class="oc-btn-secondary">Restablecer</button>
+      </div>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box primary"><div class="oc-result-label">Hora sugerida principal</div><div class="oc-result-value" id="sResMain" data-raw="0">—</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Inicio estimado del sueño</div><div class="oc-result-value" id="sResOnset" data-raw="0">—</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Tiempo estimado dormido</div><div class="oc-result-value" id="sResAsleep" data-raw="0">—</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Tiempo total en cama</div><div class="oc-result-value" id="sResInBed" data-raw="0">—</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Ciclos estimados</div><div class="oc-result-value" id="sResCycles" data-raw="0">—</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Supuestos utilizados</div><div class="oc-result-value" id="sResAssump" style="font-size:0.9rem;">—</div></div>
+      </div>
+      <div id="sleepTableWrap" class="oc-table-wrap">
+        <table class="oc-table">
+          <thead><tr><th>Ciclos</th><th>Hora sugerida</th><th>Tiempo dormido</th><th>Tiempo en cama</th></tr></thead>
+          <tbody id="sleepOptBody"></tbody>
+        </table>
+      </div>
+      <p class="oc-disclaimer">Herramienta informativa de planificación, no médica ni diagnóstica. La duración real de los ciclos varía entre personas y durante la noche.</p>
+    </section>
+    <script>
+      (function () {
+        const MSG = {"errInvalidTime":"Introduce una hora válida en formato HH:MM (00:00 a 23:59).","errInvalidNum":"La latencia debe estar entre 0 y 180 min, el ciclo entre 70 y 120 min, y los ciclos entre 1 y 10."};
+        function parseHHMM(str) {
+          const m = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(String(str || '').trim());
+          if (!m) return null;
+          return Number(m[1]) * 60 + Number(m[2]);
+        }
+        function mod1440(mins) { return ((Math.round(mins) % 1440) + 1440) % 1440; }
+        function fmtClock(mins, fmt) {
+          const m = mod1440(mins);
+          const hh = Math.floor(m / 60), mm = m % 60;
+          const mmStr = String(mm).padStart(2, '0');
+          if (fmt === '12') {
+            const ampm = hh < 12 ? 'AM' : 'PM';
+            const h12 = hh % 12 === 0 ? 12 : hh % 12;
+            return h12 + ':' + mmStr + ' ' + ampm;
+          }
+          return String(hh).padStart(2, '0') + ':' + mmStr;
+        }
+        function fmtDur(mins) {
+          const m = Math.max(0, Math.round(mins));
+          return Math.floor(m / 60) + 'h ' + (m % 60) + 'm';
+        }
+        function updateVis() {
+          const mode = document.getElementById('sleepMode').value;
+          document.getElementById('sleepEndWrap').style.display = mode === 'duration' ? 'flex' : 'none';
+          document.getElementById('sleepCyclesWrap').style.display = mode === 'duration' ? 'none' : 'flex';
+          document.getElementById('sleepTableWrap').style.display = mode === 'duration' ? 'none' : 'block';
+        }
+        function setVal(id, text, raw) {
+          const el = document.getElementById(id);
+          el.textContent = text;
+          if (raw !== undefined) el.dataset.raw = String(raw);
+        }
+        function calc() {
+          const errEl = document.getElementById('sleepError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const mode = document.getElementById('sleepMode').value;
+          const t1 = parseHHMM(document.getElementById('sleepTime1').value);
+          const t2 = parseHHMM(document.getElementById('sleepTime2').value);
+          const lat = Number(document.getElementById('sleepLatency').value);
+          const cycDur = Number(document.getElementById('sleepCycleDur').value);
+          const cycles = Number(document.getElementById('sleepCycles').value);
+          const fmt = document.getElementById('sleepFmt').value;
+          if (t1 === null || (mode === 'duration' && t2 === null)) {
+            errEl.textContent = MSG.errInvalidTime; errEl.classList.add('visible'); return;
+          }
+          if (!Number.isFinite(lat) || lat < 0 || lat > 180 || !Number.isFinite(cycDur) || cycDur < 70 || cycDur > 120 || (mode !== 'duration' && (!Number.isInteger(cycles) || cycles < 1 || cycles > 10))) {
+            errEl.textContent = MSG.errInvalidNum; errEl.classList.add('visible'); return;
+          }
+          setVal('sResAssump', cycDur + 'm cycle, ' + lat + 'm latency');
+          if (mode === 'wake') {
+            const asleepMin = cycles * cycDur;
+            const inBedMin = asleepMin + lat;
+            const bedMin = mod1440(t1 - inBedMin);
+            const onsetMin = mod1440(t1 - asleepMin);
+            setVal('sResMain', fmtClock(bedMin, fmt), bedMin);
+            setVal('sResOnset', fmtClock(onsetMin, fmt), onsetMin);
+            setVal('sResAsleep', fmtDur(asleepMin), asleepMin);
+            setVal('sResInBed', fmtDur(inBedMin), inBedMin);
+            setVal('sResCycles', String(cycles), cycles);
+            const tbody = document.getElementById('sleepOptBody'); tbody.innerHTML = '';
+            const seen = new Set();
+            [3, 4, 5, 6].forEach(c => {
+              const aM = c * cycDur, bM = aM + lat, tm = mod1440(t1 - bM);
+              if (seen.has(tm)) return; seen.add(tm);
+              const tr = document.createElement('tr');
+              tr.innerHTML = '<td>' + c + '</td><td><strong>' + fmtClock(tm, fmt) + '</strong></td><td>' + fmtDur(aM) + '</td><td>' + fmtDur(bM) + '</td>';
+              tbody.appendChild(tr);
+            });
+          } else if (mode === 'bed') {
+            const onsetMin = mod1440(t1 + lat);
+            const asleepMin = cycles * cycDur;
+            const inBedMin = asleepMin + lat;
+            const wakeMin = mod1440(onsetMin + asleepMin);
+            setVal('sResMain', fmtClock(wakeMin, fmt), wakeMin);
+            setVal('sResOnset', fmtClock(onsetMin, fmt), onsetMin);
+            setVal('sResAsleep', fmtDur(asleepMin), asleepMin);
+            setVal('sResInBed', fmtDur(inBedMin), inBedMin);
+            setVal('sResCycles', String(cycles), cycles);
+            const tbody = document.getElementById('sleepOptBody'); tbody.innerHTML = '';
+            const seen = new Set();
+            [3, 4, 5, 6].forEach(c => {
+              const aM = c * cycDur, bM = aM + lat, tm = mod1440(onsetMin + aM);
+              if (seen.has(tm)) return; seen.add(tm);
+              const tr = document.createElement('tr');
+              tr.innerHTML = '<td>' + c + '</td><td><strong>' + fmtClock(tm, fmt) + '</strong></td><td>' + fmtDur(aM) + '</td><td>' + fmtDur(bM) + '</td>';
+              tbody.appendChild(tr);
+            });
+          } else {
+            let elapsed = t2 - t1;
+            if (elapsed <= 0) elapsed += 1440;
+            const asleepMin = Math.max(0, elapsed - lat);
+            const onsetMin = mod1440(t1 + lat);
+            const estCycles = asleepMin / cycDur;
+            setVal('sResMain', fmtDur(asleepMin), asleepMin);
+            setVal('sResOnset', fmtClock(onsetMin, fmt), onsetMin);
+            setVal('sResAsleep', fmtDur(asleepMin), asleepMin);
+            setVal('sResInBed', fmtDur(elapsed), elapsed);
+            setVal('sResCycles', estCycles.toFixed(2), estCycles);
+          }
+        }
+        document.getElementById('sleepMode').addEventListener('change', () => { updateVis(); calc(); });
+        document.getElementById('sleepFmt').addEventListener('change', calc);
+        document.getElementById('sleepCalcBtn').addEventListener('click', calc);
+        document.getElementById('sleepResetBtn').addEventListener('click', () => {
+          document.getElementById('sleepMode').value = 'wake';
+          document.getElementById('sleepTime1').value = '07:00';
+          document.getElementById('sleepTime2').value = '07:00';
+          document.getElementById('sleepLatency').value = '15';
+          document.getElementById('sleepCycleDur').value = '90';
+          document.getElementById('sleepCycles').value = '5';
+          document.getElementById('sleepFmt').value = '24';
+          updateVis(); calc();
+        });
+        updateVis(); calc();
+      })();
+    </script>
+      <article class="oc2-card">
+
+<section class="oc-content-section">
+  <h2>¿Qué son los ciclos de sueño y cómo funciona la planificación?</h2>
+  <p>El sueño humano se organiza en repeticiones periódicas llamadas <strong>ciclos de sueño</strong>, que alternan sueño ligero no-REM (N1 y N2), sueño profundo reparador (N3) y sueño REM. Aunque suele utilizarse <strong>90 minutos</strong> como estimación media orientativa, los ciclos reales varían entre 70 y 120 minutos según cada persona y la etapa de la noche.</p>
+  <p>Esta Calculadora de Sueño permite ajustar tanto la duración estimada del ciclo (70–120 minutos) como la latencia para conciliar el sueño, ofreciendo horarios claros en formato de 12 o 24 horas.</p>
+</section>
+<section class="oc-content-section">
+  <h2>Cómo funcionan los tres modos de cálculo</h2>
+  <h3>Modo A: Hora de despertar → Horarios para acostarse</h3>
+  <p>Calcula hacia atrás: <strong>Hora sugerida = Hora de despertar − (Ciclos × Duración del ciclo) − Latencia</strong>. Por ejemplo, despertar a las 07:00 con 5 ciclos de 90 min y 15 min de latencia sugiere acostarse a las 23:15.</p>
+  <h3>Modo B: Hora de acostarse → Horarios para despertar</h3>
+  <p>Suma primero la latencia una sola vez para estimar el inicio del sueño y añade después los ciclos seleccionados.</p>
+  <h3>Modo C: Duración del sueño con cruce de medianoche</h3>
+  <p>Calcula el tiempo total en cama entre inicio y fin (por ejemplo, 23:30 a 07:00 = 7h 30m) y resta la latencia para estimar el tiempo dormido real (7h 15m).</p>
+</section>
+<section class="oc-content-section">
+  <h2>Higiene del sueño, errores frecuentes y limitaciones</h2>
+  <ul>
+    <li><strong>Mantén horarios regulares:</strong> Despertar a la misma hora estabiliza el ritmo circadiano.</li>
+    <li><strong>No dupliques la latencia:</strong> La herramienta ya incluye los minutos para conciliar el sueño una sola vez.</li>
+    <li><strong>Herramienta orientativa:</strong> No sustituye una evaluación médica ni diagnostica trastornos del sueño.</li>
+  </ul>
+</section>
+
+<section class="oc-content-section">
+  <h2>Las fases del sueño: sueño ligero, sueño profundo y sueño REM</h2>
+  <p>Una noche completa de descanso combina dos grandes estados fisiológicos: el sueño sin movimientos oculares rápidos (NREM) y el sueño con movimientos oculares rápidos (REM). El sueño NREM incluye tres fases: la fase N1 es la transición breve entre la vigilia y el sueño; la fase N2 representa alrededor de la mitad del descanso nocturno adulto, con descenso del ritmo cardíaco y de la temperatura corporal; y la fase N3, sueño profundo o de ondas lentas, concentra la recuperación física, la reparación tisular y el soporte inmunológico. Por último, el sueño REM se caracteriza por una intensa actividad cerebral, sueños vívidos y consolidación de la memoria y las emociones.</p>
+  <p>La proporción de cada fase cambia a lo largo de la noche: los primeros ciclos contienen más sueño profundo N3, mientras que los ciclos cercanos al amanecer incluyen periodos cada vez más largos de sueño REM. Por eso acortar el descanso en apenas una hora y media suele afectar de forma notable la claridad mental y el estado de ánimo al día siguiente.</p>
+  <h3>Por qué 90 minutos es solo una estimación orientativa</h3>
+  <p>Aunque 90 minutos es el promedio más citado para un ciclo de sueño adulto, los estudios de polisomnografía demuestran amplias variaciones entre personas e incluso dentro de la misma noche. El primer ciclo suele ser más corto (70 a 80 minutos) y los ciclos posteriores pueden extenderse entre 100 y 120 minutos. Factores como la edad, el estrés, la cafeína, el alcohol, el trabajo por turnos y la deuda previa de sueño modifican esta duración. Por ello, nuestra Calculadora de Sueño permite configurar la duración del ciclo entre 70 y 120 minutos y ajustar la latencia inicial de forma independiente.</p>
+  <h3>Ejemplos prácticos paso a paso</h3>
+  <ul>
+    <li><strong>Ejemplo 1 (Modo Despertar):</strong> Si deseas despertar a las 06:30 con 15 minutos de latencia y ciclos de 90 minutos, 5 ciclos (7h 30m) más 15 minutos sugieren acostarte a las 22:45 (inicio estimado del sueño a las 23:00). Para 6 ciclos (9h dormido), la hora sugerida es las 21:15.</li>
+    <li><strong>Ejemplo 2 (Modo Acostarse):</strong> Si te acuestas a las 23:00 con 20 minutos de latencia y ciclos de 85 minutos, el inicio estimado del sueño es a las 23:20. Cinco ciclos (7h 05m) sugieren despertar a las 06:25 y seis ciclos (8h 30m) a las 07:50.</li>
+    <li><strong>Ejemplo 3 (Modo Duración):</strong> Acostarse a las 23:45 y despertar a las 07:15 suma 7h 30m (450 minutos) de tiempo total en cama al cruzar la medianoche. Restando 15 minutos de latencia, el tiempo estimado dormido es de 7h 15m (435 minutos), equivalente a unos 4,83 ciclos de 90 minutos.</li>
+  </ul>
+  <h3>Hábitos de higiene del sueño y notas importantes</h3>
+  <p>La planificación de horarios funciona mucho mejor junto con hábitos constantes: mantener una hora fija para despertar incluso los fines de semana, recibir luz natural por la mañana, reducir pantallas brillantes antes de dormir, conservar un dormitorio fresco y oscuro y evitar cafeína por la tarde. Recuerda además que los cambios estacionales de horario (horario de verano o invierno) modifican en 60 minutos el tiempo real transcurrido respecto al reloj de pared. Esta calculadora es una herramienta educativa de planificación y no diagnostica trastornos del sueño.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Ritmo circadiano, presión de sueño y planificación práctica de horarios</h2>
+  <p>Dos mecanismos biológicos regulan cuándo sentimos sueño y la calidad del descanso: el <strong>ritmo circadiano</strong> (el reloj interno de 24 horas sincronizado principalmente por la luz matinal) y la <strong>presión homeostática del sueño</strong> (la acumulación progresiva de adenosina mientras permanecemos despiertos). Planificar los ciclos funciona mucho mejor cuando la hora de acostarse coincide con ambos sistemas y se mantiene una hora de despertar estable cada día.</p>
+  <p>Al revisar la tabla de opciones por número de ciclos, conviene observar la ventana completa de 4, 5 y 6 ciclos en lugar de obsesionarse con un único minuto exacto. Si dormir 5 ciclos de 90 minutos (7h 30m) resulta insuficiente de forma habitual, tu necesidad biológica individual puede situarse más cerca de 8 o 8,5 horas de descanso efectivo.</p>
+  <h3>Casos especiales: turnos nocturnos, medianoche y latencia cero</h3>
+  <ul>
+    <li><strong>Cruce de medianoche:</strong> Tanto si duermes de 23:30 a 07:00 como si trabajas en turnos rotativos, el motor de cálculo gestiona el cambio de día con exactitud sin producir duraciones negativas.</li>
+    <li><strong>Latencia cero o positiva:</strong> Si conoces el instante exacto en que te dormiste, establece la latencia en 0 minutos; al planificar antes de acostarte, utiliza una latencia realista como 10 a 20 minutos.</li>
+    <li><strong>Formato de 12 y 24 horas:</strong> Alterna libremente entre formato internacional de 24 horas y formato de 12 horas AM/PM (12:00 AM medianoche, 12:00 PM mediodía) sin modificar los cálculos subyacentes.</li>
+  </ul>
+  <p>Recuerda que esta Calculadora de Sueño es una guía orientativa para organizar rutinas saludables. Ante ronquidos intensos, despertares frecuentes con falta de aire o somnolencia diurna persistente, consulta siempre con un profesional de la salud.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Deuda de sueño, regularidad semanal y cómo interpretar los ciclos con criterio</h2>
+  <p>Dormir menos horas de las necesarias durante varios días seguidos genera lo que los especialistas denominan <strong>deuda de sueño</strong>. Aunque recuperar una o dos horas el fin de semana puede aliviar el cansancio inmediato, desplazar los horarios de acostarse y despertarse tres o cuatro horas entre semana y fin de semana provoca el llamado «jet lag social», que desajusta el reloj biológico y hace mucho más pesado el lunes por la mañana. Utilizar la Calculadora de Sueño para mantener una hora de despertar relativamente estable, con variaciones menores de una hora, ayuda a proteger la calidad del descanso y la concentración diurna.</p>
+  <h3>Factores cotidianos que alteran la latencia y la duración real de los ciclos</h3>
+  <ul>
+    <li><strong>Exposición a la luz:</strong> La luz solar durante los primeros 30 minutos tras despertar refuerza la señal de vigilia, mientras que la luz azul intensa por la noche retrasa la secreción de melatonina y alarga la latencia.</li>
+    <li><strong>Cafeína y cenas tardías:</strong> La cafeína permanece activa en el organismo durante varias horas; consumir café, té negro o bebidas energéticas por la tarde puede fragmentar el sueño profundo N3 sin que lo notes conscientemente.</li>
+    <li><strong>Temperatura y entorno del dormitorio:</strong> Un ambiente fresco, silencioso y oscuro favorece transiciones fluidas entre sueño ligero, profundo y REM.</li>
+    <li><strong>Actividad física regular:</strong> Hacer ejercicio de forma habitual mejora la profundidad del descanso, aunque entrenamientos muy intensos justo antes de acostarse pueden elevar la frecuencia cardíaca y aumentar el tiempo necesario para conciliar el sueño.</li>
+  </ul>
+  <h3>Cómo aprovechar mejor las opciones múltiples de ciclos</h3>
+  <p>En lugar de tratar una sola hora sugerida como una regla rígida, observa la tabla completa de 3, 4, 5 y 6 ciclos para elegir un margen realista que se adapte a tus compromisos diarios. Si te despiertas de forma natural unos minutos antes de la alarma sintiéndote despejado, levantarte suele ser mejor que volver a dormir un fragmento incompleto. Recuerda siempre que esta herramienta es exclusivamente informativa y de planificación; ante dificultades persistentes para dormir o fatiga diurna crónica, consulta con un profesional sanitario cualificado.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Guía rápida para ajustar tu horario de sueño de forma progresiva</h2>
+  <p>Si tu horario actual está muy alejado de la hora sugerida por la calculadora, intentar adelantar el sueño dos horas de golpe suele aumentar la latencia y provocar frustración en la cama. Un enfoque mucho más efectivo consiste en desplazar tanto la hora de acostarse como la hora de despertar en pequeños bloques de 15 a 20 minutos cada dos o tres noches, manteniendo constante la exposición a la luz natural al despertar.</p>
+  <p>Llevar un registro sencillo durante una semana, anotando la hora en que te acuestas, el tiempo aproximado que tardas en dormirte y cómo te sientes al despertar, te permitirá descubrir qué combinación de ciclos y duración estimada se adapta mejor a tu ritmo personal.</p>
+</section>
+      </article>
+    
+
+<section class="oc-faq-section" id="faq"><h2>Preguntas Frecuentes</h2><div class="oc-faq-list"><details class="oc-faq-item"><summary>¿Cuánto dura un ciclo de sueño promedio?</summary><p>Suele estimarse en unos 90 minutos en adultos, aunque en la práctica oscila entre 70 y 120 minutos según cada persona y el momento de la noche.</p></details>
+<details class="oc-faq-item"><summary>¿Qué es la latencia del sueño?</summary><p>Es el tiempo necesario para quedarse dormido tras acostarse (por defecto 15 minutos). Se suma o resta una sola vez para distinguir tiempo en cama y tiempo dormido.</p></details>
+<details class="oc-faq-item"><summary>¿Cómo calcula la hora de acostarse a partir de la hora de despertar?</summary><p>Resta (ciclos × duración del ciclo) y la latencia a la hora deseada de despertar.</p></details>
+<details class="oc-faq-item"><summary>¿Cómo calcula la hora de despertar desde la hora de acostarse?</summary><p>Suma la latencia una vez para estimar el inicio del sueño y luego añade los ciclos elegidos.</p></details>
+<details class="oc-faq-item"><summary>¿Cómo maneja el cruce de medianoche?</summary><p>Si la hora final es menor que la inicial (por ejemplo, 23:30 a 07:00), suma automáticamente 24 horas para calcular el intervalo nocturno real.</p></details>
+<details class="oc-faq-item"><summary>¿Cuál es la diferencia entre tiempo en cama y tiempo dormido?</summary><p>El tiempo en cama es el intervalo total de reloj; el tiempo dormido descuenta la latencia inicial.</p></details>
+<details class="oc-faq-item"><summary>¿Cuántos ciclos suelen completar los adultos?</summary><p>Generalmente entre 5 ciclos (unos 7,5 horas a 90 min) y 6 ciclos (9 horas), según necesidades individuales.</p></details>
+<details class="oc-faq-item"><summary>¿Despertar al final de un ciclo de 90 minutos garantiza sentirse descansado?</summary><p>No. Es una estimación orientativa, ya que los ciclos reales varían cada noche.</p></details>
+<details class="oc-faq-item"><summary>¿Puedo cambiar la duración del ciclo de 90 minutos?</summary><p>Sí, puedes configurarla entre 70 y 120 minutos para explorar distintos horarios.</p></details>
+<details class="oc-faq-item"><summary>¿Sirve esta calculadora para diagnosticar trastornos del sueño?</summary><p>No. Es una herramienta educativa de planificación; consulta a un profesional sanitario ante problemas persistentes de sueño.</p></details></div></section>
+<section class="oc-related-section"><h2>Calculadoras de Salud Relacionadas</h2><div class="oc-related-grid"><a class="oc-related-card" href="/es/calculadora-consumo-agua"><h3>Calculadora de Consumo de Agua</h3><p>Estima tu ingesta diaria de líquidos y agua según peso y actividad.</p></a>
+<a class="oc-related-card" href="/es/calculadora-imc"><h3>Calculadora de IMC</h3><p>Calcula tu Índice de Masa Corporal en unidades métricas o imperiales.</p></a>
+<a class="oc-related-card" href="/es/calculadora-macros"><h3>Calculadora de Macros</h3><p>Planifica objetivos diarios de proteínas, carbohidratos y grasas.</p></a>
+<a class="oc-related-card" href="/es/calculadora-cientifica"><h3>Calculadora Científica</h3><p>Herramienta matemática avanzada para cálculos cotidianos.</p></a></div></section>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/es/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Herramientas y calculadoras precisas, gratuitas y de alta precisión en línea. Cada fórmula está verificada matemáticamente y orientada a la privacidad.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Destacadas</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/es/calculadora-amortizacion">Tabla de Amortización</a></li>
+            <li><a href="/es/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/es/calculadora-porcentajes">Calculadora de Porcentajes</a></li>
+            <li><a href="/es/calculadora-margen">Calculadora de Margen</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/temperature">Convertidor de Temperatura</a></li>
+            <li><a href="/es/currency">Convertidor de Divisas</a></li>
+            <li><a href="/es/length">Convertidor de Longitud</a></li>
+            <li><a href="/es/weight-mass">Peso y Masa</a></li>
+            <li><a href="/es/volume-capacity">Volumen y Capacidad</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Información y Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/about">Acerca de OmniConverter</a></li>
+            <li><a href="/es/contact">Contacto y Soporte</a></li>
+            <li><a href="/es/privacy-policy">Política de Privacidad</a></li>
+            <li><a href="/es/terms">Términos de Servicio</a></li>
+            <li><a href="/es/sitemap">Mapa del Sitio</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Todos los derechos reservados. Cálculos con fines informativos.</span>
+        <span>Plataforma independiente de utilidades digitales de precisión.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menú de navegación";
+    const closeLbl = "Cerrar menú de navegación";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

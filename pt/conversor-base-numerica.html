@@ -1,0 +1,534 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversor de Base Numérica, Binário, Octal, Decimal, Hex e Base 2–36 | OmniConverter</title>
+  <meta name="description" content="Conversor gratuito exato com BigInt entre binário (2), octal (8), decimal (10), hexadecimal (16) e qualquer base de 2 a 36 sem perda de precisão.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/pt/conversor-base-numerica">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/number-base-converter">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/convertidor-base-numerica">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/zahlensystem-umrechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/conversor-base-numerica">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/number-base-converter">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Conversor de Base Numérica",
+  "url": "https://www.omniconverter.co.uk/pt/conversor-base-numerica",
+  "description": "Conversor gratuito exato com BigInt entre binário (2), octal (8), decimal (10), hexadecimal (16) e qualquer base de 2 a 36 sem perda de precisão.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "pt-BR",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://www.omniconverter.co.uk/pt/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Conversores Matemáticos",
+      "item": "https://www.omniconverter.co.uk/pt/calculadora-cientifica"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Conversor de Base Numérica",
+      "item": "https://www.omniconverter.co.uk/pt/conversor-base-numerica"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O que é uma base numérica?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "É a quantidade de dígitos únicos (incluindo o zero) de um sistema posicional: base 2 (binário), 8 (octal), 10 (decimal), 16 (hexadecimal) até base 36."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Por que usar BigInt em vez de números comuns do JavaScript?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Porque números de ponto flutuante perdem precisão acima de 2^53 − 1; BigInt mantém exatidão total em inteiros muito grandes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quais dígitos são válidos na base 36?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "0–9 (valores 0 a 9) e A–Z (valores 10 a 35, sem diferenciar maiúsculas de minúsculas)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como inteiros negativos são tratados?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O sinal negativo inicial é preservado em todas as bases e −0 é normalizado para 0."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Por que 2 é rejeitado em binário e 8 em octal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Em qualquer base b, os dígitos válidos vão estritamente de 0 até b − 1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Letras minúsculas são aceitas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim, letras minúsculas ou mistas são aceitas e exibidas em maiúsculas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "A conversão de ida e volta é exata?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim, converter de base A para B e de volta para A preserva exatamente o mesmo inteiro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como zeros à esquerda são tratados?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "São validados como dígitos válidos e convertidos ao valor inteiro exato."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Por que existe limite de 256 caracteres?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para manter o navegador rápido enquanto suporta inteiros muito maiores que 256 bits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Há suporte para números fracionários?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Este conversor é dedicado a inteiros exatos BigInt e rejeita pontos decimais."
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .oc-calc-shell { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .oc-breadcrumb { font-size: 0.88rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero-h1 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); margin: 0 0 0.6rem; line-height: 1.2; color: var(--oc-text, #0f172a); }
+    .oc-hero-intro { font-size: 1.03rem; color: var(--oc-muted, #334155); margin: 0 0 1.4rem; max-width: 78ch; line-height: 1.6; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.4rem; box-shadow: 0 8px 24px rgba(15,23,42,0.06); margin-bottom: 1.5rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.86rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.78rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-input-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1rem 0; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.68rem 1.35rem; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+    .oc-btn-secondary { background: transparent; color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.1rem; font-weight: 600; font-size: 0.92rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.9rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.79rem; color: var(--oc-muted, #475569); margin-bottom: 0.28rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.12rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-all; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section h3 { font-size: 1.1rem; margin: 1.1rem 0 0.45rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul, .oc-content-section ol { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/pt/" class="oc-brand" aria-label="OmniConverter Início">
+        <img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegação Principal">
+        <a href="/pt/calculadora-hipoteca" class="oc-nav-item">Finanças</a>
+        <a href="/pt/calculadora-imc" class="oc-nav-item">Saúde</a>
+        <a href="/pt/calculadora-porcentagem" class="oc-nav-item">Matemática</a>
+        <a href="/pt/calculadora-metros-quadrados" class="oc-nav-item">Construção</a>
+        <a href="/pt/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/pt/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <a href="/de/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Auf Deutsch wechseln">DE</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar ferramentas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar ferramentas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegação móvel" hidden="">
+      <div class="oc-mobile-nav-list">
+        <a href="/pt/" class="oc-mobile-nav-link">Início</a>
+        <a href="/pt/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/pt/blog" class="oc-mobile-nav-link">Guias e Blog</a>
+        <a href="/pt/sitemap.html" class="oc-mobile-nav-link">Diretório de Ferramentas</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-container oc-fw-main" style="height: auto !important;">
+<nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/pt/">Início</a><span>/</span>
+        <a href="/pt/calculadoras-matematica">Calculadoras de Matemática</a><span>/</span>
+        <span aria-current="page">Conversor de Base Numérica</span>
+      </nav>
+<div class="oc-calc-header">
+  <h1 class="oc-hero-h1">Conversor de Base Numérica</h1>
+      <p class="oc-hero-intro">Converta inteiros exatos positivos, zero e negativos entre binário (base 2), octal (base 8), decimal (base 10), hexadecimal (base 16) e qualquer base de 2 a 36 com aritmética BigInt.</p>
+</div>
+<div class="oc-calc-grid" style="height: auto !important;">
+  <div class="oc-panel-inputs" style="height: auto !important;">
+<div class="oc-calc-shell" style="height: auto !important;">
+      
+      
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1080px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block; overflow: visible;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:1080px;height:280px;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" width="1080" height="280" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-4766868021895107&amp;output=html&amp;h=280&amp;slotname=8769430001&amp;adk=3255845148&amp;adf=2171244301&amp;pi=t.ma~as.8769430001&amp;abgtt=6&amp;w=1080&amp;fwrn=4&amp;fwrnh=100&amp;lmt=1796373213&amp;rafmt=1&amp;format=1080x280&amp;url=about%3Ablank&amp;fwr=0&amp;fwrattr=true&amp;rpe=1&amp;resp_fmts=3&amp;aiof=14&amp;asro=0&amp;aimartd=4&amp;aieuf=1&amp;aicrs=1&amp;dt=1796373213747&amp;bpp=3&amp;bdt=9992&amp;idt=3&amp;shv=r20261203&amp;mjsv=m202612020101&amp;ptt=9&amp;saldr=aa&amp;abxe=1&amp;prev_fmts=0x0%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1118x280%2C1150x280%2C1200x280%2C1200x280%2C1080x280%2C1200x280%2C1080x280%2C1200x280%2C1200x280%2C1040x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1200x280%2C1200x280%2C1200x280%2C1150x280%2C1094x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1080x280%2C1100x280%2C1100x280%2C1100x280%2C1080x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1200x280%2C1200x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280%2C1040x280%2C1100x280%2C1100x280%2C1100x280%2C1040x280%2C1150x280%2C1094x280%2C1040x280%2C1040x280%2C1040x280%2C1150x280%2C1200x280%2C1200x280%2C1080x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1150x280%2C1040x280%2C1080x280%2C1150x280%2C1094x280%2C1040x280%2C1040x280&amp;nras=1&amp;correlator=6698174728426&amp;frm=20&amp;pv=1&amp;u_tz=300&amp;u_his=1&amp;u_h=720&amp;u_w=1280&amp;u_ah=720&amp;u_aw=1280&amp;u_cd=24&amp;u_sd=1&amp;adx=100&amp;ady=310&amp;biw=1280&amp;bih=720&amp;scr_x=0&amp;scr_y=0&amp;eid=95404669%2C95409688%2C95409938%2C122881369%2C122882387&amp;oid=2&amp;pvsid=2550689236516655&amp;tmod=1182836495&amp;uas=3&amp;nvt=7&amp;fc=1920&amp;brdim=0%2C0%2C0%2C0%2C1280%2C0%2C1280%2C720%2C1280%2C720&amp;vis=1&amp;rsz=%7C%7CeE%7C&amp;abl=CS&amp;pfx=0&amp;fu=128&amp;bc=23&amp;bz=1&amp;ifi=122&amp;uci=a!3e&amp;fsb=1&amp;dtd=64" data-google-container-id="a!3e" tabindex="0" title="Advertisement" aria-label="Advertisement"></iframe></div></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <section class="oc-tool-card" aria-label="Conversor de Base Numérica">
+      <div id="baseError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field"><label for="baseInput">Número de entrada (Inteiros, até 256 caracteres)</label><input type="text" id="baseInput" value="255" autocomplete="off"></div>
+        <div class="oc-field"><label for="fromBase">Base de origem (2–36)</label><select id="fromBase"><option value="2">2 (Binary)</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8 (Octal)</option><option value="9">9</option><option value="10" selected="">10 (Decimal)</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16 (Hexadecimal)</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36 (Base 36)</option></select></div>
+        <div class="oc-field"><label for="toBase">Base de destino (2–36)</label><select id="toBase"><option value="2">2 (Binary)</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8 (Octal)</option><option value="9">9</option><option value="10">10 (Decimal)</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16" selected="">16 (Hexadecimal)</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36 (Base 36)</option></select></div>
+      </div>
+      <div class="oc-actions">
+        <button type="button" id="baseCalcBtn" class="oc-btn-primary">Converter base</button>
+        <button type="button" id="baseSwapBtn" class="oc-btn-secondary">Trocar bases</button>
+        <button type="button" id="baseCopyBtn" class="oc-btn-secondary">Copiar resultado</button>
+        <button type="button" id="baseResetBtn" class="oc-btn-secondary">Redefinir</button>
+      </div>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-value" id="bResTarget">FF</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Validação de dígitos</div><div class="oc-result-value" id="bResStatus" style="font-size:0.9rem;">Conversão BigInt exata válida</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Binário (Base 2)</div><div class="oc-result-value" id="bResBin">11111111</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Octal (Base 8)</div><div class="oc-result-value" id="bResOct">377</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Decimal (Base 10)</div><div class="oc-result-value" id="bResDec">255</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Hexadecimal (Base 16)</div><div class="oc-result-value" id="bResHex">FF</div></div>
+      </section></div>
+      <p class="oc-disclaimer">As conversões de inteiros usam aritmética exata BigInt sem perda de precisão mesmo acima de 2^53 − 1. Números fracionários não são convertidos neste modo.</p>
+    
+    <script>
+      (function () {
+        const DIGITS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const MSG = {"errEmpty":"Insira um número inteiro válido para a base de origem selecionada.","errBase":"As bases de origem e destino devem ser inteiros entre 2 e 36.","errLen":"A entrada excede o limite máximo suportado de 256 caracteres.","errDigit":"Dígito inválido para a base de origem selecionada. Apenas dígitos inteiros válidos dessa base são aceitos.","statusValid":"Conversão BigInt exata válida"};
+        function parseBigIntBase(str, base) {
+          let s = str.trim().toUpperCase();
+          if (!s) return { err: MSG.errEmpty };
+          if (s.length > 256) return { err: MSG.errLen };
+          let neg = false;
+          if (s[0] === '-') { neg = true; s = s.slice(1); }
+          else if (s[0] === '+') { s = s.slice(1); }
+          if (!s) return { err: MSG.errEmpty };
+          const b = BigInt(base);
+          let val = 0n;
+          for (let i = 0; i < s.length; i++) {
+            const idx = DIGITS.indexOf(s[i]);
+            if (idx < 0 || idx >= base) return { err: MSG.errDigit };
+            val = val * b + BigInt(idx);
+          }
+          if (val === 0n) neg = false;
+          return { val: neg ? -val : val };
+        }
+        function formatBigIntBase(val, base) {
+          if (val === 0n) return '0';
+          const neg = val < 0n;
+          let cur = neg ? -val : val;
+          const b = BigInt(base);
+          let out = '';
+          while (cur > 0n) {
+            out = DIGITS[Number(cur % b)] + out;
+            cur = cur / b;
+          }
+          return neg ? '-' + out : out;
+        }
+        function calc() {
+          const errEl = document.getElementById('baseError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const raw = document.getElementById('baseInput').value;
+          const fromB = Number(document.getElementById('fromBase').value);
+          const toB = Number(document.getElementById('toBase').value);
+          if (!Number.isInteger(fromB) || fromB < 2 || fromB > 36 || !Number.isInteger(toB) || toB < 2 || toB > 36) {
+            errEl.textContent = MSG.errBase; errEl.classList.add('visible'); return;
+          }
+          const parsed = parseBigIntBase(raw, fromB);
+          if (parsed.err) { errEl.textContent = parsed.err; errEl.classList.add('visible'); return; }
+          const v = parsed.val;
+          document.getElementById('bResTarget').textContent = formatBigIntBase(v, toB);
+          document.getElementById('bResStatus').textContent = MSG.statusValid;
+          document.getElementById('bResBin').textContent = formatBigIntBase(v, 2);
+          document.getElementById('bResOct').textContent = formatBigIntBase(v, 8);
+          document.getElementById('bResDec').textContent = formatBigIntBase(v, 10);
+          document.getElementById('bResHex').textContent = formatBigIntBase(v, 16);
+        }
+        document.getElementById('baseCalcBtn').addEventListener('click', calc);
+        document.getElementById('baseSwapBtn').addEventListener('click', () => {
+          const f = document.getElementById('fromBase'), t = document.getElementById('toBase');
+          const tmp = f.value; f.value = t.value; t.value = tmp;
+          const curRes = document.getElementById('bResTarget').textContent;
+          if (curRes && curRes !== '—') document.getElementById('baseInput').value = curRes;
+          calc();
+        });
+        document.getElementById('baseCopyBtn').addEventListener('click', () => {
+          const txt = document.getElementById('bResTarget').textContent;
+          if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        });
+        document.getElementById('baseResetBtn').addEventListener('click', () => {
+          document.getElementById('baseInput').value = '255';
+          document.getElementById('fromBase').value = '10';
+          document.getElementById('toBase').value = '16';
+          calc();
+        });
+        ['fromBase', 'toBase'].forEach(id => document.getElementById(id).addEventListener('change', calc));
+        calc();
+      })();
+    </script>
+      <article class="oc2-card">
+
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Precisão exata com BigInt para inteiros grandes</h2>
+  <p>Ao converter diretamente com <strong>BigInt</strong>, inteiros de 64, 128 ou 256 bits mantêm 100% de fidelidade na conversão de ida e volta sem arredondamento de ponto flutuante.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Como funciona a conversão de bases numéricas passo a passo</h2>
+  <p>Converter qualquer inteiro entre duas bases posicionais combina dois métodos exatos executados aqui com <strong>BigInt</strong> de precisão arbitrária:</p>
+  <ol>
+    <li><strong>Base de origem → Decimal:</strong> Multiplica-se cada dígito (0–9 e A–Z = 10–35) pela potência correspondente da base de origem. Exemplo: <code>FF₁₆ = 15×16 + 15 = 255₁₀</code> e <code>1010₂ = 10₁₀</code>.</li>
+    <li><strong>Decimal → Base de destino:</strong> Divide-se sucessivamente pela base de destino registrando os restos exatos de trás para frente. Exemplo: <code>64₁₀ = 100₈</code>.</li>
+  </ol>
+  <h3>Exemplos resolvidos em bases comuns e personalizadas</h3>
+  <ul>
+    <li><strong>Binário para decimal:</strong> <code>1010₂ = 10₁₀</code>.</li>
+    <li><strong>Decimal para hexadecimal:</strong> <code>255₁₀ = FF₁₆</code>.</li>
+    <li><strong>Octal para decimal:</strong> <code>100₈ = 64₁₀</code>.</li>
+    <li><strong>Base 36:</strong> <code>ZZ₃₆ = 1.295₁₀</code>.</li>
+    <li><strong>Inteiros negativos:</strong> <code>−255₁₀ = −FF₁₆</code>; <code>−0</code> é normalizado para <code>0</code>.</li>
+    <li><strong>Inteiros muito grandes com BigInt:</strong> <code>9007199254740993₁₀</code> (2⁵³ + 1) converte com 100% de exatidão para <code>20000000000001₁₆</code> e retorna ao valor exato.</li>
+  </ul>
+  <h3>Validação rigorosa de dígitos, erros comuns e limitações</h3>
+  <p>Cada dígito é validado estritamente conforme a base de origem (0 até base − 1): binário rejeita 2, octal rejeita 8 e 9, decimal rejeita letras. Entradas acima de 256 caracteres e pontos decimais são rejeitados para garantir desempenho seguro e fidelidade absoluta na conversão inteira BigInt de ida e volta.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Por que binário, octal, hexadecimal e base 36 são essenciais na computação</h2>
+  <p>Todo computador moderno armazena instruções, textos, cores e números como sequências de bits binários (0 e 1). Como cadeias binárias longas são difíceis de ler manualmente, a engenharia utiliza bases que são potências exatas de 2. Cada dígito <strong>octal (base 8)</strong> representa exatamente 3 bits binários (comum em permissões Unix como <code>755</code> ou <code>644</code>), enquanto cada dígito <strong>hexadecimal (base 16)</strong> representa exatamente 4 bits, padrão universal para endereços de memória, endereços MAC, blocos IPv6, hashes criptográficos e cores RGB na web.</p>
+  <p>A <strong>base 36</strong> combina os 10 dígitos (0–9) com as 26 letras latinas (A–Z) para compactar identificadores numéricos grandes em códigos curtos e amigáveis para URLs. Ao oferecer qualquer base inteira de 2 a 36 junto às saídas simultâneas em binário, octal, decimal e hexadecimal, este Conversor de Base Numérica atende estudantes, programadores e engenheiros com precisão absoluta.</p>
+  <h3>Fidelidade de ida e volta, negativos e limites seguros</h3>
+  <ul>
+    <li><strong>Ida e volta exata com BigInt:</strong> Converta qualquer inteiro suportado da base A para a base B, clique em <strong>Trocar bases</strong> e converta de volta para A, o valor permanece 100% idêntico mesmo em inteiros de 128 ou 256 bits.</li>
+    <li><strong>Números negativos e −0:</strong> O sinal negativo inicial é preservado em todas as bases (2–36), e <code>-0</code> é normalizado para <code>0</code>.</li>
+    <li><strong>Maiúsculas e minúsculas:</strong> Entradas como <code>deadbeef</code> ou <code>Zz10</code> são aceitas sem distinção de caixa e formatadas em maiúsculas.</li>
+    <li><strong>Limites seguros de entrada:</strong> Até 256 caracteres são processados instantaneamente; dígitos ilegais para a base escolhida, sinais malformados, pontos decimais e entradas excessivas são rejeitados com mensagens claras.</li>
+  </ul>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Atalhos de agrupamento de bits entre binário, octal e hexadecimal</h2>
+  <p>Um dos recursos mais úteis da ciência da computação é converter diretamente entre binário (base 2), octal (base 8) e hexadecimal (base 16) sem passar pelo decimal. Como 8 = 2³ e 16 = 2⁴, cada dígito octal corresponde exatamente a <strong>3 bits binários</strong> (<code>000</code> a <code>111</code>) e cada dígito hexadecimal corresponde exatamente a <strong>4 bits binários</strong> (<code>0000</code> a <code>1111</code>).</p>
+  <ul>
+    <li><strong>Binário → Hexadecimal:</strong> Agrupe os bits de 4 em 4 da direita para a esquerda. Exemplo: <code>11111111₂</code> separa-se em <code>1111</code> (F) e <code>1111</code> (F) → <code>FF₁₆</code>.</li>
+    <li><strong>Hexadecimal → Binário:</strong> Substitua cada dígito hex por seu bloco de 4 bits: <code>2A₁₆</code> torna-se <code>0010 1010</code> = <code>101010₂</code> (42₁₀).</li>
+    <li><strong>Binário → Octal:</strong> Agrupe os bits de 3 em 3 da direita para a esquerda: <code>1000000₂</code> separa-se em <code>1</code>, <code>000</code>, <code>000</code> → <code>100₈</code> (64₁₀).</li>
+  </ul>
+  <h3>Referência completa de dígitos até a base 36</h3>
+  <p>Em bases acima de 10, as letras latinas estendem os dígitos 0–9: <strong>A = 10, B = 11, C = 12, D = 13, E = 14, F = 15</strong> em hexadecimal, seguindo até <strong>Y = 34 e Z = 35</strong> na base 36. Para qualquer base de origem entre 2 e 36, o conversor valida que cada dígito seja estritamente menor que a base escolhida e aceita letras maiúsculas ou minúsculas.</p>
+  <h3>Por que BigInt é essencial para inteiros de 64, 128 e 256 bits</h3>
+  <p>Sistemas modernos manipulam constantemente inteiros de 64 bits (até <code>FFFFFFFFFFFFFFFF₁₆</code>), UUIDs de 128 bits e hashes criptográficos de 256 bits. Números de ponto flutuante padrão do JavaScript oferecem apenas 53 bits de precisão inteira e corrompem silenciosamente os dígitos finais de inteiros grandes. Como este Conversor de Base Numérica executa todo o cálculo nativamente com <strong>BigInt</strong>, cada conversão de ida e volta preserva exatidão bit a bit até 256 caracteres, exibindo simultaneamente o resultado na base de destino e nos formatos binário, octal, decimal e hexadecimal.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Checklist prático para estudantes, programadores e engenheiros</h2>
+  <p>Seja ao depurar máscaras de bits, conferir permissões octais no Linux, inspecionar endereços hexadecimais de memória ou criar códigos compactos em base 36, algumas regras simples evitam erros sutis:</p>
+  <ul>
+    <li><strong>Respeite sempre o alfabeto legal (0 até base − 1):</strong> Binário aceita 0–1; octal aceita 0–7; decimal aceita 0–9; hexadecimal aceita 0–9 e A–F; e base 36 aceita 0–9 e A–Z.</li>
+    <li><strong>Confie apenas em BigInt para inteiros grandes:</strong> Conversores de ponto flutuante corrompem os últimos dígitos acima de 2⁵³ − 1; com BigInt, inteiros de 64, 128 e 256 bits permanecem 100% exatos.</li>
+    <li><strong>Teste a conversão de ida e volta:</strong> Clique em <strong>Trocar bases</strong> para converter de volta à base original e confirmar fidelidade bit a bit.</li>
+    <li><strong>Negativos, zeros à esquerda e −0:</strong> Zeros à esquerda são validados normalmente, o sinal negativo é mantido em todas as bases (2–36) e <code>-0</code> é normalizado para <code>0</code>.</li>
+    <li><strong>Foco em inteiros exatos:</strong> Frações em bases diferentes frequentemente geram dízimas infinitas (como 0,1₁₀ em binário); por isso este conversor atua exclusivamente com inteiros exatos BigInt e rejeita pontos decimais.</li>
+  </ul>
+  <h3>Valores clássicos de referência rápida</h3>
+  <p>Para conferência imediata: decimal <code>10</code> equivale a binário <code>1010</code>, octal <code>12</code> e hex <code>A</code>; decimal <code>64</code> equivale a binário <code>1000000</code>, octal <code>100</code> e hex <code>40</code>; e decimal <code>255</code> equivale a binário <code>11111111</code>, octal <code>377</code> e hex <code>FF</code>. Com validação instantânea, limite seguro de 256 caracteres e visualização simultânea das quatro bases principais junto à base personalizada (2–36), este Conversor de Base Numérica oferece precisão profissional em qualquer dispositivo.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Aplicações práticas da conversão de bases em programação e redes</h2>
+  <p>No dia a dia da tecnologia, converter bases numéricas com exatidão economiza tempo e evita falhas sutis. Desenvolvedores web traduzem canais de cor RGB entre decimal (0–255) e hexadecimal (<code>00</code>–<code>FF</code>); administradores de sistemas convertem permissões binárias de leitura, escrita e execução para octal compacto (<code>755</code>, <code>644</code>); e profissionais de redes analisam máscaras de sub-rede, endereços MAC e blocos IPv6 em binário e hexadecimal.</p>
+  <p>Já a base 36 é muito usada para transformar grandes identificadores numéricos em códigos curtos e amigáveis para URLs. Como este Conversor de Base Numérica valida rigorosamente cada dígito contra a base de origem escolhida (2–36) e realiza todo o cálculo com <strong>BigInt</strong> exato, mesmo inteiros de 64, 128 ou 256 bits mantêm precisão absoluta na conversão de ida e volta.</p>
+  <h3>Validação clara e visualização simultânea em um único painel</h3>
+  <p>Em vez de alternar entre ferramentas separadas, você vê imediatamente o resultado na base de destino personalizada junto às equivalências em binário, octal, decimal e hexadecimal. Dígitos inválidos, sinais malformados, pontos decimais e entradas acima de 256 caracteres são rejeitados com mensagens objetivas, enquanto <code>-0</code> é normalizado para <code>0</code> e letras maiúsculas ou minúsculas são aceitas sem atrito em qualquer dispositivo. Além disso, o botão de troca de bases permite confirmar a conversão de ida e volta exata com um único clique em qualquer inteiro suportado pelo motor BigInt. Todo o processamento ocorre localmente no navegador, garantindo respostas instantâneas, cópia rápida e confiabilidade total para estudos, provas e engenharia de software. Assim, seja convertendo binário <code>1010</code> em decimal <code>10</code>, hexadecimal <code>FF</code> em <code>255</code> ou grandes chaves de 128 e 256 bits entre bases personalizadas de 2 a 36, você obtém sempre exatidão matemática absoluta sem arredondamentos ocultos nem perda de precisão em nenhum dígito. Com validação instantânea de dígitos, interface responsiva para telas móveis e suporte completo de base 2 até base 36, este conversor oferece uma experiência clara, rápida e totalmente reproduzível para estudantes, desenvolvedores, administradores de redes e entusiastas de computação em qualquer lugar do mundo.</p>
+</section>
+      </article>
+
+<section class="oc-related-section"><h2>Conversores e Calculadoras Relacionadas</h2><div class="oc-related-grid"><a class="oc-related-card" href="/pt/conversor-numeros-romanos"><h3>Conversor de Números Romanos</h3><p>Converta inteiros (1–3999) em romanos com validação canônica.</p></a>
+<a class="oc-related-card" href="/pt/calculadora-cientifica"><h3>Calculadora Científica</h3><p>Calcule potências, logaritmos e álgebra.</p></a>
+<a class="oc-related-card" href="/pt/calculadora-fracoes"><h3>Calculadora de Frações</h3><p>Simplifique e opere frações exatas.</p></a>
+<a class="oc-related-card" href="/pt/calculadora-probabilidade"><h3>Calculadora de Probabilidade</h3><p>Calcule probabilidades básicas, condicionais e binomiais.</p></a></div></section>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_1_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1200px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"></div></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </div>
+  <div class="oc-panel-result"></div></div>
+  <div class="oc-panel-result">
+<div class="oc-result-box primary"><div class="oc-result-label">Resultado convertido</div>
+  </div>
+</div>
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>O que é uma base numérica e como funciona a notação posicional?</h2>
+  <p>Uma <strong>base numérica</strong> define quantos símbolos distintos um sistema posicional usa antes de avançar para a próxima casa de potência, de binário (2), octal (8), decimal (10) e hexadecimal (16) até a base 36.</p>
+</section>
+<section class="oc-faq-section oc-panel2-faq-section" id="faq"><h2>Perguntas Frequentes</h2><div class="oc-faq-list"><details class="oc-faq-item"><summary>O que é uma base numérica?</summary><p>É a quantidade de dígitos únicos (incluindo o zero) de um sistema posicional: base 2 (binário), 8 (octal), 10 (decimal), 16 (hexadecimal) até base 36.</p></details>
+<details class="oc-faq-item"><summary>Por que usar BigInt em vez de números comuns do JavaScript?</summary><p>Porque números de ponto flutuante perdem precisão acima de 2^53 − 1; BigInt mantém exatidão total em inteiros muito grandes.</p></details>
+<details class="oc-faq-item"><summary>Quais dígitos são válidos na base 36?</summary><p>0–9 (valores 0 a 9) e A–Z (valores 10 a 35, sem diferenciar maiúsculas de minúsculas).</p></details>
+<details class="oc-faq-item"><summary>Como inteiros negativos são tratados?</summary><p>O sinal negativo inicial é preservado em todas as bases e −0 é normalizado para 0.</p></details>
+<details class="oc-faq-item"><summary>Por que 2 é rejeitado em binário e 8 em octal?</summary><p>Em qualquer base b, os dígitos válidos vão estritamente de 0 até b − 1.</p></details>
+<details class="oc-faq-item"><summary>Letras minúsculas são aceitas?</summary><p>Sim, letras minúsculas ou mistas são aceitas e exibidas em maiúsculas.</p></details>
+<details class="oc-faq-item"><summary>A conversão de ida e volta é exata?</summary><p>Sim, converter de base A para B e de volta para A preserva exatamente o mesmo inteiro.</p></details>
+<details class="oc-faq-item"><summary>Como zeros à esquerda são tratados?</summary><p>São validados como dígitos válidos e convertidos ao valor inteiro exato.</p></details>
+<details class="oc-faq-item"><summary>Por que existe limite de 256 caracteres?</summary><p>Para manter o navegador rápido enquanto suporta inteiros muito maiores que 256 bits.</p></details>
+<details class="oc-faq-item"><summary>Há suporte para números fracionários?</summary><p>Este conversor é dedicado a inteiros exatos BigInt e rejeita pontos decimais.</p></details></div></section>
+<nav class="oc-related-links" aria-label="Relacionados:">
+  <span><strong>Relacionados:</strong></span> <a href="/pt/calculadora-imc">Calculadora IMC</a> <a href="/pt/length">Conversor de Comprimento</a> <a href="/pt/weight-mass">Conversor de Peso</a> <a href="/pt/temperature">Conversor de Temperatura</a>
+</nav>
+</main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/pt/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Ferramentas e calculadoras precisas, gratuitas e de alta precisão online. Cada fórmula é verificada matematicamente e focada na privacidade.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Populares</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/pt/calculadora-amortizacao">Tabela de Amortização</a></li>
+            <li><a href="/pt/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/pt/calculadora-porcentagem">Calculadora de Porcentagem</a></li>
+            <li><a href="/pt/calculadora-margem-lucro">Margem de Lucro</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/temperature">Conversor de Temperatura</a></li>
+            <li><a href="/pt/currency">Conversor de Moedas</a></li>
+            <li><a href="/pt/length">Conversor de Comprimento</a></li>
+            <li><a href="/pt/weight-mass">Peso e Massa</a></li>
+            <li><a href="/pt/volume-capacity">Volume e Capacidade</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Informações e Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/about">Sobre o OmniConverter</a></li>
+            <li><a href="/pt/contact">Contato e Suporte</a></li>
+            <li><a href="/pt/privacy-policy">Política de Privacidade</a></li>
+            <li><a href="/pt/terms">Termos de Uso</a></li>
+            <li><a href="/pt/sitemap">Mapa do Site</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>© 2026 OmniConverter. Todos os direitos reservados. Cálculos para fins informativos.</span>
+        <span>Plataforma independente de utilitários digitais de precisão.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer=""></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menu de navegação";
+    const closeLbl = "Fechar menu de navegação";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+
+
+</body><iframe id="google_esf" name="google_esf" src="https://googleads.g.doubleclick.net/pagead/html/r20261203/r20190131/zrt_lookup.html" style="display: none;"></iframe></html>

@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Card Calculator, Work Hours, Breaks, Overtime &amp; Gross Pay | OmniConverter</title>
+  <meta name="description" content="Calculate daily and weekly work hours, subtract unpaid breaks, handle overnight shifts, compute regular and overtime hours, and estimate gross pay instantly.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/time-card-calculator">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/time-card-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-tarjeta-tiempo">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/arbeitszeitrechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-cartao-ponto">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/time-card-calculator">
+  <meta property="og:title" content="Time Card Calculator — Work Hours, Breaks, Overtime &amp; Gross Pay | OmniConverter">
+  <meta property="og:description" content="Calculate daily and weekly work hours, subtract unpaid breaks, handle overnight shifts, compute regular and overtime hours, and estimate gross pay instantly.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/time-card-calculator">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Time Card Calculator — Work Hours, Breaks, Overtime &amp; Gross Pay | OmniConverter">
+  <meta name="twitter:description" content="Calculate daily and weekly work hours, subtract unpaid breaks, handle overnight shifts, compute regular and overtime hours, and estimate gross pay instantly.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-breadcrumb a:hover { text-decoration: underline; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.15rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.75rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-field input:focus, .oc-field select:focus { outline: 2px solid var(--oc-primary, #2563eb); outline-offset: 1px; }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; margin-bottom: 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-primary:hover { filter: brightness(1.06); }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.7rem 1.1rem; font-weight: 600; font-size: 0.93rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.95rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.8rem; color: var(--oc-muted, #475569); margin-bottom: 0.3rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.32rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-table-wrap { width: 100%; overflow-x: auto; margin-top: 1.25rem; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; }
+    .oc-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 520px; }
+    .oc-table th, .oc-table td { padding: 0.6rem 0.7rem; text-align: left; border-bottom: 1px solid var(--oc-border, #e2e8f0); }
+    .oc-table th { background: var(--oc-surface-alt, #f1f5f9); font-weight: 600; }
+    .oc-table input { width: 100%; min-width: 72px; box-sizing: border-box; padding: 0.45rem 0.5rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 8px; font-size: 0.9rem; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    .oc-row-del { background: transparent; border: 1px solid #fecaca; color: #b91c1c; border-radius: 6px; padding: 0.25rem 0.55rem; cursor: pointer; font-weight: 700; }
+    @media (max-width: 640px) {
+      .oc-calc-shell { padding: 1rem 0.75rem 2rem; }
+      .oc-tool-card { padding: 1rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Time Card Calculator",
+  "url": "https://www.omniconverter.co.uk/time-card-calculator",
+  "description": "Calculate daily and weekly work hours, subtract unpaid breaks, handle overnight shifts, compute regular and overtime hours, and estimate gross pay instantly.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.omniconverter.co.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Time & Payroll Calculators",
+      "item": "https://www.omniconverter.co.uk/salary-calculator"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Time Card Calculator",
+      "item": "https://www.omniconverter.co.uk/time-card-calculator"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does the time card calculator handle overnight shifts that cross midnight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Whenever the Clock-Out time is earlier than the Clock-In time (for example, 22:00 to 06:30), the calculator automatically adds 24 hours so the overnight shift duration is computed accurately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are unpaid breaks deducted from worked hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter unpaid break time in minutes (such as 30 or 45) for each shift. The calculator subtracts those minutes directly from the shift duration before summing daily and weekly totals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between HH:MM hours and decimal hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "HH:MM displays hours and minutes (e.g., 8:30), while decimal hours express minutes as a fraction of 60 (e.g., 8.50). Payroll systems multiply hourly pay rates by decimal hours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate overtime pay in this tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter your hourly pay rate, choose Weekly or Daily overtime mode, set your threshold (such as 40 hours weekly or 8 hours daily), and set your multiplier (such as 1.5x). Regular and overtime pay update automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add more than 5 shift rows or track split shifts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click \"+ Add Shift Row\" to add as many rows as needed for a 7-day week, biweekly period, or multiple split shifts on the same day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What time format should I use for Clock-In and Clock-Out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use 24-hour HH:MM format (for example, 08:30 for 8:30 AM and 17:00 for 5:00 PM) so there is no ambiguity between AM and PM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I enter a break longer than the shift duration?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The calculator validates every row and displays a clear error message if a break is negative or greater than or equal to the shift length, preventing negative hours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator calculate net take-home pay after taxes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It calculates estimated gross pay before taxes, insurance premiums, and other payroll deductions, because withholding rates depend on individual tax filings and jurisdiction."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why might my employer pay stub differ by a few minutes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some employers apply legal time-clock rounding rules (such as rounding to the nearest 15 minutes). This tool computes exact unrounded minutes so you have an accurate baseline."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are statutory overtime rules automatically applied for my state or country?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Overtime laws vary widely by jurisdiction. This calculator applies strictly the overtime threshold and multiplier you select."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights & Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/finance-calculators">Finance Calculators</a>
+        <span>/</span>
+        <span>Time Card Calculator</span>
+      </nav>
+      <header class="oc-hero">
+        <h1>Time Card Calculator</h1>
+        <p>Track daily and weekly work hours, subtract unpaid breaks, handle overnight cross-midnight shifts, and calculate regular, overtime, and estimated gross pay.</p>
+      </header>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <section class="oc-tool-card" aria-label="Time Card Calculator">
+      <div id="tcError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field">
+          <label for="hourlyRate">Hourly Pay Rate (optional)</label>
+          <input type="number" id="hourlyRate" value="25" min="0" step="0.5">
+        </div>
+        <div class="oc-field">
+          <label for="otMode">Overtime Rule</label>
+          <select id="otMode">
+            <option value="weekly" selected>Weekly Threshold</option>
+            <option value="daily">Daily Threshold</option>
+            <option value="none">No Overtime</option>
+          </select>
+        </div>
+        <div class="oc-field">
+          <label for="otThreshold">Overtime Threshold (hours)</label>
+          <input type="number" id="otThreshold" value="40" min="0" step="0.5">
+        </div>
+        <div class="oc-field">
+          <label for="otMultiplier">Overtime Multiplier (e.g. 1.5x)</label>
+          <input type="number" id="otMultiplier" value="1.5" min="1" max="5" step="0.1">
+        </div>
+      </div>
+
+      <div class="oc-table-wrap">
+        <table class="oc-table" id="tcTable" aria-label="Time Card Calculator">
+          <thead>
+            <tr>
+              <th>Day / Shift</th>
+              <th>Clock In (HH:MM)</th>
+              <th>Clock Out (HH:MM)</th>
+              <th>Break (min)</th>
+              <th>Worked</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tcBody"></tbody>
+        </table>
+      </div>
+
+      <div class="oc-actions" style="margin-top: 1rem;">
+        <button type="button" id="tcCalcBtn" class="oc-btn-primary">Calculate Time Card</button>
+        <button type="button" id="tcAddRowBtn" class="oc-btn-secondary">+ Add Shift Row</button>
+        <button type="button" id="tcSampleBtn" class="oc-btn-secondary">Load Sample Week</button>
+        <button type="button" id="tcClearBtn" class="oc-btn-secondary">Clear All</button>
+      </div>
+
+      <div class="oc-results-grid" id="tcResults" aria-live="polite">
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Total Worked Hours</div>
+          <div class="oc-result-value" id="tcTotalHHMM" data-raw="0">0:00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Total Decimal Hours</div>
+          <div class="oc-result-value" id="tcTotalDec" data-raw="0">0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Regular Hours</div>
+          <div class="oc-result-value" id="tcRegHours" data-raw="0">0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Overtime Hours</div>
+          <div class="oc-result-value" id="tcOtHours" data-raw="0">0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Total Unpaid Breaks</div>
+          <div class="oc-result-value" id="tcBreaks" data-raw="0">0:00</div>
+        </div>
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Estimated Gross Pay</div>
+          <div class="oc-result-value" id="tcGrossPay" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Regular Pay</div>
+          <div class="oc-result-value" id="tcRegPay" data-raw="0">$0.00</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Overtime Pay</div>
+          <div class="oc-result-value" id="tcOtPay" data-raw="0">$0.00</div>
+        </div>
+      </div>
+
+      <p class="oc-disclaimer">Overtime rules, meal-break deductions, and payroll rounding vary by country, state, and employer policy. This calculator computes hours and gross pay strictly from your selected threshold and multiplier.</p>
+    </section>
+
+    <script>
+      (function () {
+        const DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+        const MSG = {
+          errTime: "Invalid time format on row {row}. Please use 24-hour HH:MM (e.g., 08:30 or 17:00).",
+          errBreak: "Unpaid break cannot be negative or longer than the shift duration on row {row}.",
+          errRate: "Hourly rate, overtime threshold, and overtime multiplier must be zero or positive."
+        };
+        const tbody = document.getElementById('tcBody');
+
+        function fmtHHMM(totalMin) {
+          const h = Math.floor(totalMin / 60);
+          const m = Math.round(totalMin % 60);
+          return h + ':' + String(m).padStart(2, '0');
+        }
+        function fmtMoney(n) {
+          return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function parseHHMM(str) {
+          const m = String(str || '').trim().match(/^([01]?\d|2[0-3]):([0-5]\d)$/);
+          if (!m) return null;
+          return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+        }
+
+        function addRow(dayLabel, inVal, outVal, brkVal) {
+          const idx = tbody.children.length;
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td><input type="text" class="tc-day" value="' + (dayLabel || DAYS[idx % 7]) + '" aria-label="Input value"></td>' +
+            '<td><input type="text" class="tc-in" placeholder="08:30" value="' + (inVal || '') + '" aria-label="08:30"></td>' +
+            '<td><input type="text" class="tc-out" placeholder="17:00" value="' + (outVal || '') + '" aria-label="17:00"></td>' +
+            '<td><input type="number" class="tc-brk" min="0" step="5" value="' + (brkVal !== undefined ? brkVal : 30) + '" aria-label="Input value"></td>' +
+            '<td class="tc-row-out">0:00 (0.00)</td>' +
+            '<td><button type="button" class="oc-row-del" aria-label="Remove">&times;</button></td>';
+          tr.querySelector('.oc-row-del').addEventListener('click', function () {
+            tr.remove();
+            calculateTC();
+          });
+          tr.querySelectorAll('input').forEach(inp => inp.addEventListener('change', calculateTC));
+          tbody.appendChild(tr);
+        }
+
+        function loadSample() {
+          tbody.innerHTML = '';
+          addRow(DAYS[0], '08:30', '17:00', 30);
+          addRow(DAYS[1], '08:30', '17:00', 30);
+          addRow(DAYS[2], '08:30', '17:00', 30);
+          addRow(DAYS[3], '08:30', '17:00', 30);
+          addRow(DAYS[4], '08:30', '18:30', 30);
+          calculateTC();
+        }
+
+        function calculateTC() {
+          const errEl = document.getElementById('tcError');
+          errEl.classList.remove('visible');
+          errEl.textContent = '';
+
+          const rate = parseFloat(document.getElementById('hourlyRate').value) || 0;
+          const otMode = document.getElementById('otMode').value;
+          const otThreshold = parseFloat(document.getElementById('otThreshold').value) || 0;
+          const otMult = parseFloat(document.getElementById('otMultiplier').value) || 1;
+
+          if (rate < 0 || otThreshold < 0 || otMult < 1) {
+            errEl.textContent = MSG.errRate;
+            errEl.classList.add('visible');
+            return;
+          }
+
+          let totalNetMin = 0;
+          let totalBreakMin = 0;
+          let regMin = 0;
+          let otMin = 0;
+
+          const rows = Array.from(tbody.querySelectorAll('tr'));
+          for (let r = 0; r < rows.length; r++) {
+            const tr = rows[r];
+            const inStr = tr.querySelector('.tc-in').value.trim();
+            const outStr = tr.querySelector('.tc-out').value.trim();
+            const brkVal = parseFloat(tr.querySelector('.tc-brk').value);
+            const outCell = tr.querySelector('.tc-row-out');
+
+            if (!inStr && !outStr) {
+              outCell.textContent = '0:00 (0.00)';
+              continue;
+            }
+            const inMin = parseHHMM(inStr);
+            const outMin = parseHHMM(outStr);
+            if (inMin === null || outMin === null) {
+              errEl.textContent = MSG.errTime.replace('{row}', String(r + 1));
+              errEl.classList.add('visible');
+              outCell.textContent = '—';
+              return;
+            }
+            const brk = Number.isFinite(brkVal) ? brkVal : 0;
+            let grossMin = outMin - inMin;
+            if (grossMin < 0) grossMin += 1440; // overnight cross-midnight shift
+            if (brk < 0 || brk >= grossMin) {
+              errEl.textContent = MSG.errBreak.replace('{row}', String(r + 1));
+              errEl.classList.add('visible');
+              outCell.textContent = '—';
+              return;
+            }
+            const netMin = grossMin - brk;
+            totalNetMin += netMin;
+            totalBreakMin += brk;
+            outCell.textContent = fmtHHMM(netMin) + ' (' + (netMin / 60).toFixed(2) + ')';
+
+            if (otMode === 'daily') {
+              const capMin = otThreshold * 60;
+              regMin += Math.min(netMin, capMin);
+              otMin += Math.max(0, netMin - capMin);
+            }
+          }
+
+          if (otMode === 'weekly') {
+            const capMin = otThreshold * 60;
+            regMin = Math.min(totalNetMin, capMin);
+            otMin = Math.max(0, totalNetMin - capMin);
+          } else if (otMode === 'none') {
+            regMin = totalNetMin;
+            otMin = 0;
+          }
+
+          const totalDec = totalNetMin / 60;
+          const regHours = regMin / 60;
+          const otHours = otMin / 60;
+          const regPay = regHours * rate;
+          const otPay = otHours * rate * otMult;
+          const grossPay = regPay + otPay;
+
+          const setVal = (id, text, raw) => {
+            const el = document.getElementById(id);
+            el.textContent = text;
+            el.setAttribute('data-raw', Number(raw).toFixed(2));
+          };
+          setVal('tcTotalHHMM', fmtHHMM(totalNetMin), totalDec);
+          setVal('tcTotalDec', totalDec.toFixed(2), totalDec);
+          setVal('tcRegHours', regHours.toFixed(2), regHours);
+          setVal('tcOtHours', otHours.toFixed(2), otHours);
+          setVal('tcBreaks', fmtHHMM(totalBreakMin), totalBreakMin);
+          setVal('tcGrossPay', fmtMoney(grossPay), grossPay);
+          setVal('tcRegPay', fmtMoney(regPay), regPay);
+          setVal('tcOtPay', fmtMoney(otPay), otPay);
+        }
+
+        document.getElementById('tcCalcBtn').addEventListener('click', calculateTC);
+        document.getElementById('tcAddRowBtn').addEventListener('click', function () {
+          addRow(DAYS[tbody.children.length % 7], '09:00', '17:00', 30);
+          calculateTC();
+        });
+        document.getElementById('tcSampleBtn').addEventListener('click', loadSample);
+        document.getElementById('tcClearBtn').addEventListener('click', function () {
+          tbody.innerHTML = '';
+          addRow(DAYS[0], '', '', 0);
+          calculateTC();
+        });
+        ['hourlyRate', 'otMode', 'otThreshold', 'otMultiplier'].forEach(id => {
+          document.getElementById(id).addEventListener('change', calculateTC);
+        });
+        loadSample();
+      })();
+    </script>
+      <article class="oc-main-editorial">
+
+      <section class="oc-content-section oc2-card oc-calc-grid">
+        <h2>How the Time Card Calculator Works</h2>
+        <p>Accurate time tracking is essential for hourly employees, shift supervisors, freelancers, contractors, and small-business payroll teams. Manually adding clock-in and clock-out times across a five- or seven-day workweek is notoriously error-prone because standard clocks operate in base-60 (60 minutes per hour) while payroll software and invoices require decimal hours (base-10). Subtracting unpaid lunch breaks, handling overnight shifts that cross midnight, and separating regular hours from overtime hours add further complexity. This time card calculator eliminates manual arithmetic by converting every shift into exact minutes, subtracting unpaid breaks, summing daily and weekly totals, and displaying both standard <strong>HH:MM</strong> notation and payroll-ready <strong>decimal hours</strong>.</p>
+        <p>You can enter as many shift rows as you need, whether for a standard Monday-through-Friday schedule, a seven-day retail or healthcare rota, or split shifts on the same day. If you enter an optional hourly pay rate, the calculator also computes regular pay, overtime pay, and estimated gross pay using your chosen weekly or daily overtime threshold and multiplier.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Exact Work-Hour and Decimal Conversion Formulas</h2>
+        <p>To prevent rounding drift across multi-day schedules, the calculator converts every clock-in and clock-out timestamp into total minutes elapsed since midnight (00:00 = 0 minutes, 23:59 = 1,439 minutes):</p>
+        <ul>
+          <li><strong>Standard Daytime Shift:</strong> When Clock-Out is later than Clock-In, <code>Gross Minutes = Out_Minutes - In_Minutes</code>.</li>
+          <li><strong>Overnight / Cross-Midnight Shift:</strong> When Clock-Out is earlier than Clock-In (for example, clocking in at <code>22:00</code> and clocking out at <code>06:30</code> the next morning), the calculator automatically adds 24 hours (1,440 minutes): <code>Gross Minutes = (Out_Minutes + 1440) - In_Minutes</code>.</li>
+          <li><strong>Net Worked Minutes:</strong> Unpaid break minutes are subtracted directly from gross shift minutes: <code>Net Minutes = Gross Minutes - Break_Minutes</code>. If a break equals or exceeds the shift duration, or if a negative break is entered, the calculator flags a validation error rather than producing negative hours.</li>
+          <li><strong>Decimal Hours Conversion:</strong> To convert minutes into payroll decimal hours, divide by 60: <code>Decimal Hours = Net Minutes / 60</code>. For example, 8 hours and 15 minutes equals <code>495 / 60 = 8.25</code> decimal hours, while 8 hours and 45 minutes equals <code>8.75</code> decimal hours.</li>
+        </ul>
+        <p>Summing exact minutes across all rows before converting to decimal hours ensures there is no cumulative rounding error when a worker logs irregular break lengths such as 20, 35, or 45 minutes across multiple days.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Worked Example: Standard Week, Overnight Shift &amp; Overtime</h2>
+        <p>Consider an hourly technician earning $25.00 per hour under a standard 40-hour weekly overtime rule with a 1.5x overtime multiplier:</p>
+        <ul>
+          <li><strong>Monday to Thursday:</strong> Clock-in <code>08:30</code>, clock-out <code>17:00</code>, with a 30-minute unpaid lunch break. Each day yields <code>8.5 hours - 0.5 hours = 8.00 hours</code> (32.00 hours across four days).</li>
+          <li><strong>Friday:</strong> Clock-in <code>08:30</code>, clock-out <code>18:30</code>, with a 30-minute unpaid break. That yields <code>10.0 hours - 0.5 hours = 9.50 hours</code>.</li>
+          <li><strong>Saturday Overnight Maintenance Shift:</strong> Clock-in <code>22:00</code>, clock-out <code>02:30</code>, with a 30-minute unpaid break. Crossing midnight yields <code>4.5 hours - 0.5 hours = 4.00 hours</code>.</li>
+        </ul>
+        <p>Adding all six shifts produces <code>32.00 + 9.50 + 4.00 = 45.50</code> total worked hours (<code>45:30</code> in HH:MM format) and <code>3:00</code> (180 minutes) of unpaid breaks. Under the 40-hour weekly threshold, the first <code>40.00</code> hours are regular hours paid at $25.00/hr ($1,000.00), and the remaining <code>5.50</code> hours are overtime hours paid at $37.50/hr ($206.25), for an estimated gross pay of <strong>$1,206.25</strong>.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Weekly vs. Daily Overtime Thresholds</h2>
+        <p>Overtime calculation rules differ widely across jurisdictions, industries, and collective bargaining agreements. This calculator lets you select the rule that matches your workplace:</p>
+        <ul>
+          <li><strong>Weekly Threshold (e.g., 40 hours/week):</strong> Common under U.S. federal Fair Labor Standards Act (FLSA) rules and many standard employment contracts. All worked hours up to the weekly threshold are classified as regular hours, and any hours above the threshold are multiplied by the overtime rate (commonly 1.5x, known as time-and-a-half).</li>
+          <li><strong>Daily Threshold (e.g., 8 hours/day):</strong> Used in jurisdictions such as California, certain Canadian provinces, and unionized shift environments. Each individual shift row is evaluated against the daily threshold: hours up to the threshold count as regular, while hours exceeding the daily cap on that shift count as overtime, even if the employee worked fewer than 40 hours for the entire week.</li>
+          <li><strong>No Overtime (Flat Rate):</strong> Useful for independent contractors, salaried-exempt tracking, or project billing where every logged hour is billed at a single standard rate.</li>
+        </ul>
+        <p>Because statutory rules can also include double-time tiers (such as over 12 hours in a single day or seventh consecutive workday rules), weekend differentials, or shift premiums, treat the gross pay figure as an estimate based strictly on the single threshold and multiplier you configure.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Handling Overnight and Cross-Midnight Shifts</h2>
+        <p>Healthcare workers, logistics staff, hospitality teams, security personnel, and IT operations engineers routinely work shifts that begin in the evening and finish the following morning. On paper time sheets, cross-midnight shifts are a frequent source of payroll mistakes because subtracting <code>22:00</code> from <code>06:00</code> directly produces a negative number.</p>
+        <p>This time card calculator automatically detects overnight shifts whenever the Clock-Out time is earlier than the Clock-In time. For instance, entering <code>23:00</code> to <code>07:30</code> with a 30-minute break calculates an 8-hour-30-minute gross span minus 30 minutes, yielding exactly <code>8:00</code> (<code>8.00</code> decimal hours). You do not need to split an overnight shift into two separate rows before and after midnight unless your payroll department specifically requires midnight-split reporting for holiday pay or daily overtime allocation.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Common Minutes-to-Decimal Conversion Reference</h2>
+        <p>When reviewing payroll stubs or verifying client invoices, it helps to recognize the most common minute-to-decimal equivalents. Every 15-minute quarter hour equals <code>0.25</code> decimal hours: 15 minutes is <code>0.25</code>, 30 minutes is <code>0.50</code>, and 45 minutes is <code>0.75</code>. Every 6-minute increment equals exactly <code>0.10</code> decimal hours (a standard billing increment in legal and consulting professions): 6 minutes is <code>0.10</code>, 12 minutes is <code>0.20</code>, 18 minutes is <code>0.30</code>, 24 minutes is <code>0.40</code>, and 36 minutes is <code>0.60</code>. Minutes that do not divide evenly into 60, such as 20 minutes (<code>0.3333...</code>) or 40 minutes (<code>0.6667...</code>), are handled with full floating-point precision internally and rounded cleanly to two decimal places for display.</p>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Best Practices for Employees, Freelancers, and Payroll Managers</h2>
+        <p>Whether you are verifying your own paycheck or preparing weekly payroll for a team, consistent time-card habits prevent disputes and save administrative time:</p>
+        <ul>
+          <li><strong>Record Actual Times Immediately:</strong> Logging clock-in, clock-out, and meal breaks at the end of each shift is far more accurate than reconstructing an entire week from memory on Friday afternoon.</li>
+          <li><strong>Separate Paid Rest Breaks from Unpaid Meal Breaks:</strong> In many jurisdictions, short rest breaks (e.g., 10 to 15 minutes) are paid and should <em>not</em> be entered in the Unpaid Break column, whereas bona fide meal periods (e.g., 30 or 60 minutes) are unpaid and should be deducted.</li>
+          <li><strong>Check Employer Rounding Policies:</strong> Some payroll systems round punches to the nearest 5, 6, or 15 minutes (such as the 7-minute rule). Compare your exact unrounded total from this calculator against your employer's rounding policy if you notice a minor variance of a few minutes on your pay stub.</li>
+          <li><strong>Verify Gross vs. Net Pay:</strong> Remember that this calculator estimates <em>gross pay</em> before federal, state, or local income taxes, Social Security/Medicare contributions, health insurance premiums, or retirement withholdings.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section oc2-card">
+        <h2>Why Exact Minute-Level Tracking Matters for Small Businesses</h2>
+        <p>For small businesses managing hourly staff, even small calculation errors compound quickly over a year. A 15-minute daily miscalculation across a team of 10 employees adds up to 12.5 hours per week, or 650 hours per year. Using a standardized digital time card calculator with clear break deductions and transparent overtime separation helps both employers and workers confirm hours before payroll is submitted, reducing retroactive adjustments and building trust across the organization.</p>
+      </section>
+    
+
+      <section class="oc-content-section oc2-card">
+        <h2>Using This Time Card Calculator for Biweekly Payroll and Freelance Billing</h2>
+        <p>Although most employees track hours on a weekly Monday-through-Sunday cycle, many organizations run biweekly (14-day) or semi-monthly payroll periods. You can handle a biweekly time card effortlessly by clicking <strong>+ Add Shift Row</strong> until you have 10 or 14 rows, entering each day's clock-in, clock-out, and unpaid break minutes, and adjusting the weekly overtime threshold if your payroll system evaluates each week separately. For strict FLSA compliance on biweekly paychecks, overtime must still be calculated per 7-day workweek rather than averaged across 80 hours over two weeks, so running each 7-day week separately is the safest way to verify overtime pay.</p>
+        <p>Freelancers, consultants, and agency contractors can also use this calculator to audit billable hours before sending client invoices. Set the overtime rule to <strong>No Overtime</strong>, enter your hourly consulting rate, log each work session or split shift, and copy the exact <strong>Total Decimal Hours</strong> directly into your invoicing software. Having a clean, minute-accurate breakdown of start times, end times, and break deductions makes client billing transparent and virtually eliminates invoice disputes.</p>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>Quick Checklist Before Submitting Your Weekly Time Sheet</h2>
+        <p>Before submitting your completed time card to payroll or a client, take thirty seconds to verify four key items: confirm that all times are entered in 24-hour <code>HH:MM</code> format (for example, <code>17:00</code> rather than <code>05:00</code> for afternoon clock-outs), verify that unpaid meal breaks are entered in minutes rather than hours (<code>30</code> instead of <code>0.5</code>), check that any overnight shift has a Clock-Out time earlier than Clock-In so cross-midnight logic triggers automatically, and review the Regular vs. Overtime split against your employment agreement.</p>
+      </section>
+    
+      </article>
+    
+
+
+    <section class="oc-faq-section" id="faq">
+      <h2>Frequently Asked Questions About Time Card Calculators</h2>
+      <div class="oc-faq-list">
+        <details class="oc-faq-item">
+          <summary>How does the time card calculator handle overnight shifts that cross midnight?</summary>
+          <p>Whenever the Clock-Out time is earlier than the Clock-In time (for example, 22:00 to 06:30), the calculator automatically adds 24 hours so the overnight shift duration is computed accurately.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>How are unpaid breaks deducted from worked hours?</summary>
+          <p>Enter unpaid break time in minutes (such as 30 or 45) for each shift. The calculator subtracts those minutes directly from the shift duration before summing daily and weekly totals.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>What is the difference between HH:MM hours and decimal hours?</summary>
+          <p>HH:MM displays hours and minutes (e.g., 8:30), while decimal hours express minutes as a fraction of 60 (e.g., 8.50). Payroll systems multiply hourly pay rates by decimal hours.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>How do I calculate overtime pay in this tool?</summary>
+          <p>Enter your hourly pay rate, choose Weekly or Daily overtime mode, set your threshold (such as 40 hours weekly or 8 hours daily), and set your multiplier (such as 1.5x). Regular and overtime pay update automatically.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Can I add more than 5 shift rows or track split shifts?</summary>
+          <p>Yes. Click &quot;+ Add Shift Row&quot; to add as many rows as needed for a 7-day week, biweekly period, or multiple split shifts on the same day.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>What time format should I use for Clock-In and Clock-Out?</summary>
+          <p>Use 24-hour HH:MM format (for example, 08:30 for 8:30 AM and 17:00 for 5:00 PM) so there is no ambiguity between AM and PM.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>What happens if I enter a break longer than the shift duration?</summary>
+          <p>The calculator validates every row and displays a clear error message if a break is negative or greater than or equal to the shift length, preventing negative hours.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Does this calculator calculate net take-home pay after taxes?</summary>
+          <p>No. It calculates estimated gross pay before taxes, insurance premiums, and other payroll deductions, because withholding rates depend on individual tax filings and jurisdiction.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Why might my employer pay stub differ by a few minutes?</summary>
+          <p>Some employers apply legal time-clock rounding rules (such as rounding to the nearest 15 minutes). This tool computes exact unrounded minutes so you have an accurate baseline.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Are statutory overtime rules automatically applied for my state or country?</summary>
+          <p>No. Overtime laws vary widely by jurisdiction. This calculator applies strictly the overtime threshold and multiplier you select.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="oc-related-section">
+      <h2>Related Time &amp; Payroll Calculators</h2>
+      <div class="oc-related-grid">
+        <a class="oc-related-card" href="/salary-to-hourly">
+          <h3>Salary Calculator</h3>
+          <p>Convert hourly wages into weekly, monthly, and annual salaries.</p>
+        </a>
+        <a class="oc-related-card" href="/time-calculator">
+          <h3>Time Calculator</h3>
+          <p>Add or subtract hours, minutes, and seconds for scheduling.</p>
+        </a>
+        <a class="oc-related-card" href="/days-between-dates-calculator">
+          <h3>Date Calculator</h3>
+          <p>Count working days and calendar intervals between two dates.</p>
+        </a>
+        <a class="oc-related-card" href="/percentage-calculator">
+          <h3>Percentage Calculator</h3>
+          <p>Calculate payroll deductions, bonuses, and percentage changes.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

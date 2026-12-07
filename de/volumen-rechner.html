@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volumen-Rechner (3D-Körper), Würfel, Kugel, Zylinder &amp; Kegel | OmniConverter</title>
+  <meta name="description" content="Kostenloser 3D-Volumen-Rechner für 9 Körper: Würfel, Quader, Kugel, Zylinder, Kegel, quadratische &amp; rechteckige Pyramide, Dreiecksprisma und Halbkugel.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/volumen-rechner">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/volume-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-volumen">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/volumen-rechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/calculadora-volume">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/volume-calculator">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Volumen-Rechner (3D-Körper) — Würfel, Kugel, Zylinder &amp; Kegel | OmniConverter">
+  <meta property="og:description" content="Kostenloser 3D-Volumen-Rechner für 9 Körper: Würfel, Quader, Kugel, Zylinder, Kegel, quadratische &amp; rechteckige Pyramide, Dreiecksprisma und Halbkugel.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/de/volumen-rechner">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Volumen-Rechner (3D-Körper) — Würfel, Kugel, Zylinder &amp; Kegel | OmniConverter">
+  <meta name="twitter:description" content="Kostenloser 3D-Volumen-Rechner für 9 Körper: Würfel, Quader, Kugel, Zylinder, Kegel, quadratische &amp; rechteckige Pyramide, Dreiecksprisma und Halbkugel.">
+  <link rel="stylesheet" href="../assets/omni-platform.css">
+  <style>
+  .tool-shell { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .breadcrumb { font-size: 0.9rem; color: #52606d; margin-bottom: 0.75rem; }
+  .breadcrumb a { color: #0f4c81; text-decoration: none; }
+  .tool-hero { margin-bottom: 1.5rem; }
+  .tool-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); margin: 0 0 0.5rem; color: #102a43; line-height: 1.2; }
+  .tool-intro { font-size: 1.05rem; color: #334e68; line-height: 1.6; max-width: 78ch; margin: 0; }
+  .calc-card { background: #ffffff; border: 1px solid #d9e2ec; border-radius: 14px; padding: 1.5rem; box-shadow: 0 6px 20px rgba(16,42,67,0.06); margin: 1.5rem 0; }
+  .calc-toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+  .unit-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.92rem; font-weight: 600; color: #243b53; }
+  .calc-select, .calc-input { border: 1px solid #bcccdc; border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 1rem; color: #102a43; background: #fff; max-width: 100%; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .field-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .field-group label { font-size: 0.9rem; font-weight: 600; color: #334e68; }
+  .formula-bar { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.55rem 0.9rem; font-size: 0.95rem; color: #243b53; margin-bottom: 0.75rem; }
+  .formula-bar code { font-weight: 700; color: #0f4c81; }
+  .calc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+  .btn-primary { background: #0f4c81; color: #fff; border: none; border-radius: 8px; padding: 0.65rem 1.35rem; font-size: 0.98rem; font-weight: 600; cursor: pointer; }
+  .btn-primary:hover { background: #0b3a63; }
+  .btn-secondary { background: #f0f4f8; color: #243b53; border: 1px solid #bcccdc; border-radius: 8px; padding: 0.65rem 1.2rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+  .calc-error { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 8px; background: #fff5f5; border: 1px solid #feb2b2; color: #9b2c2c; font-weight: 600; }
+  .results-panel { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #e2e8f0; }
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; }
+  .res-box { background: #f8fafc; border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  .res-box.res-primary { background: #eef6ff; border-color: #93c5fd; }
+  .res-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; color: #486581; font-weight: 600; }
+  .res-val { font-size: 1.22rem; color: #102a43; word-break: break-word; }
+  .results-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.65rem; margin-top: 1rem; }
+  .detail-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.65rem 0.8rem; display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; font-size: 0.92rem; }
+  .detail-item span { color: #486581; }
+  .calc-note { margin-top: 0.85rem; font-size: 0.88rem; color: #486581; }
+  .editorial-section { margin: 2rem 0; line-height: 1.7; color: #243b53; }
+  .editorial-section h2 { font-size: 1.45rem; color: #102a43; margin-bottom: 0.75rem; }
+  .editorial-section h3 { font-size: 1.15rem; color: #102a43; margin: 1.2rem 0 0.4rem; }
+  .editorial-section p { margin: 0 0 0.9rem; }
+  .editorial-section ul, .editorial-section ol { margin: 0 0 1rem 1.25rem; }
+  .editorial-section table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.93rem; display: block; overflow-x: auto; }
+  .editorial-section th, .editorial-section td { border: 1px solid #d9e2ec; padding: 0.6rem 0.75rem; text-align: left; }
+  .editorial-section th { background: #f0f4f8; color: #102a43; }
+  .faq-list { display: flex; flex-direction: column; gap: 0.65rem; }
+  .faq-item { border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.85rem 1rem; background: #fff; }
+  .faq-item summary { font-weight: 600; color: #102a43; cursor: pointer; }
+  .faq-answer { margin-top: 0.55rem; color: #334e68; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+  .related-card { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1rem; border: 1px solid #d9e2ec; border-radius: 10px; background: #fff; color: #0f4c81; text-decoration: none; font-weight: 600; }
+  .related-card:hover { background: #f0f4f8; }
+  .oc-ad-buffer { margin: 1.5rem 0; text-align: center; min-height: 90px; overflow: hidden; }
+  @media (max-width: 640px) { .calc-card { padding: 1rem; } }
+</style>
+  
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Volumen-Rechner (3D-Körper)","url":"https://www.omniconverter.co.uk/de/volumen-rechner","description":"Kostenloser 3D-Volumen-Rechner für 9 Körper: Würfel, Quader, Kugel, Zylinder, Kegel, quadratische & rechteckige Pyramide, Dreiecksprisma und Halbkugel.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"de","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://www.omniconverter.co.uk/de/"},{"@type":"ListItem","position":2,"name":"Volumen-Rechner (3D-Körper)","item":"https://www.omniconverter.co.uk/de/volumen-rechner"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was unterscheidet Fläche von Volumen?","acceptedAnswer":{"@type":"Answer","text":"Fläche misst 2D-Raum in Quadrateinheiten (cm², m²), Volumen misst 3D-Raum in Kubikeinheiten (cm³, m³, Liter)."}},{"@type":"Question","name":"Wie hängen cm³, Liter und m³ zusammen?","acceptedAnswer":{"@type":"Answer","text":"1 mL = 1 cm³, 1 L = 1.000 cm³ und 1 m³ = 1.000 L (1.000.000 cm³)."}},{"@type":"Question","name":"Warum hat ein Kegel ein Drittel des Zylindervolumens?","acceptedAnswer":{"@type":"Answer","text":"Bei gleichem Radius r und senkrechter Höhe h gilt V = (1/3)πr²h."}},{"@type":"Question","name":"Senkrechte Höhe oder Seitenhöhe bei Kegel und Pyramide?","acceptedAnswer":{"@type":"Answer","text":"Immer die senkrechte Höhe h im 90°-Winkel zur Grundfläche, nie die schräge Seitenhöhe."}},{"@type":"Question","name":"Wie lauten die Formeln für Kugel und Halbkugel?","acceptedAnswer":{"@type":"Answer","text":"Kugel: V = (4/3)πr³; Halbkugel: V = (2/3)πr³."}},{"@type":"Question","name":"Wie berechnet man ein Dreiecksprisma?","acceptedAnswer":{"@type":"Answer","text":"Dreiecks-Grundfläche (½bh) multipliziert mit der Prismenlänge L."}},{"@type":"Question","name":"Warum werden Umrechnungsfaktoren beim Volumen hoch drei genommen?","acceptedAnswer":{"@type":"Answer","text":"Wegen dreier Dimensionen: 1 m³ = 100³ = 1.000.000 cm³ und 1 ft³ = 12³ = 1.728 in³."}},{"@type":"Question","name":"Sind Null oder negative Maße erlaubt?","acceptedAnswer":{"@type":"Answer","text":"Nein, 3D-Körper erfordern strikt positive Maße."}},{"@type":"Question","name":"Welcher Wert für π wird genutzt?","acceptedAnswer":{"@type":"Answer","text":"Volle 64-Bit-IEEE-754-Präzision (3,141592653589793)."}},{"@type":"Question","name":"Wo werden 3D-Volumenberechnungen angewendet?","acceptedAnswer":{"@type":"Answer","text":"Bei Verpackungen, Wassertanks, Betonbedarf, Pools und Logistik."}}]}</script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter-Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/hypothekenrechner" class="oc-nav-item">Finanzen</a>
+        <a href="/de/bmi-rechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/prozentrechner" class="oc-nav-item">Mathematik</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bauwesen</a>
+        <a href="/de/temperature" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/wissenschaftlicher-rechner" class="oc-mobile-nav-link">Wissenschaftlicher Rechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Ratgeber & Blog</a>
+        <a href="/de/sitemap.html" class="oc-mobile-nav-link">Alle Werkzeuge</a>
+      </div>
+    </nav>
+  </header>
+<main class="tool-shell oc-fw-main">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="https://www.omniconverter.co.uk/de/">Startseite</a> › <span>Volumen-Rechner (3D-Körper)</span>
+  </nav>
+  <div class="tool-hero">
+    <h1>Volumen-Rechner (3D-Körper)</h1>
+    <p class="tool-intro">Berechnen Sie das exakte Volumen von neun geometrischen 3D-Körpern, Würfel, Quader, Kugel, Zylinder, Kegel, Pyramiden, Dreiecksprisma und Halbkugel, inklusive Liter- und Milliliter-Umrechnung.</p>
+  </div>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-4766868021895107"
+       data-ad-slot="8769430001"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+<section class="calc-card oc2-card" aria-label="Volumen-Rechner (3D-Körper)">
+  <div class="calc-toolbar">
+    <div class="unit-picker">
+      <label for="vol-shape">3D-Körper</label>
+      <select id="vol-shape" class="calc-select">
+        <option value="cube" selected>Würfel (V = a³)</option>
+        <option value="cuboid">Quader (V = l × b × h)</option>
+        <option value="sphere">Kugel (V = 4πr³ / 3)</option>
+        <option value="cylinder">Zylinder (V = πr²h)</option>
+        <option value="cone">Kegel (V = πr²h / 3)</option>
+        <option value="sqPyramid">Quadratische Pyramide (V = a²h / 3)</option>
+        <option value="rectPyramid">Rechteckige Pyramide (V = l × b × h / 3)</option>
+        <option value="triPrism">Dreiecksprisma (V = ½bh × L)</option>
+        <option value="hemisphere">Halbkugel (V = 2πr³ / 3)</option>
+      </select>
+    </div>
+    <div class="unit-picker">
+      <label for="vol-unit">Längeneinheit</label>
+      <select id="vol-unit" class="calc-select"><option value="mm">mm</option><option value="cm" selected>cm</option><option value="m">m</option><option value="km">km</option><option value="in">in</option><option value="ft">ft</option><option value="yd">yd</option></select>
+    </div>
+  </div>
+
+  <div class="formula-bar"><span class="formula-label">Formel &amp; Einsetzung:</span> <code id="vol-formula">V = a³</code></div>
+
+  <div id="vol-inputs" class="calc-grid"></div>
+
+  <div class="calc-actions">
+    <button type="button" id="vol-calc-btn" class="btn-primary">Volumen berechnen</button>
+    <button type="button" id="vol-reset-btn" class="btn-secondary">Zurücksetzen</button>
+  </div>
+
+  <div id="vol-error" class="calc-error" role="alert" style="display:none;"></div>
+
+  <div id="vol-results" class="results-panel" aria-live="polite">
+    <div class="results-grid">
+      <div class="res-box res-primary"><span class="res-label">Volumen (Kubikeinheit)</span><strong id="vol-out-main" class="res-val">—</strong></div>
+      <div class="res-box"><span class="res-label">Volumen in Litern (L)</span><strong id="vol-out-l" class="res-val">—</strong></div>
+      <div class="res-box"><span class="res-label">Volumen in Millilitern (mL = cm³)</span><strong id="vol-out-ml" class="res-val">—</strong></div>
+      <div class="res-box"><span class="res-label">Volumen in Kubikmetern (m³)</span><strong id="vol-out-m3" class="res-val">—</strong></div>
+    </div>
+    <p class="calc-note">Bei Kegeln und Pyramiden ist stets die senkrechte Höhe h gemeint, niemals die Mantellinie / schräge Seitenhöhe. 1 m³ = 1.000 L = 1.000.000 cm³.</p>
+  </div>
+</section>
+  
+<section class="oc-content-section">
+  <h2>Was ist Volumen und wie funktionieren Kubikeinheiten?</h2>
+  <p>Das <strong>Volumen</strong> beschreibt den dreidimensionalen Rauminhalt eines Körpers in Kubikeinheiten (mm³, cm³, m³, in³, ft³, yd³) oder Litern. Dieser Volumen-Rechner deckt neun Standard-3D-Körper mit sofortiger Umrechnung in Liter, Milliliter und Kubikmeter ab.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Alle neun 3D-Volumenformeln mit Rechenbeispielen</h2>
+  <ul>
+    <li><strong>1. Würfel:</strong> <code>V = a³</code> (a = 3 m → 27 m³ = 27.000 L).</li>
+    <li><strong>2. Quader:</strong> <code>V = l × b × h</code> (4 × 3 × 2 cm → 24 cm³ = 24 mL).</li>
+    <li><strong>3. Kugel:</strong> <code>V = (4/3)πr³</code> (r = 3 m → 113,0973 m³).</li>
+    <li><strong>4. Zylinder:</strong> <code>V = πr²h</code> (r = 2 m, h = 5 m → 62,8319 m³).</li>
+    <li><strong>5. Kegel:</strong> <code>V = (1/3)πr²h</code> (senkrechte Höhe h; r = 3, h = 4 → 37,6991 m³).</li>
+    <li><strong>6. Quadratische Pyramide:</strong> <code>V = (1/3)a²h</code> (a = 4, h = 6 → 32 m³).</li>
+    <li><strong>7. Rechteckige Pyramide:</strong> <code>V = (1/3)l × b × h</code> (6 × 4 × 5 → 40 m³).</li>
+    <li><strong>8. Dreiecksprisma:</strong> <code>V = ½bh × L</code> (b = 4, h = 3, L = 10 → 60 m³).</li>
+    <li><strong>9. Halbkugel:</strong> <code>V = (2/3)πr³</code> (r = 3 m → 56,5487 m³).</li>
+  </ul>
+  <h3>Senkrechte Höhe vs. schräge Seitenhöhe (Mantellinie)</h3>
+  <p>Für Kegel und Pyramiden wird zwingend die <strong>senkrechte Höhe h</strong> im rechten Winkel zur Grundfläche benötigt, niemals die schräge Seitenhöhe. Ist nur die Mantellinie s bekannt, gilt zunächst <code>h = √(s² − r²)</code>. Zudem gilt exakt <code>1 m³ = 1.000 L = 1.000.000 cm³</code> und <code>1 ft³ = 1.728 in³</code>.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Kubische Skalierung, Liter-Umrechnung und Praxisbeispiele für 3D-Volumen</h2>
+  <p>In der dreidimensionalen Geometrie wächst das Volumen mit der <strong>dritten Potenz</strong> der Kantenlänge oder des Radius: Verdoppelt man die Kantenlänge eines Würfels oder den Radius einer Kugel, verachtfacht sich das Volumen (<strong>2³ = 8</strong>). Ein 2-Meter-Würfel fasst 8 m³ (8.000 Liter), während ein 1-Meter-Würfel 1 m³ (1.000 Liter) fasst; eine Verdreifachung führt sogar zum 27-fachen Volumen.</p>
+  <h3>Exakte Kubikeinheiten-Umrechnungen im Überblick</h3>
+  <ul>
+    <li><strong>Kubikmeter in Liter &amp; Kubikzentimeter:</strong> <code>1 m³ = 1.000 L = 1.000.000 cm³ = 1.000.000 mL</code>.</li>
+    <li><strong>Liter in Milliliter:</strong> <code>1 L = 1.000 mL = 1.000 cm³</code>.</li>
+    <li><strong>Kubikfuß in Kubikzoll:</strong> <code>1 ft³ = 12³ = 1.728 in³</code>.</li>
+    <li><strong>Kubikyard in Kubikfuß:</strong> <code>1 yd³ = 3³ = 27 ft³</code>.</li>
+    <li><strong>Kubikzoll in cm³:</strong> <code>1 in³ = 2,54³ = 16,387064 cm³</code>.</li>
+  </ul>
+  <h3>Geometrisches Verhältnis von Kegel, Kugel und Zylinder</h3>
+  <p>Archimedes entdeckte das berühmte Volumenverhältnis <strong>1 : 2 : 3</strong> zwischen Kegel, Kugel und Zylinder bei gleichem Radius r und Höhe 2r. Ebenso besitzt jede Pyramide exakt ein Drittel des Volumens eines Prismas mit identischer Grundfläche und senkrechter Höhe. Diese Zusammenhänge dienen im Alltag als schnelle Plausibilitätskontrolle.</p>
+  <h3>Praxisnahe Checkliste für fehlerfreie 3D-Volumenberechnungen</h3>
+  <ul>
+    <li><strong>Innenmaße vs. Außenmaße:</strong> Für das Fassungsvermögen von Tanks, Pools oder Kartons stets Innenmaße verwenden.</li>
+    <li><strong>Senkrechte Höhe bei Kegel &amp; Pyramide:</strong> Niemals die schräge Mantellinie bzw. Seitenhöhe als Höhe h eintragen.</li>
+    <li><strong>Einheitliche Längeneinheit:</strong> Alle Maße eines Körpers in derselben Einheit eingeben; der Rechner liefert Kubikeinheit, Liter (L), Milliliter (mL) und Kubikmeter (m³) automatisch nebeneinander.</li>
+    <li><strong>Strikte Eingabeprüfung:</strong> Null, negative Zahlen und ungültige Texte werden zuverlässig abgewiesen, damit niemals NaN oder Infinity erscheint.</li>
+  </ul>
+  <p>Ob bei der Berechnung von Betonmengen, Wassertanks, Verpackungsvolumen oder Geometrieaufgaben in Schule und Studium: Alle neun 3D-Körper werden mit voller 64-Bit-Präzision für π und identischer Rechenlogik in allen vier Sprachen berechnet.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Volumenberechnung in der Praxis: Tanks, Beton, Pools und Verpackungen</h2>
+  <p>Dreidimensionale Volumenberechnungen sind im Bauwesen, in der Logistik, im Handwerk und im Alltag unverzichtbar. Ein zylindrischer Regenwassertank mit 1 Meter Radius und 2 Metern Höhe fasst <code>V = π × 1² × 2 ≈ 6,2832 m³</code>, umgerechnet exakt <strong>6.283,2 Liter</strong>. Für eine rechteckige Betonplatte mit 5 m × 4 m × 0,15 m liefert die Quaderformel sofort <code>3,00 m³</code> (zzgl. separatem Verschnittzuschlag beim Bestellen).</p>
+  <h3>Häufige Fehler bei 3D-Körpern sicher vermeiden</h3>
+  <ul>
+    <li><strong>Durchmesser statt Radius eingeben:</strong> Teilen Sie bei Kugel, Halbkugel, Zylinder und Kegel den gemessenen Durchmesser stets durch 2, sonst wird das Kugelvolumen 8-mal und das Zylindervolumen 4-mal zu groß!</li>
+    <li><strong>Schräge Seitenhöhe statt senkrechter Höhe:</strong> Kegel und Pyramiden erfordern immer die senkrechte Höhe h im 90°-Winkel zur Grundfläche.</li>
+    <li><strong>Lineare statt kubische Umrechnung:</strong> Es gilt exakt <code>1 m³ = 1.000 L = 1.000.000 cm³</code> sowie <code>1 ft³ = 1.728 in³</code>.</li>
+    <li><strong>Einheiten mischen:</strong> Rechnen Sie alle Maße eines Körpers vor der Eingabe in dieselbe Längeneinheit um (z. B. alles in cm oder alles in m).</li>
+  </ul>
+  <p>Mit Unterstützung aller neun wichtigsten 3D-Körper, Würfel, Quader, Kugel, Zylinder, Kegel, quadratische Pyramide, rechteckige Pyramide, Dreiecksprisma und Halbkugel, inklusive sofortiger Anzeige in Kubikeinheit, Litern (L), Millilitern (mL) und Kubikmetern (m³) liefert dieser Volumen-Rechner exakte, nachvollziehbare Ergebnisse für Schule, Studium, Bau und Technik.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Übersicht aller 9 3D-Körper und exakte Volumen- &amp; Liter-Umrechnung</h2>
+  <p>Alle neun unterstützten dreidimensionalen Körper lassen sich übersichtlich in drei geometrische Grundfamilien gliedern, sodass jede Formel sofort nachvollziehbar bleibt:</p>
+  <ul>
+    <li><strong>Prismen &amp; Zylinder (Grundfläche × Höhe/Länge):</strong> Würfel (<code>a³</code>), Quader (<code>l × b × h</code>), Zylinder (<code>πr²h</code>) und Dreiecksprisma (<code>½bh × L</code>).</li>
+    <li><strong>Kegel &amp; Pyramiden (⅓ × Grundfläche × senkrechte Höhe):</strong> Kegel (<code>πr²h/3</code>), Quadratische Pyramide (<code>a²h/3</code>) und Rechteckige Pyramide (<code>l × b × h / 3</code>).</li>
+    <li><strong>Kugeln &amp; Halbkugeln:</strong> Kugel (<code>4πr³/3</code>) und Halbkugel (<code>2πr³/3</code>).</li>
+  </ul>
+  <h3>Kubikeinheiten, Liter und strikte Validierung im Überblick</h3>
+  <p>Ganz gleich ob Sie Maße in mm, cm, m, km, in, ft oder yd eingeben: Unser 3D-Volumen-Rechner normiert jede Eingabe über exakte kubische SI-Faktoren (<code>1 m³ = 1.000 L = 1.000.000 cm³</code>; <code>1 ft³ = 1.728 in³</code>) und zeigt gleichzeitig das Ergebnis in Ihrer gewählten Kubikeinheit, in Litern (L), in Millilitern (mL = cm³) und in Kubikmetern (m³) an.</p>
+  <p>Achten Sie bei Kegeln und Pyramiden stets auf die senkrechte Höhe h im 90°-Winkel zur Grundfläche, niemals die schräge Seitenhöhe, und teilen Sie bei runden Körpern gemessene Durchmesser immer durch zwei, um den Radius r zu erhalten. Negative Werte, Null und ungültige Eingaben werden zuverlässig abgewiesen, damit sämtliche Ergebnisse für Bau, Verpackung, Technik, Schule und Studium hundertprozentig präzise, transparent und fehlerfrei bleiben.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Praktische Checkliste für Volumenberechnungen in Bau, Logistik und Labor</h2>
+  <p>Bevor Sie Schüttgüter bestellen, Behälter dimensionieren oder Versandkartons kalkulieren, lohnt sich eine kurze Plausibilitätsprüfung, um teure Rechenfehler auszuschließen. Prüfen Sie zuerst, ob Ihre Messwerte das lichte Innenmaß oder das Außenmaß beschreiben: Schon eine Wandstärke von 5 mm reduziert das nutzbare Innenvolumen eines 30-cm-Behälters um mehr als 9 %. Stellen Sie zweitens sicher, dass sämtliche Eingaben in derselben Längeneinheit vorliegen, bevor Sie den Rechner starten. Das versehentliche Mischen von Millimetern und Zentimetern oder Zoll und Fuß gehört zu den häufigsten Fehlerquellen auf Baustellen und im Lager.</p>
+  <p>Drittens gilt bei spitz zulaufenden Körpern wie Kegeln, quadratischen Pyramiden und rechteckigen Pyramiden besondere Sorgfalt: Verwenden Sie stets die senkrechte Höhe von der Grundfläche bis zur Spitze und niemals die schräge Mantellinie oder Seitenhöhe. Ist am realen Bauteil nur die schräge Kante messbar, ermitteln Sie zunächst mithilfe des Satzes des Pythagoras aus Radius bzw. halber Grundkante die exakte senkrechte Höhe. Viertens sollten Sie in der Praxis realistische Zuschläge einplanen: Bei Betonarbeiten sind 5 % bis 10 % Sicherheitsreserve für unebene Schalungen üblich, Mutterboden und Kies setzen sich nach dem Verdichten um 10 % bis 15 %, und Flüssigkeitstanks benötigen ein Ausdehnungsvolumen für Temperaturschwankungen.</p>
+  <p>Vergleichen Sie abschließend den angezeigten Wert in Kubikeinheiten direkt mit der parallelen Ausgabe in Litern, Millilitern und Kubikmetern. Dieser schnelle Quercheck deckt Dezimalfehler sofort auf, bevor Fertigbeton bestellt, Pumpenleistung ausgelegt, Aquarien befüllt oder Frachtkosten nach Ladevolumen kalkuliert werden.</p>
+</section>
+<section class="editorial-section">
+  <h2>Zusammenspiel von Volumen, Dichte und Gewicht in der Praxis</h2>
+  <p>Während das Volumen ausschließlich den dreidimensionalen Raumbedarf eines Körpers beschreibt, bildet es in Technik und Handwerk fast immer die Grundlage für die Gewichtsberechnung über die Formel Masse = Volumen × Dichte. Wer das Volumen in Kubikmetern oder Litern exakt kennt, kann Traglasten für Decken, Regale, Anhänger und Fundamente sicher bewerten. Ein Kubikmeter Wasser wiegt rund 1.000 kg, derselbe Raumbedarf an Stahlbeton etwa 2.400 kg und trockener Quarzsand ungefähr 1.600 kg. Auch bei Lebensmitteln, Chemikalien und Heizöl entscheidet die exakte Volumenbestimmung darüber, ob Behälter normgerecht befüllt und Transportgrenzen zuverlässig eingehalten werden.</p>
+  <p>Darüber hinaus erleichtert die simultane Umrechnung zwischen Millilitern, Litern und Kubikmetern den Wechsel zwischen Laborrezepturen, Haushaltsmengen und industriellen Großgebinden. So lassen sich Maßstäbe ohne Zwischenrundung direkt hoch- oder herunterskalieren, was die Reproduzierbarkeit in Entwicklung, Fertigung und Qualitätskontrolle deutlich verbessert.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Exakte Einheitenskalierung und Rundungsfreie Kubik-Umrechnung</h2>
+  <p>Da das Volumen mit der dritten Potenz der linearen Länge wächst, führen bereits kleine Einheitenwechsel zu großen Zahlenunterschieden: 1 Meter entspricht 100 Zentimetern, doch 1 Kubikmeter entspricht exakt 1.000.000 Kubikzentimetern und 1.000 Litern. Dieser Volumen-Rechner rechnet jede Eingabe intern über exakte SI-Faktoren (einschließlich Zoll = 0,0254 m, Fuß = 0,3048 m und Yard = 0,9144 m) in Meter um, bestimmt zunächst das exakte Volumen in Kubikmetern und leitet daraus ohne Zwischenrundung die gewählte Kubikeinheit sowie Liter und Milliliter ab.</p>
+  <p>Ob beim Vergleich von Würfeln, Quadern, Zylindern, Kegeln, Pyramiden, Dreiecksprismen, Kugeln oder Halbkugeln: Durch die einheitliche SI-Basis bleiben alle neun Körper direkt miteinander vergleichbar. Das ist besonders hilfreich, wenn Behälterformen optimiert, Materialkosten verglichen oder Verpackungsvolumina für den internationalen Versand dokumentiert werden. Gleichzeitig vermeidet die parallele Anzeige von Kubikeinheit, Litern, Millilitern und Kubikmetern typische Umrechnungsfehler zwischen Labor, Werkstatt und Baustelle.</p>
+</section>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-4766868021895107"
+       data-ad-slot="1078642244"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+<section class="editorial-section faq-section" id="faq">
+  <h2>Häufig gestellte Fragen</h2>
+  <div class="faq-list">
+
+    <details class="faq-item" open>
+      <summary>Was unterscheidet Fläche von Volumen?</summary>
+      <div class="faq-answer"><p>Fläche misst 2D-Raum in Quadrateinheiten (cm², m²), Volumen misst 3D-Raum in Kubikeinheiten (cm³, m³, Liter).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Wie hängen cm³, Liter und m³ zusammen?</summary>
+      <div class="faq-answer"><p>1 mL = 1 cm³, 1 L = 1.000 cm³ und 1 m³ = 1.000 L (1.000.000 cm³).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Warum hat ein Kegel ein Drittel des Zylindervolumens?</summary>
+      <div class="faq-answer"><p>Bei gleichem Radius r und senkrechter Höhe h gilt V = (1/3)πr²h.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Senkrechte Höhe oder Seitenhöhe bei Kegel und Pyramide?</summary>
+      <div class="faq-answer"><p>Immer die senkrechte Höhe h im 90°-Winkel zur Grundfläche, nie die schräge Seitenhöhe.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Wie lauten die Formeln für Kugel und Halbkugel?</summary>
+      <div class="faq-answer"><p>Kugel: V = (4/3)πr³; Halbkugel: V = (2/3)πr³.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Wie berechnet man ein Dreiecksprisma?</summary>
+      <div class="faq-answer"><p>Dreiecks-Grundfläche (½bh) multipliziert mit der Prismenlänge L.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Warum werden Umrechnungsfaktoren beim Volumen hoch drei genommen?</summary>
+      <div class="faq-answer"><p>Wegen dreier Dimensionen: 1 m³ = 100³ = 1.000.000 cm³ und 1 ft³ = 12³ = 1.728 in³.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Sind Null oder negative Maße erlaubt?</summary>
+      <div class="faq-answer"><p>Nein, 3D-Körper erfordern strikt positive Maße.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Welcher Wert für π wird genutzt?</summary>
+      <div class="faq-answer"><p>Volle 64-Bit-IEEE-754-Präzision (3,141592653589793).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Wo werden 3D-Volumenberechnungen angewendet?</summary>
+      <div class="faq-answer"><p>Bei Verpackungen, Wassertanks, Betonbedarf, Pools und Logistik.</p></div>
+    </details>
+  </div>
+</section>
+  
+<section class="editorial-section related-section">
+  <h2>Verwandte Geometrie-Rechner</h2>
+  <div class="related-grid">
+
+    <a class="related-card" href="/de/dreieck-rechner">
+      <span class="related-title">Dreieck-Rechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/kreisrechner">
+      <span class="related-title">Kreisrechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/wissenschaftlicher-rechner">
+      <span class="related-title">Wissenschaftlicher Rechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/de/quadratische-gleichung-rechner">
+      <span class="related-title">Quadratische Gleichung Rechner</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+    
+</main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter-Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Jede Formel ist mathematisch geprüft und datenschutzfreundlich.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/tilgungsrechner">Tilgungsrechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Gewinnspannen-Rechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Einheitenumrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+            <li><a href="/de/volume-capacity">Volumen &amp; Kapazität</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Info &amp; Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über OmniConverter</a></li>
+            <li><a href="/de/contact">Kontakt &amp; Support</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Alle Rechte vorbehalten. Berechnungen dienen Informationszwecken.</span>
+        <span>Unabhängige Plattform für präzise digitale Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+<script src="../assets/omni-search.js" defer></script>
+<script>
+(function(){
+  const CFG = {"lang":"de","ui":{"shapeLabel":"3D-Körper","sCube":"Würfel (V = a³)","sCuboid":"Quader (V = l × b × h)","sSphere":"Kugel (V = 4πr³ / 3)","sCylinder":"Zylinder (V = πr²h)","sCone":"Kegel (V = πr²h / 3)","sSqPyr":"Quadratische Pyramide (V = a²h / 3)","sRectPyr":"Rechteckige Pyramide (V = l × b × h / 3)","sTriPrism":"Dreiecksprisma (V = ½bh × L)","sHemi":"Halbkugel (V = 2πr³ / 3)","unitLabel":"Längeneinheit","lblD1":"Seite / Radius / Länge","lblD2":"Breite / Senkrechte Höhe","lblD3":"Senkrechte Höhe / Prismenlänge","calcBtn":"Volumen berechnen","resetBtn":"Zurücksetzen","resVol":"Volumen (Kubikeinheit)","resLiters":"Volumen in Litern (L)","resMl":"Volumen in Millilitern (mL = cm³)","resM3":"Volumen in Kubikmetern (m³)","resFormula":"Formel & Einsetzung","errInvalid":"Bitte gültige positive Maße (> 0) eingeben. Null, negative oder ungültige Werte sind unzulässig.","disclaimer":"Bei Kegeln und Pyramiden ist stets die senkrechte Höhe h gemeint — niemals die Mantellinie / schräge Seitenhöhe. 1 m³ = 1.000 L = 1.000.000 cm³.","faqTitle":"Häufig gestellte Fragen","relatedTitle":"Verwandte Geometrie-Rechner"}};
+  const UI = CFG.ui;
+  const TO_M = { mm: 0.001, cm: 0.01, m: 1, km: 1000, in: 0.0254, ft: 0.3048, yd: 0.9144 };
+  const fmt = (n, dec = 4) => {
+    if (!Number.isFinite(n)) return '—';
+    const r = Math.abs(n) < 1e-12 ? 0 : n;
+    if (r !== 0 && (Math.abs(r) >= 1e9 || Math.abs(r) < 1e-4)) return r.toExponential(4);
+    return Number(r.toFixed(dec)).toLocaleString(CFG.lang, { maximumFractionDigits: dec });
+  };
+
+  const shapeSel = document.getElementById('vol-shape');
+  const unitSel = document.getElementById('vol-unit');
+  const inputsEl = document.getElementById('vol-inputs');
+  const formulaEl = document.getElementById('vol-formula');
+  const errEl = document.getElementById('vol-error');
+  const resEl = document.getElementById('vol-results');
+
+  const SHAPE_DEF = {
+    cube: { formula: 'V = a³', fields: [{ id: 'v-a', label: UI.lblD1, val: '5' }], calc: v => Math.pow(v['v-a'], 3) },
+    cuboid: { formula: 'V = l × w × h', fields: [{ id: 'v-l', label: UI.lblD1, val: '10' }, { id: 'v-w', label: UI.lblD2, val: '4' }, { id: 'v-h', label: UI.lblD3, val: '3' }], calc: v => v['v-l'] * v['v-w'] * v['v-h'] },
+    sphere: { formula: 'V = (4/3) × π × r³', fields: [{ id: 'v-r', label: UI.lblD1, val: '6' }], calc: v => (4 / 3) * Math.PI * Math.pow(v['v-r'], 3) },
+    cylinder: { formula: 'V = π × r² × h', fields: [{ id: 'v-r', label: UI.lblD1, val: '3' }, { id: 'v-h', label: UI.lblD2, val: '10' }], calc: v => Math.PI * v['v-r'] * v['v-r'] * v['v-h'] },
+    cone: { formula: 'V = (1/3) × π × r² × h', fields: [{ id: 'v-r', label: UI.lblD1, val: '3' }, { id: 'v-h', label: UI.lblD2, val: '9' }], calc: v => (1 / 3) * Math.PI * v['v-r'] * v['v-r'] * v['v-h'] },
+    sqPyramid: { formula: 'V = (1/3) × a² × h', fields: [{ id: 'v-a', label: UI.lblD1, val: '6' }, { id: 'v-h', label: UI.lblD2, val: '9' }], calc: v => (1 / 3) * v['v-a'] * v['v-a'] * v['v-h'] },
+    rectPyramid: { formula: 'V = (1/3) × l × w × h', fields: [{ id: 'v-l', label: UI.lblD1, val: '6' }, { id: 'v-w', label: UI.lblD2, val: '4' }, { id: 'v-h', label: UI.lblD3, val: '9' }], calc: v => (1 / 3) * v['v-l'] * v['v-w'] * v['v-h'] },
+    triPrism: { formula: 'V = (1/2) × b × h_tri × L', fields: [{ id: 'v-b', label: UI.lblD1, val: '6' }, { id: 'v-th', label: UI.lblD2, val: '4' }, { id: 'v-L', label: UI.lblD3, val: '10' }], calc: v => 0.5 * v['v-b'] * v['v-th'] * v['v-L'] },
+    hemisphere: { formula: 'V = (2/3) × π × r³', fields: [{ id: 'v-r', label: UI.lblD1, val: '6' }], calc: v => (2 / 3) * Math.PI * Math.pow(v['v-r'], 3) }
+  };
+
+  function renderInputs() {
+    const def = SHAPE_DEF[shapeSel.value];
+    const unit = unitSel.value;
+    formulaEl.textContent = def.formula;
+    inputsEl.innerHTML = def.fields.map(f =>
+      '<div class="field-group">' +
+        '<label for="' + f.id + '">' + f.label + ' (' + unit + ')</label>' +
+        '<input id="' + f.id + '" type="number" step="any" class="calc-input" value="' + f.val + '" inputmode="decimal">' +
+      '</div>'
+    ).join('');
+    inputsEl.querySelectorAll('input').forEach(inp => inp.addEventListener('input', calculate));
+  }
+
+  function showError(msg) {
+    errEl.textContent = msg;
+    errEl.style.display = 'block';
+    resEl.style.opacity = '0.45';
+  }
+  function clearError() {
+    errEl.textContent = '';
+    errEl.style.display = 'none';
+    resEl.style.opacity = '1';
+  }
+
+  function calculate() {
+    clearError();
+    const def = SHAPE_DEF[shapeSel.value];
+    const vals = {};
+    for (const f of def.fields) {
+      const el = document.getElementById(f.id);
+      if (!el || el.value.trim() === '') return showError(UI.errInvalid);
+      const n = Number(el.value);
+      if (!Number.isFinite(n) || n <= 0) return showError(UI.errInvalid);
+      vals[f.id] = n;
+    }
+    const u = unitSel.value;
+    const volUnit = def.calc(vals);
+    const factor = TO_M[u];
+    const volM3 = volUnit * Math.pow(factor, 3);
+    const volL = volM3 * 1000;
+    const volMl = volM3 * 1e6;
+
+    document.getElementById('vol-out-main').textContent = fmt(volUnit) + ' ' + u + '³';
+    document.getElementById('vol-out-l').textContent = fmt(volL) + ' L';
+    document.getElementById('vol-out-ml').textContent = fmt(volMl) + ' mL';
+    document.getElementById('vol-out-m3').textContent = fmt(volM3, 6) + ' m³';
+  }
+
+  shapeSel.addEventListener('change', () => { renderInputs(); calculate(); });
+  unitSel.addEventListener('change', () => { renderInputs(); calculate(); });
+  document.getElementById('vol-calc-btn').addEventListener('click', calculate);
+  document.getElementById('vol-reset-btn').addEventListener('click', () => { renderInputs(); calculate(); });
+
+  renderInputs();
+  calculate();
+})();
+</script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Navigationsmenü öffnen";
+    const closeLbl = "Navigationsmenü schließen";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

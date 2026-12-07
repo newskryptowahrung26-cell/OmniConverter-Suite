@@ -1,0 +1,537 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zahlensystem-Umrechner, Binär, Oktal, Dezimal, Hex &amp; Basis 2–36 | OmniConverter</title>
+  <meta name="description" content="Kostenloser exakter BigInt-Zahlensystem-Umrechner zwischen Binär (2), Oktal (8), Dezimal (10), Hexadezimal (16) und jeder Basis 2–36 ohne Genauigkeitsverlust.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/zahlensystem-umrechner">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/number-base-converter">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/convertidor-base-numerica">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/zahlensystem-umrechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/conversor-base-numerica">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/number-base-converter">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Zahlensystem-Umrechner",
+  "url": "https://www.omniconverter.co.uk/de/zahlensystem-umrechner",
+  "description": "Kostenloser exakter BigInt-Zahlensystem-Umrechner zwischen Binär (2), Oktal (8), Dezimal (10), Hexadezimal (16) und jeder Basis 2–36 ohne Genauigkeitsverlust.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "de",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://www.omniconverter.co.uk/de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Mathe-Umrechner",
+      "item": "https://www.omniconverter.co.uk/de/wissenschaftlicher-rechner"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Zahlensystem-Umrechner",
+      "item": "https://www.omniconverter.co.uk/de/zahlensystem-umrechner"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Was ist eine Zahlenbasis (Radix)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Die Anzahl der eindeutigen Ziffern eines Stellenwertsystems: Basis 2 (Binär), 8 (Oktal), 10 (Dezimal), 16 (Hexadezimal) bis Basis 36."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum nutzt dieser Umrechner BigInt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Standard-Gleitkommazahlen verlieren ab 2^53 − 1 Genauigkeit; BigInt rechnet beliebig große Ganzzahlen exakt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welche Ziffern sind in Basis 36 gültig?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "0–9 für die Werte 0–9 und A–Z (groß/klein) für 10–35."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie werden negative ganze Zahlen behandelt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ein führendes Minuszeichen bleibt in allen Basen erhalten; −0 wird zu 0 normiert."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum wird 2 im Binärsystem oder 8 im Oktalsystem abgelehnt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In Basis b sind ausschließlich Ziffern von 0 bis b − 1 gültig."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Werden Kleinbuchstaben akzeptiert?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, Eingaben wie \"ff\" oder \"z9a\" werden unabhängig von Groß-/Kleinschreibung erkannt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ist die Hin- und Rückumrechnung verlustfrei?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, bei allen unterstützten Ganzzahlen bleibt der Zahlenwert exakt erhalten."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie werden führende Nullen behandelt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sie werden als gültige Ziffern geprüft und exakt in den Zahlenwert umgerechnet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum gilt ein Limit von 256 Zeichen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Um den Browser vor Überlastung zu schützen und dennoch sehr große Ganzzahlen zu ermöglichen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Werden Nachkommastellen unterstützt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dieser Umrechner arbeitet gezielt im exakten BigInt-Ganzzahlmodus und lehnt Dezimalpunkte ab."
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .oc-calc-shell { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .oc-breadcrumb { font-size: 0.88rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero-h1 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); margin: 0 0 0.6rem; line-height: 1.2; color: var(--oc-text, #0f172a); }
+    .oc-hero-intro { font-size: 1.03rem; color: var(--oc-muted, #334155); margin: 0 0 1.4rem; max-width: 78ch; line-height: 1.6; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.4rem; box-shadow: 0 8px 24px rgba(15,23,42,0.06); margin-bottom: 1.5rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.86rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.78rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-input-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1rem 0; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.68rem 1.35rem; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+    .oc-btn-secondary { background: transparent; color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.1rem; font-weight: 600; font-size: 0.92rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.9rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.79rem; color: var(--oc-muted, #475569); margin-bottom: 0.28rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.12rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-all; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section h3 { font-size: 1.1rem; margin: 1.1rem 0 0.45rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul, .oc-content-section ol { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter-Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/hypothekenrechner" class="oc-nav-item">Finanzen</a>
+        <a href="/de/bmi-rechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/prozentrechner" class="oc-nav-item">Mathematik</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bauwesen</a>
+        <a href="/de/temperature" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden="">
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/wissenschaftlicher-rechner" class="oc-mobile-nav-link">Wissenschaftlicher Rechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Ratgeber &amp; Blog</a>
+        <a href="/de/sitemap.html" class="oc-mobile-nav-link">Alle Werkzeuge</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-container oc-fw-main" style="height: auto !important;">
+<nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/de/">Startseite</a><span>/</span>
+        <a href="/de/mathematikrechner">Mathematikrechner</a><span>/</span>
+        <span aria-current="page">Zahlensystem-Umrechner</span>
+      </nav>
+<div class="oc-calc-header">
+  <h1 class="oc-hero-h1">Zahlensystem-Umrechner</h1>
+      <p class="oc-hero-intro">Rechnen Sie positive, negative und nullwertige ganze Zahlen exakt zwischen Binär (Basis 2), Oktal (Basis 8), Dezimal (Basis 10), Hexadezimal (Basis 16) und jeder Basis 2–36 mit BigInt um.</p>
+</div>
+<div class="oc-calc-grid" style="height: auto !important;">
+  <div class="oc-panel-inputs" style="height: auto !important;">
+<div class="oc-calc-shell" style="height: auto !important;">
+      
+      
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1080px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block; overflow: visible;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:1080px;height:280px;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" width="1080" height="280" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-4766868021895107&amp;output=html&amp;h=280&amp;slotname=8769430001&amp;adk=3255845148&amp;adf=2171244301&amp;pi=t.ma~as.8769430001&amp;abgtt=6&amp;w=1080&amp;fwrn=4&amp;fwrnh=100&amp;lmt=1796373212&amp;rafmt=1&amp;format=1080x280&amp;url=about%3Ablank&amp;fwr=0&amp;fwrattr=true&amp;rpe=1&amp;resp_fmts=3&amp;aiof=14&amp;asro=0&amp;aimartd=4&amp;aieuf=1&amp;aicrs=1&amp;dt=1796373212958&amp;bpp=3&amp;bdt=9203&amp;idt=3&amp;shv=r20261203&amp;mjsv=m202612020101&amp;ptt=9&amp;saldr=aa&amp;abxe=1&amp;prev_fmts=0x0%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1118x280%2C1150x280%2C1200x280%2C1200x280%2C1080x280%2C1200x280%2C1080x280%2C1200x280%2C1200x280%2C1040x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1200x280%2C1200x280%2C1200x280%2C1150x280%2C1094x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1080x280%2C1100x280%2C1100x280%2C1100x280%2C1080x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1200x280%2C1200x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280%2C1040x280%2C1100x280%2C1100x280%2C1100x280%2C1040x280%2C1150x280%2C1094x280%2C1040x280%2C1040x280%2C1040x280%2C1150x280%2C1200x280%2C1200x280%2C1080x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1150x280%2C1040x280&amp;nras=1&amp;correlator=6698174728426&amp;frm=20&amp;pv=1&amp;u_tz=300&amp;u_his=1&amp;u_h=720&amp;u_w=1280&amp;u_ah=720&amp;u_aw=1280&amp;u_cd=24&amp;u_sd=1&amp;adx=100&amp;ady=336&amp;biw=1280&amp;bih=720&amp;scr_x=0&amp;scr_y=0&amp;eid=95404669%2C95409688%2C95409938%2C122881369%2C122882387&amp;oid=2&amp;pvsid=2550689236516655&amp;tmod=1182836495&amp;uas=3&amp;nvt=7&amp;fc=1920&amp;brdim=0%2C0%2C0%2C0%2C1280%2C0%2C1280%2C720%2C1280%2C720&amp;vis=1&amp;rsz=%7C%7CeE%7C&amp;abl=CS&amp;pfx=0&amp;fu=128&amp;bc=23&amp;bz=1&amp;ifi=114&amp;uci=a!36&amp;fsb=1&amp;dtd=44" data-google-container-id="a!36" tabindex="0" title="Advertisement" aria-label="Advertisement"></iframe></div></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <section class="oc-tool-card" aria-label="Zahlensystem-Umrechner">
+      <div id="baseError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field"><label for="baseInput">Eingabezahl (Ganzzahlen, bis 256 Zeichen)</label><input type="text" id="baseInput" value="255" autocomplete="off"></div>
+        <div class="oc-field"><label for="fromBase">Quellbasis (2–36)</label><select id="fromBase"><option value="2">2 (Binary)</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8 (Octal)</option><option value="9">9</option><option value="10" selected="">10 (Decimal)</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16 (Hexadecimal)</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36 (Base 36)</option></select></div>
+        <div class="oc-field"><label for="toBase">Zielbasis (2–36)</label><select id="toBase"><option value="2">2 (Binary)</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8 (Octal)</option><option value="9">9</option><option value="10">10 (Decimal)</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16" selected="">16 (Hexadecimal)</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36 (Base 36)</option></select></div>
+      </div>
+      <div class="oc-actions">
+        <button type="button" id="baseCalcBtn" class="oc-btn-primary">Umrechnen</button>
+        <button type="button" id="baseSwapBtn" class="oc-btn-secondary">Basen tauschen</button>
+        <button type="button" id="baseCopyBtn" class="oc-btn-secondary">Ergebnis kopieren</button>
+        <button type="button" id="baseResetBtn" class="oc-btn-secondary">Zurücksetzen</button>
+      </div>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-value" id="bResTarget">FF</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Ziffernprüfung</div><div class="oc-result-value" id="bResStatus" style="font-size:0.9rem;">Gültige exakte BigInt-Umrechnung</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Binär (Basis 2)</div><div class="oc-result-value" id="bResBin">11111111</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Oktal (Basis 8)</div><div class="oc-result-value" id="bResOct">377</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Dezimal (Basis 10)</div><div class="oc-result-value" id="bResDec">255</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Hexadezimal (Basis 16)</div><div class="oc-result-value" id="bResHex">FF</div></div>
+      </section></div>
+      <p class="oc-disclaimer">Alle Ganzzahl-Umrechnungen nutzen exakte BigInt-Arithmetik ohne Gleitkomma-Genauigkeitsverlust auch jenseits von 2^53 − 1. Nachkommastellen werden nicht umgerechnet.</p>
+    
+    <script>
+      (function () {
+        const DIGITS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const MSG = {"errEmpty":"Bitte geben Sie eine gültige ganze Zahl für die gewählte Quellbasis ein.","errBase":"Quell- und Zielbasis müssen ganze Zahlen zwischen 2 und 36 sein.","errLen":"Die Eingabe überschreitet die maximal zulässige Länge von 256 Zeichen.","errDigit":"Ungültige Ziffer für die gewählte Quellbasis. Es sind nur gültige Ganzzahl-Ziffern erlaubt.","statusValid":"Gültige exakte BigInt-Umrechnung"};
+        function parseBigIntBase(str, base) {
+          let s = str.trim().toUpperCase();
+          if (!s) return { err: MSG.errEmpty };
+          if (s.length > 256) return { err: MSG.errLen };
+          let neg = false;
+          if (s[0] === '-') { neg = true; s = s.slice(1); }
+          else if (s[0] === '+') { s = s.slice(1); }
+          if (!s) return { err: MSG.errEmpty };
+          const b = BigInt(base);
+          let val = 0n;
+          for (let i = 0; i < s.length; i++) {
+            const idx = DIGITS.indexOf(s[i]);
+            if (idx < 0 || idx >= base) return { err: MSG.errDigit };
+            val = val * b + BigInt(idx);
+          }
+          if (val === 0n) neg = false;
+          return { val: neg ? -val : val };
+        }
+        function formatBigIntBase(val, base) {
+          if (val === 0n) return '0';
+          const neg = val < 0n;
+          let cur = neg ? -val : val;
+          const b = BigInt(base);
+          let out = '';
+          while (cur > 0n) {
+            out = DIGITS[Number(cur % b)] + out;
+            cur = cur / b;
+          }
+          return neg ? '-' + out : out;
+        }
+        function calc() {
+          const errEl = document.getElementById('baseError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const raw = document.getElementById('baseInput').value;
+          const fromB = Number(document.getElementById('fromBase').value);
+          const toB = Number(document.getElementById('toBase').value);
+          if (!Number.isInteger(fromB) || fromB < 2 || fromB > 36 || !Number.isInteger(toB) || toB < 2 || toB > 36) {
+            errEl.textContent = MSG.errBase; errEl.classList.add('visible'); return;
+          }
+          const parsed = parseBigIntBase(raw, fromB);
+          if (parsed.err) { errEl.textContent = parsed.err; errEl.classList.add('visible'); return; }
+          const v = parsed.val;
+          document.getElementById('bResTarget').textContent = formatBigIntBase(v, toB);
+          document.getElementById('bResStatus').textContent = MSG.statusValid;
+          document.getElementById('bResBin').textContent = formatBigIntBase(v, 2);
+          document.getElementById('bResOct').textContent = formatBigIntBase(v, 8);
+          document.getElementById('bResDec').textContent = formatBigIntBase(v, 10);
+          document.getElementById('bResHex').textContent = formatBigIntBase(v, 16);
+        }
+        document.getElementById('baseCalcBtn').addEventListener('click', calc);
+        document.getElementById('baseSwapBtn').addEventListener('click', () => {
+          const f = document.getElementById('fromBase'), t = document.getElementById('toBase');
+          const tmp = f.value; f.value = t.value; t.value = tmp;
+          const curRes = document.getElementById('bResTarget').textContent;
+          if (curRes && curRes !== '—') document.getElementById('baseInput').value = curRes;
+          calc();
+        });
+        document.getElementById('baseCopyBtn').addEventListener('click', () => {
+          const txt = document.getElementById('bResTarget').textContent;
+          if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        });
+        document.getElementById('baseResetBtn').addEventListener('click', () => {
+          document.getElementById('baseInput').value = '255';
+          document.getElementById('fromBase').value = '10';
+          document.getElementById('toBase').value = '16';
+          calc();
+        });
+        ['fromBase', 'toBase'].forEach(id => document.getElementById(id).addEventListener('change', calc));
+        calc();
+      })();
+    </script>
+      <article class="oc2-card">
+
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Exakte BigInt-Präzision ohne Gleitkommafehler</h2>
+  <p>Durch direkte <strong>BigInt</strong>-Verarbeitung bleiben selbst 64-Bit-, 128-Bit- und 256-Bit-Ganzzahlen bei der Hin- und Rückumrechnung hundertprozentig exakt.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Wie die Umrechnung zwischen Zahlensystemen exakt funktioniert</h2>
+  <p>Die Umrechnung ganzer Zahlen zwischen beliebigen Stellenwertsystemen basiert auf zwei exakten Verfahren, die hier vollständig mit <strong>BigInt</strong> ohne Rundungsfehler ausgeführt werden:</p>
+  <ol>
+    <li><strong>Quellbasis → Dezimal (Stellenwert-Zerlegung):</strong> Jede Ziffer (0–9 sowie A–Z = 10–35) wird mit der zugehörigen Potenz der Quellbasis multipliziert. Beispiel: <code>FF₁₆ = 15×16 + 15 = 255₁₀</code> und <code>1010₂ = 10₁₀</code>.</li>
+    <li><strong>Dezimal → Zielbasis (Restwert-Division):</strong> Wiederholte Ganzzahldivision durch die Zielbasis liefert die Ziffern von hinten nach vorn. Beispiel: <code>64₁₀ = 100₈</code>.</li>
+  </ol>
+  <h3>Rechenbeispiele für gängige und benutzerdefinierte Basen</h3>
+  <ul>
+    <li><strong>Binär zu Dezimal:</strong> <code>1010₂ = 10₁₀</code>.</li>
+    <li><strong>Dezimal zu Hexadezimal:</strong> <code>255₁₀ = FF₁₆</code>.</li>
+    <li><strong>Oktal zu Dezimal:</strong> <code>100₈ = 64₁₀</code>.</li>
+    <li><strong>Basis 36:</strong> <code>ZZ₃₆ = 1.295₁₀</code>.</li>
+    <li><strong>Negative Ganzzahlen:</strong> <code>−255₁₀ = −FF₁₆</code>; <code>−0</code> wird sauber zu <code>0</code> normiert.</li>
+    <li><strong>Große Ganzzahlen mit BigInt:</strong> <code>9007199254740993₁₀</code> (2⁵³ + 1) wird verlustfrei zu <code>20000000000001₁₆</code> und exakt zurück umgerechnet.</li>
+  </ul>
+  <h3>Strikte Ziffernprüfung, typische Fehler und Grenzen</h3>
+  <p>Jede eingegebene Ziffer wird strikt gegen die gewählte Quellbasis geprüft (0 bis Basis − 1): Binär lehnt 2 ab, Oktal lehnt 8 und 9 ab, Dezimal lehnt Buchstaben ab. Eingaben über 256 Zeichen sowie Dezimalpunkte werden abgewiesen, da dieser Umrechner gezielt auf exakte BigInt-Ganzzahlen mit 100 % verlustfreier Hin- und Rückumrechnung ausgelegt ist.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Warum Binär, Oktal, Hexadezimal und Basis 36 in der Informatik unverzichtbar sind</h2>
+  <p>Jeder moderne Computer speichert Befehle, Texte, Farben und Zahlen als Folgen binärer Bits (0 und 1). Da lange Bitfolgen für Menschen schwer lesbar sind, nutzt die Informatik Zahlensysteme, deren Basen exakte Zweierpotenzen sind. Jede <strong>Oktalziffer (Basis 8)</strong> fasst genau 3 Binärbits zusammen (bekannt aus Unix-Dateirechten wie <code>755</code> oder <code>644</code>), während jede <strong>Hexadezimalziffer (Basis 16)</strong> genau 4 Binärbits entspricht, ideal für Speicheradressen, MAC-Adressen, IPv6-Blöcke, Hashwerte und Web-RGB-Farben.</p>
+  <p>Die <strong>Basis 36</strong> kombiniert alle 10 Ziffern (0–9) mit allen 26 lateinischen Buchstaben (A–Z), um große numerische Kennungen kompakt und URL-freundlich darzustellen. Durch die gleichzeitige Unterstützung jeder Basis von 2 bis 36 sowie die sofortige Parallelausgabe in Binär, Oktal, Dezimal und Hexadezimal eignet sich dieser Zahlensystem-Umrechner ideal für Studium, Softwareentwicklung und Systemadministration.</p>
+  <h3>Verlustfreie Hin- und Rückumrechnung, negative Zahlen und sichere Grenzen</h3>
+  <ul>
+    <li><strong>Exakter BigInt-Round-Trip:</strong> Rechnen Sie eine beliebige unterstützte Ganzzahl von Basis A nach Basis B um, tauschen Sie die Basen und rechnen Sie zurück, der Zahlenwert bleibt selbst bei 128-Bit- oder 256-Bit-Zahlen exakt identisch.</li>
+    <li><strong>Negative Zahlen und −0:</strong> Ein führendes Minuszeichen wird in allen Basen (2–36) korrekt erhalten; <code>-0</code> wird sauber auf <code>0</code> normiert.</li>
+    <li><strong>Groß- und Kleinschreibung:</strong> Eingaben wie <code>deadbeef</code> oder <code>Zz10</code> werden flexibel akzeptiert und einheitlich in Großbuchstaben ausgegeben.</li>
+    <li><strong>Sichere Eingabegrenzen:</strong> Bis zu 256 Zeichen werden blitzschnell verarbeitet; ungültige Ziffern für die gewählte Basis, fehlerhafte Vorzeichen, Dezimalpunkte und überlange Eingaben werden zuverlässig abgewiesen.</li>
+  </ul>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Bit-Gruppierung zwischen Binär, Oktal und Hexadezimal direkt nutzen</h2>
+  <p>Einer der praktischsten Kunstgriffe der Informatik ist die direkte Umrechnung zwischen Binär (Basis 2), Oktal (Basis 8) und Hexadezimal (Basis 16) ohne Umweg über das Dezimalsystem. Da 8 = 2³ und 16 = 2⁴ gilt, entspricht jede Oktalziffer exakt einer Gruppe aus <strong>3 Binärbits</strong> (<code>000</code> bis <code>111</code>) und jede Hexadezimalziffer exakt einer Gruppe aus <strong>4 Binärbits</strong> (<code>0000</code> bis <code>1111</code>, auch Nibble genannt).</p>
+  <ul>
+    <li><strong>Binär → Hexadezimal:</strong> Bits von rechts nach links in Vierergruppen teilen. Beispiel: <code>11111111₂</code> ergibt <code>1111</code> (F) und <code>1111</code> (F) → <code>FF₁₆</code>.</li>
+    <li><strong>Hexadezimal → Binär:</strong> Jede Hex-Ziffer durch ihr 4-Bit-Muster ersetzen: <code>2A₁₆</code> wird zu <code>0010 1010</code> = <code>101010₂</code> (42₁₀).</li>
+    <li><strong>Binär → Oktal:</strong> Bits von rechts nach links in Dreiergruppen teilen: <code>1000000₂</code> ergibt <code>1</code>, <code>000</code>, <code>000</code> → <code>100₈</code> (64₁₀).</li>
+  </ul>
+  <h3>Vollständige Ziffernwerte von Basis 2 bis Basis 36</h3>
+  <p>In Zahlensystemen oberhalb der Basis 10 erweitern lateinische Buchstaben die Ziffern 0–9: <strong>A = 10, B = 11, C = 12, D = 13, E = 14, F = 15</strong> im Hexadezimalsystem, weiter bis <strong>Y = 34 und Z = 35</strong> in Basis 36. Für jede gewählte Quellbasis von 2 bis 36 prüft der Umrechner strikt, dass jede einzelne Ziffer kleiner als die Basis ist, und akzeptiert Klein- wie Großbuchstaben gleichermaßen.</p>
+  <h3>Warum BigInt für 64-Bit-, 128-Bit- und 256-Bit-Ganzzahlen unverzichtbar ist</h3>
+  <p>Moderne Software verarbeitet regelmäßig 64-Bit-Ganzzahlen (bis <code>FFFFFFFFFFFFFFFF₁₆</code>), 128-Bit-UUIDs sowie 256-Bit-Prüfsummen und kryptografische Schlüssel. Reguläre 64-Bit-Gleitkommazahlen bieten jedoch nur 53 Bit Ganzzahl-Genauigkeit und verfälschen die hinteren Stellen großer Zahlen stillschweigend. Weil dieser Zahlensystem-Umrechner jede Eingabe direkt mit <strong>BigInt</strong> verarbeitet und über exakte Ganzzahldivision umrechnet, bleiben alle unterstützten Ganzzahlen bis 256 Zeichen bei Hin- und Rückumrechnung hundertprozentig exakt.</p>
+  <p>Zusätzlich zur frei wählbaren Zielbasis zeigt die Oberfläche automatisch die Parallelausgaben in Binär, Oktal, Dezimal und Hexadezimal an und bietet praktische Schaltflächen zum Basentausch und schnellen Kopieren, ideal für Informatikstudium, Entwicklung, Netzwerktechnik und Fehleranalyse.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Praxis-Checkliste für Studium, Informatik und Softwareentwicklung</h2>
+  <p>Ob beim Prüfen von Bitmasken, beim Umrechnen von Unix-Oktalrechten, beim Analysieren hexadezimaler Speicheradressen oder beim Erzeugen kompakter Basis-36-Kennungen, einige klare Grundregeln verhindern typische Umrechnungsfehler:</p>
+  <ul>
+    <li><strong>Ziffernvorrat genau beachten (0 bis Basis − 1):</strong> Binär erlaubt nur 0–1, Oktal nur 0–7, Dezimal nur 0–9, Hexadezimal 0–9 sowie A–F und Basis 36 schließlich 0–9 sowie A–Z.</li>
+    <li><strong>Große Ganzzahlen immer mit BigInt berechnen:</strong> Herkömmliche Gleitkomma-Rechner verlieren ab 2⁵³ − 1 (9.007.199.254.740.991) die unteren Stellen; BigInt bewahrt auch bei 64-, 128- und 256-Bit-Zahlen jedes einzelne Bit.</li>
+    <li><strong>Round-Trip-Prüfung nutzen:</strong> Mit einem Klick auf <strong>Basen tauschen</strong> können Sie das Ergebnis sofort zurück in die Ausgangsbasis konvertieren und die exakte Gleichheit bestätigen.</li>
+    <li><strong>Negative Zahlen und −0 korrekt behandeln:</strong> Ein führendes Minuszeichen bleibt in allen Basen (2–36) erhalten, während <code>-0</code> sauber auf <code>0</code> normiert wird.</li>
+    <li><strong>Bewusster Ganzzahl-Fokus:</strong> Da Nachkommastellen beim Basiswechsel oft unendlich periodisch werden (z. B. 0,1₁₀ im Binärsystem), konzentriert sich dieser Umrechner gezielt auf exakte BigInt-Ganzzahlen und lehnt Dezimalpunkte klar ab.</li>
+  </ul>
+  <h3>Schnellreferenz für den direkten Vergleich häufiger Werte</h3>
+  <p>Zur raschen Orientierung im Alltag helfen einige klassische Eckwerte: Dezimal <code>10</code> entspricht Binär <code>1010</code>, Oktal <code>12</code> und Hex <code>A</code>. Dezimal <code>64</code> entspricht Binär <code>1000000</code>, Oktal <code>100</code> und Hex <code>40</code>. Dezimal <code>255</code> entspricht Binär <code>11111111</code>, Oktal <code>377</code> und Hex <code>FF</code>. Durch die gleichzeitige Anzeige aller vier Hauptsysteme sowie jeder benutzerdefinierten Zielbasis zwischen 2 und 36 erkennen Sie Zusammenhänge zwischen Stellenwerten auf einen Blick, schnell, verlustfrei und ohne komplizierte Handrechnung.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Typische Einsatzgebiete in Programmierung, Netzwerktechnik und Studium</h2>
+  <p>Im technischen Alltag spielt die fehlerfreie Umrechnung zwischen Zahlensystemen eine zentrale Rolle. Webentwickler übertragen Farbwerte zwischen Dezimal (0–255) und Hexadezimal (<code>00</code>–<code>FF</code>) für RGB- und RGBA-Angaben; Systemadministratoren übersetzen binäre Zugriffsrechte (Lesen, Schreiben, Ausführen) in kompakte Oktalwerte wie <code>755</code> oder <code>644</code>; Netzwerktechniker prüfen Subnetzmasken, MAC-Adressen und IPv6-Segmente direkt in Binär und Hexadezimal.</p>
+  <p>Auch in Datenbanken und Webanwendungen findet die Basis 36 breite Verwendung, um lange numerische IDs als kurze, lesbare alphanumerische Zeichenketten darzustellen. Weil unser Zahlensystem-Umrechner jede Eingabe strikt zeichenweise gegen die gewählte Quellbasis (2–36) prüft und alle Berechnungen vollständig über exakte <strong>BigInt</strong>-Arithmetik abwickelt, treten selbst bei sehr großen 64-, 128- oder 256-Bit-Ganzzahlen keinerlei Rundungs- oder Gleitkommafehler auf.</p>
+  <h3>Warum strikte Validierung und parallele Basis-Anzeige Zeit sparen</h3>
+  <p>Statt mehrere getrennte Rechner für Binär, Oktal, Dezimal, Hexadezimal und benutzerdefinierte Basen zu öffnen, zeigt dieser Umrechner das gewünschte Zielergebnis sowie alle vier Hauptbasen auf einen Blick. Fehlerhafte Ziffern (wie eine 2 im Binärsystem, eine 8 im Oktalsystem oder Buchstaben im Dezimalsystem), leere Eingaben, falsche Vorzeichen, Dezimalpunkte und Eingaben über 256 Zeichen werden sofort klar gemeldet. Mit einem Klick auf „Basen tauschen“ überprüfen Sie jede Ganzzahl zudem direkt per verlustfreier Hin- und Rückumrechnung, schnell, transparent und zuverlässig auf Desktop wie Smartphone.</p>
+  <p>Durch die konsequente Normierung von <code>-0</code> auf <code>0</code>, die flexible Groß- und Kleinschreibung bei Buchstabenziffern (A–Z) und die exakte Beibehaltung negativer Vorzeichen über alle Basen hinweg bietet das Werkzeug eine rundum konsistente Grundlage für Schule, Studium und professionelle Softwareentwicklung. Jede unterstützte Ganzzahl lässt sich dabei direkt im Browser ohne Datenübertragung und mit hundertprozentiger Bitgenauigkeit in jedes gewünschte Stellenwertsystem von Basis 2 bis Basis 36 übertragen. Selbst komplexe Prüfaufgaben, 64-Bit-Adressen, Hashwerte oder kompakte Basis-36-Schlüssel lassen sich so sofort verifizieren, vergleichen und per Knopfdruck in andere Anwendungen kopieren. Durch die gleichzeitige Anzeige von Binär, Oktal, Dezimal und Hexadezimal behalten Sie bei jeder Umrechnung stets den vollständigen Überblick über alle gängigen Zahlensysteme.</p>
+  <h3>Zusammenfassung der mathematischen Garantien im Ganzzahlmodus</h3>
+  <p>Jede gültige Ganzzahl im gewählten Stellenwertsystem besitzt eine eindeutige Darstellung in jeder anderen Basis von 2 bis 36. Weil unser Umrechner weder Zwischenrundungen noch Gleitkomma-Näherungen verwendet, stimmt das Ergebnis einer Hin- und Rückumrechnung stets exakt mit dem Ausgangswert überein, von kleinen Schulbeispielen wie Binär <code>1010</code> (= Dezimal <code>10</code>) über Hexadezimal <code>FF</code> (= Dezimal <code>255</code>) bis hin zu riesigen kryptografischen Ganzzahlen. Gleichzeitig sorgen klare Fehlermeldungen bei ungültigen Ziffern, leeren Feldern, unzulässigen Basen außerhalb von 2 bis 36, Nachkommastellen oder überlangen Zeichenketten dafür, dass niemals irreführende Werte angezeigt werden. So arbeiten Sie bei jeder Basisumrechnung schnell, sicher und mathematisch einwandfrei, egal ob im Unterricht, bei Prüfungen, in der Embedded-Entwicklung, bei der Analyse von Netzwerkprotokollen oder beim schnellen Vergleichen kompakter Basis-36-Kennungen im technischen Alltag.</p>
+</section>
+      </article>
+
+<section class="oc-related-section"><h2>Verwandte Mathematik-Umrechner</h2><div class="oc-related-grid"><a class="oc-related-card" href="/de/roemische-zahlen-umrechner"><h3>Römische Zahlen Umrechner</h3><p>Zahlen (1–3999) bidirektional und kanonisch in römische Zahlen umrechnen.</p></a>
+<a class="oc-related-card" href="/de/wissenschaftlicher-rechner"><h3>Wissenschaftlicher Rechner</h3><p>Potenzen, Logarithmen und Algebra berechnen.</p></a>
+<a class="oc-related-card" href="/de/bruchrechner"><h3>Bruchrechner</h3><p>Exakte Brüche kürzen und berechnen.</p></a>
+<a class="oc-related-card" href="/de/wahrscheinlichkeitsrechner"><h3>Wahrscheinlichkeitsrechner</h3><p>Grund-, bedingte und Binomialwahrscheinlichkeiten.</p></a></div></section>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_1_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1200px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"></div></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </div>
+  <div class="oc-panel-result"></div></div>
+  <div class="oc-panel-result">
+<div class="oc-result-box primary"><div class="oc-result-label">Umgerechnetes Ergebnis</div>
+  </div>
+</div>
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Was ist ein Zahlensystem und wie funktioniert die Stellenwertnotation?</h2>
+  <p>Eine <strong>Basis (Radix)</strong> legt fest, wie viele Ziffern ein Stellenwertsystem verwendet, von Binär (2), Oktal (8), Dezimal (10) und Hexadezimal (16) bis hin zu Basis 36.</p>
+</section>
+<section class="oc-faq-section oc-panel2-faq-section" id="faq"><h2>Häufig gestellte Fragen</h2><div class="oc-faq-list"><details class="oc-faq-item"><summary>Was ist eine Zahlenbasis (Radix)?</summary><p>Die Anzahl der eindeutigen Ziffern eines Stellenwertsystems: Basis 2 (Binär), 8 (Oktal), 10 (Dezimal), 16 (Hexadezimal) bis Basis 36.</p></details>
+<details class="oc-faq-item"><summary>Warum nutzt dieser Umrechner BigInt?</summary><p>Standard-Gleitkommazahlen verlieren ab 2^53 − 1 Genauigkeit; BigInt rechnet beliebig große Ganzzahlen exakt.</p></details>
+<details class="oc-faq-item"><summary>Welche Ziffern sind in Basis 36 gültig?</summary><p>0–9 für die Werte 0–9 und A–Z (groß/klein) für 10–35.</p></details>
+<details class="oc-faq-item"><summary>Wie werden negative ganze Zahlen behandelt?</summary><p>Ein führendes Minuszeichen bleibt in allen Basen erhalten; −0 wird zu 0 normiert.</p></details>
+<details class="oc-faq-item"><summary>Warum wird 2 im Binärsystem oder 8 im Oktalsystem abgelehnt?</summary><p>In Basis b sind ausschließlich Ziffern von 0 bis b − 1 gültig.</p></details>
+<details class="oc-faq-item"><summary>Werden Kleinbuchstaben akzeptiert?</summary><p>Ja, Eingaben wie "ff" oder "z9a" werden unabhängig von Groß-/Kleinschreibung erkannt.</p></details>
+<details class="oc-faq-item"><summary>Ist die Hin- und Rückumrechnung verlustfrei?</summary><p>Ja, bei allen unterstützten Ganzzahlen bleibt der Zahlenwert exakt erhalten.</p></details>
+<details class="oc-faq-item"><summary>Wie werden führende Nullen behandelt?</summary><p>Sie werden als gültige Ziffern geprüft und exakt in den Zahlenwert umgerechnet.</p></details>
+<details class="oc-faq-item"><summary>Warum gilt ein Limit von 256 Zeichen?</summary><p>Um den Browser vor Überlastung zu schützen und dennoch sehr große Ganzzahlen zu ermöglichen.</p></details>
+<details class="oc-faq-item"><summary>Werden Nachkommastellen unterstützt?</summary><p>Dieser Umrechner arbeitet gezielt im exakten BigInt-Ganzzahlmodus und lehnt Dezimalpunkte ab.</p></details></div></section>
+<nav class="oc-related-links" aria-label="Verwandt:">
+  <span><strong>Verwandt:</strong></span> <a href="/de/bmi-rechner">BMI-Rechner</a> <a href="/de/length">Längen-Umrechner</a> <a href="/de/weight-mass">Gewichts-Umrechner</a> <a href="/de/temperature">Temperatur-Umrechner</a>
+</nav>
+</main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter-Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Jede Formel ist mathematisch geprüft und datenschutzfreundlich.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/tilgungsrechner">Tilgungsrechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Gewinnspannen-Rechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Einheitenumrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+            <li><a href="/de/volume-capacity">Volumen &amp; Kapazität</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Info &amp; Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über OmniConverter</a></li>
+            <li><a href="/de/contact">Kontakt &amp; Support</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>© 2026 OmniConverter. Alle Rechte vorbehalten. Berechnungen dienen Informationszwecken.</span>
+        <span>Unabhängige Plattform für präzise digitale Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer=""></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Navigationsmenü öffnen";
+    const closeLbl = "Navigationsmenü schließen";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+
+
+</body><iframe id="google_esf" name="google_esf" src="https://googleads.g.doubleclick.net/pagead/html/r20261203/r20190131/zrt_lookup.html" style="display: none;"></iframe></html>

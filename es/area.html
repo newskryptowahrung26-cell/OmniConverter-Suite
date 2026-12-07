@@ -28,7 +28,6 @@
   <meta property="og:image" content="https://www.omniconverter.co.uk/logo.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OmniConverter">
-  <link rel="stylesheet" href="/styles.css">
   <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/area">
   <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/area">
   <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/area">
@@ -127,50 +126,65 @@
     ]
   }
   </script>
+    <link rel="stylesheet" href="/assets/omni-platform.css">
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
 </head>
-<body>
-  <a href="#main-content" class="skip-link">Ir al contenido principal</a>
-  <header>
-    <div class="header-container">
-      <a href="/es/" class="logo" aria-label="OmniConverter">
-        <img src="/logo.png" alt="OmniConverter Logo" style="width:32px; height:32px; border-radius:6px; object-fit:cover;" width="1024" height="1024">
+<body class="oc-fullwidth-pilot oc-bg-body">
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/es/" class="oc-brand" aria-label="OmniConverter Inicio">
+        <img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-brand-logo" width="32" height="32">
         <span>OmniConverter</span>
       </a>
 
-      <button type="button" class="mobile-menu-btn" onclick="const n=this.nextElementSibling||document.querySelector('.nav-tabs');if(n)n.classList.toggle('is-open');" aria-label="Toggle navigation menu">
-        <span>Menu</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-
-      <nav class="nav-tabs" aria-label="Converter category navigation">
-        <a href="/es/" class="tab-btn">Inicio</a>
-        <a href="/indian-units" class="tab-btn">Unidades Indias (EN)</a>
-        <a href="/es/time-zone" class="tab-btn">Zonas Horarias</a>
-        <a href="/es/currency" class="tab-btn">Divisas</a>
-        <a href="/es/length" class="tab-btn">Longitud</a>
-        <a href="/es/temperature" class="tab-btn">Temperatura</a>
-        <a href="/es/weight-mass" class="tab-btn">Peso</a>
-        <a href="/es/volume-capacity" class="tab-btn">Volumen</a>
-        <a href="/es/time-duration" class="tab-btn">Tiempo</a>
-        <a href="/es/area" class="tab-btn active">Área</a>
-        <a href="/es/speed" class="tab-btn">Velocidad</a>
-        <a href="/es/pressure" class="tab-btn">Presión</a>
-        <a href="/es/file-media" class="tab-btn">Archivos</a>
-        <a href="/es/blog" class="tab-btn">Blog</a>
+      <nav class="oc-nav-desktop" aria-label="Navegación Principal">
+        <a href="/es/calculadora-hipoteca" class="oc-nav-item">Finanzas</a>
+        <a href="/es/calculadora-imc" class="oc-nav-item">Salud</a>
+        <a href="/es/calculadora-porcentajes" class="oc-nav-item">Matemáticas</a>
+        <a href="/es/calculadora-metros-cuadrados" class="oc-nav-item">Construcción</a>
+        <a href="/es/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/es/blog" class="oc-nav-item">Blog</a>
       </nav>
-      <div class="lang-switcher" aria-label="Language Selector">
-        <a href="/area" title="English">EN</a>
-        <span class="lang-sep">|</span>
-        <span class="active" title="Español">ES</span>
-        <span class="lang-sep">|</span>
-        <a href="/de/area" title="Deutsch">DE</a>
-        <span class="lang-sep">|</span>
-        <a href="/pt/area" title="Português">PT</a>
+
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar herramientas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar herramientas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
       </div>
     </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegación móvil" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/es/" class="oc-mobile-nav-link">Inicio</a>
+        <a href="/es/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/es/blog" class="oc-mobile-nav-link">Guías y Blog</a>
+        <a href="/es/sitemap.html" class="oc-mobile-nav-link">Directorio de Herramientas</a>
+      </div>
+    </nav>
   </header>
 
-  <main id="main-content" style="max-width: 1150px; width: 100%;">
+  <main id="main-content" style="max-width: 1150px; width: 100%;" class="oc-fw-main">
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
       <a href="/es/">OmniConverter</a>
       <span class="breadcrumb-separator">&rsaquo;</span>
@@ -196,7 +210,7 @@
 
         <p style="text-align:center; color:var(--text-muted); margin:-0.5rem 0 1.5rem 0; font-size:0.95rem;">Cálculo de terrenos, parcelas e inmuebles.</p>
 
-        <div class="converter-grid">
+        <div class="converter-grid oc-calc-grid">
           <div class="input-group">
             <label for="areaInput">Valor de Área</label>
             <input type="number" id="areaInput" class="input-field" placeholder="1" step="any" value="1">
@@ -234,7 +248,8 @@
 
     </div>
   
-    <article class="content-section" style="margin-top:2.5rem; background:var(--bg-surface); border:1px solid var(--card-border); border-radius:var(--radius-xl); padding:2rem 1.75rem;">
+    <article class="content-section oc2-card" style="margin-top:2.5rem; background:var(--bg-surface); border:1px solid var(--card-border); border-radius:var(--radius-xl); padding:2rem 1.75rem;">
+
       
 <!-- Perah Ads -->
 <div style="margin: 2rem 0; text-align: center; overflow: hidden; min-height: 90px;">
@@ -277,9 +292,9 @@
           </tbody>
         </table>
       </div>
-    </article>
-  
-    <article class="content-section" style="margin-top:2rem; background:var(--bg-elevated); border:1px solid var(--card-border); border-radius:var(--radius-xl); padding:1.75rem 1.5rem;">
+    
+<hr style="border:0;border-top:1px solid #f1f5f9;margin:1.75rem 0;">
+
       <h3 style="margin-top:0; color:var(--text-main); font-size:1.25rem;">Preguntas Frecuentes y Guía de Uso Paso a Paso</h3>
       <p style="color:var(--text-muted); line-height:1.7;">
         Para realizar una conversión instantánea, introduzca el número deseado en la casilla de entrada y elija las unidades de origen y destino en los menús desplegables. El cálculo se efectúa en tiempo real en la memoria de su navegador.
@@ -292,9 +307,9 @@
         <p><strong>¿Qué normativas respaldan las equivalencias métricas?</strong><br>
         Todas las constantes y multiplicadores de conversión se basan en los dictámenes internacionales del Centro Español de Metrología (CEM) y del Buró Internacional de Pesas y Medidas (BIPM).</p>
       </div>
-    </article>
-  
-    <article class="content-section" style="margin-top:2.5rem; background:var(--bg-elevated); border:1px solid var(--card-border); border-radius:var(--radius-xl); padding:2rem 1.75rem; line-height:1.8;">
+    
+<hr style="border:0;border-top:1px solid #f1f5f9;margin:1.75rem 0;">
+
       <h3 style="color:var(--text-main); font-size:1.35rem; margin-top:0; margin-bottom:1rem;">Guía Metodológica Completa, Factores de Conversión y Aplicaciones</h3>
       <p style="color:var(--text-muted);">
         La precisión métrica constituye un pilar esencial en proyectos de construcción, cálculo financiero, laboratorio y comercio internacional. Esta herramienta interactiva procesa automáticamente las equivalencias siguiendo los dictámenes del Sistema Internacional de Unidades (SI) y el sistema consuetudinario anglosajón.
@@ -309,18 +324,103 @@
         <h4 style="color:var(--text-main); font-size:1.1rem; margin-bottom:0.5rem;">Preguntas Frecuentes sobre Compatibilidad y Uso Fuera de Línea</h4>
         <p>El código JavaScript que impulsa este conversor reside por completo en el navegador del usuario. Esto permite operar con latencia cero y continuar realizando conversiones en situaciones donde la conexión a internet sea inestable o limitada.</p>
       </div>
-    </article>
+    
+
+<div class="oc2-verified-example-section" style="margin:1.75rem 0;">
+  <h3>Ejemplo numérico verificado: Convertidor de Área: Calculadora de Superficie y Terrenos</h3>
+  <div class="gds-formula-dark">sq ft = m² × 10.7639104</div>
+  <ul>
+    <li><strong>Entradas:</strong> 120 m²</li>
+    <li><strong>Cálculo:</strong> 120 × 10.7639104 = 1,291.669</li>
+    <li><strong>Resultado verificado:</strong> 1,291.67 sq ft</li>
+  </ul>
+  <div class="gds-scenario-box"><strong>Interpretación:</strong> 120 metros cuadrados equivalen a 1,291.67 pies cuadrados.</div>
+</div>
+<h3>Cómo interpretar los resultados paso a paso</h3>
+    <p>Para aprovechar al máximo Convertidor de Área: Calculadora de Superficie y Terrenos, siga un flujo de trabajo estructurado en cuatro etapas:</p>
+    <ul>
+      <li><strong>1. Validación de entradas:</strong> Verifique que los valores iniciales correspondan a la escala correcta y no contengan signos invertidos ni ceros omitidos.</li>
+      <li><strong>2. Selección de parámetros:</strong> Ajuste las unidades, tasas o intervalos según el escenario real que desea modelar o convertir.</li>
+      <li><strong>3. Análisis del resultado principal:</strong> Observe el valor destacado junto con su desglose complementario para entender la magnitud relativa del cambio.</li>
+      <li><strong>4. Contraste de escenarios:</strong> Pruebe al menos dos configuraciones alternativas (por ejemplo, un valor conservador y otro optimista) para evaluar la sensibilidad del resultado.</li>
+    </ul>
+<h3>Escenarios prácticos y aplicaciones reales</h3>
+    <p><strong>Escenario 1, Uso cotidiano y planificación rápida:</strong> En situaciones diarias donde se requiere una respuesta inmediata sin recurrir a hojas de cálculo complejas, introducir los parámetros base permite validar presupuestos, dimensiones, tiempos o equivalencias en cuestión de segundos. La claridad visual de la tarjeta de resultados facilita comparar varias opciones consecutivas sin perder el contexto.</p>
+    <p><strong>Escenario 2, Control de calidad en entornos profesionales:</strong> Ingenieros, analistas financieros, docentes, estudiantes y técnicos utilizan Convertidor de Área: Calculadora de Superficie y Terrenos como herramienta de contraste rápido frente a software especializado. Poder repetir el cálculo con distintos valores de referencia ayuda a detectar anomalías en facturas, planos, especificaciones de proveedores o tablas de datos internacionales.</p>
+    <p><strong>Escenario 3, Estandarización internacional (SI e Imperial):</strong> Al colaborar con equipos o proveedores de distintos países, es frecuente encontrar documentos expresados en estándares diferentes. Disponer de una referencia exacta elimina malentendidos costosos y acelera la preparación de informes técnicos y comerciales bilingües.</p>
+<h3>Errores frecuentes y cómo evitarlos</h3>
+    <p>Incluso con herramientas automatizadas, la mayoría de las discrepancias provienen de errores en los datos de origen. Los fallos más comunes incluyen mezclar unidades incompatibles dentro de una misma fórmula, redondear resultados intermedios antes de completar el cálculo final, confundir tasas nominales con tasas efectivas o introducir valores fuera del rango físicamente válido.</p>
+    <p>Para prevenir estos inconvenientes, recomendamos revisar siempre la etiqueta de cada campo antes de pulsar calcular, confirmar el orden de magnitud esperado mediante una estimación mental rápida y conservar los decimales completos cuando el resultado vaya a utilizarse como entrada en un paso posterior.</p>
+<h3>Buenas prácticas de documentación y auditoría</h3>
+    <p>Cuando necesite incorporar los resultados de Convertidor de Área: Calculadora de Superficie y Terrenos en un documento formal, hoja de cálculo o presentación, anote siempre tanto los valores de entrada exactos como las unidades y la fecha de la consulta. En contextos donde intervienen variables dinámicas o normativas cambiantes, registrar las hipótesis empleadas garantiza la trazabilidad completa del cálculo y facilita futuras revisiones por parte de terceros.</p>
+    <p>Asimismo, comparar el resultado obtenido con una prueba de control sencilla, como duplicar una entrada lineal o verificar un caso límite conocido, constituye una excelente rutina de aseguramiento de calidad que toma apenas unos segundos y refuerza la confianza en la cifra final.</p>
+<h3>Referencia rápida de validación técnica</h3>
+    <p>Antes de cerrar su sesión de trabajo con Convertidor de Área: Calculadora de Superficie y Terrenos, compruebe estos tres puntos esenciales: primero, que la unidad o escala de salida coincida exactamente con el formato requerido por su destinatario; segundo, que el redondeo elegido sea coherente con la tolerancia del proyecto; y tercero, que los casos extremos (como valores muy pequeños o muy elevados) mantengan sentido práctico dentro del dominio analizado. Siguiendo este método disciplinado, convertirá cada cálculo en un proceso rápido, transparente y libre de errores evitables.</p>
+
+</div>
+
+</article>
+    
+
+  
+    
+  
+    
 
     <!-- Bottom Monetization Section -->
     <section class="bottom-monetization" style="margin: 3rem auto 1.5rem auto; max-width: 900px;">
       
     </section>
+
+
 </main>
 
   <div id="toast" class="toast" aria-live="polite"></div>
 
-  <footer>
-    <p>&copy; 2026 OmniConverter. Todos los derechos reservados. | <a href="/es/blog" style="color:var(--primary-600);">Blog</a> | <a href="/es/sitemap" style="color:var(--primary-600);">Mapa del Sitio</a> | <a href="/es/privacy-policy" style="color:var(--primary-600);">Privacidad</a> | <a href="/es/terms" style="color:var(--primary-600);">Términos</a> | <a href="/es/about" style="color:var(--primary-600);">Nosotros</a> | <a href="/es/contact" style="color:var(--primary-600);">Contacto</a></p>
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/es/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Herramientas y calculadoras precisas, gratuitas y de alta precisión en línea. Cada fórmula está verificada matemáticamente y orientada a la privacidad.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Destacadas</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/es/calculadora-amortizacion">Tabla de Amortización</a></li>
+            <li><a href="/es/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/es/calculadora-porcentajes">Calculadora de Porcentajes</a></li>
+            <li><a href="/es/calculadora-margen">Calculadora de Margen</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/temperature">Convertidor de Temperatura</a></li>
+            <li><a href="/es/currency">Convertidor de Divisas</a></li>
+            <li><a href="/es/length">Convertidor de Longitud</a></li>
+            <li><a href="/es/weight-mass">Peso y Masa</a></li>
+            <li><a href="/es/volume-capacity">Volumen y Capacidad</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Información y Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/about">Acerca de OmniConverter</a></li>
+            <li><a href="/es/contact">Contacto y Soporte</a></li>
+            <li><a href="/es/privacy-policy">Política de Privacidad</a></li>
+            <li><a href="/es/terms">Términos de Servicio</a></li>
+            <li><a href="/es/sitemap">Mapa del Sitio</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Todos los derechos reservados. Cálculos con fines informativos.</span>
+        <span>Plataforma independiente de utilidades digitales de precisión.</span>
+      </div>
+    </div>
   </footer>
 
   <script type="module" src="/app.js"></script>
@@ -338,5 +438,25 @@
   <script src="/embed-share-engine.js" defer></script>
   <script src="/smart-suite.js" defer></script>
   <script src="/paa-matrix.js" defer></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menú de navegación";
+    const closeLbl = "Cerrar menú de navegación";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
 </body>
 </html>

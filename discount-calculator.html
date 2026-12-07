@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discount &amp; Sale Price Calculator, Percentage, Fixed &amp; Sequential | OmniConverter</title>
+  <meta name="description" content="Free online Discount &amp; Sale Price Calculator. Compute percentage discounts, fixed savings, sequential stacked discounts, and optional tax before/after discount.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/discount-calculator">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/discount-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-descuento">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/rabatt-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-desconto">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/discount-calculator">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Discount & Sale Price Calculator",
+  "url": "https://www.omniconverter.co.uk/discount-calculator",
+  "description": "Free online Discount & Sale Price Calculator. Compute percentage discounts, fixed savings, sequential stacked discounts, and optional tax before/after discount.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.omniconverter.co.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Finance Calculators",
+      "item": "https://www.omniconverter.co.uk/percentage-calculator"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Discount Calculator",
+      "item": "https://www.omniconverter.co.uk/discount-calculator"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you calculate a percentage discount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the original price by the discount percentage divided by 100 to get the savings, then subtract from the original price: Sale Price = Original × (1 − Discount% / 100). For example, 25% off $100 saves $25, leaving $75."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is 20% off plus an extra 10% off equal to 28%, not 30%?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sequential discounts apply one after another to the reduced price, not the original price. On $100, 20% off leaves $80; taking 10% off $80 removes $8, leaving $72—a total savings of $28 (28%)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you find the discount percentage from original and sale prices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Subtract the sale price from the original price, divide by the original price, and multiply by 100: Discount% = ((Original − Sale) / Original) × 100."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you calculate a fixed dollar discount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Subtract the fixed discount amount from the original price (Sale Price = Original − Fixed Discount), then divide the fixed discount by the original price × 100 to see the effective percentage saved."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is sales tax or VAT applied before or after a discount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In most retail transactions, store discounts reduce the taxable price first, so tax is calculated on the discounted sale price. This calculator applies optional tax after the discount and displays both pre-tax and post-tax totals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a discount percentage be 0% or 100%?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A 0% discount leaves the original price unchanged, while a 100% discount reduces the sale price to $0.00. Discounts above 100% or below 0% are rejected."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if the sale price is higher than the original price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That represents a price increase (markup), not a discount. The calculator rejects sale prices exceeding the original price in discount mode."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does changing the currency symbol change the math?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The currency selector changes only the display symbol ($, €, £, R$) while keeping all underlying decimal calculations identical."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does this calculator avoid floating-point penny errors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Calculations retain full precision internally and apply consistent epsilon-safe 2-decimal rounding only when formatting final currency outputs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a discount and a profit margin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A discount reduces the customer-facing selling price, whereas gross profit margin measures the seller's profit as a percentage of the selling price."
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .oc-calc-shell { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .oc-breadcrumb { font-size: 0.88rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero-h1 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); margin: 0 0 0.6rem; line-height: 1.2; color: var(--oc-text, #0f172a); }
+    .oc-hero-intro { font-size: 1.03rem; color: var(--oc-muted, #334155); margin: 0 0 1.4rem; max-width: 78ch; line-height: 1.6; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.4rem; box-shadow: 0 8px 24px rgba(15,23,42,0.06); margin-bottom: 1.5rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.86rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.78rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-input-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1rem 0; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.68rem 1.35rem; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+    .oc-btn-secondary { background: transparent; color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.1rem; font-weight: 600; font-size: 0.92rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.9rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.79rem; color: var(--oc-muted, #475569); margin-bottom: 0.28rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.12rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section h3 { font-size: 1.1rem; margin: 1.1rem 0 0.45rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul, .oc-content-section ol { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights & Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
+  </header>
+  <main class="oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span>
+        <a href="/finance-calculators">Finance Calculators</a><span>/</span>
+        <span aria-current="page">Discount Calculator</span>
+      </nav>
+      <h1 class="oc-hero-h1">Discount &amp; Sale Price Calculator</h1>
+      <p class="oc-hero-intro">Calculate discounted sale prices, dollar savings, effective sequential discounts (such as 20% + extra 10% off = 28% effective), and optional post-discount sales tax or VAT with decimal-safe financial rounding.</p>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <section class="oc-tool-card" aria-label="Discount &amp; Sale Price Calculator">
+      <div id="discError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field"><label for="discMode">Discount Mode</label>
+          <select id="discMode">
+            <option value="pct" selected>Original Price + Discount %</option>
+            <option value="sale">Original Price + Sale Price → Find Discount %</option>
+            <option value="fixed">Original Price + Fixed Discount Amount</option>
+            <option value="seq">Sequential (Stacked) Discounts (1st % + 2nd %)</option>
+          </select>
+        </div>
+        <div class="oc-field"><label for="dOrig">Original Price</label><input type="text" inputmode="decimal" id="dOrig" value="100"></div>
+        <div class="oc-field" id="dPctWrap"><label for="dPct">Discount Percentage (%)</label><input type="text" inputmode="decimal" id="dPct" value="20"></div>
+        <div class="oc-field" id="dSaleWrap" style="display:none;"><label for="dSale">Final Sale Price</label><input type="text" inputmode="decimal" id="dSale" value="75"></div>
+        <div class="oc-field" id="dFixedWrap" style="display:none;"><label for="dFixed">Fixed Discount Amount</label><input type="text" inputmode="decimal" id="dFixed" value="15"></div>
+        <div class="oc-field" id="dPct2Wrap" style="display:none;"><label for="dPct2">Second Sequential Discount (%)</label><input type="text" inputmode="decimal" id="dPct2" value="10"></div>
+        <div class="oc-field"><label for="dTax">Optional Tax / VAT (%) — Applied After Discount</label><input type="text" inputmode="decimal" id="dTax" value="0"></div>
+        <div class="oc-field"><label for="dCurr">Currency Display</label>
+          <select id="dCurr"><option value="$" selected>$ (USD)</option><option value="€">€ (EUR)</option><option value="£">£ (GBP)</option><option value="R$">R$ (BRL)</option></select>
+        </div>
+      </div>
+      <div class="oc-actions">
+        <button type="button" id="discCalcBtn" class="oc-btn-primary">Calculate Discount</button>
+        <button type="button" id="discResetBtn" class="oc-btn-secondary">Reset</button>
+      </div>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box primary"><div class="oc-result-label">Final Sale Price (Before Tax)</div><div class="oc-result-value" id="dResSale" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Total Savings (Discount Amount)</div><div class="oc-result-value" id="dResSaved" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Effective Discount %</div><div class="oc-result-value" id="dResPct" data-raw="0">0%</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Optional Tax Amount</div><div class="oc-result-value" id="dResTax" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Final Price Including Tax</div><div class="oc-result-value" id="dResFinal" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Formula &amp; Calculation</div><div class="oc-result-value" id="dResForm" style="font-size:0.86rem;">—</div></div>
+      </div>
+      <p class="oc-disclaimer">All monetary values are rounded consistently to 2 decimal places for display without intermediate rounding drift. Optional tax is applied after the discount (discount before tax); check local tax rules for your region.</p>
+    </section>
+    <script>
+      (function () {
+        const MSG = {"errInvalid":"Please enter valid non-negative numbers. Discount percentages must be 0–100%, sale price or fixed discount cannot exceed original price, and original price must be > 0."};
+        function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+        function fmtMoney(sym, n) { const r = round2(n); return (r < 0 ? '-' : '') + sym + Math.abs(r).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function updateVis() {
+          const m = document.getElementById('discMode').value;
+          document.getElementById('dPctWrap').style.display = (m === 'pct' || m === 'seq') ? 'flex' : 'none';
+          document.getElementById('dSaleWrap').style.display = m === 'sale' ? 'flex' : 'none';
+          document.getElementById('dFixedWrap').style.display = m === 'fixed' ? 'flex' : 'none';
+          document.getElementById('dPct2Wrap').style.display = m === 'seq' ? 'flex' : 'none';
+        }
+        function setVal(id, txt, raw) { const el = document.getElementById(id); el.textContent = txt; if (raw !== undefined) el.dataset.raw = String(raw); }
+        function calc() {
+          const errEl = document.getElementById('discError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const mode = document.getElementById('discMode').value;
+          const sym = document.getElementById('dCurr').value;
+          const rawOrig = document.getElementById('dOrig').value.trim();
+          const rawTax = document.getElementById('dTax').value.trim();
+          if (rawOrig === '' || rawTax === '') { errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return; }
+          const orig = Number(rawOrig), taxPct = Number(rawTax);
+          if (!Number.isFinite(orig) || orig <= 0 || orig > 1e12 || !Number.isFinite(taxPct) || taxPct < 0 || taxPct > 100) {
+            errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return;
+          }
+          let sale = 0, saved = 0, effPct = 0, formula = '';
+          if (mode === 'pct') {
+            const rawP = document.getElementById('dPct').value.trim();
+            const p = Number(rawP);
+            if (rawP === '' || !Number.isFinite(p) || p < 0 || p > 100) { errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return; }
+            saved = orig * (p / 100);
+            sale = orig - saved;
+            effPct = p;
+            formula = orig + ' × (1 − ' + p + '/100) = ' + round2(sale).toFixed(2);
+          } else if (mode === 'sale') {
+            const rawS = document.getElementById('dSale').value.trim();
+            const s = Number(rawS);
+            if (rawS === '' || !Number.isFinite(s) || s < 0 || s > orig) { errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return; }
+            sale = s;
+            saved = orig - sale;
+            effPct = (saved / orig) * 100;
+            formula = '((' + orig + ' − ' + sale + ') / ' + orig + ') × 100 = ' + effPct.toFixed(2) + '%';
+          } else if (mode === 'fixed') {
+            const rawF = document.getElementById('dFixed').value.trim();
+            const f = Number(rawF);
+            if (rawF === '' || !Number.isFinite(f) || f < 0 || f > orig) { errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return; }
+            saved = f;
+            sale = orig - f;
+            effPct = (saved / orig) * 100;
+            formula = orig + ' − ' + f + ' = ' + round2(sale).toFixed(2);
+          } else {
+            const rawP1 = document.getElementById('dPct').value.trim();
+            const rawP2 = document.getElementById('dPct2').value.trim();
+            const p1 = Number(rawP1), p2 = Number(rawP2);
+            if (rawP1 === '' || rawP2 === '' || !Number.isFinite(p1) || p1 < 0 || p1 > 100 || !Number.isFinite(p2) || p2 < 0 || p2 > 100) {
+              errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return;
+            }
+            const factor = (1 - p1 / 100) * (1 - p2 / 100);
+            sale = orig * factor;
+            saved = orig - sale;
+            effPct = (1 - factor) * 100;
+            formula = orig + ' × ' + (1 - p1 / 100).toFixed(2) + ' × ' + (1 - p2 / 100).toFixed(2) + ' = ' + round2(sale).toFixed(2);
+          }
+          const taxAmt = sale * (taxPct / 100);
+          const finalTotal = sale + taxAmt;
+          setVal('dResSale', fmtMoney(sym, sale), round2(sale));
+          setVal('dResSaved', fmtMoney(sym, saved), round2(saved));
+          setVal('dResPct', round2(effPct).toFixed(2).replace(/\.?0+$/, '') + '%', round2(effPct));
+          setVal('dResTax', fmtMoney(sym, taxAmt), round2(taxAmt));
+          setVal('dResFinal', fmtMoney(sym, finalTotal), round2(finalTotal));
+          setVal('dResForm', formula);
+        }
+        document.getElementById('discMode').addEventListener('change', () => { updateVis(); calc(); });
+        document.getElementById('dCurr').addEventListener('change', calc);
+        document.getElementById('discCalcBtn').addEventListener('click', calc);
+        document.getElementById('discResetBtn').addEventListener('click', () => {
+          document.getElementById('discMode').value = 'pct';
+          document.getElementById('dOrig').value = '100';
+          document.getElementById('dPct').value = '20';
+          document.getElementById('dSale').value = '75';
+          document.getElementById('dFixed').value = '15';
+          document.getElementById('dPct2').value = '10';
+          document.getElementById('dTax').value = '0';
+          updateVis(); calc();
+        });
+        updateVis(); calc();
+      })();
+    </script>
+      <article>
+
+<section class="oc-content-section oc2-card oc-calc-grid">
+  <h2>How Discounts, Sale Prices, and Sequential Savings Work</h2>
+  <p>A <strong>discount</strong> is a reduction applied to a product or service's original list price, expressed either as a percentage off (such as 25% off) or as a fixed monetary amount (such as $15 off). Whether you are comparing retail promotions, verifying invoice terms, or checking stacked coupon codes at checkout, knowing the exact final price and effective percentage saved prevents costly mental-math mistakes.</p>
+  <p>This Discount &amp; Sale Price Calculator supports four core modes, Percentage Discount, Reverse Sale-Price Discount, Fixed Discount Amount, and Sequential (Stacked) Discounts, plus an optional post-discount tax or VAT field that clearly separates pre-tax sale price from final customer price.</p>
+  <h3>Core Discount Formulas</h3>
+  <ul>
+    <li><strong>Percentage Discount:</strong> <code>Discount Amount = Original × (Discount% / 100)</code> and <code>Sale Price = Original − Discount Amount</code>.</li>
+    <li><strong>Reverse Discount % (from Sale Price):</strong> <code>Discount% = ((Original − Sale Price) / Original) × 100</code>.</li>
+    <li><strong>Fixed Amount Discount:</strong> <code>Sale Price = Original − Fixed Amount</code> and <code>Effective % = (Fixed Amount / Original) × 100</code>.</li>
+    <li><strong>Sequential (Stacked) Discounts:</strong> <code>Final Price = Original × (1 − d₁/100) × (1 − d₂/100)</code> and <code>Effective % = (1 − (1 − d₁/100)(1 − d₂/100)) × 100</code>.</li>
+  </ul>
+</section>
+
+<section class="oc-content-section oc2-card">
+  <h2>Why Sequential (Stacked) Discounts Are Never Additive</h2>
+  <p>One of the most widespread pricing misconceptions occurs during seasonal sales that advertise "20% off plus an extra 10% off at checkout." Many shoppers instinctively add 20% + 10% and expect a 30% discount. In reality, sequential discounts are <strong>multiplicative</strong>, not additive: the first discount reduces the original price, and the second discount is applied to the already-reduced subtotal.</p>
+  <p>On a $100 item, a 20% discount removes $20 and leaves $80. The additional 10% discount then removes 10% of $80 ($8), leaving a final sale price of <strong>$72</strong>. Your total savings are $28, an effective discount of <strong>28%</strong>, not 30%. Notice also that order does not change the final price: 10% off first ($90) followed by 20% off ($72) produces the exact same $72 subtotal because multiplication is commutative: <code>100 × 0.80 × 0.90 = 100 × 0.90 × 0.80 = 72</code>.</p>
+  <h3>Worked Examples Across All Discount Modes</h3>
+  <ul>
+    <li><strong>Percentage Discount:</strong> $100 at 25% off → Discount = $25.00, Sale Price = $75.00. At 50% off → $50.00. At 0% off → $100.00. At 100% off → $0.00.</li>
+    <li><strong>Reverse Sale Price:</strong> Original $100, Sale Price $75 → Savings = $25.00, Effective Discount = <code>(25 / 100) × 100 = 25%</code>.</li>
+    <li><strong>Fixed Amount Discount:</strong> Original $100, Fixed Coupon $15 off → Sale Price = $85.00, Effective Discount = 15%.</li>
+    <li><strong>Sequential Discounts:</strong> Original $100, 20% + 10% → Final Price = $72.00, Total Savings = $28.00, Effective Rate = 28%.</li>
+    <li><strong>Discount Before Optional Tax:</strong> On $100 with 20% off ($80 sale price) and 8% optional sales tax applied after the discount, tax = <code>$80 × 0.08 = $6.40</code>, yielding a final customer price of <strong>$86.40</strong>.</li>
+  </ul>
+  <h3>Discount Before Tax vs. Regional Tax Conventions</h3>
+  <p>Because sales tax, GST, and VAT rules vary globally, our calculator keeps tax completely optional (default 0%) and never hardcodes a country-specific rate. When you enter an optional tax percentage, the calculator explicitly applies the <strong>discount before tax</strong>, reducing the taxable price first and then computing tax on the discounted sale price, while displaying both the pre-tax sale price and the final tax-inclusive total side by side.</p>
+  <h3>Common Discount Mistakes and Limitations</h3>
+  <ul>
+    <li><strong>Adding stacked percentages:</strong> Always multiply remaining factors <code>(1 − d₁)(1 − d₂)</code> instead of adding <code>d₁ + d₂</code>.</li>
+    <li><strong>Dividing by the sale price instead of the original price:</strong> To find the percentage saved, always divide savings by the <em>original</em> price.</li>
+    <li><strong>Confusing price increases with discounts:</strong> A final price higher than the original price is a surcharge or markup, not a discount.</li>
+    <li><strong>Manufacturer coupons vs. store coupons:</strong> In some jurisdictions, third-party manufacturer rebates are taxed on the pre-coupon price; always check local invoice rules when tax matters.</li>
+  </ul>
+</section>
+
+<section class="oc-content-section oc2-card">
+  <h2>Evaluating Real-World Retail Promotions, Coupons, and Bulk Discounts</h2>
+  <p>Retailers use dozens of promotional formats, percentage markdowns, flat dollar coupons, "buy more, save more" tiers, member-only extra percentages, and clearance double discounts. Comparing two offers side by side is much easier when you convert every deal into two universal numbers: the <strong>final sale price</strong> and the <strong>effective discount percentage</strong>. For example, on a $60 jacket, a flat "$15 off" coupon yields a $45 sale price (25% effective discount), which beats a "20% off" promotion ($48 sale price). On a $120 coat, however, the same "$15 off" coupon yields $105 (12.5% effective discount), while "20% off" drops the price to $96, saving $9 more.</p>
+  <p>Sequential discounts are especially common during holiday clearance events and B2B trade-discount chains (for instance, a wholesale list price with a 20% trade discount followed by a 10% early-payment or volume discount). Because each percentage acts on the remaining balance rather than the original list price, the combined effective discount is always smaller than the arithmetic sum of the individual percentages. Specifically, two sequential discounts of d₁% and d₂% have an exact effective rate of <code>d₁ + d₂ − (d₁ × d₂ / 100)</code>. Plugging in 20% and 10% gives <code>20 + 10 − (200 / 100) = 28%</code>. On a $250 order, 28% off saves $70 and leaves $180, whereas mistakenly adding 30% would miscalculate the bill by $5.</p>
+  <h3>Understanding How Discounts Affect Profit Margins for Sellers</h3>
+  <p>For merchants and e-commerce stores, offering a 20% discount does not reduce gross profit by only 20%, it can cut gross profit in half! Suppose an item costs $60 and normally sells for $100 (a $40 gross profit and 40% gross margin). A 20% discount lowers the selling price to $80, while the product cost stays fixed at $60. Gross profit drops from $40 to $20 (a 50% drop in profit per unit), meaning the store must sell <strong>twice as many units</strong> just to earn the same total gross profit dollars. Pairing this Discount Calculator with our Margin &amp; Markup Calculator helps sellers set safe promotional floors before launching any sale.</p>
+  <h3>Decimal-Safe Rounding and Optional Tax Transparency</h3>
+  <p>When working with fractional prices like $19.99 or $49.95 and percentage discounts like 15% or 33.33%, binary floating-point arithmetic can occasionally produce artifacts such as <code>$16.9915</code> or <code>$33.300000000000004</code>. Our Discount Calculator keeps full internal precision during intermediate steps and rounds displayed monetary outputs cleanly to two decimal places using epsilon-safe rounding. If you enable the optional tax field (such as 7.5% sales tax or 20% VAT), the calculator applies the discount first and computes tax on the discounted sale price, displaying both pre-tax and post-tax totals clearly so you can verify every line of a receipt or invoice.</p>
+</section>
+
+<section class="oc-content-section oc2-card">
+  <h2>Practical Shopping, Invoicing, and B2B Trade Discount Scenarios</h2>
+  <p>Beyond everyday retail sales, discount math is a daily requirement in wholesale purchasing, SaaS subscriptions, and freelance invoicing. In B2B trade, invoices frequently specify chain discounts such as "15/10" (15% trade discount followed by 10% volume discount). Entering 15% as the first discount and 10% as the second sequential discount immediately confirms an effective discount of 23.5% (leaving 76.5% of list price) without manual multiplication errors.</p>
+  <h3>Quick Mental-Math Benchmarks to Cross-Check Checkout Totals</h3>
+  <ul>
+    <li><strong>10% off:</strong> Move the decimal point one place left to find savings (e.g., 10% of $84.50 = $8.45 saved, $76.05 sale price).</li>
+    <li><strong>25% off:</strong> Divide the original price by 4 to find savings (e.g., 25% of $120 = $30 saved, $90 sale price).</li>
+    <li><strong>50% off:</strong> Cut the original price in half (e.g., 50% of $79.90 = $39.95).</li>
+    <li><strong>20% + 10% sequential:</strong> Always equals 28% effective off (0.80 × 0.90 = 0.72), saving $28 per $100.</li>
+    <li><strong>30% + 20% sequential:</strong> Always equals 44% effective off (0.70 × 0.80 = 0.56), saving $44 per $100.</li>
+  </ul>
+  <p>Whether you are verifying a Black Friday checkout cart, checking a supplier quote, or setting a seasonal markdown with optional regional sales tax or VAT applied after the discount, this calculator delivers consistent, decimal-safe results across all currencies and devices.</p>
+</section>
+
+<section class="oc-content-section oc2-card">
+  <h2>Understanding Price Anchoring, Clearance Tiers, and Invoice Accuracy</h2>
+  <p>In modern retail, percentage discounts are often framed around a "manufacturer's suggested retail price" (MSRP) or comparison price. While a 40% off banner looks compelling, smart shoppers focus on the actual final out-the-door price after all applicable coupons and optional regional taxes. Similarly, in wholesale and B2B procurement, verifying whether a supplier's early-payment discount (such as 2% off for paying within 10 days) applies before or after a trade discount can save substantial amounts across annual purchasing budgets.</p>
+  <p>This Discount &amp; Sale Price Calculator keeps every step transparent: it displays the original price, exact savings amount, effective discount percentage, pre-tax sale price, optional tax amount, and tax-inclusive final total simultaneously. By rejecting invalid inputs such as negative prices, percentages above 100%, or sale prices exceeding the original price, it ensures you always get clean, dependable financial math whether you are shopping online, auditing a vendor quote, or setting storewide promotional prices.</p>
+</section>
+
+<section class="oc-content-section oc2-card">
+  <h2>Summary of Discount Modes and Financial Rounding</h2>
+  <p>Whether you are calculating a single percentage markdown, solving for the discount percentage from a sale tag, subtracting a fixed coupon amount, or combining two sequential promotions with optional post-discount tax, this calculator keeps every formula transparent and every monetary readout cleanly rounded to two decimal places across desktop and mobile screens.</p>
+</section>
+      </article>
+    
+
+<section class="oc-faq-section" id="faq"><h2>Frequently Asked Questions</h2><div class="oc-faq-list"><details class="oc-faq-item"><summary>How do you calculate a percentage discount?</summary><p>Multiply the original price by the discount percentage divided by 100 to get the savings, then subtract from the original price: Sale Price = Original × (1 − Discount% / 100). For example, 25% off $100 saves $25, leaving $75.</p></details>
+<details class="oc-faq-item"><summary>Why is 20% off plus an extra 10% off equal to 28%, not 30%?</summary><p>Sequential discounts apply one after another to the reduced price, not the original price. On $100, 20% off leaves $80; taking 10% off $80 removes $8, leaving $72, a total savings of $28 (28%).</p></details>
+<details class="oc-faq-item"><summary>How do you find the discount percentage from original and sale prices?</summary><p>Subtract the sale price from the original price, divide by the original price, and multiply by 100: Discount% = ((Original − Sale) / Original) × 100.</p></details>
+<details class="oc-faq-item"><summary>How do you calculate a fixed dollar discount?</summary><p>Subtract the fixed discount amount from the original price (Sale Price = Original − Fixed Discount), then divide the fixed discount by the original price × 100 to see the effective percentage saved.</p></details>
+<details class="oc-faq-item"><summary>Is sales tax or VAT applied before or after a discount?</summary><p>In most retail transactions, store discounts reduce the taxable price first, so tax is calculated on the discounted sale price. This calculator applies optional tax after the discount and displays both pre-tax and post-tax totals.</p></details>
+<details class="oc-faq-item"><summary>Can a discount percentage be 0% or 100%?</summary><p>Yes. A 0% discount leaves the original price unchanged, while a 100% discount reduces the sale price to $0.00. Discounts above 100% or below 0% are rejected.</p></details>
+<details class="oc-faq-item"><summary>What happens if the sale price is higher than the original price?</summary><p>That represents a price increase (markup), not a discount. The calculator rejects sale prices exceeding the original price in discount mode.</p></details>
+<details class="oc-faq-item"><summary>Does changing the currency symbol change the math?</summary><p>No. The currency selector changes only the display symbol ($, €, £, R$) while keeping all underlying decimal calculations identical.</p></details>
+<details class="oc-faq-item"><summary>How does this calculator avoid floating-point penny errors?</summary><p>Calculations retain full precision internally and apply consistent epsilon-safe 2-decimal rounding only when formatting final currency outputs.</p></details>
+<details class="oc-faq-item"><summary>What is the difference between a discount and a profit margin?</summary><p>A discount reduces the customer-facing selling price, whereas gross profit margin measures the seller's profit as a percentage of the selling price.</p></details></div></section>
+<section class="oc-related-section"><h2>Related Finance &amp; Pricing Calculators</h2><div class="oc-related-grid"><a class="oc-related-card" href="/margin-markup-calculator"><h3>Margin &amp; Markup Calculator</h3><p>Calculate gross profit, profit margin %, markup %, and target selling price.</p></a>
+<a class="oc-related-card" href="/percentage-calculator"><h3>Percentage Calculator</h3><p>Compute percentage increase, decrease, and part-of-whole ratios.</p></a>
+<a class="oc-related-card" href="/savings-goal-calculator"><h3>Savings Goal Calculator</h3><p>Plan monthly contributions to reach a financial target.</p></a>
+<a class="oc-related-card" href="/compound-interest-calculator"><h3>Compound Interest Calculator</h3><p>Project investment growth with compound interest.</p></a></div></section>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

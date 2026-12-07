@@ -1,0 +1,403 @@
+/**
+ * OmniConverter 2.0 — Unified Global Master Design System
+ * ==========================================================================
+ * Single source of truth for ALL A-to-Z Calculator, Converter, and Article
+ * pages across EN, ES, DE, and PT.
+ *
+ * Enforces:
+ * 1. Unified 1140px centered workspace container (text-align: left).
+ * 2. Unified Global Header + Visible Desktop & Mobile Language Switcher.
+ * 3. Unified Muted Breadcrumbs & Left-Aligned Page Hero.
+ * 4. Unified 2-Column BMI-Style Calculator & Converter Grid (#2563eb CTA).
+ * 5. Unified Single-Column White SEO Article Card + Related Tools Grid.
+ * ==========================================================================
+ */
+
+:root {
+  --gds-max-width: 1140px;
+  --gds-bg: #f8fafc;
+  --gds-surface: #ffffff;
+  --gds-surface-subtle: #f1f5f9;
+  --gds-border: #e5e7eb;
+  --gds-border-strong: #cbd5e1;
+  --gds-ink: #0f172a;
+  --gds-ink-body: #334155;
+  --gds-ink-muted: #64748b;
+  --gds-primary: #2563eb;
+  --gds-primary-hover: #1d4ed8;
+  --gds-radius: 12px;
+  --gds-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+}
+
+/* 1. Unified Centered Page Container (Fix Ultrawide Stretching) */
+.gds-container,
+main.oc-fw-main,
+main.gds-main {
+  width: 100%;
+  max-width: var(--gds-max-width);
+  margin: 0 auto;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.gds-container *,
+.gds-container *::before,
+.gds-container *::after {
+  box-sizing: border-box;
+}
+
+/* 2. Unified Global Header + Always-Visible Language Switcher (Desktop & Mobile) */
+.gds-header,
+header.oc-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--gds-surface);
+  border-bottom: 1px solid var(--gds-border);
+  width: 100%;
+}
+
+.gds-header-inner {
+  max-width: var(--gds-max-width);
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.oc-lang-switcher {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center;
+  flex-shrink: 0;
+  z-index: 1200;
+}
+
+.oc-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--gds-border-strong);
+  border-radius: 8px;
+  background: var(--gds-surface);
+  color: var(--gds-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.oc-lang-btn:hover {
+  border-color: var(--gds-primary);
+  background: var(--gds-bg);
+}
+
+.oc-lang-btn:focus-visible {
+  outline: 2px solid var(--gds-primary);
+  outline-offset: 2px;
+}
+
+/* 3. Unified Muted Breadcrumbs & Left-Aligned Page Hero */
+.gds-breadcrumbs,
+nav.breadcrumb,
+.oc-breadcrumb,
+.oc-hub-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: var(--gds-ink-muted);
+  margin: 0 0 16px 0;
+  text-align: left;
+}
+
+.gds-breadcrumbs a,
+.gds-breadcrumbs a:visited,
+nav.breadcrumb a,
+nav.breadcrumb a:visited,
+.oc-breadcrumb a,
+.oc-breadcrumb a:visited {
+  color: #475569;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.gds-breadcrumbs a:hover,
+nav.breadcrumb a:hover,
+.oc-breadcrumb a:hover {
+  color: var(--gds-ink);
+  text-decoration: underline;
+}
+
+.gds-breadcrumbs [aria-current="page"],
+nav.breadcrumb [aria-current="page"],
+.oc-breadcrumb [aria-current="page"] {
+  color: var(--gds-ink);
+  font-weight: 600;
+}
+
+.gds-hero {
+  margin: 0 0 24px 0;
+  text-align: left;
+}
+
+.gds-hero h1 {
+  margin: 0 0 8px 0;
+  font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--gds-ink);
+  text-align: left;
+}
+
+.gds-hero p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--gds-ink-body);
+  max-width: 780px;
+  text-align: left;
+}
+
+/* 4. Unified 2-Column Calculator & Converter UI (BMI Master Style) */
+.gds-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 768px) {
+  .gds-tool-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gds-card,
+main .calculator-card,
+main .converter-card {
+  background: var(--gds-surface);
+  border: 1px solid var(--gds-border);
+  border-radius: var(--gds-radius);
+  padding: 24px;
+  box-shadow: var(--gds-shadow);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+
+.gds-field {
+  margin-bottom: 16px;
+}
+
+.gds-field label,
+.gds-card label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gds-ink);
+  margin-bottom: 6px;
+  text-align: left;
+}
+
+.gds-field input,
+.gds-field select,
+.gds-field textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--gds-border-strong);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: var(--gds-ink);
+  background: var(--gds-surface);
+}
+
+.gds-field input:focus-visible,
+.gds-field select:focus-visible {
+  outline: 2px solid var(--gds-primary);
+  outline-offset: 2px;
+}
+
+.gds-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--gds-primary);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.gds-cta-btn:hover {
+  background: var(--gds-primary-hover);
+}
+
+.gds-cta-btn:focus-visible {
+  outline: 2px solid var(--gds-primary);
+  outline-offset: 2px;
+}
+
+.gds-result-value {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  color: var(--gds-primary);
+  line-height: 1.15;
+  margin: 0 0 6px 0;
+}
+
+.gds-result-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.gds-breakdown-box {
+  background: var(--gds-surface-subtle);
+  border: 1px solid var(--gds-border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: 0.92rem;
+  color: var(--gds-ink-body);
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+/* 5. Unified Single-Column White SEO Article Card */
+.gds-article-card {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  background: var(--gds-surface);
+  border: 1px solid var(--gds-border);
+  border-radius: var(--gds-radius);
+  padding: 32px;
+  box-shadow: var(--gds-shadow);
+  margin-bottom: 32px;
+  text-align: left;
+}
+
+@media (max-width: 640px) {
+  .gds-article-card {
+    padding: 20px;
+  }
+}
+
+.gds-article-card h2,
+.gds-article-card h3,
+.gds-article-card p,
+.gds-article-card ul,
+.gds-article-card ol {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  text-align: left;
+}
+
+.gds-article-card h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--gds-ink);
+  margin: 24px 0 10px 0;
+}
+
+.gds-article-card h2:first-child {
+  margin-top: 0;
+}
+
+.gds-article-card h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--gds-ink);
+  margin: 20px 0 8px 0;
+}
+
+.gds-article-card p,
+.gds-article-card li {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--gds-ink-body);
+  margin-bottom: 12px;
+}
+
+.gds-article-card ul,
+.gds-article-card ol {
+  padding-left: 22px;
+  margin: 0 0 16px 0;
+}
+
+.gds-formula-dark {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 8px;
+  padding: 16px 20px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92rem;
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 16px 0;
+}
+
+.gds-scenario-box {
+  background: #f8fafc;
+  border-left: 4px solid var(--gds-primary);
+  border-radius: 0 8px 8px 0;
+  padding: 16px 20px;
+  margin: 16px 0;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-align: left;
+}
+
+/* Uniform Related Tools Card/Pill Grid */
+.gds-related-tools {
+  margin-top: 24px;
+}
+
+.gds-related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.gds-related-grid a {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--gds-surface);
+  border: 1px solid var(--gds-border);
+  border-radius: 10px;
+  color: var(--gds-ink);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.gds-related-grid a:hover,
+.gds-related-grid a:focus-visible {
+  border-color: var(--gds-primary);
+  background: #eff6ff;
+  color: var(--gds-primary);
+  outline: none;
+}

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Fórmula Quadrática (Bhaskara), Resolva ax² + bx + c = 0 | OmniConverter</title>
+  <meta name="description" content="Resolva qualquer equação do 2º grau ax² + bx + c = 0 pela fórmula de Bhaskara. Calcula discriminante (delta), raízes reais ou complexas, vértice e passo a passo.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/pt/calculadora-formula-quadratica">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/quadratic-formula-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-formula-cuadratica">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/quadratische-gleichung-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-formula-quadratica">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/quadratic-formula-calculator">
+  <meta property="og:title" content="Calculadora de Fórmula Quadrática (Bhaskara) — Resolva ax² + bx + c = 0 | OmniConverter">
+  <meta property="og:description" content="Resolva qualquer equação do 2º grau ax² + bx + c = 0 pela fórmula de Bhaskara. Calcula discriminante (delta), raízes reais ou complexas, vértice e passo a passo.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/pt/calculadora-formula-quadratica">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Fórmula Quadrática (Bhaskara) — Resolva ax² + bx + c = 0 | OmniConverter">
+  <meta name="twitter:description" content="Resolva qualquer equação do 2º grau ax² + bx + c = 0 pela fórmula de Bhaskara. Calcula discriminante (delta), raízes reais ou complexas, vértice e passo a passo.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 1rem; margin-bottom: 1.15rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.75rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem; margin-bottom: 1rem; align-items: center; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.55rem 0.95rem; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.95rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.8rem; color: var(--oc-muted, #475569); margin-bottom: 0.3rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.26rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-steps-box { margin-top: 1.15rem; background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; }
+    .oc-steps-box h3 { margin: 0 0 0.6rem; font-size: 1rem; }
+    .oc-steps-box ol { margin: 0 0 0 1.25rem; padding: 0; line-height: 1.65; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88rem; overflow-wrap: anywhere; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    .oc-hidden { display: none !important; }
+    @media (max-width: 640px) {
+      .oc-calc-shell { padding: 1rem 0.75rem 2rem; }
+      .oc-tool-card { padding: 1rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de Fórmula Quadrática (Bhaskara)",
+  "url": "https://www.omniconverter.co.uk/pt/calculadora-formula-quadratica",
+  "description": "Resolva qualquer equação do 2º grau ax² + bx + c = 0 pela fórmula de Bhaskara. Calcula discriminante (delta), raízes reais ou complexas, vértice e passo a passo.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "pt-BR",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://www.omniconverter.co.uk/pt/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculadoras de Matemática",
+      "item": "https://www.omniconverter.co.uk/pt/calculadora-cientifica"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Calculadora de Fórmula Quadrática",
+      "item": "https://www.omniconverter.co.uk/pt/calculadora-formula-quadratica"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Qual é a fórmula quadrática (fórmula de Bhaskara)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A fórmula é x = (-b ± √(b² - 4ac)) / (2a), que resolve qualquer equação do 2º grau na forma padrão ax² + bx + c = 0 com a ≠ 0."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que indica o discriminante Δ = b² - 4ac?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Se Δ > 0 existem duas raízes reais distintas; se Δ = 0 há uma raiz real dupla; se Δ < 0 há duas raízes complexas conjugadas com a unidade imaginária i."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que acontece se o coeficiente a for igual a 0?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quando a = 0 a equação deixa de ser quadrática e passa a ser linear (bx + c = 0). A calculadora evita a divisão por zero e resolve x = -c / b."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso usar coeficientes negativos e decimais?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. A calculadora aceita números positivos, negativos, inteiros e decimais para a, b e c."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como são exibidas as raízes complexas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quando Δ < 0, as raízes aparecem no formato complexo conjugado p + qi e p - qi, onde p = -b / (2a) e q = √(|Δ|) / (2a)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que é o vértice da parábola?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O vértice (h, k) é o ponto de máximo ou mínimo da parábola y = ax² + bx + c, com h = -b / (2a) e k = ah² + bh + c."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que fazer se minha equação não estiver igualada a zero?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Passe todos os termos para o lado esquerdo até igualar a zero, reduza os termos semelhantes e identifique a, b e c."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como posso conferir se as raízes estão corretas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Substitua cada raiz em ax² + bx + c para verificar se o resultado é 0, ou use soma = -b/a e produto = c/a."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qual é o resultado de 3x² + 0x + 0 = 0?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Com a = 3, b = 0 e c = 0, o discriminante é Δ = 0 e a equação possui uma raiz real dupla em x = 0."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Por que a calculadora mostra a substituição passo a passo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Exibir Δ = b² - 4ac, √Δ e (-b ± √Δ)/(2a) ajuda a acompanhar cada etapa algébrica e identificar rapidamente erros de sinal."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/pt/" class="oc-brand" aria-label="OmniConverter Início">
+        <img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegação Principal">
+        <a href="/pt/calculadora-hipoteca" class="oc-nav-item">Finanças</a>
+        <a href="/pt/calculadora-imc" class="oc-nav-item">Saúde</a>
+        <a href="/pt/calculadora-porcentagem" class="oc-nav-item">Matemática</a>
+        <a href="/pt/calculadora-metros-quadrados" class="oc-nav-item">Construção</a>
+        <a href="/pt/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/pt/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <a href="/de/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Auf Deutsch wechseln">DE</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar ferramentas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar ferramentas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegação móvel" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/pt/" class="oc-mobile-nav-link">Início</a>
+        <a href="/pt/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/pt/blog" class="oc-mobile-nav-link">Guias e Blog</a>
+        <a href="/pt/sitemap.html" class="oc-mobile-nav-link">Diretório de Ferramentas</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/pt/">Início</a>
+        <span>/</span>
+        <a href="/pt/calculadoras-matematica">Calculadoras de Matemática</a>
+        <span>/</span>
+        <span>Calculadora de Fórmula Quadrática</span>
+      </nav>
+      <header class="oc-hero">
+        <h1>Calculadora de Fórmula Quadrática (Bhaskara)</h1>
+        <p>Resolva ax² + bx + c = 0 com cálculo do discriminante (Δ), raízes reais e complexas, vértice da parábola e substituição passo a passo.</p>
+      </header>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <section class="oc-tool-card" aria-label="Calculadora de Fórmula Quadrática (Bhaskara)">
+      <div id="quadError" class="oc-error-banner" role="alert"></div>
+      <form id="quadForm" onsubmit="return false;">
+        <div class="oc-form-grid">
+          <div class="oc-field">
+            <label for="coefA">Coeficiente a (termo x²)</label>
+            <input type="number" id="coefA" value="1" step="any">
+          </div>
+          <div class="oc-field">
+            <label for="coefB">Coeficiente b (termo x)</label>
+            <input type="number" id="coefB" value="-5" step="any">
+          </div>
+          <div class="oc-field">
+            <label for="coefC">Constante c</label>
+            <input type="number" id="coefC" value="6" step="any">
+          </div>
+        </div>
+        <div class="oc-actions">
+          <button type="button" id="quadCalcBtn" class="oc-btn-primary">Resolver Equação</button>
+          <button type="button" id="quadResetBtn" class="oc-btn-secondary">Redefinir</button>
+        </div>
+        <div class="oc-actions">
+          <span style="font-size:0.86rem;font-weight:600;color:#475569;">Exemplos rápidos:</span>
+          <button type="button" class="oc-btn-secondary quad-ex" data-a="1" data-b="-5" data-c="6">x² - 5x + 6 = 0</button>
+          <button type="button" class="oc-btn-secondary quad-ex" data-a="1" data-b="-4" data-c="4">x² - 4x + 4 = 0</button>
+          <button type="button" class="oc-btn-secondary quad-ex" data-a="1" data-b="1" data-c="1">x² + x + 1 = 0</button>
+          <button type="button" class="oc-btn-secondary quad-ex" data-a="2" data-b="3" data-c="-2">2x² + 3x - 2 = 0</button>
+        </div>
+      </form>
+
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Primeira raiz (x₁)</div>
+          <div class="oc-result-value" id="qRoot1" data-raw="">—</div>
+        </div>
+        <div class="oc-result-box primary">
+          <div class="oc-result-label">Segunda raiz (x₂)</div>
+          <div class="oc-result-value" id="qRoot2" data-raw="">—</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Discriminante (Δ = b² - 4ac)</div>
+          <div class="oc-result-value" id="qDisc" data-raw="">—</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Quantidade de raízes</div>
+          <div class="oc-result-value" id="qCount" data-raw="">—</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Classificação das raízes</div>
+          <div class="oc-result-value" id="qClass" style="font-size:1rem;">—</div>
+        </div>
+        <div class="oc-result-box">
+          <div class="oc-result-label">Vértice da parábola (h, k)</div>
+          <div class="oc-result-value" id="qVertex" data-raw="">—</div>
+        </div>
+      </div>
+
+      <div class="oc-steps-box">
+        <h3>Substituição Passo a Passo na Fórmula de Bhaskara</h3>
+        <ol id="qSteps"></ol>
+      </div>
+      <p class="oc-disclaimer">Os resultados usam aritmética de dupla precisão IEEE 754 com arredondamento limpo. Quando a = 0, a equação deixa de ser quadrática e é resolvida como linear (bx + c = 0).</p>
+    </section>
+
+    <script>
+      (function () {
+        const M = {"clsTwoReal":"Duas raízes reais distintas (Δ > 0)","clsOneReal":"Uma raiz real dupla (Δ = 0)","clsTwoComplex":"Duas raízes complexas conjugadas (Δ < 0)","clsLinear":"Equação linear (a = 0, não quadrática)","clsIdentity":"Infinitas soluções (0 = 0)","clsNoSol":"Sem solução (contradição)","errInvalid":"Informe números finitos válidos para os coeficientes a, b e c."};
+
+        function cleanNum(n) {
+          if (Math.abs(n) < 1e-12) return 0;
+          return Number(n.toFixed(6));
+        }
+        function fmt(n) {
+          const v = cleanNum(n);
+          return String(v);
+        }
+
+        function solve() {
+          const errEl = document.getElementById('quadError');
+          errEl.classList.remove('visible');
+          errEl.textContent = '';
+
+          const rawA = document.getElementById('coefA').value.trim();
+          const rawB = document.getElementById('coefB').value.trim();
+          const rawC = document.getElementById('coefC').value.trim();
+          const a = Number(rawA), b = Number(rawB), c = Number(rawC);
+
+          if (rawA === '' || rawB === '' || rawC === '' || !Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(c)) {
+            errEl.textContent = M.errInvalid;
+            errEl.classList.add('visible');
+            return;
+          }
+
+          const setEl = (id, text, raw) => {
+            const el = document.getElementById(id);
+            el.textContent = text;
+            if (raw !== undefined) el.setAttribute('data-raw', String(raw));
+          };
+          const steps = [];
+
+          if (a === 0) {
+            setEl('qDisc', 'N/A', 'NA');
+            setEl('qVertex', 'N/A', 'NA');
+            if (b === 0) {
+              if (c === 0) {
+                setEl('qClass', M.clsIdentity);
+                setEl('qCount', '∞', 'INF');
+                setEl('qRoot1', '∞', 'INF');
+                setEl('qRoot2', '—', 'NA');
+                steps.push('0x² + 0x + 0 = 0 => 0 = 0 (identity)');
+              } else {
+                setEl('qClass', M.clsNoSol);
+                setEl('qCount', '0', '0');
+                setEl('qRoot1', '—', 'NA');
+                setEl('qRoot2', '—', 'NA');
+                steps.push(fmt(c) + ' = 0 (contradiction, no solution)');
+              }
+            } else {
+              const x = cleanNum(-c / b);
+              setEl('qClass', M.clsLinear);
+              setEl('qCount', '1', '1');
+              setEl('qRoot1', fmt(x), fmt(x));
+              setEl('qRoot2', '—', 'NA');
+              steps.push('a = 0 => linear equation: ' + fmt(b) + 'x + (' + fmt(c) + ') = 0');
+              steps.push('x = -(' + fmt(c) + ') / (' + fmt(b) + ') = ' + fmt(x));
+            }
+            document.getElementById('qSteps').innerHTML = steps.map(s => '<li>' + s + '</li>').join('');
+            return;
+          }
+
+          const D = cleanNum(b * b - 4 * a * c);
+          const h = cleanNum(-b / (2 * a));
+          const k = cleanNum(a * h * h + b * h + c);
+          setEl('qDisc', fmt(D), fmt(D));
+          setEl('qVertex', '(' + fmt(h) + ', ' + fmt(k) + ')', fmt(h) + ',' + fmt(k));
+
+          steps.push('Equation: (' + fmt(a) + ')x² + (' + fmt(b) + ')x + (' + fmt(c) + ') = 0');
+          steps.push('D = b² - 4ac = (' + fmt(b) + ')² - 4(' + fmt(a) + ')(' + fmt(c) + ') = ' + fmt(D));
+
+          if (D > 0) {
+            const sqrtD = Math.sqrt(D);
+            const r1 = cleanNum((-b + sqrtD) / (2 * a));
+            const r2 = cleanNum((-b - sqrtD) / (2 * a));
+            setEl('qClass', M.clsTwoReal);
+            setEl('qCount', '2', '2');
+            setEl('qRoot1', fmt(r1), fmt(r1));
+            setEl('qRoot2', fmt(r2), fmt(r2));
+            steps.push('√D = √' + fmt(D) + ' = ' + fmt(sqrtD));
+            steps.push('x₁ = (-(' + fmt(b) + ') + ' + fmt(sqrtD) + ') / (2·' + fmt(a) + ') = ' + fmt(r1));
+            steps.push('x₂ = (-(' + fmt(b) + ') - ' + fmt(sqrtD) + ') / (2·' + fmt(a) + ') = ' + fmt(r2));
+          } else if (D === 0) {
+            const r = cleanNum(-b / (2 * a));
+            setEl('qClass', M.clsOneReal);
+            setEl('qCount', '1', '1');
+            setEl('qRoot1', fmt(r), fmt(r));
+            setEl('qRoot2', fmt(r), fmt(r));
+            steps.push('D = 0 => repeated real root');
+            steps.push('x = -(' + fmt(b) + ') / (2·' + fmt(a) + ') = ' + fmt(r));
+          } else {
+            const realPart = cleanNum(-b / (2 * a));
+            const imagPart = cleanNum(Math.sqrt(Math.abs(D)) / Math.abs(2 * a));
+            const c1 = fmt(realPart) + ' + ' + fmt(imagPart) + 'i';
+            const c2 = fmt(realPart) + ' - ' + fmt(imagPart) + 'i';
+            setEl('qClass', M.clsTwoComplex);
+            setEl('qCount', '2 (complex)', '2C');
+            setEl('qRoot1', c1, c1);
+            setEl('qRoot2', c2, c2);
+            steps.push('D < 0 => √|D| = √' + fmt(Math.abs(D)) + ' = ' + fmt(Math.sqrt(Math.abs(D))));
+            steps.push('x₁ = ' + c1 + ',  x₂ = ' + c2);
+          }
+
+          document.getElementById('qSteps').innerHTML = steps.map(s => '<li>' + s + '</li>').join('');
+        }
+
+        document.getElementById('quadCalcBtn').addEventListener('click', solve);
+        document.getElementById('quadResetBtn').addEventListener('click', function () {
+          document.getElementById('coefA').value = '1';
+          document.getElementById('coefB').value = '-5';
+          document.getElementById('coefC').value = '6';
+          solve();
+        });
+        document.querySelectorAll('.quad-ex').forEach(btn => {
+          btn.addEventListener('click', function () {
+            document.getElementById('coefA').value = btn.getAttribute('data-a');
+            document.getElementById('coefB').value = btn.getAttribute('data-b');
+            document.getElementById('coefC').value = btn.getAttribute('data-c');
+            solve();
+          });
+        });
+        ['coefA', 'coefB', 'coefC'].forEach(id => document.getElementById(id).addEventListener('change', solve));
+        solve();
+      })();
+    </script>
+      <article class="oc-main-editorial oc2-card">
+
+      <section class="oc-content-section">
+        <h2>Como Funciona a Calculadora de Fórmula Quadrática (Bhaskara)</h2>
+        <p>Uma equação quadrática, também chamada de equação do 2º grau, é toda equação polinomial que pode ser escrita na forma padrão <code>ax² + bx + c = 0</code>, onde <code>a</code>, <code>b</code> e <code>c</code> são números reais conhecidos e <code>a ≠ 0</code>. No Brasil, o método universal para resolvê-la é amplamente conhecido como <strong>fórmula de Bhaskara</strong>. Equações do segundo grau estão presentes em física, engenharia, economia, computação gráfica e geometria: desde calcular o alcance de um projétil até encontrar o preço que maximiza a receita de um produto.</p>
+        <p>Esta calculadora resolve qualquer equação na forma padrão instantaneamente, calcula o discriminante <code>Δ = b² - 4ac</code>, classifica as soluções em duas raízes reais distintas, uma raiz real dupla ou duas raízes complexas conjugadas, determina o vértice da parábola e apresenta toda a substituição passo a passo. Quando <code>a = 0</code>, a ferramenta evita a divisão por zero e resolve a equação como linear (<code>bx + c = 0</code>).</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>A Fórmula de Bhaskara e o Papel do Discriminante (Δ)</h2>
+        <p>Ao completar o quadrado na equação geral <code>ax² + bx + c = 0</code>, obtém-se a fórmula quadrática:</p>
+        <p><code>x = (-b ± √(b² - 4ac)) / (2a)</code></p>
+        <p>O termo dentro da raiz quadrada, <code>Δ = b² - 4ac</code>, é o <strong>discriminante</strong>. Antes mesmo de extrair a raiz, o sinal de <code>Δ</code> revela completamente a natureza das raízes e o formato do gráfico da parábola <code>y = ax² + bx + c</code>:</p>
+        <ul>
+          <li><strong>Δ &gt; 0 (Discriminante positivo):</strong> A raiz quadrada de <code>Δ</code> é real e positiva, produzindo <strong>duas raízes reais distintas</strong>. A parábola cruza o eixo X em dois pontos diferentes.</li>
+          <li><strong>Δ = 0 (Discriminante nulo):</strong> O termo <code>± √0</code> desaparece, gerando <strong>uma única raiz real dupla</strong> em <code>x = -b / (2a)</code>. O vértice da parábola tangencia o eixo X em um único ponto.</li>
+          <li><strong>Δ &lt; 0 (Discriminante negativo):</strong> A raiz de um número negativo introduz a unidade imaginária <code>i = √(-1)</code>, resultando em <strong>duas raízes complexas conjugadas</strong> da forma <code>p + qi</code> e <code>p - qi</code>, onde <code>p = -b / (2a)</code> e <code>q = √(|Δ|) / (2a)</code>. A parábola não toca o eixo X no plano real.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Exemplos Resolvidos para Todos os Casos do Discriminante</h2>
+        <p>Observe como os coeficientes determinam o discriminante e as raízes nos cenários mais comuns:</p>
+        <ul>
+          <li><strong>Exemplo 1, Duas raízes reais distintas (<code>x² - 5x + 6 = 0</code>):</strong> Com <code>a = 1</code>, <code>b = -5</code>, <code>c = 6</code>, temos <code>Δ = (-5)² - 4(1)(6) = 1</code>. Assim <code>x = (5 ± 1) / 2</code>, resultando em <code>x₁ = 3</code> e <code>x₂ = 2</code>.</li>
+          <li><strong>Exemplo 2, Uma raiz real dupla (<code>x² - 4x + 4 = 0</code>):</strong> Com <code>a = 1</code>, <code>b = -4</code>, <code>c = 4</code>, temos <code>Δ = 16 - 16 = 0</code>, resultando na raiz única repetida <code>x = 2</code>.</li>
+          <li><strong>Exemplo 3, Duas raízes complexas conjugadas (<code>x² + x + 1 = 0</code>):</strong> Com <code>a = 1</code>, <code>b = 1</code>, <code>c = 1</code>, obtemos <code>Δ = -3</code>, gerando <code>x₁ = -0.5 + 0.866025i</code> e <code>x₂ = -0.5 - 0.866025i</code>.</li>
+          <li><strong>Exemplo 4, Coeficiente a diferente de 1 (<code>2x² + 3x - 2 = 0</code>):</strong> Aqui <code>Δ = 9 + 16 = 25</code> e <code>x = (-3 ± 5) / 4</code>, dando <code>x₁ = 0.5</code> e <code>x₂ = -2</code>.</li>
+          <li><strong>Exemplo 5, Caso linear (<code>0x² + 4x - 8 = 0</code>):</strong> Como <code>a = 0</code>, não há divisão por zero; a calculadora resolve <code>4x - 8 = 0</code> e retorna <code>x = 2</code>.</li>
+        </ul>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Vértice da Parábola e Eixo de Simetria</h2>
+        <p>Toda função quadrática <code>f(x) = ax² + bx + c</code> desenha uma parábola simétrica cujo ponto de máximo ou mínimo é o <strong>vértice</strong> <code>(h, k)</code>, dado por <code>h = -b / (2a)</code> e <code>k = f(h) = c - b² / (4a)</code>. Se <code>a &gt; 0</code>, a concavidade é voltada para cima e o vértice representa o mínimo global; se <code>a &lt; 0</code>, a concavidade é voltada para baixo e o vértice é o máximo global.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Relações de Girard (Vieta) para Conferir as Raízes</h2>
+        <p>As relações entre coeficientes e raízes permitem conferir qualquer resultado em segundos:</p>
+        <ul>
+          <li><strong>Soma das raízes:</strong> <code>x₁ + x₂ = -b / a</code></li>
+          <li><strong>Produto das raízes:</strong> <code>x₁ · x₂ = c / a</code></li>
+        </ul>
+        <p>Essas identidades valem tanto para raízes reais quanto para raízes complexas conjugadas e eliminam erros de sinal rapidamente.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Estabilidade Numérica e Precisão Decimal</h2>
+        <p>Em cálculos digitais com coeficientes decimais muito grandes ou muito pequenos, arredondamentos simples podem exibir artefatos como <code>-0</code>. Esta calculadora normaliza zeros negativos para <code>0</code> e formata raízes com até seis casas decimais limpas, mantendo números inteiros exatos sempre que aplicável.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Aplicações Práticas das Equações do 2º Grau</h2>
+        <p>Na cinemática, a altura de um corpo lançado verticalmente segue <code>h(t) = -½gt² + v₀t + h₀</code>, de modo que encontrar o instante em que o objeto toca o solo significa resolver uma equação quadrática em <code>t</code>. Na engenharia elétrica, circuitos RLC utilizam o discriminante da equação característica para determinar se a resposta é superamortecida (<code>Δ &gt; 0</code>), criticamente amortecida (<code>Δ = 0</code>) ou subamortecida com oscilações (<code>Δ &lt; 0</code>). Em economia, quando o preço varia linearmente com a quantidade vendida, a receita total forma uma parábola voltada para baixo cujo vértice indica o preço ótimo.</p>
+        <p>Na arquitetura, arcos parabólicos distribuem cargas de maneira eficiente, e problemas cotidianos envolvendo áreas retangulares, margens e o teorema de Pitágoras frequentemente recaem em <code>ax² + bx + c = 0</code>. Ter uma calculadora com passo a passo facilita revisar estudos, conferências técnicas e testes rápidos de coeficientes.</p>
+      </section>
+
+      <section class="oc-content-section">
+        <h2>Erros Mais Comuns ao Resolver Bhaskara no Papel</h2>
+        <p>Quatro deslizes concentram a maioria dos erros manuais: esquecer de passar todos os termos para um lado igualando a equação a zero antes de ler <code>a</code>, <code>b</code> e <code>c</code>; deixar <code>b²</code> negativo quando <code>b</code> é negativo (lembre que <code>(-5)² = +25</code>); errar o sinal de <code>-4ac</code> quando <code>c</code> é negativo; e dividir apenas <code>√Δ</code> por <code>2a</code> em vez de dividir todo o numerador <code>-b ± √Δ</code> por <code>2a</code>. Comparar cada etapa com o passo a passo exibido acima permite corrigir qualquer erro imediatamente.</p>
+        <p>Além disso, em problemas aplicados de física, engenharia ou administração, vale sempre interpretar o significado prático das raízes encontradas: uma raiz negativa pode ser matematicamente válida, mas descartada quando a variável representa tempo decorrido ou medida física positiva. Ao reunir discriminante, classificação das raízes, vértice e substituição detalhada em um só painel, a ferramenta oferece uma visão completa do problema.</p>
+      </section>
+    
+
+      <section class="oc-content-section">
+        <h2>Comparação entre Fatoração, Completar Quadrados e Fórmula de Bhaskara</h2>
+        <p>Para resolver <code>ax² + bx + c = 0</code> existem três caminhos algébricos clássicos. A <strong>fatoração</strong> (usando soma e produto) é a mais rápida quando os coeficientes são inteiros simples e o discriminante é um quadrado perfeito, como reescrever <code>x² - 5x + 6 = 0</code> como <code>(x - 2)(x - 3) = 0</code>. O método de <strong>completar quadrados</strong> transforma a expressão na forma canônica <code>a(x - h)² + k = 0</code>, evidenciando diretamente o vértice da parábola e sendo muito utilizado no cálculo diferencial e integral. Já a <strong>fórmula de Bhaskara</strong> funciona como ferramenta universal: resolve sem tentativa e erro equações com decimais, raízes irracionais, coeficientes negativos ou raízes complexas conjugadas.</p>
+        <p>Uma regra prática valiosa é analisar o discriminante <code>Δ = b² - 4ac</code> logo no início: quando <code>a</code>, <code>b</code> e <code>c</code> são inteiros e <code>Δ</code> é um quadrado perfeito não negativo (como 0, 1, 4, 9, 16 ou 25), as raízes são sempre racionais e a equação fatora de forma exata. Quando <code>Δ</code> é positivo mas não é quadrado perfeito, as raízes são reais e irracionais; e quando <code>Δ &lt; 0</code>, as soluções são complexas conjugadas. Esse diagnóstico imediato acelera provas, listas de exercícios e verificações de engenharia.</p>
+        <p>Além disso, acompanhar simultaneamente as raízes, o vértice e a substituição completa passo a passo ajuda a visualizar como cada alteração em <code>a</code>, <code>b</code> ou <code>c</code> desloca a parábola horizontalmente, verticalmente ou altera sua abertura, consolidando o entendimento algébrico e geométrico da função quadrática.</p>
+        <p>Por exemplo, aumentar o valor absoluto de <code>a</code> torna a parábola mais fechada, inverter o sinal de <code>a</code> muda a concavidade de voltada para cima para voltada para baixo, e alterar a constante <code>c</code> desloca o gráfico inteiro para cima ou para baixo no eixo Y sem mudar sua forma. Testar essas variações diretamente nos campos acima mostra em tempo real o instante exato em que o discriminante muda de sinal e as raízes reais passam a ser complexas conjugadas. Aproveite também os botões de exemplos rápidos para comparar imediatamente os três casos do discriminante. Dessa forma você consolida o cálculo de raízes reais, duplas e complexas em poucos segundos. Ao mesmo tempo, a substituição detalhada permite revisar cada sinal e operação algébrica com total transparência, evitando erros comuns em provas, listas escolares e cálculos técnicos.</p>
+      </section>
+    
+      </article>
+    
+
+
+    <section class="oc-faq-section" id="faq">
+      <h2>Perguntas Frequentes sobre a Calculadora de Fórmula Quadrática</h2>
+      <div class="oc-faq-list">
+        <details class="oc-faq-item">
+          <summary>Qual é a fórmula quadrática (fórmula de Bhaskara)?</summary>
+          <p>A fórmula é x = (-b ± √(b² - 4ac)) / (2a), que resolve qualquer equação do 2º grau na forma padrão ax² + bx + c = 0 com a ≠ 0.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>O que indica o discriminante Δ = b² - 4ac?</summary>
+          <p>Se Δ &gt; 0 existem duas raízes reais distintas; se Δ = 0 há uma raiz real dupla; se Δ &lt; 0 há duas raízes complexas conjugadas com a unidade imaginária i.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>O que acontece se o coeficiente a for igual a 0?</summary>
+          <p>Quando a = 0 a equação deixa de ser quadrática e passa a ser linear (bx + c = 0). A calculadora evita a divisão por zero e resolve x = -c / b.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Posso usar coeficientes negativos e decimais?</summary>
+          <p>Sim. A calculadora aceita números positivos, negativos, inteiros e decimais para a, b e c.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Como são exibidas as raízes complexas?</summary>
+          <p>Quando Δ &lt; 0, as raízes aparecem no formato complexo conjugado p + qi e p - qi, onde p = -b / (2a) e q = √(|Δ|) / (2a).</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>O que é o vértice da parábola?</summary>
+          <p>O vértice (h, k) é o ponto de máximo ou mínimo da parábola y = ax² + bx + c, com h = -b / (2a) e k = ah² + bh + c.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>O que fazer se minha equação não estiver igualada a zero?</summary>
+          <p>Passe todos os termos para o lado esquerdo até igualar a zero, reduza os termos semelhantes e identifique a, b e c.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Como posso conferir se as raízes estão corretas?</summary>
+          <p>Substitua cada raiz em ax² + bx + c para verificar se o resultado é 0, ou use soma = -b/a e produto = c/a.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Qual é o resultado de 3x² + 0x + 0 = 0?</summary>
+          <p>Com a = 3, b = 0 e c = 0, o discriminante é Δ = 0 e a equação possui uma raiz real dupla em x = 0.</p>
+        </details>
+        <details class="oc-faq-item">
+          <summary>Por que a calculadora mostra a substituição passo a passo?</summary>
+          <p>Exibir Δ = b² - 4ac, √Δ e (-b ± √Δ)/(2a) ajuda a acompanhar cada etapa algébrica e identificar rapidamente erros de sinal.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="oc-related-section">
+      <h2>Calculadoras de Matemática Relacionadas</h2>
+      <div class="oc-related-grid">
+        <a class="oc-related-card" href="/pt/calculadora-cientifica">
+          <h3>Calculadora Científica</h3>
+          <p>Calcule expressões trigonométricas, logarítmicas e algébricas.</p>
+        </a>
+        <a class="oc-related-card" href="/pt/calculadora-porcentagem">
+          <h3>Calculadora de Porcentagem</h3>
+          <p>Calcule variações percentuais, razões e proporções.</p>
+        </a>
+        <a class="oc-related-card" href="/pt/calculadora-fracoes">
+          <h3>Calculadora de Frações</h3>
+          <p>Some, subtraia, multiplique, divida e simplifique frações.</p>
+        </a>
+        <a class="oc-related-card" href="/pt/calculadora-desvio-padrao">
+          <h3>Calculadora de Desvio Padrão</h3>
+          <p>Calcule variância, média e desvio padrão de conjuntos de dados.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="oc-ad-buffer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/pt/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Ferramentas e calculadoras precisas, gratuitas e de alta precisão online. Cada fórmula é verificada matematicamente e focada na privacidade.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Populares</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/pt/calculadora-amortizacao">Tabela de Amortização</a></li>
+            <li><a href="/pt/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/pt/calculadora-porcentagem">Calculadora de Porcentagem</a></li>
+            <li><a href="/pt/calculadora-margem-lucro">Margem de Lucro</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/temperature">Conversor de Temperatura</a></li>
+            <li><a href="/pt/currency">Conversor de Moedas</a></li>
+            <li><a href="/pt/length">Conversor de Comprimento</a></li>
+            <li><a href="/pt/weight-mass">Peso e Massa</a></li>
+            <li><a href="/pt/volume-capacity">Volume e Capacidade</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Informações e Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/about">Sobre o OmniConverter</a></li>
+            <li><a href="/pt/contact">Contato e Suporte</a></li>
+            <li><a href="/pt/privacy-policy">Política de Privacidade</a></li>
+            <li><a href="/pt/terms">Termos de Uso</a></li>
+            <li><a href="/pt/sitemap">Mapa do Site</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Todos os direitos reservados. Cálculos para fins informativos.</span>
+        <span>Plataforma independente de utilitários digitais de precisão.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menu de navegação";
+    const closeLbl = "Fechar menu de navegação";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

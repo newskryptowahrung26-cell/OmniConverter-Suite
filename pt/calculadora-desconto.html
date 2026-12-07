@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Desconto e Preço Promocional, Percentual e Sucessivo | OmniConverter</title>
+  <meta name="description" content="Calculadora gratuita de desconto e preço final. Calcule descontos percentuais, valores fixos, descontos sucessivos (20% + 10% = 28%) e imposto opcional.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/pt/calculadora-desconto">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/discount-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-descuento">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/rabatt-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-desconto">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/discount-calculator">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de Desconto e Preço Promocional",
+  "url": "https://www.omniconverter.co.uk/pt/calculadora-desconto",
+  "description": "Calculadora gratuita de desconto e preço final. Calcule descontos percentuais, valores fixos, descontos sucessivos (20% + 10% = 28%) e imposto opcional.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "pt-BR",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://www.omniconverter.co.uk/pt/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculadoras Financeiras",
+      "item": "https://www.omniconverter.co.uk/pt/calculadora-porcentagem"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Calculadora de Desconto",
+      "item": "https://www.omniconverter.co.uk/pt/calculadora-desconto"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Como calcular um desconto percentual?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiplique o preço original pelo percentual dividido por 100 e subtraia do preço original: Preço Final = Original × (1 − Desconto% / 100)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Por que 20% mais 10% extra dá 28% e não 30%?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Porque o segundo desconto incide sobre o preço já reduzido: 100 × 0,80 × 0,90 = 72, gerando economia real de 28%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como descobrir o percentual de desconto pelo preço original e promocional?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divida a economia (Original − Promocional) pelo preço original e multiplique por 100."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como funciona o desconto em valor fixo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Subtrai-se o valor fixo do preço original e divide-se esse desconto pelo preço original × 100 para achar o percentual efetivo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O imposto é calculado antes ou depois do desconto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Em geral o desconto reduz primeiro o valor tributável; esta calculadora aplica o imposto opcional após o desconto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Descontos de 0% e 100% são aceitos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. 0% mantém o preço e 100% zera o preço promocional. Valores fora de 0–100% são rejeitados."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "E se o preço promocional for maior que o original?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Isso representa acréscimo, não desconto, sendo rejeitado no modo de desconto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mudar o símbolo da moeda altera a conta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não, altera apenas o símbolo exibido mantendo exatamente os mesmos cálculos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como a calculadora evita erros de centavos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mantém precisão interna total e arredonda apenas na exibição final para 2 casas decimais."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qual a diferença entre desconto e margem de lucro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Desconto reduz o preço para o comprador; margem mede o lucro bruto do vendedor sobre o preço de venda."
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .oc-calc-shell { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .oc-breadcrumb { font-size: 0.88rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero-h1 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); margin: 0 0 0.6rem; line-height: 1.2; color: var(--oc-text, #0f172a); }
+    .oc-hero-intro { font-size: 1.03rem; color: var(--oc-muted, #334155); margin: 0 0 1.4rem; max-width: 78ch; line-height: 1.6; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.4rem; box-shadow: 0 8px 24px rgba(15,23,42,0.06); margin-bottom: 1.5rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.86rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.62rem 0.78rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.96rem; background: var(--oc-input-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1rem 0; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.68rem 1.35rem; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+    .oc-btn-secondary { background: transparent; color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.65rem 1.1rem; font-weight: 600; font-size: 0.92rem; cursor: pointer; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.9rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.79rem; color: var(--oc-muted, #475569); margin-bottom: 0.28rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.12rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section h3 { font-size: 1.1rem; margin: 1.1rem 0 0.45rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul, .oc-content-section ol { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/pt/" class="oc-brand" aria-label="OmniConverter Início">
+        <img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegação Principal">
+        <a href="/pt/calculadora-hipoteca" class="oc-nav-item">Finanças</a>
+        <a href="/pt/calculadora-imc" class="oc-nav-item">Saúde</a>
+        <a href="/pt/calculadora-porcentagem" class="oc-nav-item">Matemática</a>
+        <a href="/pt/calculadora-metros-quadrados" class="oc-nav-item">Construção</a>
+        <a href="/pt/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/pt/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <a href="/de/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Auf Deutsch wechseln">DE</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar ferramentas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar ferramentas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegação móvel" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/pt/" class="oc-mobile-nav-link">Início</a>
+        <a href="/pt/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/pt/blog" class="oc-mobile-nav-link">Guias e Blog</a>
+        <a href="/pt/sitemap.html" class="oc-mobile-nav-link">Diretório de Ferramentas</a>
+      </div>
+    </nav>
+  </header>
+  <main class="oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/pt/">Início</a><span>/</span>
+        <a href="/pt/calculadoras-financeiras">Calculadoras Financeiras</a><span>/</span>
+        <span aria-current="page">Calculadora de Desconto</span>
+      </nav>
+      <h1 class="oc-hero-h1">Calculadora de Desconto e Preço Promocional</h1>
+      <p class="oc-hero-intro">Calcule preços promocionais, economia total, descontos sucessivos reais (como 20% + 10% extra = 28% efetivo) e imposto opcional aplicado após o desconto.</p>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <section class="oc-tool-card" aria-label="Calculadora de Desconto e Preço Promocional">
+      <div id="discError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field"><label for="discMode">Modo de desconto</label>
+          <select id="discMode">
+            <option value="pct" selected>Preço original + % de desconto</option>
+            <option value="sale">Preço original + Preço promocional → Achar %</option>
+            <option value="fixed">Preço original + Desconto fixo</option>
+            <option value="seq">Descontos sucessivos (1º % + 2º %)</option>
+          </select>
+        </div>
+        <div class="oc-field"><label for="dOrig">Preço original</label><input type="text" inputmode="decimal" id="dOrig" value="100"></div>
+        <div class="oc-field" id="dPctWrap"><label for="dPct">Percentual de desconto (%)</label><input type="text" inputmode="decimal" id="dPct" value="20"></div>
+        <div class="oc-field" id="dSaleWrap" style="display:none;"><label for="dSale">Preço promocional final</label><input type="text" inputmode="decimal" id="dSale" value="75"></div>
+        <div class="oc-field" id="dFixedWrap" style="display:none;"><label for="dFixed">Valor de desconto fixo</label><input type="text" inputmode="decimal" id="dFixed" value="15"></div>
+        <div class="oc-field" id="dPct2Wrap" style="display:none;"><label for="dPct2">Segundo desconto sucessivo (%)</label><input type="text" inputmode="decimal" id="dPct2" value="10"></div>
+        <div class="oc-field"><label for="dTax">Imposto opcional (%) — Após desconto</label><input type="text" inputmode="decimal" id="dTax" value="0"></div>
+        <div class="oc-field"><label for="dCurr">Moeda</label>
+          <select id="dCurr"><option value="$" selected>$ (USD)</option><option value="€">€ (EUR)</option><option value="£">£ (GBP)</option><option value="R$">R$ (BRL)</option></select>
+        </div>
+      </div>
+      <div class="oc-actions">
+        <button type="button" id="discCalcBtn" class="oc-btn-primary">Calcular desconto</button>
+        <button type="button" id="discResetBtn" class="oc-btn-secondary">Redefinir</button>
+      </div>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box primary"><div class="oc-result-label">Preço promocional (sem imposto)</div><div class="oc-result-value" id="dResSale" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Economia total (desconto)</div><div class="oc-result-value" id="dResSaved" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Desconto efetivo %</div><div class="oc-result-value" id="dResPct" data-raw="0">0%</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Imposto opcional</div><div class="oc-result-value" id="dResTax" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Preço final com imposto</div><div class="oc-result-value" id="dResFinal" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Fórmula e cálculo</div><div class="oc-result-value" id="dResForm" style="font-size:0.86rem;">—</div></div>
+      </div>
+      <p class="oc-disclaimer">Os valores monetários são arredondados de forma consistente para 2 casas decimais na exibição. O imposto opcional é aplicado após o desconto; verifique as regras fiscais locais.</p>
+    </section>
+    <script>
+      (function () {
+        const MSG = {"errInvalid":"Insira números válidos não negativos. O percentual deve ficar entre 0 e 100%, o preço promocional ou desconto fixo não pode superar o preço original e o preço original deve ser > 0."};
+        function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+        function fmtMoney(sym, n) { const r = round2(n); return (r < 0 ? '-' : '') + sym + Math.abs(r).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function updateVis() {
+          const m = document.getElementById('discMode').value;
+          document.getElementById('dPctWrap').style.display = (m === 'pct' || m === 'seq') ? 'flex' : 'none';
+          document.getElementById('dSaleWrap').style.display = m === 'sale' ? 'flex' : 'none';
+          document.getElementById('dFixedWrap').style.display = m === 'fixed' ? 'flex' : 'none';
+          document.getElementById('dPct2Wrap').style.display = m === 'seq' ? 'flex' : 'none';
+        }
+        function setVal(id, txt, raw) { const el = document.getElementById(id); el.textContent = txt; if (raw !== undefined) el.dataset.raw = String(raw); }
+        function calc() {
+          const errEl = document.getElementById('discError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const mode = document.getElementById('discMode').value;
+          const sym = document.getElementById('dCurr').value;
+          const rawOrig = document.getElementById('dOrig').value.trim();
+          const rawTax = document.getElementById('dTax').value.trim();
+          if (rawOrig === '' || rawTax === '') { errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return; }
+          const orig = Number(rawOrig), taxPct = Number(rawTax);
+          if (!Number.isFinite(orig) || orig <= 0 || orig > 1e12 || !Number.isFinite(taxPct) || taxPct < 0 || taxPct > 100) {
+            errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return;
+          }
+          let sale = 0, saved = 0, effPct = 0, formula = '';
+          if (mode === 'pct') {
+            const rawP = document.getElementById('dPct').value.trim();
+            const p = Number(rawP);
+            if (rawP === '' || !Number.isFinite(p) || p < 0 || p > 100) { errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return; }
+            saved = orig * (p / 100);
+            sale = orig - saved;
+            effPct = p;
+            formula = orig + ' × (1 − ' + p + '/100) = ' + round2(sale).toFixed(2);
+          } else if (mode === 'sale') {
+            const rawS = document.getElementById('dSale').value.trim();
+            const s = Number(rawS);
+            if (rawS === '' || !Number.isFinite(s) || s < 0 || s > orig) { errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return; }
+            sale = s;
+            saved = orig - sale;
+            effPct = (saved / orig) * 100;
+            formula = '((' + orig + ' − ' + sale + ') / ' + orig + ') × 100 = ' + effPct.toFixed(2) + '%';
+          } else if (mode === 'fixed') {
+            const rawF = document.getElementById('dFixed').value.trim();
+            const f = Number(rawF);
+            if (rawF === '' || !Number.isFinite(f) || f < 0 || f > orig) { errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return; }
+            saved = f;
+            sale = orig - f;
+            effPct = (saved / orig) * 100;
+            formula = orig + ' − ' + f + ' = ' + round2(sale).toFixed(2);
+          } else {
+            const rawP1 = document.getElementById('dPct').value.trim();
+            const rawP2 = document.getElementById('dPct2').value.trim();
+            const p1 = Number(rawP1), p2 = Number(rawP2);
+            if (rawP1 === '' || rawP2 === '' || !Number.isFinite(p1) || p1 < 0 || p1 > 100 || !Number.isFinite(p2) || p2 < 0 || p2 > 100) {
+              errEl.textContent = MSG.errInvalid; errEl.classList.add('visible'); return;
+            }
+            const factor = (1 - p1 / 100) * (1 - p2 / 100);
+            sale = orig * factor;
+            saved = orig - sale;
+            effPct = (1 - factor) * 100;
+            formula = orig + ' × ' + (1 - p1 / 100).toFixed(2) + ' × ' + (1 - p2 / 100).toFixed(2) + ' = ' + round2(sale).toFixed(2);
+          }
+          const taxAmt = sale * (taxPct / 100);
+          const finalTotal = sale + taxAmt;
+          setVal('dResSale', fmtMoney(sym, sale), round2(sale));
+          setVal('dResSaved', fmtMoney(sym, saved), round2(saved));
+          setVal('dResPct', round2(effPct).toFixed(2).replace(/\.?0+$/, '') + '%', round2(effPct));
+          setVal('dResTax', fmtMoney(sym, taxAmt), round2(taxAmt));
+          setVal('dResFinal', fmtMoney(sym, finalTotal), round2(finalTotal));
+          setVal('dResForm', formula);
+        }
+        document.getElementById('discMode').addEventListener('change', () => { updateVis(); calc(); });
+        document.getElementById('dCurr').addEventListener('change', calc);
+        document.getElementById('discCalcBtn').addEventListener('click', calc);
+        document.getElementById('discResetBtn').addEventListener('click', () => {
+          document.getElementById('discMode').value = 'pct';
+          document.getElementById('dOrig').value = '100';
+          document.getElementById('dPct').value = '20';
+          document.getElementById('dSale').value = '75';
+          document.getElementById('dFixed').value = '15';
+          document.getElementById('dPct2').value = '10';
+          document.getElementById('dTax').value = '0';
+          updateVis(); calc();
+        });
+        updateVis(); calc();
+      })();
+    </script>
+      <article class="oc2-card">
+
+<section class="oc-content-section">
+  <h2>Como funcionam descontos percentuais, fixos e sucessivos</h2>
+  <p>Um <strong>desconto</strong> reduz o preço original de um produto por percentual ou valor fixo. Esta Calculadora de Desconto reúne quatro modos, percentual, reverso pelo preço promocional, valor fixo e descontos sucessivos, mais imposto opcional aplicado após o desconto.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Por que descontos sucessivos nunca devem ser somados</h2>
+  <p>Um erro muito comum em promoções do tipo "20% de desconto + 10% extra" é somar 20% + 10% e esperar 30%. Na matemática financeira, descontos sucessivos são <strong>multiplicativos</strong>: o segundo desconto incide sobre o valor já reduzido pelo primeiro.</p>
+  <p>Em um produto de 100, 20% de desconto reduzem o preço para 80. Os 10% extras sobre 80 descontam mais 8, resultando no preço final de <strong>72</strong>, economia real de 28, ou <strong>28% efetivos</strong>. A ordem não altera o resultado: <code>100 × 0,80 × 0,90 = 100 × 0,90 × 0,80 = 72</code>.</p>
+  <h3>Exemplos práticos em todos os modos</h3>
+  <ul>
+    <li><strong>Desconto percentual:</strong> 100 com 25% = 75 (economia 25); 50% = 50; 0% = 100; 100% = 0.</li>
+    <li><strong>A partir do preço promocional:</strong> Original 100, promocional 75 → economia 25, desconto efetivo 25%.</li>
+    <li><strong>Desconto fixo:</strong> Original 100 menos 15 = 85 (15% efetivo).</li>
+    <li><strong>Descontos sucessivos:</strong> Original 100 com 20% + 10% = 72 (28% efetivo).</li>
+    <li><strong>Desconto antes do imposto opcional:</strong> Sobre 100 com 20% (80) e 8% de imposto opcional após o desconto, o imposto é 6,40 e o preço final com imposto é <strong>86,40</strong>.</li>
+  </ul>
+  <h3>Imposto opcional, erros comuns e limitações</h3>
+  <p>Como impostos variam entre países e estados, o imposto é totalmente opcional (padrão 0%) e aplicado explicitamente após o desconto, exibindo separadamente o preço sem imposto e o total com imposto. Nunca some descontos sucessivos diretamente e divida sempre a economia pelo preço original.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Como comparar promoções reais, cupons fixos e descontos em cascata</h2>
+  <p>Lojas físicas e virtuais combinam diversos formatos de oferta: descontos percentuais, cupons de valor fixo, descontos extras para membros e liquidações acumuladas. A maneira mais segura de comparar duas promoções é converter ambas em dois números objetivos: o <strong>preço promocional final</strong> e o <strong>percentual efetivo de desconto</strong>. Em uma peça de 60, um cupom fixo de 15 reduz o valor para 45 (25% efetivo) e supera 20% de desconto (48). Já em um item de 120, o mesmo cupom de 15 resulta em 105 (12,5% efetivo), enquanto 20% derrubam o preço para 96, economizando 9 a mais.</p>
+  <p>Em liquidações sazonais e negociações comerciais B2B, descontos sucessivos (como 20% + 10% extra) são muito comuns. Como cada percentual incide sobre o valor já descontado, a taxa efetiva exata de dois descontos d₁% e d₂% é sempre <code>d₁ + d₂ − (d₁ × d₂ / 100)</code>. Para 20% e 10%, o resultado é <code>20 + 10 − 2 = 28%</code>: em uma compra de 250, você economiza 70 e paga 180, não 175.</p>
+  <h3>Como os descontos afetam o lucro bruto dos vendedores</h3>
+  <p>Para lojistas, conceder 20% de desconto reduz muito mais do que 20% do lucro bruto. Se um item custa 60 e normalmente é vendido a 100 (lucro bruto de 40 e margem de 40%), um desconto de 20% reduz o preço para 80 enquanto o custo continua em 60: o lucro bruto cai pela metade (para 20), exigindo o dobro de vendas em unidades para manter o mesmo ganho total. Usar esta Calculadora de Desconto junto à Calculadora de Margem e Markup ajuda a definir pisos seguros antes de qualquer campanha.</p>
+  <h3>Arredondamento financeiro seguro e imposto opcional transparente</h3>
+  <p>Com preços decimais como 19,99 ou 49,95, a calculadora mantém precisão interna completa e arredonda apenas na exibição final para duas casas decimais. Quando o imposto opcional (padrão 0%) é preenchido, ele é aplicado explicitamente após o desconto, mostrando separadamente o preço promocional sem imposto, o valor do imposto e o total final para conferência clara de notas e orçamentos.</p>
+  <h3>Checklist rápido antes de fechar qualquer compra ou orçamento</h3>
+  <ul>
+    <li><strong>Confirme o preço original:</strong> O percentual de economia deve sempre dividir o desconto pelo preço original.</li>
+    <li><strong>Use o modo sucessivo para cupons empilhados:</strong> Nunca some percentuais em cascata manualmente.</li>
+    <li><strong>Observe a ordem do imposto:</strong> Verifique se os tributos locais incidem sobre o valor líquido já descontado.</li>
+    <li><strong>Respeite os limites válidos:</strong> Descontos válidos ficam entre 0% e 100%, e o preço promocional não pode exceder o original.</li>
+  </ul>
+</section>
+
+<section class="oc-content-section">
+  <h2>Cenários práticos em compras, faturas e descontos comerciais B2B</h2>
+  <p>Além das promoções de varejo, o cálculo preciso de descontos faz parte da rotina de compras no atacado, assinaturas digitais e orçamentos profissionais. Em negociações B2B, são comuns descontos em cadeia como "15% + 10%" (15% comercial seguido de 10% por volume). Ao inserir 15% e 10% no modo de descontos sucessivos, a calculadora confirma imediatamente a taxa efetiva de 23,5% (preço final de 76,5% da tabela) sem erro manual.</p>
+  <h3>Referências rápidas para conferir valores no caixa</h3>
+  <ul>
+    <li><strong>10% de desconto:</strong> Desloque a vírgula uma casa à esquerda (10% de 84,50 = 8,45 de economia; preço final 76,05).</li>
+    <li><strong>25% de desconto:</strong> Divida o preço original por 4 (25% de 120 = 30 de economia; preço final 90).</li>
+    <li><strong>50% de desconto:</strong> Divida o preço original pela metade (50% de 79,90 = 39,95).</li>
+    <li><strong>20% + 10% sucessivo:</strong> Sempre equivale a 28% efetivos (0,80 × 0,90 = 0,72), economizando 28 a cada 100.</li>
+    <li><strong>30% + 20% sucessivo:</strong> Sempre equivale a 44% efetivos (0,70 × 0,80 = 0,56), economizando 44 a cada 100.</li>
+  </ul>
+  <h3>Como auditar notas fiscais e orçamentos com segurança</h3>
+  <p>Antes de fechar qualquer pedido com desconto, confirme três pontos: o preço original de referência está correto, descontos empilhados foram multiplicados em vez de somados e eventual imposto opcional foi calculado sobre o valor já descontado conforme a legislação local. Nossa ferramenta exibe separadamente preço promocional sem imposto, economia total, taxa efetiva, imposto opcional e total com imposto, com arredondamento financeiro consistente para duas casas decimais em qualquer moeda.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Ancoragem de preços, liquidações em etapas e precisão em orçamentos</h2>
+  <p>No varejo moderno, grandes percentuais de desconto costumam ser anunciados sobre preços sugeridos de tabela. Para tomar uma decisão inteligente, o que importa de fato é o preço final real depois de todos os cupons aplicáveis e eventuais tributos locais. Da mesma forma, em compras no atacado e contratos B2B, verificar se um desconto por pagamento antecipado incide sobre o valor já descontado evita divergências relevantes em pedidos recorrentes.</p>
+  <h3>Resumo das garantias de cálculo desta calculadora</h3>
+  <ul>
+    <li><strong>Lógica multiplicativa exata em descontos sucessivos:</strong> 20% + 10% sempre equivalem a 28% efetivos (72 sobre 100), nunca a 30%.</li>
+    <li><strong>Quatro modos completos no mesmo painel:</strong> Percentual, reverso pelo preço promocional, valor fixo e descontos sucessivos.</li>
+    <li><strong>Imposto opcional transparente:</strong> Padrão 0% e aplicado explicitamente após o desconto quando preenchido, com exibição separada antes e depois do imposto.</li>
+    <li><strong>Arredondamento financeiro seguro:</strong> Mantém precisão interna completa e arredonda apenas a exibição monetária para duas casas decimais.</li>
+    <li><strong>Validação rigorosa:</strong> Rejeita preços negativos, percentuais acima de 100%, preços promocionais maiores que o original e divisões por zero.</li>
+  </ul>
+  <p>Seja para conferir uma promoção online, comparar um cupom fixo contra um desconto percentual ou revisar um orçamento comercial, esta Calculadora de Desconto entrega resultados claros, consistentes e livres de erros em computadores e celulares.</p>
+</section>
+
+<section class="oc-content-section">
+  <h2>Resumo prático para compras pessoais, cupons e descontos comerciais</h2>
+  <p>Ao comparar um cupom de valor fixo com um desconto percentual ou dois descontos sucessivos em cascata, avalie sempre o preço promocional final antes e depois do imposto opcional. Nossa Calculadora de Desconto mantém precisão decimal completa nas etapas internas, evita o erro clássico de somar 20% + 10% em vez de multiplicar por 0,80 × 0,90 (28% efetivos) e exibe a fórmula exata aplicada.</p>
+  <p>Com validação rigorosa contra preços negativos, percentuais acima de 100%, preços promocionais maiores que o original e divisões por zero, você confere ofertas online, liquidações sazonais e orçamentos comerciais em segundos no computador ou celular, com arredondamento consistente para duas casas decimais em qualquer moeda selecionada.</p>
+  <p>Dessa forma, tanto consumidores quanto lojistas obtêm clareza total sobre a economia real e o preço final antes de concluir qualquer compra ou campanha promocional.</p>
+  <p>Sempre que precisar comparar um cupom de valor fixo contra um desconto percentual ou conferir se dois descontos empilhados realmente compensam, basta alternar entre os quatro modos desta Calculadora de Desconto. A ferramenta exibe lado a lado o preço promocional antes do imposto, a economia total, o percentual efetivo real, o imposto opcional aplicado após o desconto e o preço final ao consumidor. Com validação rigorosa contra valores negativos, percentuais acima de 100% e divisões por zero, além de arredondamento financeiro consistente em reais, dólares, euros ou libras, você audita recibos, carrinhos de compra e orçamentos comerciais com total confiança em qualquer dispositivo, economizando tempo e evitando erros de cálculo em promoções simples ou encadeadas. Tudo funciona instantaneamente no navegador com fórmulas transparentes e resultados consistentes para compras do dia a dia ou análises comerciais profissionais. Assim, você decide com segurança entre cupons fixos, percentuais únicos ou descontos sucessivos, acompanhando exatamente quanto economiza em cada operação sem surpresas no fechamento da compra, do orçamento ou da fatura comercial final.</p>
+</section>
+      </article>
+    
+
+<section class="oc-faq-section" id="faq"><h2>Perguntas Frequentes</h2><div class="oc-faq-list"><details class="oc-faq-item"><summary>Como calcular um desconto percentual?</summary><p>Multiplique o preço original pelo percentual dividido por 100 e subtraia do preço original: Preço Final = Original × (1 − Desconto% / 100).</p></details>
+<details class="oc-faq-item"><summary>Por que 20% mais 10% extra dá 28% e não 30%?</summary><p>Porque o segundo desconto incide sobre o preço já reduzido: 100 × 0,80 × 0,90 = 72, gerando economia real de 28%.</p></details>
+<details class="oc-faq-item"><summary>Como descobrir o percentual de desconto pelo preço original e promocional?</summary><p>Divida a economia (Original − Promocional) pelo preço original e multiplique por 100.</p></details>
+<details class="oc-faq-item"><summary>Como funciona o desconto em valor fixo?</summary><p>Subtrai-se o valor fixo do preço original e divide-se esse desconto pelo preço original × 100 para achar o percentual efetivo.</p></details>
+<details class="oc-faq-item"><summary>O imposto é calculado antes ou depois do desconto?</summary><p>Em geral o desconto reduz primeiro o valor tributável; esta calculadora aplica o imposto opcional após o desconto.</p></details>
+<details class="oc-faq-item"><summary>Descontos de 0% e 100% são aceitos?</summary><p>Sim. 0% mantém o preço e 100% zera o preço promocional. Valores fora de 0–100% são rejeitados.</p></details>
+<details class="oc-faq-item"><summary>E se o preço promocional for maior que o original?</summary><p>Isso representa acréscimo, não desconto, sendo rejeitado no modo de desconto.</p></details>
+<details class="oc-faq-item"><summary>Mudar o símbolo da moeda altera a conta?</summary><p>Não, altera apenas o símbolo exibido mantendo exatamente os mesmos cálculos.</p></details>
+<details class="oc-faq-item"><summary>Como a calculadora evita erros de centavos?</summary><p>Mantém precisão interna total e arredonda apenas na exibição final para 2 casas decimais.</p></details>
+<details class="oc-faq-item"><summary>Qual a diferença entre desconto e margem de lucro?</summary><p>Desconto reduz o preço para o comprador; margem mede o lucro bruto do vendedor sobre o preço de venda.</p></details></div></section>
+<section class="oc-related-section"><h2>Calculadoras Financeiras Relacionadas</h2><div class="oc-related-grid"><a class="oc-related-card" href="/pt/calculadora-margem-markup"><h3>Calculadora de Margem e Markup</h3><p>Calcule lucro bruto, margem %, markup % e preço de venda.</p></a>
+<a class="oc-related-card" href="/pt/calculadora-porcentagem"><h3>Calculadora de Porcentagem</h3><p>Calcule aumentos, reduções e proporções percentuais.</p></a>
+<a class="oc-related-card" href="/pt/calculadora-meta-poupanca"><h3>Calculadora de Meta de Poupança</h3><p>Planeje aportes mensais para atingir sua meta financeira.</p></a>
+<a class="oc-related-card" href="/pt/calculadora-cientifica"><h3>Calculadora Científica</h3><p>Cálculos matemáticos e financeiros precisos.</p></a></div></section>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/pt/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Ferramentas e calculadoras precisas, gratuitas e de alta precisão online. Cada fórmula é verificada matematicamente e focada na privacidade.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Populares</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/pt/calculadora-amortizacao">Tabela de Amortização</a></li>
+            <li><a href="/pt/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/pt/calculadora-porcentagem">Calculadora de Porcentagem</a></li>
+            <li><a href="/pt/calculadora-margem-lucro">Margem de Lucro</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/temperature">Conversor de Temperatura</a></li>
+            <li><a href="/pt/currency">Conversor de Moedas</a></li>
+            <li><a href="/pt/length">Conversor de Comprimento</a></li>
+            <li><a href="/pt/weight-mass">Peso e Massa</a></li>
+            <li><a href="/pt/volume-capacity">Volume e Capacidade</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Informações e Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/about">Sobre o OmniConverter</a></li>
+            <li><a href="/pt/contact">Contato e Suporte</a></li>
+            <li><a href="/pt/privacy-policy">Política de Privacidade</a></li>
+            <li><a href="/pt/terms">Termos de Uso</a></li>
+            <li><a href="/pt/sitemap">Mapa do Site</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Todos os direitos reservados. Cálculos para fins informativos.</span>
+        <span>Plataforma independente de utilitários digitais de precisão.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menu de navegação";
+    const closeLbl = "Fechar menu de navegação";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

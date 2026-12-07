@@ -1,0 +1,640 @@
+/**
+ * OmniConverter 2.0 — Shared VIP Theme Stylesheet
+ * -------------------------------------------------------------
+ * OmniCalculator-inspired modern design system:
+ * - Clean light-first palette (#ffffff cards, #f8fafc canvas, #0f172a / #334155 text)
+ * - Crisp borders (#e2e8f0), subtle elevation shadows, and brand indigo/blue accents (#4f46e5 / #2563eb)
+ * - Self-contained utility classes matching Tailwind subsets used across Batch 8.4/8.6
+ * - Universal responsive Header & Footer architecture
+ * - WCAG 2.1 AA accessible contrast & 48px touch targets
+ * - Complete isolation: zero external dependencies, 100% offline & local
+ */
+
+/* =============================================================
+   1. CSS VARIABLES & SYSTEM TOKENS
+   ============================================================= */
+:root {
+  --oc-bg-canvas: #f8fafc;
+  --oc-bg-surface: #ffffff;
+  --oc-bg-elevated: #f1f5f9;
+  --oc-bg-muted: #e2e8f0;
+
+  --oc-primary-50: #eef2ff;
+  --oc-primary-100: #e0e7ff;
+  --oc-primary-500: #6366f1;
+  --oc-primary-600: #4f46e5;
+  --oc-primary-700: #4338ca;
+  --oc-accent-blue: #2563eb;
+  --oc-accent-cyan: #06b6d4;
+  --oc-accent-emerald: #10b981;
+
+  --oc-text-main: #0f172a;
+  --oc-text-body: #334155;
+  --oc-text-muted: #64748b;
+  --oc-text-light: #94a3b8;
+
+  --oc-border-light: #f1f5f9;
+  --oc-border-default: #e2e8f0;
+  --oc-border-dark: #cbd5e1;
+
+  --oc-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --oc-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --oc-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+
+  --oc-radius-sm: 6px;
+  --oc-radius-md: 8px;
+  --oc-radius-lg: 12px;
+  --oc-radius-xl: 16px;
+  --oc-radius-full: 9999px;
+
+  --oc-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --oc-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* =============================================================
+   2. BASE RESET & ACCESSIBILITY
+   ============================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--oc-font-sans);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+}
+
+body {
+  margin: 0;
+  background-color: var(--oc-bg-canvas);
+  color: var(--oc-text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Focus outline for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--oc-primary-600);
+  outline-offset: 2px;
+}
+
+/* Accessible Skip Navigation Link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 10000;
+  background: var(--oc-primary-600);
+  color: #ffffff;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--oc-radius-md);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: top 0.15s ease;
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 12px;
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
+
+/* =============================================================
+   3. UNIVERSAL MODERN HEADER
+   ============================================================= */
+.oc-site-header {
+  background-color: var(--oc-bg-surface);
+  border-bottom: 1px solid var(--oc-border-default);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+}
+
+.oc-site-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.oc-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--oc-text-main);
+}
+
+.oc-brand-logo-img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+
+.oc-brand-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--oc-text-main);
+}
+
+.oc-site-nav {
+  display: none;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--oc-text-body);
+}
+
+@media (min-width: 768px) {
+  .oc-site-nav {
+    display: flex;
+  }
+}
+
+.oc-site-nav a {
+  text-decoration: none;
+  color: var(--oc-text-body);
+  transition: color 0.15s ease;
+}
+
+.oc-site-nav a:hover {
+  color: var(--oc-primary-600);
+}
+
+.oc-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.oc-header-search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--oc-bg-elevated);
+  border: 1px solid var(--oc-border-default);
+  border-radius: var(--oc-radius-md);
+  color: var(--oc-text-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 40px;
+}
+
+.oc-header-search-btn:hover {
+  background-color: var(--oc-border-default);
+  color: var(--oc-text-main);
+}
+
+/* =============================================================
+   4. UNIVERSAL MODERN FOOTER
+   ============================================================= */
+.oc-site-footer {
+  background-color: var(--oc-bg-surface);
+  border-top: 1px solid var(--oc-border-default);
+  margin-top: auto;
+  padding: 2.5rem 1.25rem 2rem;
+  color: var(--oc-text-muted);
+  font-size: 0.875rem;
+}
+
+.oc-site-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+}
+
+.oc-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  font-weight: 500;
+}
+
+.oc-footer-links a {
+  color: var(--oc-text-body);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.oc-footer-links a:hover {
+  color: var(--oc-primary-600);
+  text-decoration: underline;
+}
+
+.oc-footer-disclaimer {
+  max-width: 750px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--oc-text-light);
+}
+
+/* =============================================================
+   5. OMNICALCULATOR-STYLE INTERACTIVE CARDS & CALCULATORS
+   ============================================================= */
+.oc-calc-container,
+.calc-container {
+  background: var(--oc-bg-surface);
+  border: 1px solid var(--oc-border-default);
+  border-radius: var(--oc-radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--oc-shadow-md);
+}
+
+@media (min-width: 640px) {
+  .oc-calc-container,
+  .calc-container {
+    padding: 2rem;
+  }
+}
+
+.oc-input-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--oc-text-body);
+  margin-bottom: 0.4rem;
+}
+
+.oc-input-field,
+.input-field,
+.select-field {
+  width: 100%;
+  padding: 0.65rem 0.875rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--oc-text-main);
+  background-color: var(--oc-bg-surface);
+  border: 1px solid var(--oc-border-dark);
+  border-radius: var(--oc-radius-md);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  min-height: 44px;
+}
+
+.oc-input-field:focus,
+.input-field:focus,
+.select-field:focus {
+  border-color: var(--oc-primary-600);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  outline: none;
+}
+
+.oc-calc-btn-primary,
+.btn-convert {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--oc-primary-600);
+  border: 1px solid transparent;
+  border-radius: var(--oc-radius-md);
+  cursor: pointer;
+  box-shadow: var(--oc-shadow-sm);
+  transition: all 0.2s ease;
+  min-height: 48px;
+}
+
+.oc-calc-btn-primary:hover,
+.btn-convert:hover {
+  background-color: var(--oc-primary-700);
+  box-shadow: var(--oc-shadow-md);
+}
+
+.oc-result-card {
+  background: var(--oc-bg-surface);
+  border: 1px solid var(--oc-border-default);
+  border-radius: var(--oc-radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--oc-shadow-sm);
+}
+
+.oc-result-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--oc-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.oc-result-value,
+.oc-result-val {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--oc-primary-600);
+  line-height: 1.2;
+}
+
+.oc-math-steps {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--oc-border-default);
+  font-size: 0.875rem;
+  color: var(--oc-text-body);
+  line-height: 1.6;
+}
+
+/* =============================================================
+   6. SELF-CONTAINED UTILITY SUBSET (REPLACING TAILWIND)
+   ============================================================= */
+/* Containers & Widths */
+.max-w-6xl { max-width: 72rem; }
+.max-w-4xl { max-width: 56rem; }
+.max-w-2xl { max-width: 42rem; }
+.max-w-none { max-width: none; }
+.w-full { width: 100%; }
+.w-8 { width: 2rem; }
+.w-28 { width: 7rem; }
+.h-8 { height: 2rem; }
+.h-16 { height: 4rem; }
+.min-h-screen { min-height: 100vh; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+/* Display & Flexbox */
+.block { display: block; }
+.inline-block { display: inline-block; }
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.flex-1 { flex: 1 1 0%; }
+.flex-grow { flex-grow: 1; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+
+/* Grid */
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.col-span-3 { grid-column: span 3 / span 3; }
+.col-span-6 { grid-column: span 6 / span 6; }
+
+@media (min-width: 640px) {
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sm\:col-span-2 { grid-column: span 2 / span 2; }
+  .sm\:inline { display: inline; }
+  .sm\:p-8 { padding: 2rem; }
+  .sm\:text-xl { font-size: 1.25rem; }
+  .sm\:text-2xl { font-size: 1.5rem; }
+  .sm\:text-3xl { font-size: 1.875rem; }
+  .sm\:text-base { font-size: 1rem; }
+}
+
+@media (min-width: 768px) {
+  .md\:flex { display: flex; }
+  .md\:inline { display: inline; }
+  .md\:text-4xl { font-size: 2.25rem; }
+}
+
+/* Spacing: Gaps */
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+
+/* Margins */
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-8 { margin-bottom: 2rem; }
+.mb-10 { margin-bottom: 2.5rem; }
+.mb-12 { margin-bottom: 3rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-6 { margin-top: 1.5rem; }
+.mt-8 { margin-top: 2rem; }
+.mt-12 { margin-top: 3rem; }
+.my-4 { margin-top: 1rem; margin-bottom: 1rem; }
+.my-6 { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+.my-8 { margin-top: 2rem; margin-bottom: 2rem; }
+
+/* Paddings */
+.p-2 { padding: 0.5rem; }
+.p-3 { padding: 0.75rem; }
+.p-4 { padding: 1rem; }
+.p-5 { padding: 1.25rem; }
+.p-6 { padding: 1.5rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+.pt-1 { padding-top: 0.25rem; }
+.pt-4 { padding-top: 1rem; }
+.pt-6 { padding-top: 1.5rem; }
+.pt-8 { padding-top: 2rem; }
+.pt-10 { padding-top: 2.5rem; }
+.pb-5 { padding-bottom: 1.25rem; }
+.pl-6 { padding-left: 1.5rem; }
+
+/* Space-y & Space-x */
+.space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+.space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+.space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+.space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+.space-x-2 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.5rem; }
+
+/* Typography */
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.font-sans { font-family: var(--oc-font-sans); }
+.font-mono { font-family: var(--oc-font-mono); }
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.font-extrabold { font-weight: 800; }
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.uppercase { text-transform: uppercase; }
+.tracking-tight { letter-spacing: -0.025em; }
+.tracking-wider { letter-spacing: 0.05em; }
+.leading-relaxed { line-height: 1.625; }
+.list-disc { list-style-type: disc; }
+
+/* Slate Colors */
+.text-slate-400 { color: #94a3b8; }
+.text-slate-500 { color: #64748b; }
+.text-slate-600 { color: #475569; }
+.text-slate-700 { color: #334155; }
+.text-slate-800 { color: #1e293b; }
+.text-slate-900 { color: #0f172a; }
+.bg-slate-50 { background-color: #f8fafc; }
+.bg-slate-100 { background-color: #f1f5f9; }
+.border-slate-100 { border-color: #f1f5f9; }
+.border-slate-200 { border-color: #e2e8f0; }
+.border-slate-300 { border-color: #cbd5e1; }
+
+/* Indigo & Blue Colors */
+.text-indigo-600 { color: #4f46e5; }
+.text-blue-700 { color: #1d4ed8; }
+.text-blue-800 { color: #1e40af; }
+.bg-indigo-600 { background-color: #4f46e5; }
+.bg-blue-50 { background-color: #eff6ff; }
+.bg-blue-100 { background-color: #dbeafe; }
+.border-indigo-500 { border-color: #6366f1; }
+.border-blue-100 { border-color: #dbeafe; }
+
+/* Emerald / Green Colors */
+.text-emerald-600 { color: #059669; }
+.text-emerald-700 { color: #047857; }
+.text-emerald-800 { color: #065f46; }
+.bg-emerald-50 { background-color: #ecfdf5; }
+.border-emerald-100 { border-color: #d1fae5; }
+
+/* Amber / Orange Colors */
+.text-amber-600 { color: #d97706; }
+.text-amber-800 { color: #92400e; }
+.text-amber-900 { color: #78350f; }
+.bg-amber-50 { background-color: #fffbeb; }
+.bg-amber-50\/50 { background-color: rgba(255, 251, 235, 0.5); }
+.bg-amber-100 { background-color: #fef3c7; }
+.bg-amber-600 { background-color: #d97706; }
+.border-amber-200 { border-color: #fde68a; }
+.border-amber-500 { border-color: #f59e0b; }
+
+/* White / Neutral */
+.bg-white { background-color: #ffffff; }
+.text-white { color: #ffffff; }
+
+/* Borders & Radius */
+.border { border-width: 1px; border-style: solid; }
+.border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+.border-t { border-top-width: 1px; border-top-style: solid; }
+.border-l-4 { border-left-width: 4px; border-left-style: solid; }
+.rounded { border-radius: var(--oc-radius-sm); }
+.rounded-lg { border-radius: var(--oc-radius-md); }
+.rounded-xl { border-radius: var(--oc-radius-lg); }
+.rounded-full { border-radius: var(--oc-radius-full); }
+
+/* Shadows */
+.shadow-sm { box-shadow: var(--oc-shadow-sm); }
+.shadow { box-shadow: var(--oc-shadow-md); }
+
+/* Positioning & Layout Utilities */
+.sticky { position: sticky; }
+.top-0 { top: 0; }
+.z-30 { z-index: 30; }
+.z-50 { z-index: 50; }
+.overflow-hidden { overflow: hidden; }
+.hidden { display: none; }
+.object-contain { object-fit: contain; }
+
+/* Transitions & States */
+.transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.transition-colors { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+.duration-200 { transition-duration: 200ms; }
+.hover\:underline:hover { text-decoration: underline; }
+.hover\:text-indigo-600:hover { color: #4f46e5; }
+.hover\:text-blue-600:hover { color: #2563eb; }
+.hover\:bg-indigo-50:hover { background-color: #eef2ff; }
+.hover\:bg-slate-50:hover { background-color: #f8fafc; }
+.hover\:bg-amber-700:hover { background-color: #b45309; }
+
+/* Prose Styles for Content Sections */
+.prose {
+  color: var(--oc-text-body);
+  max-width: 65ch;
+  line-height: 1.75;
+}
+.prose h2 {
+  color: var(--oc-text-main);
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  line-height: 1.33;
+}
+.prose h3 {
+  color: var(--oc-text-main);
+  font-weight: 600;
+  font-size: 1.25rem;
+  margin-top: 1.6rem;
+  margin-bottom: 0.6rem;
+  line-height: 1.6;
+}
+.prose p {
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+}
+.prose ul {
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+  padding-left: 1.625em;
+  list-style-type: disc;
+}
+.prose li {
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+
+/* FAQ Accordion Styles */
+.oc-panel2-faq-item {
+  border-bottom: 1px solid var(--oc-border-default);
+  margin-bottom: 0.5rem;
+}
+.oc-panel2-faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--oc-text-main);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+.oc-panel2-faq-question:hover {
+  color: var(--oc-primary-600);
+}
+.oc-panel2-faq-answer {
+  padding-bottom: 1rem;
+  font-size: 0.9375rem;
+  color: var(--oc-text-body);
+  line-height: 1.6;
+  display: none;
+}

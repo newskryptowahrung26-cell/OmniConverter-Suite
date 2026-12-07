@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fraction Calculator: Add, Subtract & Simplify Fractions</title>
+  <meta name="description" content="Calculate fractions online with step-by-step solutions. Add, subtract, multiply, divide, and simplify proper and improper fractions instantly.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/fraction-calculator">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Fraction Calculator: Add, Subtract & Simplify Fractions",
+        "operatingSystem": "All",
+        "applicationCategory": "WebApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Calculate fractions online with step-by-step solutions. Add, subtract, multiply, divide, and simplify proper and improper fractions instantly."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.omniconverter.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Math",
+            "item": "https://www.omniconverter.co.uk/fraction-calculator"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="oc-bg-body">
+  <!-- Standard VIP Header Component -->
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <svg class="oc-brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 12c-2-2.5-4-4-6.5-4A4.5 4.5 0 1 0 1 12.5 4.5 4.5 0 0 0 5.5 17c2.5 0 4.5-1.5 6.5-4 2 2.5 4 4 6.5 4a4.5 4.5 0 1 0 4.5-4.5 4.5 4.5 0 0 0-4.5-4.5c-2.5 0-4.5 1.5-6.5 4z"></path>
+        </svg>
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/#finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/#health-calculators" class="oc-nav-item">Health</a>
+        <a href="/#math-calculators" class="oc-nav-item">Math</a>
+        <a href="/#construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/#converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="oc-calc-container">
+    <!-- Breadcrumb Navigation -->
+    <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/#calculators">Math & Algebra</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <span style="color:var(--vip-text-headline); font-weight:600;">Fraction Calculator</span>
+    </nav>
+
+    <!-- Header Section -->
+    <div class="oc-calc-header">
+      <h1 class="oc-calc-title">Fraction Calculator</h1>
+      <p class="oc-calc-desc">Calculate fractions online with step-by-step solutions. Add, subtract, multiply, divide, and simplify proper and improper fractions instantly.</p>
+    </div>
+
+    
+    <!-- Ad Slot 1: Top (8769430001) -->
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Advertisement</span>
+        <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="8769430001"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      </div>
+    </div>
+
+    <!-- Calculation Workspace -->
+    <div class="oc-calc-grid">
+      <div class="oc-calc-container" id="calculator-app" data-tool="fraction" data-loc="en">
+      
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 items-end">
+        <div>
+          <label class="oc-input-label">Numerator 1</label>
+          <input type="number" id="frac-n1" class="oc-input-field" value="3">
+        </div>
+        <div>
+          <label class="oc-input-label">Denominator 1</label>
+          <input type="number" id="frac-d1" class="oc-input-field" value="4">
+        </div>
+        <div>
+          <label class="oc-input-label">Operator</label>
+          <select id="frac-op" class="oc-input-field">
+            <option value="+">+</option>
+            <option value="-">&minus;</option>
+            <option value="*">&times;</option>
+            <option value="/">&divide;</option>
+          </select>
+        </div>
+        <div>
+          <label class="oc-input-label">Numerator 2</label>
+          <input type="number" id="frac-n2" class="oc-input-field" value="2">
+        </div>
+        <div>
+          <label class="oc-input-label">Denominator 2</label>
+          <input type="number" id="frac-d2" class="oc-input-field" value="5">
+        </div>
+      </div>
+      <div class="oc-calc-btn-row">
+        <button type="button" id="frac-calc-btn" class="oc-calc-btn-primary">Calculate Fraction</button>
+      </div>
+      <div class="oc-result-card">
+        <div class="oc-result-title">Simplified Result</div>
+        <div id="frac-result" class="oc-result-val">23 / 20</div>
+        <div id="frac-steps" class="oc-math-steps">
+            <div>Raw: 23/20 | Simplified: 23/20 | Mixed: 1 3/20 | Decimal: <strong>1.15</strong> (terminating)</div>
+          </div>
+      </div>
+    
+    </div>
+
+    <!-- In-Content Monetization Unit -->
+    
+
+    <!-- Educational & Formula Documentation -->
+    </div>
+
+    
+    <!-- Ad Slot 2: Mid Content (1078642244) -->
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Advertisement</span>
+        <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4766868021895107"
+           data-ad-slot="1078642244"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      </div>
+    </div>
+
+    <!-- Explanatory Content & FAQs -->
+    <article class="oc-panel2-article">
+      <h2>Comprehensive Fraction Mathematics and Step-by-Step Simplification</h2>
+      <p>Fractions represent proportional parts of a whole, defining ratios between two integer values known as the numerator and the denominator. While whole numbers allow straightforward counting, real-world measurements in construction, cooking, engineering, and financial analysis require fractional precision. The OmniConverter fraction calculator provides an automated mathematical engine capable of performing fundamental operations on proper fractions, improper fractions, and mixed numbers while delivering instant step-by-step simplification, greatest common divisor analysis, and decimal equivalents.</p>
+      <p>Mastering fraction arithmetic involves understanding why direct numerator addition fails without equalizing denominators, how cross-cancellation streamlines multiplication, and why division transforms into reciprocal multiplication. Our calculator handles these procedures dynamically in your browser, providing verified mathematical results for students, educators, carpenters, and technical analysts.</p>
+
+      <h2>Anatomy of Fractions: Proper, Improper, and Mixed Numbers</h2>
+      <p>Every standard fraction consists of three core components: the numerator (top number indicating parts held), the fraction bar or vinculum (representing mathematical division), and the denominator (bottom number indicating total equal parts into which the whole is divided). Fractions are categorized into three primary structural types:</p>
+      <ul>
+        <li><strong>Proper Fractions:</strong> Fractions where the numerator is strictly smaller than the denominator (e.g., $3/4$, $5/8$). Proper fractions always represent values strictly between zero and one.</li>
+        <li><strong>Improper Fractions:</strong> Fractions where the numerator is greater than or equal to the denominator (e.g., $7/4$, $9/5$). Improper fractions represent quantities equal to or greater than one and can be converted into mixed numbers.</li>
+        <li><strong>Mixed Numbers:</strong> Numerical representations combining a non-zero integer with a proper fraction (e.g., $1\;3/4$, $2\;1/5$). Mixed numbers provide intuitive communication for physical measurements, such as $2\;1/2$ inches of timber.</li>
+        <li><a href="/gcf-and-lcm" style="color: #2563eb; text-decoration: none; font-weight: 500;">GCF and LCM Calculator — Calculate greatest common factors and common denominators</a></li>
+</ul>
+
+      <h2>The Four Fundamental Fraction Arithmetic Operations</h2>
+      <p>Calculating fractions requires adhering to specialized arithmetic algorithms depending on the chosen operator:</p>
+      <ul>
+        <li><strong>Addition ($+$):</strong> Fractions cannot be added directly unless they share a common denominator. When denominators differ ($d_1 \ne d_2$), the calculator determines the Least Common Multiple (LCM) or cross-multiplies to establish a common denominator:
+          $\frac{n_1}{d_1} + \frac{n_2}{d_2} = \frac{n_1 \cdot d_2 + n_2 \cdot d_1}{d_1 \cdot d_2}$
+        </li>
+        <li><strong>Subtraction ($- $):</strong> Similar to addition, subtraction requires common denominators before subtracting the numerators:
+          $\frac{n_1}{d_1} - \frac{n_2}{d_2} = \frac{n_1 \cdot d_2 - n_2 \cdot d_1}{d_1 \cdot d_2}$
+        </li>
+        <li><strong>Multiplication ($\times$):</strong> Multiplying fractions is direct. Multiply the numerators together to form the new numerator, and multiply the denominators together to form the new denominator:
+          $\frac{n_1}{d_1} \times \frac{n_2}{d_2} = \frac{n_1 \cdot n_2}{d_1 \cdot d_2}$
+        </li>
+        <li><strong>Division ($\div$):</strong> Dividing by a fraction is mathematically identical to multiplying by its reciprocal (inverting the second fraction):
+          $\frac{n_1}{d_1} \div \frac{n_2}{d_2} = \frac{n_1}{d_1} \times \frac{d_2}{n_2} = \frac{n_1 \cdot d_2}{d_1 \cdot n_2}$
+        </li>
+      </ul>
+
+      <h2>Reduction, Greatest Common Divisor, and Decimal Conversion</h2>
+      <p>Once a raw calculation is complete, presenting the fraction in lowest terms requires simplification. A fraction is in simplest form when its numerator and denominator are coprime, meaning they share no common integer factors other than $1$. To simplify, our calculator computes the Greatest Common Divisor (GCD) using the Euclidean algorithm and divides both terms by this factor:</p>
+      $\text{Simplified Numerator} = \frac{N}{\text{GCD}(N, D)}, \quad \text{Simplified Denominator} = \frac{D}{\text{GCD}(N, D)}$
+      <p>If the resulting simplified fraction is improper ($N > D$), the engine extracts the integer quotient to form a mixed number:</p>
+      $\text{Whole Part} = \lfloor N / D \rfloor, \quad \text{Remainder} = N \pmod D$
+      <p>Furthermore, evaluating $N / D$ as a floating-point division yields the exact decimal equivalent rounded to four decimal places, bridging the gap between fractional fractions and metric or digital measurement tools.</p>
+
+      <h2>Verified Step-by-Step Worked Examples</h2>
+      <p>To verify the mathematical accuracy of the OmniConverter fraction engine, examine the following step-by-step solutions for each operator:</p>
+      <ol>
+        <li><strong>Fraction Addition:</strong> Calculate $\frac{3}{4} + \frac{2}{5}$.
+          <ul>
+            <li>Common Denominator: $4 \times 5 = 20$.</li>
+            <li>Convert Numerators: $3 \times 5 = 15$, and $2 \times 4 = 8$.</li>
+            <li>Sum Numerators: $15 + 8 = 23$.</li>
+            <li>Raw Fraction: $23/20$.</li>
+            <li>GCD(23, 20) is $1$, so simplified is $23/20$.</li>
+            <li>Mixed Number: $1\;3/20$.</li>
+            <li>Decimal Equivalent: $1.1500$.</li>
+          </ul>
+        </li>
+        <li><strong>Fraction Subtraction:</strong> Calculate $\frac{5}{6} - \frac{1}{4}$.
+          <ul>
+            <li>Common Denominator: $6 \times 4 = 24$ (or LCM $12$).</li>
+            <li>Cross-multiply: $5 \times 4 - 1 \times 6 = 20 - 6 = 14$.</li>
+            <li>Raw Fraction: $14/24$.</li>
+            <li>GCD(14, 24) is $2$. Divide by $2$: $7/12$.</li>
+            <li>Decimal Equivalent: $0.5833$.</li>
+          </ul>
+        </li>
+        <li><strong>Fraction Multiplication:</strong> Calculate $\frac{2}{3} \times \frac{9}{10}$.
+          <ul>
+            <li>Multiply Numerators: $2 \times 9 = 18$.</li>
+            <li>Multiply Denominators: $3 \times 10 = 30$.</li>
+            <li>Raw Fraction: $18/30$.</li>
+            <li>GCD(18, 30) is $6$. Divide by $6$: $3/5$.</li>
+            <li>Decimal Equivalent: $0.6000$.</li>
+          </ul>
+        </li>
+        <li><strong>Fraction Division:</strong> Calculate $\frac{7}{8} \div \frac{3}{4}$.
+          <ul>
+            <li>Invert Second Fraction: $4/3$.</li>
+            <li>Multiply: $7 \times 4 = 28$, and $8 \times 3 = 24$.</li>
+            <li>Raw Fraction: $28/24$.</li>
+            <li>GCD(28, 24) is $4$. Divide by $4$: $7/6$.</li>
+            <li>Mixed Number: $1\;1/6$.</li>
+            <li>Decimal Equivalent: $1.1667$.</li>
+          </ul>
+        </li>
+      </ol>
+      <p>These verified examples demonstrate how our engine simplifies every fractional operation cleanly into raw, reduced, mixed, and decimal formats. By maintaining complete arithmetic clarity, users can follow every transitional reduction without computational ambiguity.</p>
+      <p>Whether calculating recipe scaling in culinary planning or dimensioning carpentry cuts on job sites, these step-by-step methods ensure precision and prevent waste. Exploring both fractional and decimal formats equips you with actionable numbers for any practical scenario.</p>
+
+      <div class="mt-8 pt-8 border-t border-slate-200">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
+        <div class="space-y-4">
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Why can't you add fractions by adding the numerators and denominators directly?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Adding fractions directly (such as 1/2 + 1/2 = 2/4) violates basic proportional logic because the denominator defines the size of each slice. You cannot combine quantities without converting them into equal slice sizes through a common denominator.
+            </div>
+          </div>
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>Why can a fraction denominator never be zero?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              The denominator represents how many equal parts make up a whole. Dividing an object into zero parts is physical and mathematical impossibility. Division by zero has no valid algebraic definition and is considered undefined.
+            </div>
+          </div>
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>How do you convert an improper fraction into a mixed number?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              Divide the numerator by the denominator. The whole number quotient becomes the integer part, the remainder becomes the new numerator, and the original denominator stays the same (for example, 7/4 becomes 1 with a remainder of 3, or 1 3/4).
+            </div>
+          </div>
+          <div class="oc-panel2-faq-item">
+            <button type="button" class="oc-panel2-faq-question">
+              <span>What is the fastest way to divide one fraction by another?</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="oc-panel2-faq-answer">
+              The fastest method is to invert the second fraction (swap its numerator and denominator to get its reciprocal) and then multiply the numerators and denominators straight across.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200">
+        <h4 class="text-sm font-semibold uppercase text-slate-500 tracking-wider">Related Mathematical & Conversion Calculators</h4>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <a href="/scientific-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Scientific Calculator</a>
+          <a href="/percentage-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Percentage Calculator</a>
+          <a href="/length" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Length Converter</a>
+          <a href="/weight-mass" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Weight & Mass Converter</a>
+        </div>
+      </div>
+    
+          <p class="mt-4 text-sm text-slate-600">For ratio simplification and proportion solving, try our <a href="/ratio-calculator" class="text-primary-600 hover:underline font-medium">Ratio Calculator</a>, or find all integer divisors and prime factors using the <a href="/factor-calculator" class="text-primary-600 hover:underline font-medium">Factor Calculator</a>.</p>
+</article>
+  </main>
+
+  <!-- Standard VIP Footer Component -->
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <div class="oc-footer-brand-title">OmniConverter 2.0</div>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Page Scripts (Protected Calculators Engine & UI) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+  <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+  <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+  <script src="/assets/calculators-engine.js"></script>
+  <script src="/assets/calculators-ui.js"></script>
+  <script src="/assets/omni-search.js" defer></script>
+</body>
+</html>

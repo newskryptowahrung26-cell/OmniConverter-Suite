@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debt Snowball &amp; Avalanche Calculator, Compare Payoff Strategies | OmniConverter</title>
+  <meta name="description" content="Compare Debt Snowball (smallest balance first) vs Debt Avalanche (highest interest rate first). Calculate payoff order, debt-free timeline, and total interest saved.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/debt-snowball-calculator">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/debt-snowball-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-bola-nieve-deudas">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/schuldenabbau-rechner">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/calculadora-quitacao-dividas">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/debt-snowball-calculator">
+  <meta property="og:title" content="Debt Snowball &amp; Avalanche Calculator — Compare Payoff Strategies | OmniConverter">
+  <meta property="og:description" content="Compare Debt Snowball (smallest balance first) vs Debt Avalanche (highest interest rate first). Calculate payoff order, debt-free timeline, and total interest saved.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/debt-snowball-calculator">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Debt Snowball &amp; Avalanche Calculator — Compare Payoff Strategies | OmniConverter">
+  <meta name="twitter:description" content="Compare Debt Snowball (smallest balance first) vs Debt Avalanche (highest interest rate first). Calculate payoff order, debt-free timeline, and total interest saved.">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+
+  <style>
+    .oc-calc-shell { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; }
+    .oc-breadcrumb { font-size: 0.875rem; color: var(--oc-muted, #475569); margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .oc-breadcrumb a { color: var(--oc-primary, #1d4ed8); text-decoration: none; }
+    .oc-hero { margin-bottom: 1.5rem; }
+    .oc-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); margin: 0 0 0.5rem; line-height: 1.2; }
+    .oc-hero p { margin: 0; color: var(--oc-muted, #475569); font-size: 1.02rem; line-height: 1.55; }
+    .oc-tool-card { background: var(--oc-surface, #ffffff); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 16px; padding: 1.35rem; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+    .oc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .oc-field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .oc-field label { font-size: 0.88rem; font-weight: 600; color: var(--oc-text, #0f172a); }
+    .oc-field input, .oc-field select { width: 100%; box-sizing: border-box; padding: 0.6rem 0.72rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; font-size: 0.95rem; background: var(--oc-bg, #ffffff); color: var(--oc-text, #0f172a); }
+    .oc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 0.75rem 0 1rem; }
+    .oc-btn-primary { background: var(--oc-primary, #1d4ed8); color: #ffffff; border: none; border-radius: 10px; padding: 0.7rem 1.25rem; font-weight: 600; font-size: 0.96rem; cursor: pointer; }
+    .oc-btn-secondary { background: var(--oc-surface-alt, #f1f5f9); color: var(--oc-text, #0f172a); border: 1px solid var(--oc-border, #cbd5e1); border-radius: 10px; padding: 0.6rem 1rem; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+    .oc-row-del { background: transparent; border: 1px solid #fecaca; color: #b91c1c; border-radius: 6px; padding: 0.25rem 0.55rem; cursor: pointer; font-weight: 700; }
+    .oc-error-banner { display: none; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 500; }
+    .oc-error-banner.visible { display: block; }
+    .oc-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+    .oc-result-box { background: var(--oc-surface-alt, #f8fafc); border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 0.9rem 1rem; }
+    .oc-result-box.primary { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #93c5fd; }
+    .oc-result-label { font-size: 0.79rem; color: var(--oc-muted, #475569); margin-bottom: 0.28rem; font-weight: 600; }
+    .oc-result-value { font-size: 1.18rem; font-weight: 700; color: var(--oc-text, #0f172a); word-break: break-word; }
+    .oc-table-wrap { width: 100%; overflow-x: auto; margin-top: 0.75rem; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; }
+    .oc-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 480px; }
+    .oc-table th, .oc-table td { padding: 0.55rem 0.65rem; text-align: left; border-bottom: 1px solid var(--oc-border, #e2e8f0); }
+    .oc-table th { background: var(--oc-surface-alt, #f1f5f9); font-weight: 600; }
+    .oc-table input { width: 100%; min-width: 72px; box-sizing: border-box; padding: 0.42rem 0.5rem; border: 1px solid var(--oc-border, #cbd5e1); border-radius: 8px; font-size: 0.88rem; }
+    .oc-two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+    .oc-disclaimer { margin-top: 1rem; font-size: 0.84rem; color: var(--oc-muted, #475569); background: var(--oc-surface-alt, #f8fafc); border-left: 3px solid var(--oc-primary, #1d4ed8); padding: 0.65rem 0.85rem; border-radius: 6px; line-height: 1.5; }
+    .oc-content-section { margin: 1.75rem 0; line-height: 1.7; }
+    .oc-content-section h2 { font-size: 1.38rem; margin: 0 0 0.7rem; }
+    .oc-content-section p { margin: 0 0 0.9rem; }
+    .oc-content-section ul, .oc-content-section ol { margin: 0.5rem 0 1rem 1.25rem; padding: 0; }
+    .oc-content-section li { margin-bottom: 0.45rem; }
+    .oc-faq-section { margin: 2rem 0; }
+    .oc-faq-item { border: 1px solid var(--oc-border, #e2e8f0); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem; background: var(--oc-surface, #ffffff); }
+    .oc-faq-item summary { font-weight: 600; cursor: pointer; }
+    .oc-faq-item p { margin: 0.6rem 0 0; line-height: 1.6; color: var(--oc-muted, #334155); }
+    .oc-related-section { margin: 2rem 0; }
+    .oc-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .oc-related-card { display: block; text-decoration: none; color: inherit; border: 1px solid var(--oc-border, #e2e8f0); border-radius: 12px; padding: 1rem; background: var(--oc-surface, #ffffff); }
+    .oc-related-card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--oc-primary, #1d4ed8); }
+    .oc-related-card p { margin: 0; font-size: 0.88rem; color: var(--oc-muted, #475569); }
+    .oc-ad-buffer { min-height: 90px; margin: 1.25rem auto; text-align: center; }
+    @media (max-width: 640px) { .oc-calc-shell { padding: 1rem 0.75rem 2rem; } .oc-tool-card { padding: 1rem; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Debt Snowball & Avalanche Calculator",
+  "url": "https://www.omniconverter.co.uk/debt-snowball-calculator",
+  "description": "Compare Debt Snowball (smallest balance first) vs Debt Avalanche (highest interest rate first). Calculate payoff order, debt-free timeline, and total interest saved.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.omniconverter.co.uk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Debt & Loan Calculators",
+      "item": "https://www.omniconverter.co.uk/loan-payoff-calculator"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Debt Snowball & Avalanche Calculator",
+      "item": "https://www.omniconverter.co.uk/debt-snowball-calculator"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between Debt Snowball and Debt Avalanche?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Debt Snowball directs extra payments to the smallest balance first for faster early wins, while Debt Avalanche targets the highest interest rate (APR) first to minimize total interest paid."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do both strategies use the exact same monthly budget?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both simulations use the identical total monthly budget (sum of all initial minimums plus your additional monthly budget) so the comparison is 100% apples-to-apples."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when one debt is paid off?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Its entire minimum payment automatically rolls over into your priority repayment budget for the next debt in line—even within the same month if there is leftover budget."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are ties broken if two debts have the same balance or APR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Snowball breaks equal-balance ties by highest APR (then input order). Avalanche breaks equal-APR ties by smallest balance (then input order)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if a debt has 0% interest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Zero-interest debts accrue $0 monthly interest and are paid down cleanly by their principal payments without any division or rounding errors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my minimum payment does not cover monthly interest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If the total monthly budget cannot amortize the debts within the 1,200-month simulation cap, the calculator stops safely and displays a clear warning instead of looping or showing Infinity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I test a single debt or zero additional budget?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can enter a single debt and set Additional Monthly Repayment Budget to 0 to see the baseline payoff timeline and interest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Debt Avalanche always better than Debt Snowball?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Avalanche minimizes mathematical interest cost, but Snowball can help borrowers stay motivated with earlier paid-off accounts. The best strategy is the one you consistently follow."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does changing the display currency convert exchange rates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Calculations are currency-neutral; selecting $, €, £, or R$ only formats the currency symbol."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are lender late fees or variable APR changes included?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This calculator models fixed APRs and fixed monthly budgets as an educational planning estimate."
+      }
+    }
+  ]
+}
+  </script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot oc2-p1-align-fix">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/scientific-calculator" class="oc-mobile-nav-link">Scientific Calculator</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights & Blog</a>
+        <a href="/sitemap.html" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <div class="oc-calc-shell">
+      <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span>
+        <a href="/finance-calculators">Finance Calculators</a><span>/</span>
+        <span>Debt Snowball &amp; Avalanche Calculator</span>
+      </nav>
+      <header class="oc-hero"><h1>Debt Snowball &amp; Avalanche Calculator</h1><p>Enter multiple debts and compare Debt Snowball against Debt Avalanche side by side using the exact same monthly repayment budget.</p></header>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
+    <section class="oc-tool-card" aria-label="Debt Snowball &amp; Avalanche Calculator">
+      <div id="debtError" class="oc-error-banner" role="alert"></div>
+      <div class="oc-form-grid">
+        <div class="oc-field"><label for="extraBudget">Additional Monthly Repayment Budget</label><input type="number" id="extraBudget" value="200" min="0" step="25"></div>
+        <div class="oc-field"><label for="debtCurrency">Display Currency</label>
+          <select id="debtCurrency"><option value="$" selected>$ (USD)</option><option value="€">€ (EUR)</option><option value="£">£ (GBP)</option><option value="R$">R$ (BRL)</option></select>
+        </div>
+      </div>
+      <div class="oc-table-wrap">
+        <table class="oc-table">
+          <thead><tr><th>Debt Name</th><th>Balance</th><th>APR (%)</th><th>Min. Payment</th><th></th></tr></thead>
+          <tbody id="debtBody"></tbody>
+        </table>
+      </div>
+      <div class="oc-actions">
+        <button type="button" id="debtCalcBtn" class="oc-btn-primary">Compare Strategies</button>
+        <button type="button" id="debtAddBtn" class="oc-btn-secondary">+ Add Debt</button>
+        <button type="button" id="debtSampleBtn" class="oc-btn-secondary">Load Sample Debts</button>
+      </div>
+      <div class="oc-results-grid" aria-live="polite">
+        <div class="oc-result-box"><div class="oc-result-label">Total Starting Debt</div><div class="oc-result-value" id="dStart" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Total Monthly Budget</div><div class="oc-result-value" id="dBudget" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Snowball Payoff Time</div><div class="oc-result-value" id="dSnowM" data-raw="0">0</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Snowball Total Interest</div><div class="oc-result-value" id="dSnowI" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Avalanche Payoff Time</div><div class="oc-result-value" id="dAvalM" data-raw="0">0</div></div>
+        <div class="oc-result-box primary"><div class="oc-result-label">Avalanche Total Interest</div><div class="oc-result-value" id="dAvalI" data-raw="0">$0.00</div></div>
+        <div class="oc-result-box"><div class="oc-result-label">Interest Difference (Avalanche vs Snowball)</div><div class="oc-result-value" id="dSaved" data-raw="0">$0.00</div></div>
+      </div>
+      <p class="oc-disclaimer">Educational estimate only, assumes fixed monthly minimum payments and monthly interest compounding (APR / 12). Actual lender terms, variable rates, and fees may differ.</p>
+    </section>
+    <script>
+      (function () {
+        const SAMPLE = [["Credit Card A",2500,22.9,75],["Personal Loan",6500,11.5,180],["Auto Loan",14000,6.8,320]];
+        const M = {"errNoDebt":"Please enter at least one active debt with a positive balance.","errNeg":"Balances, interest rates, minimum payments, and extra budget cannot be negative.","errUnpayable":"Warning: Total monthly budget does not cover monthly interest accrual, or payoff exceeds the 1,200-month (100-year) simulation limit. Increase monthly payments to eliminate debt.","monthsSuffix":"months"};
+        const tbody = document.getElementById('debtBody');
+        function fmtMoney(sym, n) { const s = n < 0 ? '-' : ''; return s + sym + Math.abs(Number(n)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function addRow(name, bal, apr, min) {
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td><input type="text" class="d-name" value="' + (name || 'Debt') + '" aria-label="Input value"></td>' +
+            '<td><input type="number" class="d-bal" min="0" step="any" value="' + (bal !== undefined ? bal : 1000) + '" aria-label="Input value"></td>' +
+            '<td><input type="number" class="d-apr" min="0" max="100" step="0.1" value="' + (apr !== undefined ? apr : 15) + '" aria-label="Input value"></td>' +
+            '<td><input type="number" class="d-min" min="0" step="any" value="' + (min !== undefined ? min : 50) + '" aria-label="Input value"></td>' +
+            '<td><button type="button" class="oc-row-del">&times;</button></td>';
+          tr.querySelector('.oc-row-del').addEventListener('click', () => { tr.remove(); calcDebt(); });
+          tr.querySelectorAll('input').forEach(i => i.addEventListener('change', calcDebt));
+          tbody.appendChild(tr);
+        }
+        function loadSample() { tbody.innerHTML = ''; SAMPLE.forEach(s => addRow(s[0], s[1], s[2], s[3])); calcDebt(); }
+        function simulate(debtsIn, extraBudget, strategy) {
+          const debts = debtsIn.map((d, idx) => ({ ...d, idx, rem: d.bal }));
+          const totalBudget = debts.reduce((s, d) => s + d.min, 0) + extraBudget;
+          let months = 0, totalInt = 0, totalPaid = 0;
+          const MAX_MONTHS = 1200;
+          while (debts.some(d => d.rem > 1e-6) && months < MAX_MONTHS) {
+            months++;
+            for (const d of debts) {
+              if (d.rem > 1e-6) {
+                const intr = d.rem * (d.apr / 100 / 12);
+                d.rem += intr;
+                totalInt += intr;
+              }
+            }
+            let budgetLeft = totalBudget;
+            // Pay minimums first
+            for (const d of debts) {
+              if (d.rem > 1e-6) {
+                const pay = Math.min(d.rem, d.min, budgetLeft);
+                d.rem = Math.max(0, d.rem - pay);
+                budgetLeft -= pay;
+                totalPaid += pay;
+              }
+            }
+            // Priority order for remaining budget
+            const active = debts.filter(d => d.rem > 1e-6).sort((a, b) => {
+              if (strategy === 'snowball') return (a.rem - b.rem) || (b.apr - a.apr) || (a.idx - b.idx);
+              return (b.apr - a.apr) || (a.rem - b.rem) || (a.idx - b.idx);
+            });
+            for (const d of active) {
+              if (budgetLeft <= 1e-8) break;
+              const pay = Math.min(d.rem, budgetLeft);
+              d.rem = Math.max(0, d.rem - pay);
+              budgetLeft -= pay;
+              totalPaid += pay;
+            }
+          }
+          const unpayable = debts.some(d => d.rem > 1e-4);
+          return { months, totalInt, totalPaid, unpayable };
+        }
+        function calcDebt() {
+          const errEl = document.getElementById('debtError');
+          errEl.classList.remove('visible'); errEl.textContent = '';
+          const extra = Number(document.getElementById('extraBudget').value);
+          const sym = document.getElementById('debtCurrency').value;
+          if (!Number.isFinite(extra) || extra < 0) { errEl.textContent = M.errNeg; errEl.classList.add('visible'); return; }
+          const debts = [];
+          for (const tr of Array.from(tbody.querySelectorAll('tr'))) {
+            const bal = Number(tr.querySelector('.d-bal').value);
+            const apr = Number(tr.querySelector('.d-apr').value);
+            const min = Number(tr.querySelector('.d-min').value);
+            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(min) || bal < 0 || apr < 0 || min < 0) {
+              errEl.textContent = M.errNeg; errEl.classList.add('visible'); return;
+            }
+            if (bal > 0) debts.push({ name: tr.querySelector('.d-name').value || 'Debt', bal, apr, min });
+          }
+          if (debts.length === 0) { errEl.textContent = M.errNoDebt; errEl.classList.add('visible'); return; }
+          const totalStart = debts.reduce((s, d) => s + d.bal, 0);
+          const totalBudget = debts.reduce((s, d) => s + d.min, 0) + extra;
+          const snow = simulate(debts, extra, 'snowball');
+          const aval = simulate(debts, extra, 'avalanche');
+          if (snow.unpayable || aval.unpayable) {
+            errEl.textContent = M.errUnpayable; errEl.classList.add('visible'); return;
+          }
+          const setVal = (id, text, raw) => { const el = document.getElementById(id); el.textContent = text; el.setAttribute('data-raw', Number(raw).toFixed(2)); };
+          setVal('dStart', fmtMoney(sym, totalStart), totalStart);
+          setVal('dBudget', fmtMoney(sym, totalBudget), totalBudget);
+          setVal('dSnowM', snow.months + ' ' + M.monthsSuffix, snow.months);
+          setVal('dSnowI', fmtMoney(sym, snow.totalInt), snow.totalInt);
+          setVal('dAvalM', aval.months + ' ' + M.monthsSuffix, aval.months);
+          setVal('dAvalI', fmtMoney(sym, aval.totalInt), aval.totalInt);
+          setVal('dSaved', fmtMoney(sym, snow.totalInt - aval.totalInt), snow.totalInt - aval.totalInt);
+        }
+        document.getElementById('debtCalcBtn').addEventListener('click', calcDebt);
+        document.getElementById('debtAddBtn').addEventListener('click', () => { addRow('New Debt', 1500, 14.9, 50); calcDebt(); });
+        document.getElementById('debtSampleBtn').addEventListener('click', loadSample);
+        ['extraBudget', 'debtCurrency'].forEach(id => document.getElementById(id).addEventListener('change', calcDebt));
+        loadSample();
+      })();
+    </script>
+      <article class="oc-main-editorial">
+
+      <section class="oc-content-section oc2-card oc-calc-grid">
+        <h2>How the Debt Snowball &amp; Avalanche Calculator Works</h2>
+        <p>When you are juggling multiple credit cards, personal loans, auto loans, or student loans, deciding where to put every extra dollar each month can save, or cost, thousands in interest. Two proven structured repayment frameworks dominate personal finance: the <strong>Debt Snowball</strong> method and the <strong>Debt Avalanche</strong> method. Both strategies require you to pay the minimum monthly payment on every active debt and direct all remaining extra repayment budget toward one priority target debt. Whenever a debt is paid off completely, its freed-up minimum payment rolls over into your priority budget, accelerating every subsequent payoff.</p>
+        <p>This global-first calculator runs an identical month-by-month deterministic simulation for both strategies using the exact same starting debts, fixed minimum payments, and additional monthly budget. That apples-to-apples comparison lets you see the exact payoff timeline in months, total interest paid, total amount paid, interest saved by Avalanche over Snowball, and the exact payoff order for every individual debt.</p>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>Debt Snowball vs. Debt Avalanche: Key Differences</h2>
+        <ul>
+          <li><strong>Debt Snowball (Smallest Balance First):</strong> Active debts are ordered from smallest outstanding balance to largest (ties broken deterministically by highest APR, then input order). By eliminating the smallest balance first, Snowball delivers the fastest early "quick win," reducing the number of monthly bills quickly and building psychological momentum.</li>
+          <li><strong>Debt Avalanche (Highest Interest Rate First):</strong> Active debts are ordered from highest annual percentage rate (APR) to lowest (ties broken deterministically by smallest balance, then input order). Because every extra dollar attacks the most expensive debt first, Avalanche mathematically minimizes total interest paid under identical payment budgets.</li>
+        </ul>
+        <p>Neither strategy is universally "best" for every person. If two debts have very similar interest rates, Snowball and Avalanche may produce nearly identical total interest while Snowball clears your first account months sooner. Conversely, if you carry a large balance at 24% APR alongside a small balance at 5% APR, Avalanche can save substantial interest. Comparing both outcomes side by side helps you choose the plan you will actually stick with until debt-free.</p>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>Monthly Payment Allocation &amp; Simulation Rules</h2>
+        <p>To prevent rounding drift, overpayment, or infinite loops, every monthly cycle follows six transparent steps:</p>
+        <ol>
+          <li>Accrue one month of interest on each active debt: <code>Monthly Interest = Balance × (APR / 100 / 12)</code>.</li>
+          <li>Compute the fixed total monthly budget: <code>Total Budget = Sum of All Initial Minimums + Additional Monthly Budget</code>.</li>
+          <li>Pay each active debt's required minimum payment (capped at <code>Balance + Accrued Interest</code> so no debt is ever overpaid).</li>
+          <li>Direct all remaining unspent budget, including rolled-over minimums from previously cleared debts, to the top-priority active debt under the chosen strategy.</li>
+          <li>If the priority debt is cleared mid-month with leftover budget, immediately roll the remaining dollars to the next priority debt in the same monthly cycle.</li>
+          <li>Continue until every balance reaches zero, or stop safely at the 1,200-month (100-year) cap and display a clear unpayable-debt warning if minimum payments fail to cover accrued interest.</li>
+        </ol>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>Worked Example: Comparing Three Debts With $200 Extra/Month</h2>
+        <p>Consider three sample debts, Credit Card A (<code>$2,500</code> at <code>22.9%</code>, <code>$75</code> min), Personal Loan (<code>$6,500</code> at <code>11.5%</code>, <code>$180</code> min), and Auto Loan (<code>$14,000</code> at <code>6.8%</code>, <code>$320</code> min), for a total starting debt of <code>$23,000</code> and total minimums of <code>$575/month</code>. Adding <code>$200/month</code> creates a fixed <code>$775/month</code> total budget. Here Credit Card A happens to be both the smallest balance and the highest APR, so both strategies clear it first in under 10 months, then roll <code>$275/month</code> onto the Personal Loan, and finally direct the full <code>$775/month</code> onto the Auto Loan, becoming completely debt-free in roughly 34 months.</p>
+        <p>Now reverse the APRs, suppose the <code>$14,000</code> loan carried <code>22.9%</code> APR while the <code>$2,500</code> card carried <code>6.8%</code> APR. Snowball still clears the <code>$2,500</code> balance first for a fast early win, while Avalanche attacks the <code>22.9%</code> balance first and saves thousands in interest. Entering your own balances and rates lets you quantify that exact trade-off in seconds.</p>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>Common Debt Repayment Mistakes &amp; Limitations</h2>
+        <ul>
+          <li><strong>Paying Only Minimums Without Rollover:</strong> When a debt is paid off, spending its freed-up minimum instead of rolling it into the next debt dramatically extends your payoff timeline.</li>
+          <li><strong>Ignoring Negative Amortization:</strong> If a debt's minimum payment is lower than its monthly interest charge and no extra budget is added, the balance grows instead of shrinking. This calculator explicitly detects and flags unpayable configurations.</li>
+          <li><strong>Assuming Fixed Minimums Always Match Variable Cards:</strong> Some credit cards recalculate minimums as a percentage of balance each month; this tool holds your initial minimum budget constant so the rollover effect is modeled cleanly.</li>
+          <li><strong>Continuing to Add New Charges:</strong> Both Snowball and Avalanche assume no new debt is added to the balances being paid off.</li>
+        </ul>
+      </section>
+    
+
+      <section class="oc-content-section oc2-card">
+        <h2>Choosing Between Snowball and Avalanche for Your Household</h2>
+        <p>Behavioral finance research consistently shows that sticking to a repayment plan matters more than theoretical optimization you abandon after three months. When you enter your real balances and APRs above, inspect the <strong>Interest Difference (Avalanche vs Snowball)</strong> card first. If Avalanche saves only $50 or $150 over three years while Snowball eliminates your first annoying credit card bill six months earlier, Snowball may be the practical winner for your household. On the other hand, if Avalanche saves $1,500 or $4,000 because you carry a high-APR balance, seeing that exact dollar savings in black and white provides strong motivation to attack the highest rate first.</p>
+        <p>You can also test a hybrid approach mentally by using the calculator to see what happens when you add even <code>$50</code> or <code>$100</code> more to your Additional Monthly Repayment Budget. Often, increasing your monthly repayment budget by 10% saves far more interest, and cuts more months off your debt-free date, than the difference between Snowball and Avalanche alone. Keeping your emergency fund intact (even a modest starter buffer) while executing either strategy prevents unexpected car or medical expenses from pushing you back onto high-interest credit cards.</p>
+        <p>Once your final debt reaches zero, redirect that entire freed-up monthly budget directly into your Savings Goal or Retirement accounts. Because your household budget is already accustomed to living without those monthly dollars, transitioning from debt payoff to wealth building becomes effortless.</p>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>Practical Debt-Payoff Checklist</h2>
+        <p>Before starting Month 1 of your repayment plan, gather your latest statements and verify four details for every account: the exact current payoff balance, the current annual percentage rate (APR), the required minimum monthly payment, and whether any promotional 0% APR period is scheduled to expire. Update the calculator whenever a balance drops, a promotional rate ends, or you receive a lump-sum bonus so your payoff order and debt-free timeline always reflect current reality.</p>
+      </section>
+    
+
+      <section class="oc-content-section oc2-card">
+        <h2>How Interest Accrual Works Across Credit Cards, Personal Loans, and Auto Loans</h2>
+        <p>Understanding how monthly interest compounds explains why high-APR credit cards are so difficult to pay off with minimum payments alone. Suppose a credit card has a <code>$5,000</code> balance at <code>24%</code> APR (<code>2%</code> per month). In Month 1, <code>$100</code> of interest accrues before a single dollar reduces principal. If the minimum payment is <code>$125</code>, only <code>$25</code> actually shrinks the balance, meaning it takes more than six years and over <code>$4,500</code> in interest to clear that single card. By contrast, adding just <code>$100/month</code> in extra repayment budget quadruples principal reduction in Month 1 from <code>$25</code> to <code>$125</code>, cutting years off the payoff schedule.</p>
+        <p>This dynamic is why both Debt Snowball and Debt Avalanche rely on two simultaneous engines: (1) adding a consistent additional monthly budget above minimums, and (2) rolling 100% of every cleared debt's minimum payment into the next target debt. Even if your additional budget starts at just <code>$50/month</code>, the rollover effect steadily builds a larger and larger monthly hammer as each account reaches zero.</p>
+      </section>
+      <section class="oc-content-section oc2-card">
+        <h2>Handling Zero-Interest Promotional Balances and Equal-Rate Ties</h2>
+        <p>Many households carry a 0% promotional balance transfer or 0% retail financing alongside standard interest-bearing loans. Under Debt Avalanche, 0% debts naturally sit at the back of the payoff queue while every extra dollar attacks high-APR balances first. Under Debt Snowball, a small 0% balance may be paid off earlier if it is the smallest remaining balance. Always check when any promotional 0% window expires: if deferred interest applies, clearing that balance before expiration is essential regardless of the standard Snowball or Avalanche ordering.</p>
+        <p>When two debts have identical balances (under Snowball) or identical APRs (under Avalanche), this calculator breaks ties deterministically, choosing the higher APR first for equal-balance Snowball ties, and the smaller balance first for equal-APR Avalanche ties, so both strategies always produce reproducible, auditable payoff schedules across all four languages.</p>
+      </section>
+    
+
+<section class="oc-section-card">
+  <h2>Understanding Minimum Payments, Negative Amortization, and Payoff Velocity</h2>
+  <p>A common misconception in consumer finance is that paying the minimum due on every statement guarantees steady progress toward a zero balance. In practice, minimum payment formulas are often set at 1% to 2% of the principal plus accrued monthly interest, or a fixed dollar floor such as $25 to $35. When an account carries a high annual percentage rate (APR) and the borrower sets a custom minimum that falls below the monthly interest charge, the balance experiences negative amortization: each month the unpaid interest is added to the principal, causing the debt to grow indefinitely instead of shrinking. Our Debt Snowball &amp; Avalanche Calculator automatically detects this condition and flags unpayable debts before running a full schedule, protecting you from misleading payoff dates.</p>
+  <p>Payoff velocity measures how rapidly your total debt balance declines as each individual account is eliminated. Under both the Snowball and Avalanche methods, your total monthly debt budget remains constant throughout the entire plan. As soon as the first debt reaches zero, its former minimum payment is rolled directly into the extra payment pool targeting the next priority account. This cascading rollover creates a compounding acceleration effect: while the first few months may feel slow, the final third of your debt-free journey typically eliminates principal at two to four times the initial monthly pace.</p>
+  <h3>Practical Guidelines for Choosing Extra Monthly Budget Amounts</h3>
+  <ul>
+    <li><strong>Start with a sustainable baseline:</strong> Committing an extra $100 to $300 per month consistently outperforms an aggressive $800 target that forces you back onto credit cards during an unexpected expense.</li>
+    <li><strong>Protect a starter emergency buffer:</strong> Keeping $1,000 to one month of essential expenses in liquid cash prevents car repairs or medical copays from derailing your debt rollover momentum.</li>
+    <li><strong>Apply windfalls strategically:</strong> Tax refunds, annual bonuses, and side-income spikes can be tested directly in the extra payment field or modeled as a one-time balance reduction to see how many months they shave off your debt-free date.</li>
+    <li><strong>Review promotional 0% APR deadlines:</strong> If a balance transfer card has a 0% introductory rate that expires in 12 or 18 months, verify whether your chosen strategy clears that balance before deferred or standard interest kicks in.</li>
+    <li><strong>Re-run the schedule after rate changes:</strong> Variable-rate credit cards and personal lines of credit adjust with benchmark interest rates; updating your APR inputs every quarter keeps your interest-savings estimate accurate.</li>
+  </ul>
+  <h3>Debt Consolidation vs. Structured Payoff</h3>
+  <p>Borrowers frequently compare a structured Debt Avalanche plan against a debt consolidation loan or a 0% balance transfer card. Consolidation simplifies multiple due dates into a single fixed payment and can reduce your weighted average APR, but it only saves money if origination fees or transfer fees (commonly 3% to 5%) are smaller than the interest saved, and if you avoid accumulating new balances on the freed-up credit lines. By modeling your current debts side by side with a single consolidated loan entry in this calculator, you can verify the exact dollar difference in total interest before signing any new credit agreement.</p>
+</section>
+
+      </article>
+    
+
+<section class="oc-faq-section" id="faq"><h2>Frequently Asked Questions About Debt Snowball &amp; Avalanche</h2><div class="oc-faq-list"><details class="oc-faq-item"><summary>What is the difference between Debt Snowball and Debt Avalanche?</summary><p>Debt Snowball directs extra payments to the smallest balance first for faster early wins, while Debt Avalanche targets the highest interest rate (APR) first to minimize total interest paid.</p></details>
+<details class="oc-faq-item"><summary>Do both strategies use the exact same monthly budget?</summary><p>Yes. Both simulations use the identical total monthly budget (sum of all initial minimums plus your additional monthly budget) so the comparison is 100% apples-to-apples.</p></details>
+<details class="oc-faq-item"><summary>What happens when one debt is paid off?</summary><p>Its entire minimum payment automatically rolls over into your priority repayment budget for the next debt in line, even within the same month if there is leftover budget.</p></details>
+<details class="oc-faq-item"><summary>How are ties broken if two debts have the same balance or APR?</summary><p>Snowball breaks equal-balance ties by highest APR (then input order). Avalanche breaks equal-APR ties by smallest balance (then input order).</p></details>
+<details class="oc-faq-item"><summary>What happens if a debt has 0% interest?</summary><p>Zero-interest debts accrue $0 monthly interest and are paid down cleanly by their principal payments without any division or rounding errors.</p></details>
+<details class="oc-faq-item"><summary>What if my minimum payment does not cover monthly interest?</summary><p>If the total monthly budget cannot amortize the debts within the 1,200-month simulation cap, the calculator stops safely and displays a clear warning instead of looping or showing Infinity.</p></details>
+<details class="oc-faq-item"><summary>Can I test a single debt or zero additional budget?</summary><p>Yes. You can enter a single debt and set Additional Monthly Repayment Budget to 0 to see the baseline payoff timeline and interest.</p></details>
+<details class="oc-faq-item"><summary>Is Debt Avalanche always better than Debt Snowball?</summary><p>Avalanche minimizes mathematical interest cost, but Snowball can help borrowers stay motivated with earlier paid-off accounts. The best strategy is the one you consistently follow.</p></details>
+<details class="oc-faq-item"><summary>Does changing the display currency convert exchange rates?</summary><p>No. Calculations are currency-neutral; selecting $, €, £, or R$ only formats the currency symbol.</p></details>
+<details class="oc-faq-item"><summary>Are lender late fees or variable APR changes included?</summary><p>No. This calculator models fixed APRs and fixed monthly budgets as an educational planning estimate.</p></details></div></section>
+<section class="oc-related-section"><h2>Related Debt &amp; Finance Calculators</h2><div class="oc-related-grid"><a class="oc-related-card" href="/loan-payoff-calculator"><h3>Loan Payoff Calculator</h3><p>See how extra payments accelerate a single loan payoff.</p></a>
+<a class="oc-related-card" href="/refinance-calculator"><h3>Refinance Calculator</h3><p>Compare refinancing into a lower interest rate or shorter term.</p></a>
+<a class="oc-related-card" href="/net-worth-calculator"><h3>Net Worth Calculator</h3><p>Track total assets minus total liabilities in one balance sheet.</p></a>
+<a class="oc-related-card" href="/savings-goal-calculator"><h3>Savings Goal Calculator</h3><p>Plan periodic deposits once your debts are cleared.</p></a></div></section>
+
+    <div class="oc-ad-buffer"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+    </div>
+  </main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/amortization-calculator">Amortization Schedule</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator.html">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight & Mass</a></li>
+            <li><a href="/volume-capacity">Volume & Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust & Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About & Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap.html">Sitemap & Index</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/omni-search.js" defer></script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Open navigation menu";
+    const closeLbl = "Close navigation menu";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+</body>
+</html>

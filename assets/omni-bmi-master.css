@@ -1,0 +1,350 @@
+/* ==========================================================================
+   OmniConverter 2.0 — Unified Non-Homepage BMI Master Design System (Phase C)
+   Approved Reference: bmi-calculator.html / phase69-master-bmi-unified-redesign/
+   ========================================================================== */
+
+:root {
+  --oc-bg: #f8fafc;
+  --oc-surface: #ffffff;
+  --oc-surface-alt: #f1f5f9;
+  --oc-border: #e2e8f0;
+  --oc-border-strong: #cbd5e1;
+  --oc-ink: #0f172a;
+  --oc-ink-muted: #475569;
+  --oc-accent: #4f46e5;
+  --oc-accent-hover: #4338ca;
+  --oc-accent-soft: #eef2ff;
+  --oc-radius-sm: 8px;
+  --oc-radius-md: 12px;
+  --oc-radius-lg: 16px;
+  --oc-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --oc-shadow-md: 0 10px 25px rgba(15, 23, 42, 0.06);
+  --oc-max-width: 1200px;
+}
+
+/* Base Canvas */
+html, body {
+  background-color: var(--oc-bg) !important;
+  color: var(--oc-ink) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Unified Header & Footer */
+header.oc-header {
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--oc-border) !important;
+  box-shadow: var(--oc-shadow-sm);
+}
+
+footer.oc-footer, footer {
+  background: var(--oc-surface) !important;
+  border-top: 1px solid var(--oc-border) !important;
+  color: var(--oc-ink-muted) !important;
+}
+
+/* Unified Main Container */
+main#main-content,
+main.oc-calc-main,
+main.oc-calc-container,
+main.insights-main,
+main.article-main {
+  max-width: var(--oc-max-width);
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3.5rem;
+  box-sizing: border-box;
+}
+
+/* Typography & Hierarchy */
+main h1 {
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: var(--oc-ink);
+  margin-bottom: 0.75rem;
+}
+
+main h2 {
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--oc-ink);
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+main h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--oc-ink);
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Breadcrumbs */
+.oc-breadcrumb, .breadcrumb, nav[aria-label="Breadcrumb"] {
+  font-size: 0.875rem;
+  color: var(--oc-ink-muted);
+  margin-bottom: 1rem;
+}
+
+.oc-breadcrumb a, .breadcrumb a, nav[aria-label="Breadcrumb"] a {
+  color: var(--oc-accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.oc-breadcrumb a:hover, .breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* Calculator & Converter Workspaces */
+main .oc-calc-workspace,
+main .calculator-card,
+main .calc-container,
+main .converter-card,
+main .converter-box,
+main .calc-card {
+  background: var(--oc-surface) !important;
+  border: 1px solid var(--oc-border) !important;
+  border-radius: var(--oc-radius-lg) !important;
+  box-shadow: var(--oc-shadow-md) !important;
+  padding: 1.75rem;
+  margin: 1.5rem 0;
+}
+
+main .result-box,
+main .result-card,
+main .calc-result,
+main .oc-result-panel {
+  background: var(--oc-surface-alt) !important;
+  border: 1px solid var(--oc-border) !important;
+  border-radius: var(--oc-radius-md) !important;
+  padding: 1.25rem;
+}
+
+/* Form Controls */
+main input[type="number"],
+main input[type="text"],
+main input[type="email"],
+main input[type="search"],
+main select,
+main textarea {
+  border: 1px solid var(--oc-border-strong) !important;
+  border-radius: var(--oc-radius-md) !important;
+  background: var(--oc-surface) !important;
+  color: var(--oc-ink) !important;
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  font-size: 1rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  box-sizing: border-box;
+}
+
+main input:focus,
+main select:focus,
+main textarea:focus {
+  outline: none !important;
+  border-color: var(--oc-accent) !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14) !important;
+}
+
+main button[type="submit"],
+main .btn-primary,
+main .calc-btn,
+main .swap-btn,
+main #loadMoreBtn {
+  background: var(--oc-accent) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: var(--oc-radius-md) !important;
+  min-height: 44px;
+  padding: 0.6rem 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+main button[type="submit"]:hover,
+main .btn-primary:hover,
+main .calc-btn:hover,
+main .swap-btn:hover,
+main #loadMoreBtn:hover {
+  background: var(--oc-accent-hover) !important;
+}
+
+/* Editorial, Category Hubs & Supporting Content Cards */
+main .content-section,
+main .article-container,
+main .legal-section,
+main .hub-section,
+main .oc-card {
+  background: var(--oc-surface) !important;
+  border: 1px solid var(--oc-border) !important;
+  border-radius: var(--oc-radius-lg) !important;
+  padding: 1.75rem;
+  margin-top: 1.75rem;
+  box-shadow: var(--oc-shadow-sm) !important;
+}
+
+main .content-section p,
+main .content-section li,
+main .article-body p,
+main .article-body li {
+  line-height: 1.75;
+  color: var(--oc-ink-muted);
+}
+
+/* Insights & Category Hub Cards */
+main .insight-card,
+main .tool-card,
+main .hub-card {
+  background: var(--oc-surface) !important;
+  border: 1px solid var(--oc-border) !important;
+  border-radius: var(--oc-radius-lg) !important;
+  box-shadow: var(--oc-shadow-sm) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+main .insight-card:hover,
+main .tool-card:hover,
+main .hub-card:hover {
+  border-color: var(--oc-accent) !important;
+  box-shadow: var(--oc-shadow-md) !important;
+  transform: translateY(-2px);
+}
+
+/* Tables */
+main table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  background: var(--oc-surface);
+  border: 1px solid var(--oc-border);
+  border-radius: var(--oc-radius-md);
+  overflow: hidden;
+}
+
+main th {
+  background: var(--oc-surface-alt);
+  color: var(--oc-ink);
+  font-weight: 700;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--oc-border);
+}
+
+main td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--oc-border);
+  color: var(--oc-ink-muted);
+}
+
+@media (max-width: 640px) {
+  main#main-content,
+  main.oc-calc-main,
+  main.oc-calc-container,
+  main.insights-main,
+  main.article-main {
+    padding: 1rem 0.9rem 2.5rem;
+  }
+  main .oc-calc-workspace,
+  main .calculator-card,
+  main .converter-card,
+  main .content-section,
+  main .article-container {
+    padding: 1.15rem;
+  }
+}
+
+/* BMI Master 7-Part Structural Components */
+.oc-calc-header {
+  margin-bottom: 1.5rem;
+}
+.oc-calc-header h1 {
+  margin-top: 0;
+  margin-bottom: 0.45rem;
+}
+.oc-calc-header p {
+  color: var(--oc-ink-muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.oc-calc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  margin: 1.5rem 0;
+}
+
+@media (min-width: 768px) {
+  .oc-calc-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.oc-panel-inputs,
+.oc-panel-result {
+  background: var(--oc-surface);
+  border: 1px solid var(--oc-border);
+  border-radius: var(--oc-radius-lg);
+  box-shadow: var(--oc-shadow-md);
+  padding: 1.5rem;
+  box-sizing: border-box;
+}
+
+.oc-panel-result {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.oc-panel2-faq-section {
+  background: var(--oc-surface);
+  border: 1px solid var(--oc-border);
+  border-radius: var(--oc-radius-lg);
+  padding: 1.75rem;
+  margin-top: 1.75rem;
+  box-shadow: var(--oc-shadow-sm);
+}
+
+.oc-panel2-faq-section details {
+  border-bottom: 1px solid var(--oc-border);
+  padding: 0.85rem 0;
+}
+.oc-panel2-faq-section details:last-child {
+  border-bottom: none;
+}
+.oc-panel2-faq-section summary {
+  font-weight: 700;
+  color: var(--oc-ink);
+  cursor: pointer;
+}
+
+.oc-related-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--oc-border);
+  font-size: 0.9rem;
+}
+.oc-related-links a {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  background: var(--oc-surface);
+  border: 1px solid var(--oc-border);
+  border-radius: 999px;
+  color: var(--oc-accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.oc-related-links a:hover {
+  background: var(--oc-accent-soft);
+  border-color: var(--oc-accent);
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TOOL_NAME}} | OmniConverter</title>
+  <meta name="description" content="{{META_DESCRIPTION}}">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/{{SLUG}}">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/{{SLUG_EN}}">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/{{SLUG_ES}}">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/{{SLUG_DE}}">
+  <link rel="alternate" hreflang="pt-BR" href="https://www.omniconverter.co.uk/pt/{{SLUG_PT}}">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <link rel="stylesheet" href="/assets/global-design-system.css">
+</head>
+<body class="oc-fullwidth-pilot oc2-gl-rel-cards">
+  <!-- 2. Unified Global Header + Top-Right Language Switcher -->
+  <header class="oc-header gds-header">
+    <div class="gds-header-inner oc-header-inner">
+      <a href="/" class="oc-brand-link">
+        <img src="/logo.png" alt="OmniConverter" class="oc-brand-logo">
+        <span>OmniConverter</span>
+      </a>
+      <!-- Language switcher (.oc-lang-switcher) auto-mounts here via /assets/omni-search.js -->
+    </div>
+  </header>
+
+  <!-- 1. Unified 1140px Centered Workspace Container -->
+  <main class="gds-container gds-main">
+    <!-- 3. Unified Muted Breadcrumbs -->
+    <nav class="gds-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/{{CATEGORY_SLUG}}">{{CATEGORY_NAME}}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{TOOL_NAME}}</span>
+    </nav>
+
+    <!-- 3. Left-Aligned Page Hero -->
+    <section class="gds-hero">
+      <h1>{{TOOL_NAME}}</h1>
+      <p>{{TOOL_SUBTITLE}}</p>
+    </section>
+
+    <!-- 4. Unified 2-Column Calculator / Converter Grid (BMI Master Style) -->
+    <section class="gds-tool-grid" aria-label="Calculator Workspace">
+      <!-- Left Card: Inputs -->
+      <div class="gds-card">
+        <form id="tool-form" onsubmit="event.preventDefault();">
+          <div class="gds-field">
+            <label for="input-primary">{{PRIMARY_LABEL}}</label>
+            <input type="number" id="input-primary" name="primary" value="100" step="any" required>
+          </div>
+          <div class="gds-field">
+            <label for="input-secondary">{{SECONDARY_LABEL}}</label>
+            <input type="number" id="input-secondary" name="secondary" value="25" step="any" required>
+          </div>
+          <button type="submit" class="gds-cta-btn" id="calculate-btn">Calculate</button>
+        </form>
+      </div>
+
+      <!-- Right Card: Live Results -->
+      <div class="gds-card" aria-live="polite">
+        <p class="gds-result-value" id="result-value">125.00</p>
+        <span class="gds-result-status" id="result-status">Calculated Result</span>
+        <div class="gds-breakdown-box" id="result-breakdown">
+          <strong>Formula &amp; Breakdown:</strong><br>
+          Result = Primary + Secondary = 100 + 25 = 125.00
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Unified Single-Column White SEO Article Card -->
+    <article class="gds-article-card">
+      <h2>How to Use the {{TOOL_NAME}}</h2>
+      <p>Enter your values in the left card to calculate accurate results immediately in the live result panel.</p>
+
+      <h3>Formula</h3>
+      <div class="gds-formula-dark">Result = Input A + Input B</div>
+
+      <h3>Worked Example</h3>
+      <div class="gds-scenario-box">
+        <strong>Scenario:</strong> With Primary = 100 and Secondary = 25, the calculated total is 125.00.
+      </div>
+
+      <ul>
+        <li>Supports instant real-time recalculation.</li>
+        <li>100% responsive across desktop, tablet, and mobile viewports.</li>
+      </ul>
+    </article>
+
+    <!-- 5. Uniform Related Tools Card Grid -->
+    <section class="gds-related-tools" aria-label="Related Tools">
+      <h2>Related Tools</h2>
+      <div class="gds-related-grid">
+        <a href="/bmi-calculator">BMI Calculator</a>
+        <a href="/mortgage-calculator">Mortgage Calculator</a>
+        <a href="/margin-markup-calculator">Margin &amp; Markup Calculator</a>
+        <a href="/temperature">Temperature Converter</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/omni-search.js" defer></script>
+</body>
+</html>

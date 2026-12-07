@@ -1,0 +1,634 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Triângulos, Área, Perímetro, Ângulos e Retângulos | OmniConverter</title>
+  <meta name="description" content="Calculadora online gratuita de triângulos. Resolva LLL, LAL, ALA, AAL, triângulos retângulos e base × altura com fórmula de Heron, lei dos senos e cossenos.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/pt/calculadora-triangulos">
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/triangle-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-triangulos">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/dreieck-rechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/calculadora-triangulos">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/triangle-calculator">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Calculadora de Triângulos — Área, Perímetro, Ângulos e Retângulos | OmniConverter">
+  <meta property="og:description" content="Calculadora online gratuita de triângulos. Resolva LLL, LAL, ALA, AAL, triângulos retângulos e base × altura com fórmula de Heron, lei dos senos e cossenos.">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/pt/calculadora-triangulos">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Calculadora de Triângulos — Área, Perímetro, Ângulos e Retângulos | OmniConverter">
+  <meta name="twitter:description" content="Calculadora online gratuita de triângulos. Resolva LLL, LAL, ALA, AAL, triângulos retângulos e base × altura com fórmula de Heron, lei dos senos e cossenos.">
+  <link rel="stylesheet" href="../assets/omni-platform.css">
+  <style>
+  .tool-shell { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .breadcrumb { font-size: 0.9rem; color: #52606d; margin-bottom: 0.75rem; }
+  .breadcrumb a { color: #0f4c81; text-decoration: none; }
+  .tool-hero { margin-bottom: 1.5rem; }
+  .tool-hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); margin: 0 0 0.5rem; color: #102a43; line-height: 1.2; }
+  .tool-intro { font-size: 1.05rem; color: #334e68; line-height: 1.6; max-width: 78ch; margin: 0; }
+  .calc-card { background: #ffffff; border: 1px solid #d9e2ec; border-radius: 14px; padding: 1.5rem; box-shadow: 0 6px 20px rgba(16,42,67,0.06); margin: 1.5rem 0; }
+  .calc-toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+  .unit-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.92rem; font-weight: 600; color: #243b53; }
+  .calc-select, .calc-input { border: 1px solid #bcccdc; border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 1rem; color: #102a43; background: #fff; max-width: 100%; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .field-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .field-group label { font-size: 0.9rem; font-weight: 600; color: #334e68; }
+  .formula-bar { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.55rem 0.9rem; font-size: 0.95rem; color: #243b53; margin-bottom: 0.75rem; }
+  .formula-bar code { font-weight: 700; color: #0f4c81; }
+  .calc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+  .btn-primary { background: #0f4c81; color: #fff; border: none; border-radius: 8px; padding: 0.65rem 1.35rem; font-size: 0.98rem; font-weight: 600; cursor: pointer; }
+  .btn-primary:hover { background: #0b3a63; }
+  .btn-secondary { background: #f0f4f8; color: #243b53; border: 1px solid #bcccdc; border-radius: 8px; padding: 0.65rem 1.2rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+  .calc-error { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 8px; background: #fff5f5; border: 1px solid #feb2b2; color: #9b2c2c; font-weight: 600; }
+  .results-panel { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #e2e8f0; }
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; }
+  .res-box { background: #f8fafc; border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  .res-box.res-primary { background: #eef6ff; border-color: #93c5fd; }
+  .res-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; color: #486581; font-weight: 600; }
+  .res-val { font-size: 1.22rem; color: #102a43; word-break: break-word; }
+  .results-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.65rem; margin-top: 1rem; }
+  .detail-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.65rem 0.8rem; display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; font-size: 0.92rem; }
+  .detail-item span { color: #486581; }
+  .calc-note { margin-top: 0.85rem; font-size: 0.88rem; color: #486581; }
+  .editorial-section { margin: 2rem 0; line-height: 1.7; color: #243b53; }
+  .editorial-section h2 { font-size: 1.45rem; color: #102a43; margin-bottom: 0.75rem; }
+  .editorial-section h3 { font-size: 1.15rem; color: #102a43; margin: 1.2rem 0 0.4rem; }
+  .editorial-section p { margin: 0 0 0.9rem; }
+  .editorial-section ul, .editorial-section ol { margin: 0 0 1rem 1.25rem; }
+  .editorial-section table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.93rem; display: block; overflow-x: auto; }
+  .editorial-section th, .editorial-section td { border: 1px solid #d9e2ec; padding: 0.6rem 0.75rem; text-align: left; }
+  .editorial-section th { background: #f0f4f8; color: #102a43; }
+  .faq-list { display: flex; flex-direction: column; gap: 0.65rem; }
+  .faq-item { border: 1px solid #d9e2ec; border-radius: 10px; padding: 0.85rem 1rem; background: #fff; }
+  .faq-item summary { font-weight: 600; color: #102a43; cursor: pointer; }
+  .faq-answer { margin-top: 0.55rem; color: #334e68; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+  .related-card { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1rem; border: 1px solid #d9e2ec; border-radius: 10px; background: #fff; color: #0f4c81; text-decoration: none; font-weight: 600; }
+  .related-card:hover { background: #f0f4f8; }
+  .oc-ad-buffer { margin: 1.5rem 0; text-align: center; min-height: 90px; overflow: hidden; }
+  @media (max-width: 640px) { .calc-card { padding: 1rem; } }
+</style>
+  
+  <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de Triângulos","url":"https://www.omniconverter.co.uk/pt/calculadora-triangulos","description":"Calculadora online gratuita de triângulos. Resolva LLL, LAL, ALA, AAL, triângulos retângulos e base × altura com fórmula de Heron, lei dos senos e cossenos.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"pt-BR","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.omniconverter.co.uk/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de Triângulos","item":"https://www.omniconverter.co.uk/pt/calculadora-triangulos"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Como a fórmula de Heron calcula a área (LLL)?","acceptedAnswer":{"@type":"Answer","text":"Com semiperímetro s = (a + b + c) / 2, Área = √[s(s − a)(s − b)(s − c)]. Para 3-4-5, s = 6 e Área = 6."}},{"@type":"Question","name":"O que diz a desigualdade triangular?","acceptedAnswer":{"@type":"Answer","text":"A soma de quaisquer dois lados deve ser estritamente maior que o terceiro lado (a + b > c)."}},{"@type":"Question","name":"Como a lei dos cossenos resolve LAL?","acceptedAnswer":{"@type":"Answer","text":"Calcula c = √(a² + b² − 2ab cos(C)) e Área = ½ab sen(C)."}},{"@type":"Question","name":"Como funcionam ALA e AAL?","acceptedAnswer":{"@type":"Answer","text":"Calculam C = 180° − A − B e aplicam a lei dos senos para obter os lados restantes."}},{"@type":"Question","name":"Como os triângulos são classificados?","acceptedAnswer":{"@type":"Answer","text":"Pelos lados: equilátero, isósceles ou escaleno. Pelos ângulos: acutângulo, retângulo ou obtusângulo."}},{"@type":"Question","name":"Por que Base e Altura não exibe perímetro?","acceptedAnswer":{"@type":"Answer","text":"Porque vários triângulos distintos compartilham a mesma base e altura; apenas a área ½bh é única."}},{"@type":"Question","name":"Quando uma hipotenusa é inválida?","acceptedAnswer":{"@type":"Answer","text":"Quando é menor ou igual a um cateto."}},{"@type":"Question","name":"O que é um triângulo degenerado?","acceptedAnswer":{"@type":"Answer","text":"Quando a + b = c e a área é zero; esta calculadora o rejeita."}},{"@type":"Question","name":"Como as unidades de área são exibidas?","acceptedAnswer":{"@type":"Answer","text":"Na unidade quadrada correspondente (cm → cm², m → m²)."}},{"@type":"Question","name":"Por que os ângulos internos somam 180°?","acceptedAnswer":{"@type":"Answer","text":"É uma propriedade fundamental da geometria euclidiana plana."}}]}</script>
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+  </style>
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+</head>
+<body class="oc-bg-body oc-fullwidth-pilot">
+<header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/pt/" class="oc-brand" aria-label="OmniConverter Início">
+        <img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegação Principal">
+        <a href="/pt/calculadora-hipoteca" class="oc-nav-item">Finanças</a>
+        <a href="/pt/calculadora-imc" class="oc-nav-item">Saúde</a>
+        <a href="/pt/calculadora-porcentagem" class="oc-nav-item">Matemática</a>
+        <a href="/pt/calculadora-metros-quadrados" class="oc-nav-item">Construção</a>
+        <a href="/pt/temperature" class="oc-nav-item">Conversores</a>
+        <a href="/pt/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <a href="/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Switch to English">EN</a>
+        <a href="/es/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Cambiar a Español">ES</a>
+        <a href="/de/" class="oc-nav-item" style="font-size:0.82rem; font-weight:700;" aria-label="Auf Deutsch wechseln">DE</a>
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar ferramentas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar ferramentas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+              <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="ocMobileNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      </div>
+    </div>
+      <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegação móvel" hidden="">
+      <div class="oc-mobile-nav-list">
+        <a href="/pt/" class="oc-mobile-nav-link">Início</a>
+        <a href="/pt/calculadora-cientifica" class="oc-mobile-nav-link">Calculadora Científica</a>
+        <a href="/pt/blog" class="oc-mobile-nav-link">Guias e Blog</a>
+        <a href="/pt/sitemap.html" class="oc-mobile-nav-link">Diretório de Ferramentas</a>
+      </div>
+    </nav>
+  </header>
+<main class="tool-shell oc-calc-container oc-fw-main" id="main-content" style="height: auto !important;">
+<nav class="breadcrumb oc-breadcrumb" aria-label="Breadcrumb">
+    <a href="https://www.omniconverter.co.uk/pt/">Início</a> › <span>Calculadora de Triângulos</span>
+  </nav>
+<div class="oc-calc-header">
+  <h1>Calculadora de Triângulos</h1>
+    <p class="tool-intro">Resolva qualquer triângulo válido usando três lados (LLL), dois lados e ângulo incluído (LAL), dois ângulos e um lado (ALA/AAL), triângulo retângulo ou base e altura.</p>
+</div>
+<div class="oc-calc-grid" style="height: auto !important;">
+  <div class="oc-panel-inputs" style="height: auto !important;">
+<div class="tool-hero">
+    
+  </div>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="8769430001" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1040px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block; overflow: visible;"><iframe id="aswift_0" name="aswift_0" style="left:0;position:absolute;top:0;border:0;width:1040px;height:280px;min-height:auto;max-height:none;min-width:auto;max-width:none;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" width="1040" height="280" frameborder="0" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" src="https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-4766868021895107&amp;output=html&amp;h=280&amp;slotname=8769430001&amp;adk=1249940960&amp;adf=2244756779&amp;pi=t.ma~as.8769430001&amp;abgtt=6&amp;w=1040&amp;fwrn=4&amp;fwrnh=100&amp;lmt=1796373213&amp;rafmt=1&amp;format=1040x280&amp;url=about%3Ablank&amp;fwr=0&amp;fwrattr=true&amp;rpe=1&amp;resp_fmts=3&amp;aiof=14&amp;asro=0&amp;aimartd=4&amp;aieuf=1&amp;aicrs=1&amp;dt=1796373213415&amp;bpp=4&amp;bdt=9660&amp;idt=4&amp;shv=r20261203&amp;mjsv=m202612020101&amp;ptt=9&amp;saldr=aa&amp;abxe=1&amp;prev_fmts=0x0%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1118x280%2C1150x280%2C1200x280%2C1200x280%2C1080x280%2C1200x280%2C1080x280%2C1200x280%2C1200x280%2C1040x280%2C1200x280%2C1200x280%2C1040x280%2C1040x280%2C1200x280%2C1200x280%2C1200x280%2C1150x280%2C1094x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1040x280%2C1080x280%2C1100x280%2C1100x280%2C1100x280%2C1080x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1200x280%2C1200x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280%2C1040x280%2C1100x280%2C1100x280%2C1100x280%2C1040x280%2C1150x280%2C1094x280%2C1040x280%2C1040x280%2C1040x280%2C1150x280%2C1200x280%2C1200x280%2C1080x280%2C1150x280%2C1094x280%2C1150x280%2C1040x280%2C1150x280%2C1094x280%2C1150x280%2C1150x280%2C1150x280%2C1040x280%2C1080x280%2C1150x280%2C1094x280&amp;nras=1&amp;correlator=6698174728426&amp;frm=20&amp;pv=1&amp;u_tz=300&amp;u_his=1&amp;u_h=720&amp;u_w=1280&amp;u_ah=720&amp;u_aw=1280&amp;u_cd=24&amp;u_sd=1&amp;adx=120&amp;ady=302&amp;biw=1280&amp;bih=720&amp;scr_x=0&amp;scr_y=0&amp;eid=95404669%2C95409688%2C95409938%2C122881369%2C122882387&amp;oid=2&amp;pvsid=2550689236516655&amp;tmod=1182836495&amp;uas=3&amp;nvt=7&amp;fc=1920&amp;brdim=0%2C0%2C0%2C0%2C1280%2C0%2C1280%2C720%2C1280%2C720&amp;vis=1&amp;rsz=%7C%7CoeE%7C&amp;abl=CS&amp;pfx=0&amp;fu=128&amp;bc=23&amp;bz=1&amp;ifi=118&amp;uci=a!3a&amp;fsb=1&amp;dtd=59" data-google-container-id="a!3a" tabindex="0" title="Advertisement" aria-label="Advertisement"></iframe></div></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+<section class="calc-card oc2-card" aria-label="Calculadora de Triângulos">
+  <div class="calc-toolbar">
+    <div class="unit-picker">
+      <label for="tri-mode">Modo de cálculo</label>
+      <select id="tri-mode" class="calc-select">
+        <option value="sss" selected="">Três lados (LLL / SSS)</option>
+        <option value="sas">Dois lados e ângulo incluído (LAL / SAS)</option>
+        <option value="asa">Dois ângulos e lado incluído (ALA / ASA)</option>
+        <option value="aas">Dois ângulos e lado oposto (AAL / AAS)</option>
+        <option value="right_legs">Triângulo retângulo — Dois catetos (a, b)</option>
+        <option value="right_hyp">Triângulo retângulo — Cateto e hipotenusa (a, c)</option>
+        <option value="right_ang">Triângulo retângulo — Cateto e ângulo agudo (a, A)</option>
+        <option value="bh">Base e altura perpendicular (Área)</option>
+      </select>
+    </div>
+    <div class="unit-picker">
+      <label for="tri-unit">Unidade de comprimento</label>
+      <select id="tri-unit" class="calc-select"><option value="mm">mm</option><option value="cm" selected="">cm</option><option value="m">m</option><option value="km">km</option><option value="in">in</option><option value="ft">ft</option><option value="yd">yd</option></select>
+    </div>
+  </div>
+
+  <div id="tri-inputs" class="calc-grid "><div class="field-group"><label for="in-a">Lado a (cm)</label><input id="in-a" type="number" step="any" class="calc-input" value="3" inputmode="decimal"></div><div class="field-group"><label for="in-b">Lado b (cm)</label><input id="in-b" type="number" step="any" class="calc-input" value="4" inputmode="decimal"></div><div class="field-group"><label for="in-c">Lado c / Hipotenusa (cm)</label><input id="in-c" type="number" step="any" class="calc-input" value="5" inputmode="decimal"></div></div>
+
+  <div class="calc-actions">
+    <button type="button" id="tri-calc-btn" class="btn-primary">Calcular triângulo</button>
+    <button type="button" id="tri-reset-btn" class="btn-secondary">Redefinir</button>
+  </div>
+
+  <div id="tri-error" class="calc-error" role="alert" style="display:none;"></div>
+
+  <div id="tri-results" class="results-panel" aria-live="polite" style="opacity: 1;">
+    <div class="results-grid">
+      <div class="res-box res-primary"><span class="res-label">Área</span><strong id="tri-out-area" class="res-val">6 cm²</strong></div>
+      <div class="res-box"><span class="res-label">Perímetro</span><strong id="tri-out-perim" class="res-val">12 cm</strong></div>
+      <div class="res-box"><span class="res-label">Semiperímetro (s)</span><strong id="tri-out-s" class="res-val">6 cm</strong></div>
+      <div class="res-box"><span class="res-label">Classificação</span><strong id="tri-out-type" class="res-val">Escaleno · Retângulo</strong></div>
+    </div>
+    <div class="results-detail-grid" id="tri-detail-grid">
+      <div class="detail-item"><span>Lados (a, b, c)</span><strong id="tri-out-sides">3, 4, 5 cm</strong></div>
+      <div class="detail-item"><span>Ângulos (A, B, C)</span><strong id="tri-out-angles">36,87°, 53,13°, 90°</strong></div>
+    </div>
+    <p class="calc-note">Ângulos em graus com precisão IEEE-754. O modo Base e Altura calcula apenas a área sem inventar lados desconhecidos.</p>
+  </div>
+</section>
+  
+
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Os cinco modos de resolução de triângulos passo a passo</h2>
+  <p>Conforme os dados conhecidos em geometria, engenharia ou carpintaria, nossa Calculadora de Triângulos aplica o teorema exato correspondente com dupla precisão IEEE-754:</p>
+  <ul>
+    <li><strong>Modo A, Três lados (LLL / SSS):</strong> Valida a desigualdade triangular (<code>a + b &gt; c</code>), aplica Heron <code>s = (a + b + c)/2</code> e <code>Área = √[s(s − a)(s − b)(s − c)]</code> e obtém os ângulos pela lei dos cossenos.</li>
+    <li><strong>Modo B, Dois lados e ângulo incluído (LAL / SAS):</strong> Calcula <code>c = √(a² + b² − 2ab cos(C))</code> e <code>Área = ½ab sen(C)</code>.</li>
+    <li><strong>Modo C, Dois ângulos e um lado (ALA / AAL):</strong> Determina <code>C = 180° − A − B</code> e aplica a lei dos senos.</li>
+    <li><strong>Modo D, Triângulo retângulo:</strong> Dois catetos (<code>a² + b² = c²</code>), cateto e hipotenusa (<code>c &gt; a</code>) ou cateto e ângulo agudo (<code>0° &lt; A &lt; 90°</code>).</li>
+    <li><strong>Modo E, Base e altura perpendicular:</strong> Calcula <code>Área = ½bh</code> sem inventar lados desconhecidos.</li>
+  </ul>
+  <h3>Classificação e exemplos resolvidos</h3>
+  <p>Todo triângulo completo é classificado pelos lados (Equilátero, Isósceles, Escaleno) e pelos ângulos (Acutângulo, Retângulo, Obtusângulo). Ex.: 3-4-5 gera perímetro 12, área 6 e ângulos 36,87°, 53,13°, 90°; equilátero 6-6-6 gera perímetro 18, área 15,5885 e três ângulos de 60°.</p>
+  <h3>Erros comuns e limitações</h3>
+  <p>Nunca misture graus e radianos, verifique que a hipotenusa é maior que o cateto e lembre-se de que triângulos degenerados (<code>a + b = c</code>) são rejeitados.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Lei dos senos, lei dos cossenos e estabilidade numérica em triângulos</h2>
+  <p>O teorema de Pitágoras (<code>a² + b² = c²</code>) aplica-se exclusivamente a triângulos retângulos (com um ângulo de 90°). Para resolver triângulos acutângulos e obtusângulos, utilizamos duas leis universais da trigonometria:</p>
+  <ul>
+    <li><strong>Lei dos cossenos:</strong> <code>c² = a² + b² − 2ab cos(C)</code>. Quando <code>C = 90°</code>, <code>cos(90°) = 0</code> e a equação reduz-se exatamente ao teorema de Pitágoras. Isolando o cosseno, calculamos os três ângulos internos a partir de três lados (LLL).</li>
+    <li><strong>Lei dos senos:</strong> <code>a / sen(A) = b / sen(B) = c / sen(C)</code>. Com dois ângulos e um lado (ALA ou AAL), obtemos o terceiro ângulo por <code>180° − A − B</code> e determinamos os dois lados restantes com exatidão.</li>
+  </ul>
+  <h3>Aplicações práticas da geometria triangular</h3>
+  <p>O triângulo é o polígono estruturalmente mais rígido, razão pela qual pontes, treliças de telhados, guindastes e torres utilizam malhas triangulares. Na construção civil, o triângulo retângulo 3-4-5 garante esquadros exatos de 90°; na topografia, medições ALA permitem triangular distâncias inacessíveis; e na física, decomposições vetoriais dependem de triângulos retângulos e LAL.</p>
+  <h3>Precisão numérica, unidades quadradas e casos limite</h3>
+  <p>Para evitar erros de ponto flutuante em triângulos quase degenerados ou escalas extremas, nossa Calculadora de Triângulos limita o argumento de <code>acos</code> ao intervalo <code>[-1, 1]</code>, valida rigorosamente a desigualdade triangular antes da fórmula de Heron e exibe a área automaticamente na unidade quadrada correspondente (mm², cm², m², km², in², ft², yd²). No modo Base e Altura, calcula apenas a área exata <code>½bh</code> sem inventar lados desconhecidos.</p>
+  <h3>Guia rápido para escolher o modo ideal</h3>
+  <ul>
+    <li><strong>Conhece os três lados?</strong> Use <strong>LLL (SSS)</strong>.</li>
+    <li><strong>Conhece dois lados e o ângulo entre eles?</strong> Use <strong>LAL (SAS)</strong>.</li>
+    <li><strong>Conhece dois ângulos e um lado?</strong> Use <strong>ALA</strong> (lado incluído) ou <strong>AAL</strong> (lado oposto).</li>
+    <li><strong>Triângulo retângulo?</strong> Escolha dois catetos, cateto e hipotenusa ou cateto e ângulo agudo.</li>
+    <li><strong>Apenas base e altura perpendicular?</strong> Use <strong>Base e altura</strong> para a área exata.</li>
+  </ul>
+  <p>Com validação rigorosa, classificação automática por lados e ângulos e paridade numérica completa nos quatro idiomas, esta calculadora atende estudantes, professores, engenheiros e profissionais de obra com total confiabilidade.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Alturas, semiperímetro e triângulos especiais na geometria prática</h2>
+  <p>Todo triângulo possui três alturas perpendiculares, uma partindo de cada vértice até o lado oposto. Conhecendo a área A e qualquer lado b, a altura correspondente é <code>h = 2A / b</code>. No triângulo retângulo 3-4-5 (área 6), a altura relativa à hipotenusa 5 mede exatamente <code>12 / 5 = 2,4</code>. Já o semiperímetro <code>s = (a + b + c) / 2</code> não só fundamenta a fórmula de Heron, como define diretamente o raio da circunferência inscrita (<code>r = Área / s</code>).</p>
+  <h3>Triângulos notáveis muito úteis em estudos e obras</h3>
+  <ul>
+    <li><strong>Ternos pitagóricos (3-4-5, 5-12-13, 8-15-17):</strong> Triângulos retângulos com lados inteiros exatos, muito usados para conferir esquadros de 90° em obras e marcenaria.</li>
+    <li><strong>Triângulo 45°-45°-90°:</strong> Retângulo isósceles com razão de lados <code>1 : 1 : √2</code> (aprox. 1 : 1 : 1,4142), obtido ao dividir um quadrado pela diagonal.</li>
+    <li><strong>Triângulo 30°-60°-90°:</strong> Razão exata <code>1 : √3 : 2</code> (aprox. 1 : 1,7321 : 2), metade de um triângulo equilátero.</li>
+  </ul>
+  <h3>Validação rigorosa e precisão em todos os modos</h3>
+  <p>Nossa Calculadora de Triângulos executa toda a trigonometria internamente em radianos com dupla precisão IEEE-754 e valida cada regra geométrica: comprimentos estritamente positivos, desigualdade triangular estrita em LLL (<code>a + b &gt; c</code>), ângulos positivos com soma menor que 180° em ALA/AAL e hipotenusa maior que o cateto em triângulos retângulos. No modo Base e Altura calcula apenas a área exata <code>½bh</code> sem inventar lados desconhecidos.</p>
+  <p>Com suporte a sete unidades de comprimento (mm, cm, m, km, in, ft, yd), área automática na unidade quadrada correspondente, classificação por lados e ângulos e paridade exata nos quatro idiomas, é a ferramenta ideal para estudantes, professores, engenheiros e profissionais de obra.</p>
+</section>
+
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Como conferir qualquer solução triangular e escolher a unidade certa</h2>
+  <p>Duas verificações rápidas confirmam a exatidão de qualquer cálculo triangular: primeiro, os três ângulos internos devem somar exatamente 180° (dentro da tolerância de arredondamento); segundo, o maior lado está sempre oposto ao maior ângulo e o menor lado ao menor ângulo. No triângulo equilátero todos os lados são iguais e os três ângulos medem 60°; no triângulo retângulo a hipotenusa é sempre o maior lado, oposta ao ângulo de 90°.</p>
+  <h3>Resumo completo dos cinco modos de cálculo</h3>
+  <ul>
+    <li><strong>LLL (Três lados):</strong> Valida a desigualdade triangular estrita e aplica a fórmula de Heron e a lei dos cossenos.</li>
+    <li><strong>LAL (Dois lados e ângulo incluído):</strong> Calcula o terceiro lado pela lei dos cossenos e a área exata por <code>½ab sen(C)</code>.</li>
+    <li><strong>ALA / AAL (Dois ângulos e um lado):</strong> Encontra o terceiro ângulo subtraindo de 180° e resolve os lados restantes pela lei dos senos.</li>
+    <li><strong>Triângulo retângulo:</strong> Resolve por dois catetos, cateto e hipotenusa ou cateto e ângulo agudo usando Pitágoras e trigonometria.</li>
+    <li><strong>Base e altura perpendicular:</strong> Calcula exclusivamente a área exata <code>½bh</code> sem inventar lados desconhecidos.</li>
+  </ul>
+  <h3>Unidades consistentes e validação contra geometrias impossíveis</h3>
+  <p>Ao selecionar mm, cm, m, km, in, ft ou yd, lados e perímetro aparecem na unidade linear e a área surge automaticamente na unidade quadrada correspondente. A validação estrita rejeita medidas zero ou negativas, triângulos degenerados (<code>a + b = c</code>), ângulos com soma igual ou superior a 180° e hipotenusas menores ou iguais ao cateto, oferecendo máxima confiabilidade para estudos, obras, marcenaria e engenharia em qualquer dispositivo.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Conferência Rápida e Boas Práticas ao Resolver Triângulos</h2>
+  <p>Após resolver qualquer triângulo nos modos LLL, LAL, ALA, AAL ou Triângulo Retângulo, vale aplicar três verificações simples para confirmar que os dados inseridos representam corretamente o problema. Primeiro, observe se a soma dos três ângulos internos é exatamente 180° dentro da precisão de arredondamento. Segundo, confira a correspondência entre lados e ângulos: em todo triângulo plano, o maior lado fica sempre oposto ao maior ângulo, e o menor lado fica sempre oposto ao menor ângulo. Terceiro, quando dois lados têm o mesmo comprimento, os ângulos opostos a eles também devem ser idênticos.</p>
+  <p>Em trabalhos de marcenaria, serralheria, telhados ou topografia, mantenha todas as medidas na mesma unidade linear antes de calcular perímetro e área. Quando apenas a base e a altura perpendicular são conhecidas, utilize o modo Base e Altura: a calculadora exibirá somente a área exata sem inventar lados desconhecidos, preservando o rigor matemático em qualquer projeto.</p>
+</section>
+
+<section class="editorial-section">
+  <h2>Precisão Numérica, Arredondamento e Estabilidade Trigonométrica</h2>
+  <p>Em cálculos geométricos com ponto flutuante, pequenas diferenças de arredondamento podem surgir quando um ângulo se aproxima de 0° ou 180°, ou quando o triângulo é exatamente retângulo ou equilátero. Para eliminar erros de domínio no arco cosseno, esta calculadora limita rigorosamente cada argumento ao intervalo [-1, 1] e valida a desigualdade triangular estrita, rejeitando triângulos degenerados ou colineares com mensagens claras. A classificação por lados (equilátero, isósceles, escaleno) e por ângulos (acutângulo, retângulo, obtusângulo) usa tolerância de 10<sup>-6</sup> para identificar com exatidão triângulos 3-4-5 e equiláteros perfeitos.</p>
+  <p>Além dos lados, ângulos, perímetro e área, a ferramenta exibe a altura correspondente à base principal, facilitando conferências rápidas em projetos de telhados, terrenos, marcenaria e desenhos técnicos sem necessidade de cálculos manuais intermediários. Tanto para estudantes de geometria quanto para engenheiros e arquitetos, conferir a classificação automática de lados e ângulos reduz erros de medição antes do corte ou da execução em obra.</p>
+</section>
+  
+<div class="oc-ad-buffer" aria-label="Advertisement">
+  <ins class="adsbygoogle" style="display: block; height: 280px;" data-ad-client="ca-pub-4766868021895107" data-ad-slot="1078642244" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_1_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 280px; width: 1040px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"></div></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+  
+
+  
+<section class="editorial-section related-section">
+  <h2>Calculadoras de Geometria Relacionadas</h2>
+  <div class="related-grid">
+
+    <a class="related-card" href="/pt/calculadora-volume">
+      <span class="related-title">Calculadora de Volume (3D)</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/pt/calculadora-circulo">
+      <span class="related-title">Calculadora de Círculo</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/pt/calculadora-formula-quadratica">
+      <span class="related-title">Calculadora de Fórmula Quadrática</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="related-card" href="/pt/calculadora-cientifica">
+      <span class="related-title">Calculadora Científica</span>
+      <span class="related-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+  </div>
+  <div class="oc-panel-result">
+<div class="oc-result-fallback"><h3>Resultado Convertido</h3><p>Insira um valor à esquerda para ver a conversão.</p></div>
+  </div>
+</div>
+<section class="oc-content-section oc-panel2-educational-content">
+  <h2>Fundamentos de geometria triangular: área, perímetro e leis trigonométricas</h2>
+  <p>Um <strong>triângulo</strong> na geometria euclidiana plana possui sempre soma dos ângulos internos igual a <strong>180°</strong>. Esta Calculadora de Triângulos resolve LLL, LAL, ALA, AAL, triângulo retângulo e base × altura com precisão em unidades métricas e imperiais.</p>
+</section>
+<section class="editorial-section faq-section oc-panel2-faq-section" id="faq">
+  <h2>Perguntas Frequentes</h2>
+  <div class="faq-list">
+
+    <details class="faq-item" open="">
+      <summary>Como a fórmula de Heron calcula a área (LLL)?</summary>
+      <div class="faq-answer"><p>Com semiperímetro s = (a + b + c) / 2, Área = √[s(s − a)(s − b)(s − c)]. Para 3-4-5, s = 6 e Área = 6.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>O que diz a desigualdade triangular?</summary>
+      <div class="faq-answer"><p>A soma de quaisquer dois lados deve ser estritamente maior que o terceiro lado (a + b &gt; c).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Como a lei dos cossenos resolve LAL?</summary>
+      <div class="faq-answer"><p>Calcula c = √(a² + b² − 2ab cos(C)) e Área = ½ab sen(C).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Como funcionam ALA e AAL?</summary>
+      <div class="faq-answer"><p>Calculam C = 180° − A − B e aplicam a lei dos senos para obter os lados restantes.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Como os triângulos são classificados?</summary>
+      <div class="faq-answer"><p>Pelos lados: equilátero, isósceles ou escaleno. Pelos ângulos: acutângulo, retângulo ou obtusângulo.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Por que Base e Altura não exibe perímetro?</summary>
+      <div class="faq-answer"><p>Porque vários triângulos distintos compartilham a mesma base e altura; apenas a área ½bh é única.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Quando uma hipotenusa é inválida?</summary>
+      <div class="faq-answer"><p>Quando é menor ou igual a um cateto.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>O que é um triângulo degenerado?</summary>
+      <div class="faq-answer"><p>Quando a + b = c e a área é zero; esta calculadora o rejeita.</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Como as unidades de área são exibidas?</summary>
+      <div class="faq-answer"><p>Na unidade quadrada correspondente (cm → cm², m → m²).</p></div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Por que os ângulos internos somam 180°?</summary>
+      <div class="faq-answer"><p>É uma propriedade fundamental da geometria euclidiana plana.</p></div>
+    </details>
+  </div>
+</section>
+<nav class="oc-related-links" aria-label="Relacionados:">
+  <span><strong>Relacionados:</strong></span> <a href="/pt/calculadora-imc">Calculadora IMC</a> <a href="/pt/length">Conversor de Comprimento</a> <a href="/pt/weight-mass">Conversor de Peso</a> <a href="/pt/temperature">Conversor de Temperatura</a>
+</nav>
+</main>
+<footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/pt/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo do OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Ferramentas e calculadoras precisas, gratuitas e de alta precisão online. Cada fórmula é verificada matematicamente e focada na privacidade.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Populares</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/pt/calculadora-amortizacao">Tabela de Amortização</a></li>
+            <li><a href="/pt/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/pt/calculadora-porcentagem">Calculadora de Porcentagem</a></li>
+            <li><a href="/pt/calculadora-margem-lucro">Margem de Lucro</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores de Unidades</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/temperature">Conversor de Temperatura</a></li>
+            <li><a href="/pt/currency">Conversor de Moedas</a></li>
+            <li><a href="/pt/length">Conversor de Comprimento</a></li>
+            <li><a href="/pt/weight-mass">Peso e Massa</a></li>
+            <li><a href="/pt/volume-capacity">Volume e Capacidade</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Informações e Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/about">Sobre o OmniConverter</a></li>
+            <li><a href="/pt/contact">Contato e Suporte</a></li>
+            <li><a href="/pt/privacy-policy">Política de Privacidade</a></li>
+            <li><a href="/pt/terms">Termos de Uso</a></li>
+            <li><a href="/pt/sitemap">Mapa do Site</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>© 2026 OmniConverter. Todos os direitos reservados. Cálculos para fins informativos.</span>
+        <span>Plataforma independente de utilitários digitais de precisão.</span>
+      </div>
+    </div>
+  </footer>
+<script src="../assets/omni-search.js" defer=""></script>
+<script>
+(function(){
+  const CFG = {"lang":"pt-BR","ui":{"modeLabel":"Modo de cálculo","modeSSS":"Três lados (LLL / SSS)","modeSAS":"Dois lados e ângulo incluído (LAL / SAS)","modeASA":"Dois ângulos e lado incluído (ALA / ASA)","modeAAS":"Dois ângulos e lado oposto (AAL / AAS)","modeRightLegs":"Triângulo retângulo — Dois catetos (a, b)","modeRightHyp":"Triângulo retângulo — Cateto e hipotenusa (a, c)","modeRightAng":"Triângulo retângulo — Cateto e ângulo agudo (a, A)","modeBaseH":"Base e altura perpendicular (Área)","unitLabel":"Unidade de comprimento","lblA":"Lado a","lblB":"Lado b","lblC":"Lado c / Hipotenusa","lblAngA":"Ângulo A (°)","lblAngB":"Ângulo B (°)","lblAngC":"Ângulo incluído C (°)","lblBase":"Base (b)","lblHeight":"Altura perpendicular (h)","calcBtn":"Calcular triângulo","resetBtn":"Redefinir","resArea":"Área","resPerim":"Perímetro","resSemi":"Semiperímetro (s)","resSides":"Lados (a, b, c)","resAngles":"Ângulos (A, B, C)","resType":"Classificação","errInvalid":"Geometria inválida. Todos os comprimentos > 0, desigualdade triangular (a + b > c), ângulos > 0° com soma < 180° e hipotenusa > cateto.","disclaimer":"Ângulos em graus com precisão IEEE-754. O modo Base e Altura calcula apenas a área sem inventar lados desconhecidos.","faqTitle":"Perguntas Frequentes","relatedTitle":"Calculadoras de Geometria Relacionadas"},"cls":{"eq":"Equilátero","iso":"Isósceles","sca":"Escaleno","acute":"Acutângulo","right":"Retângulo","obtuse":"Obtusângulo"}};
+  const UI = CFG.ui;
+  const CLS = CFG.cls;
+  const DEG = Math.PI / 180;
+  const RAD = 180 / Math.PI;
+  const EPS = 1e-6;
+  const clamp = v => Math.max(-1, Math.min(1, v));
+  const fmt = (n, dec = 4) => {
+    if (!Number.isFinite(n)) return '—';
+    const r = Math.abs(n) < 1e-12 ? 0 : n;
+    return Number(r.toFixed(dec)).toLocaleString(CFG.lang, { maximumFractionDigits: dec });
+  };
+
+  const modeSel = document.getElementById('tri-mode');
+  const unitSel = document.getElementById('tri-unit');
+  const inputsEl = document.getElementById('tri-inputs');
+  const errEl = document.getElementById('tri-error');
+  const resEl = document.getElementById('tri-results');
+
+  const FIELD_SPECS = {
+    sss: [
+      { id: 'in-a', label: UI.lblA, val: '3' },
+      { id: 'in-b', label: UI.lblB, val: '4' },
+      { id: 'in-c', label: UI.lblC, val: '5' }
+    ],
+    sas: [
+      { id: 'in-a', label: UI.lblA, val: '7' },
+      { id: 'in-b', label: UI.lblB, val: '10' },
+      { id: 'in-C', label: UI.lblAngC, val: '60', isAngle: true }
+    ],
+    asa: [
+      { id: 'in-A', label: UI.lblAngA, val: '50', isAngle: true },
+      { id: 'in-c', label: UI.lblC, val: '10' },
+      { id: 'in-B', label: UI.lblAngB, val: '60', isAngle: true }
+    ],
+    aas: [
+      { id: 'in-A', label: UI.lblAngA, val: '40', isAngle: true },
+      { id: 'in-B', label: UI.lblAngB, val: '70', isAngle: true },
+      { id: 'in-a', label: UI.lblA, val: '8' }
+    ],
+    right_legs: [
+      { id: 'in-a', label: UI.lblA, val: '6' },
+      { id: 'in-b', label: UI.lblB, val: '8' }
+    ],
+    right_hyp: [
+      { id: 'in-a', label: UI.lblA, val: '5' },
+      { id: 'in-c', label: UI.lblC, val: '13' }
+    ],
+    right_ang: [
+      { id: 'in-a', label: UI.lblA, val: '10' },
+      { id: 'in-A', label: UI.lblAngA, val: '30', isAngle: true }
+    ],
+    bh: [
+      { id: 'in-base', label: UI.lblBase, val: '12' },
+      { id: 'in-height', label: UI.lblHeight, val: '5' }
+    ]
+  };
+
+  function renderInputs() {
+    const specs = FIELD_SPECS[modeSel.value];
+    const unit = unitSel.value;
+    inputsEl.innerHTML = specs.map(f =>
+      '<div class="field-group">' +
+        '<label for="' + f.id + '">' + f.label + (f.isAngle ? '' : ' (' + unit + ')') + '</label>' +
+        '<input id="' + f.id + '" type="number" step="any" class="calc-input" value="' + f.val + '" inputmode="decimal">' +
+      '</div>'
+    ).join('');
+    inputsEl.querySelectorAll('input').forEach(inp => inp.addEventListener('input', calculate));
+  }
+
+  function showError(msg) {
+    errEl.textContent = msg;
+    errEl.style.display = 'block';
+    resEl.style.opacity = '0.45';
+  }
+  function clearError() {
+    errEl.textContent = '';
+    errEl.style.display = 'none';
+    resEl.style.opacity = '1';
+  }
+
+  function classify(a, b, c, A, B, C) {
+    const ab = Math.abs(a - b) <= EPS * Math.max(1, a, b);
+    const bc = Math.abs(b - c) <= EPS * Math.max(1, b, c);
+    const ac = Math.abs(a - c) <= EPS * Math.max(1, a, c);
+    const sideT = (ab && bc) ? CLS.eq : ((ab || bc || ac) ? CLS.iso : CLS.sca);
+    const maxA = Math.max(A, B, C);
+    const angT = Math.abs(maxA - 90) <= 1e-4 ? CLS.right : (maxA > 90 + 1e-4 ? CLS.obtuse : CLS.acute);
+    return sideT + ' · ' + angT;
+  }
+
+  function getVal(id) {
+    const el = document.getElementById(id);
+    if (!el || el.value.trim() === '') return NaN;
+    return Number(el.value);
+  }
+
+  function calculate() {
+    clearError();
+    const mode = modeSel.value;
+    const u = unitSel.value;
+    const u2 = u + '²';
+
+    if (mode === 'bh') {
+      const base = getVal('in-base');
+      const h = getVal('in-height');
+      if (!Number.isFinite(base) || !Number.isFinite(h) || base <= 0 || h <= 0) return showError(UI.errInvalid);
+      const area = 0.5 * base * h;
+      document.getElementById('tri-out-area').textContent = fmt(area) + ' ' + u2;
+      document.getElementById('tri-out-perim').textContent = '—';
+      document.getElementById('tri-out-s').textContent = '—';
+      document.getElementById('tri-out-type').textContent = '—';
+      document.getElementById('tri-out-sides').textContent = '—';
+      document.getElementById('tri-out-angles').textContent = '—';
+      return;
+    }
+
+    let a, b, c, A, B, C;
+    if (mode === 'sss') {
+      a = getVal('in-a'); b = getVal('in-b'); c = getVal('in-c');
+      if (![a, b, c].every(v => Number.isFinite(v) && v > 0)) return showError(UI.errInvalid);
+      if (a + b <= c + 1e-12 || a + c <= b + 1e-12 || b + c <= a + 1e-12) return showError(UI.errInvalid);
+      A = Math.acos(clamp((b*b + c*c - a*a) / (2*b*c))) * RAD;
+      B = Math.acos(clamp((a*a + c*c - b*b) / (2*a*c))) * RAD;
+      C = 180 - A - B;
+    } else if (mode === 'sas') {
+      a = getVal('in-a'); b = getVal('in-b'); C = getVal('in-C');
+      if (!Number.isFinite(a) || !Number.isFinite(b) || a <= 0 || b <= 0) return showError(UI.errInvalid);
+      if (!Number.isFinite(C) || C <= 0 || C >= 180) return showError(UI.errInvalid);
+      c = Math.sqrt(Math.max(0, a*a + b*b - 2*a*b*Math.cos(C * DEG)));
+      if (c <= 1e-12) return showError(UI.errInvalid);
+      A = Math.acos(clamp((b*b + c*c - a*a) / (2*b*c))) * RAD;
+      B = 180 - A - C;
+    } else if (mode === 'asa') {
+      A = getVal('in-A'); c = getVal('in-c'); B = getVal('in-B');
+      if (!Number.isFinite(c) || c <= 0) return showError(UI.errInvalid);
+      if (!Number.isFinite(A) || !Number.isFinite(B) || A <= 0 || B <= 0 || A + B >= 180) return showError(UI.errInvalid);
+      C = 180 - A - B;
+      const sinC = Math.sin(C * DEG);
+      a = c * Math.sin(A * DEG) / sinC;
+      b = c * Math.sin(B * DEG) / sinC;
+    } else if (mode === 'aas') {
+      A = getVal('in-A'); B = getVal('in-B'); a = getVal('in-a');
+      if (!Number.isFinite(a) || a <= 0) return showError(UI.errInvalid);
+      if (!Number.isFinite(A) || !Number.isFinite(B) || A <= 0 || B <= 0 || A + B >= 180) return showError(UI.errInvalid);
+      C = 180 - A - B;
+      const sinA = Math.sin(A * DEG);
+      b = a * Math.sin(B * DEG) / sinA;
+      c = a * Math.sin(C * DEG) / sinA;
+    } else if (mode === 'right_legs') {
+      a = getVal('in-a'); b = getVal('in-b'); C = 90;
+      if (!Number.isFinite(a) || !Number.isFinite(b) || a <= 0 || b <= 0) return showError(UI.errInvalid);
+      c = Math.hypot(a, b);
+      A = Math.atan2(a, b) * RAD;
+      B = 90 - A;
+    } else if (mode === 'right_hyp') {
+      a = getVal('in-a'); c = getVal('in-c'); C = 90;
+      if (!Number.isFinite(a) || !Number.isFinite(c) || a <= 0 || c <= 0 || c <= a + 1e-12) return showError(UI.errInvalid);
+      b = Math.sqrt(c*c - a*a);
+      A = Math.asin(clamp(a / c)) * RAD;
+      B = 90 - A;
+    } else if (mode === 'right_ang') {
+      a = getVal('in-a'); A = getVal('in-A'); C = 90;
+      if (!Number.isFinite(a) || a <= 0 || !Number.isFinite(A) || A <= 0 || A >= 90) return showError(UI.errInvalid);
+      B = 90 - A;
+      b = a / Math.tan(A * DEG);
+      c = a / Math.sin(A * DEG);
+    }
+
+    const perim = a + b + c;
+    const s = perim / 2;
+    const area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
+
+    document.getElementById('tri-out-area').textContent = fmt(area) + ' ' + u2;
+    document.getElementById('tri-out-perim').textContent = fmt(perim) + ' ' + u;
+    document.getElementById('tri-out-s').textContent = fmt(s) + ' ' + u;
+    document.getElementById('tri-out-type').textContent = classify(a, b, c, A, B, C);
+    document.getElementById('tri-out-sides').textContent = fmt(a) + ', ' + fmt(b) + ', ' + fmt(c) + ' ' + u;
+    document.getElementById('tri-out-angles').textContent = fmt(A, 2) + '°, ' + fmt(B, 2) + '°, ' + fmt(C, 2) + '°';
+  }
+
+  modeSel.addEventListener('change', () => { renderInputs(); calculate(); });
+  unitSel.addEventListener('change', () => { renderInputs(); calculate(); });
+  document.getElementById('tri-calc-btn').addEventListener('click', calculate);
+  document.getElementById('tri-reset-btn').addEventListener('click', () => { renderInputs(); calculate(); });
+
+  renderInputs();
+  calculate();
+})();
+</script>
+<script id="oc-batch3-mobile-nav-js">
+  (function() {
+    const btn = document.getElementById('ocMobileMenuBtn');
+    const drawer = document.getElementById('ocMobileNav');
+    if (!btn || !drawer) return;
+    const openLbl = "Abrir menu de navegação";
+    const closeLbl = "Fechar menu de navegação";
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? closeLbl : openLbl);
+      if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+      else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+    }
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  })();
+  </script>
+
+
+</body><iframe id="google_esf" name="google_esf" src="https://googleads.g.doubleclick.net/pagead/html/r20261203/r20190131/zrt_lookup.html" style="display: none;"></iframe></html>
