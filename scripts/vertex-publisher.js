@@ -2063,7 +2063,7 @@ const pipelineCircuitBreaker = {
 /**
  * Executes a Gemini API call with dual-level timeout protection and resource release in finally.
  */
-async function callGeminiWithTimeout(apiCallFn, perAttemptTimeoutMs = 25000, overallDeadlineMs = 40000) {
+async function callGeminiWithTimeout(apiCallFn, perAttemptTimeoutMs = 65000, overallDeadlineMs = 120000) {
   const controller = new AbortController();
   const timer = setTimeout(() => {
     controller.abort(new Error(`[DEADLINE_EXCEEDED] Operation deadline exceeded (${overallDeadlineMs}ms)`));
@@ -2734,7 +2734,7 @@ ${selectedTarget.snippetStrategy ? `
           contents: prompt,
           config: { abortSignal, httpOptions }
         });
-      }, 25000, 40000);
+      }, 65000, 120000);
 
       if (response && response.text) {
         successfulEnglishModel = model;
@@ -3311,7 +3311,7 @@ Return ONLY valid JSON matching this exact structure:
               }
             }
           });
-        }, 25000, 40000);
+        }, 65000, 120000);
 
         if (resp && resp.text) {
           const parsed = tryParseTranslationJson(resp.text);
