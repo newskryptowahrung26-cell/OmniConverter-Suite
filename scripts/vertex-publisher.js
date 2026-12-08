@@ -2592,13 +2592,17 @@ function parseKeywordPlanCsv(csvText) {
     return;
   }
 
-  // Priority selection: Pick from P1 (High Volume / Quick Win) first if available!
+  // Priority selection: Sort by highest search volume descending (preserving top-down sheet order on ties) and pick #1!
+  const parseVol = (t) => {
+    const raw = t.volume ?? t.searchVolume ?? t.monthlyVolume ?? 0;
+    const num = Number(String(raw).replace(/[^0-9.]/g, ''));
+    return Number.isFinite(num) ? num : 0;
+  };
   const p1Candidates = eligibleTargets.filter(t => (t.priority || '').includes('P1'));
-  const pool = p1Candidates.length > 0 ? p1Candidates : eligibleTargets;
-  console.log(`Selecting candidate from pool of ${pool.length} ${p1Candidates.length > 0 ? 'P1 Quick-Win' : 'eligible'} targets.`);
+  const pool = [...(p1Candidates.length > 0 ? p1Candidates : eligibleTargets)].sort((a, b) => parseVol(b) - parseVol(a));
+  console.log(`Selecting highest-volume candidate from pool of ${pool.length} ${p1Candidates.length > 0 ? 'P1 Quick-Win' : 'eligible'} targets.`);
 
-  const randomIndex = Math.floor(Math.random() * pool.length);
-  const selectedTarget = pool[randomIndex];
+  const selectedTarget = pool[0];
   console.log(`[OK] Selected: "${selectedTarget.rawKw}" -> /blog/${selectedTarget.slug} (${selectedTarget.priority})`);
   if (selectedTarget.lsiKeywords && selectedTarget.lsiKeywords.length > 0) {
     console.log(`[LSI] Integrated secondary keywords (${selectedTarget.lsiKeywords.length}): ${selectedTarget.lsiKeywords.join(', ')}`);
