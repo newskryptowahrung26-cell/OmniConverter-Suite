@@ -3274,7 +3274,7 @@ CRITICAL HIGH-CTR LOCALIZATION INSTRUCTIONS:
    - Portuguese: "5-libras-para-kg", "10-celsius-para-fahrenheit", "1-xicara-de-leite-em-ml"
    Use ONLY lowercase letters, numbers, and hyphens. Do NOT use special characters, accents, or umlauts.
 3. "description": High-converting, clickable meta description strictly between 135 and 150 characters (target 140-145 chars) that triggers high search CTR.
-4. "bodyHtml": Translated native ${langName} HTML keeping all <h2>, <h3>, <p>, <table>, <div>, and formula markup intact.
+4. "bodyHtml": Full, complete native ${langName} HTML translation keeping all <h2>, <h3>, <p>, <table>, <div>, internal links, and formula markup intact. CRITICAL LENGTH & UNSLOP REQUIREMENT: Translate 100% of every section, paragraph, example, table row, and FAQ without summarizing, shortening, or omitting any content so the ${langName} body maintains the full 1,500+ words EXCLUDING FAQs (matching the English depth). NEVER use em-dashes ("—") or en-dashes ("–"); use natural native ${langName} punctuation and human editorial phrasing with zero AI filler.
 
 Return ONLY valid JSON matching this exact structure:
 {
