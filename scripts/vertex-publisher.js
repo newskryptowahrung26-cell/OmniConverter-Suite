@@ -3249,12 +3249,8 @@ ${selectedTarget.snippetStrategy ? `
     // Pause 1s before translation request to avoid burst RPM/TPM rate limits
     await new Promise(r => setTimeout(r, 1000));
 
-    const translationCandidates = ['gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-3.5-flash-lite'];
-    if (successfulEnglishModel && !translationCandidates.includes(successfulEnglishModel)) {
-      translationCandidates.unshift(successfulEnglishModel);
-    }
-    // Up to 3 distinct models so temporary 503 high-demand spikes never abort the cohort
-    const candidates = translationCandidates.slice(0, 3);
+    // Fast gemini-3.5-flash-lite first, fallback to gemini-3.5-flash, then retry gemini-3.5-flash-lite after backoff
+    const candidates = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.5-flash-lite'];
 
     const prompt = `You are a native technical translator and high-CTR SEO localization expert for OmniConverter.
 Translate the following English conversion guide into ${langName} (${langCode}).
