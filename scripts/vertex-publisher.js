@@ -2697,14 +2697,20 @@ CRITICAL INSTRUCTIONS & FORMATTING RULES:
       * Use <sub> for subscripts (e.g. R<sub>INR/USD</sub>).
       * Use <strong> and <em> for variables and emphasis.
 
-Minimum length: 1,000+ words. Written with absolute authority, clean HTML, and engaging human editorial tone.
+Minimum length: 1,500+ words EXCLUDING the FAQ section (write at least 1,500 substantive body words across Sections 1 through 6 and Conclusion, plus 4 to 6 in-depth FAQs on top). Written with natural, practical human editorial authority, clean semantic HTML, and zero filler.
+
+12. STRICT HUMAN UNSLOP & EDITORIAL QUALITY RULES:
+    - NEVER use em-dashes ("—") or en-dashes ("–") anywhere in headings, paragraphs, tables, or FAQs; use commas, periods, parentheses, or colons instead.
+    - NEVER use AI-slop clichés or robotic filler phrases (no "delve", "tapestry", "unlock", "elevate", "navigating the landscape", "in today's fast-paced world", "it is worth noting", "seamless", "realm", "game-changer", or "look no further").
+    - Write like a knowledgeable human editor: direct, clear, concrete, with real-world examples, exact arithmetic, and natural internal links to relevant OmniConverter calculators, converters, and related cluster guides.
+    - Cover every relevant angle of the topic's Primary Keyword, Secondary Keywords, Keyword Group, Keyword Cluster, LSI Keywords, Semantic Keywords, and contextual Internal Linking naturally without keyword stuffing.
 ${selectedTarget.lsiKeywords && selectedTarget.lsiKeywords.length > 0 ? `
-12. MANDATORY LSI & SEMANTIC KEYWORDS TO INTEGRATE:
-    You MUST naturally integrate these secondary search queries as H2/H3 subheadings, conversion table entries, or FAQ questions to dominate related search variants:
+13. MANDATORY LSI & SEMANTIC KEYWORDS TO INTEGRATE:
+    You MUST naturally integrate these secondary, cluster, LSI, and semantic search queries as H2/H3 subheadings, conversion table entries, or FAQ questions to dominate related search variants:
     ${selectedTarget.lsiKeywords.map(k => `* "${k}"`).join('\n    ')}
 ` : ''}
 ${selectedTarget.snippetStrategy ? `
-13. FEATURED SNIPPET STRATEGY FOR POSITION #1:
+14. FEATURED SNIPPET STRATEGY FOR POSITION #1:
     ${selectedTarget.snippetStrategy}
 ` : ''}`;
 
