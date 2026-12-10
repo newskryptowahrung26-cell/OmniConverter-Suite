@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>Calculadora de Relação Cintura-Altura (RCA / WHtR): Risco NICE e Cintura Ideal</title>
+  <meta name="description" content="Calculadora gratuita de relação cintura-altura (RCA / WHtR) em cm ou pés e polegadas. Veja seu índice exato, percentual da altura, risco NICE / Ashwell e cintura ideal.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/pt/calculadora-relacao-cintura-altura">
+
+  <!-- Approved Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+    .whtr-mode-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .whtr-mode-btn { flex: 1 1 160px; padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #334155; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .whtr-mode-btn.is-active { background: #4f46e5; border-color: #4f46e5; color: #ffffff; }
+    .whtr-table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+    .whtr-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .whtr-table th, .whtr-table td { border: 1px solid #e2e8f0; padding: 0.65rem 0.85rem; text-align: left; }
+    .whtr-table th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+    .whtr-hidden { display: none; }
+    .whtr-badge { display: inline-block; padding: 0.28rem 0.7rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-top: 0.5rem; }
+    .whtr-badge-under { background: #dbeafe; color: #1e40af; }
+    .whtr-badge-healthy { background: #dcfce7; color: #166534; }
+    .whtr-badge-increased { background: #fef3c7; color: #92400e; }
+    .whtr-badge-high { background: #fee2e2; color: #991b1b; }
+    .whtr-disclaimer { margin-top: 0.85rem; padding: 0.7rem 0.9rem; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 0.8rem; color: #475569; line-height: 1.5; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Calculadora de Relação Cintura-Altura (RCA / WHtR)",
+        "url": "https://www.omniconverter.co.uk/pt/calculadora-relacao-cintura-altura",
+        "operatingSystem": "All",
+        "applicationCategory": "HealthApplication",
+        "dateModified": "2026-12-10",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BRL"
+        },
+        "description": "Calcule a relação cintura-altura (RCA / WHtR), percentual da estatura, categoria de risco cardiometabólico NICE / Ashwell e faixa saudável de cintura."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Início",
+            "item": "https://www.omniconverter.co.uk/pt/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Calculadoras de Saúde",
+            "item": "https://www.omniconverter.co.uk/pt/calculadoras-saude"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Calculadora de Relação Cintura-Altura",
+            "item": "https://www.omniconverter.co.uk/pt/calculadora-relacao-cintura-altura"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qual é uma relação cintura-altura (RCA / WHtR) saudável?","acceptedAnswer":{"@type":"Answer","text":"De acordo com as diretrizes britânicas NICE e as pesquisas de Ashwell, uma relação cintura-altura saudável para adultos fica entre 0,40 e 0,49. Manter a circunferência da cintura abaixo da metade da altura (menor que 0,50) está associado ao menor risco cardiometabólico."}},{"@type":"Question","name":"Como calcular a relação cintura-altura?","acceptedAnswer":{"@type":"Answer","text":"Divida a circunferência da cintura pela altura usando a mesma unidade de medida (ambas em centímetros ou ambas em polegadas): RCA = Cintura / Altura. Por exemplo, 82 cm divididos por 175 cm equivalem a 0,47 (46,9%)."}},{"@type":"Question","name":"Por que a relação cintura-altura costuma ser mais precisa do que o IMC?","acceptedAnswer":{"@type":"Answer","text":"O IMC avalia apenas o peso total em relação à altura e não diferencia massa muscular de gordura visceral abdominal. A relação cintura-altura mede diretamente a adiposidade central ao redor dos órgãos internos."}},{"@type":"Question","name":"Onde exatamente devo medir a cintura?","acceptedAnswer":{"@type":"Answer","text":"Seguindo os protocolos da OMS e NICE, meça horizontalmente no ponto médio entre a borda inferior da última costela e o topo do osso do quadril (crista ilíaca), geralmente pouco acima do umbigo, após uma expiração normal relaxada."}},{"@type":"Question","name":"A regra de 0,50 vale tanto para homens quanto para mulheres?","acceptedAnswer":{"@type":"Answer","text":"Sim. Uma das maiores vantagens clínicas da relação cintura-altura é que a faixa saudável de 0,40 a 0,49 aplica-se igualmente a homens e mulheres adultos e a diferentes etnias."}},{"@type":"Question","name":"O que significa uma relação cintura-altura de 0,60 ou mais?","acceptedAnswer":{"@type":"Answer","text":"Um valor de 0,60 ou superior entra na categoria de Risco Alto de adiposidade central pelas diretrizes NICE, indicando excesso de gordura visceral e maior risco de hipertensão, resistência à insulina e doenças cardiovasculares."}}]}</script>
+
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/waist-to-height-ratio-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-relacion-cintura-altura">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/taille-groesse-verhaeltnis-rechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/calculadora-relacao-cintura-altura">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/waist-to-height-ratio-calculator">
+
+  <meta property="og:title" content="Calculadora de Relação Cintura-Altura (RCA / WHtR): Risco NICE">
+  <meta property="og:description" content="Calcule sua relação cintura-altura (RCA / WHtR), percentual da altura, categoria de risco NICE e faixa ideal de cintura.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/pt/calculadora-relacao-cintura-altura">
+  <meta property="og:image" content="https://www.omniconverter.co.uk/logo.png">
+  <meta property="og:site_name" content="OmniConverter">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Relação Cintura-Altura (RCA / WHtR): Risco NICE">
+  <meta name="twitter:description" content="Calcule sua relação cintura-altura (RCA / WHtR), percentual da altura, categoria de risco NICE e faixa ideal de cintura.">
+  <meta name="twitter:image" content="https://www.omniconverter.co.uk/logo.png">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans oc-bg-body oc-fullwidth-pilot oc2-gl-list-left">
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/pt/" class="oc-brand" aria-label="OmniConverter Início">
+        <img src="/logo.png" alt="Logotipo OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegação Principal">
+        <a href="/pt/calculadoras-financeiras" class="oc-nav-item">Finanças</a>
+        <a href="/pt/calculadoras-saude" class="oc-nav-item active">Saúde</a>
+        <a href="/pt/calculadoras-matematica" class="oc-nav-item">Matemática</a>
+        <a href="/pt/calculadoras-construcao" class="oc-nav-item">Construção</a>
+        <a href="/pt/conversores-unidades" class="oc-nav-item">Conversores</a>
+        <a href="/pt/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar ferramentas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar ferramentas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="ocMobileNav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegação Móvel" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/pt/" class="oc-mobile-nav-link">Início</a>
+        <a href="/pt/calculadoras-financeiras" class="oc-mobile-nav-link">Calculadoras de Finanças</a>
+        <a href="/pt/calculadoras-saude" class="oc-mobile-nav-link">Calculadoras de Saúde</a>
+        <a href="/pt/blog" class="oc-mobile-nav-link">Blog e Guias</a>
+        <a href="/pt/sitemap" class="oc-mobile-nav-link">Mapa do Site</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <nav class="oc-breadcrumb" aria-label="Navegação estrutural">
+      <a href="/pt/">Início</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/pt/calculadoras-saude">Saúde</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <span style="color:var(--vip-text-headline); font-weight:600;">Calculadora de Relação Cintura-Altura</span>
+    </nav>
+
+    <div class="oc-calc-header">
+      <h1 class="oc-calc-title">Calculadora de Relação Cintura-Altura (RCA / WHtR)</h1>
+      <p class="oc-calc-desc">Calcule na hora sua relação cintura-altura, o percentual da sua estatura, a categoria de risco NICE / Ashwell e a faixa ideal de cintura em cm ou polegadas.</p>
+    </div>
+
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Publicidade</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4766868021895107"
+             data-ad-slot="8769430001"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </div>
+
+    <div class="oc-calc-grid">
+      <div class="oc-card-input-panel" id="calculator-app" data-tool="whtr" data-loc="pt">
+        <div class="whtr-mode-tabs" role="tablist" aria-label="Sistema de unidades">
+          <button type="button" class="whtr-mode-btn is-active" data-unit="metric" role="tab" aria-selected="true">Métrico (cm)</button>
+          <button type="button" class="whtr-mode-btn" data-unit="imperial" role="tab" aria-selected="false">Imperial (pés + polegadas)</button>
+        </div>
+
+        <div id="whtr-metric-fields" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1.25rem;">
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="whtr-waist-cm">Circunferência da Cintura (cm)</label>
+            <input type="number" id="whtr-waist-cm" class="oc-form-input" value="82" min="30" max="250" step="0.5">
+          </div>
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="whtr-height-cm">Altura (cm)</label>
+            <input type="number" id="whtr-height-cm" class="oc-form-input" value="175" min="90" max="250" step="0.5">
+          </div>
+        </div>
+
+        <div id="whtr-imperial-fields" class="whtr-hidden" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:1.25rem;">
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="whtr-waist-in">Cintura (polegadas)</label>
+            <input type="number" id="whtr-waist-in" class="oc-form-input" value="32" min="12" max="100" step="0.25">
+          </div>
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="whtr-height-ft">Altura (Pés)</label>
+            <input type="number" id="whtr-height-ft" class="oc-form-input" value="5" min="3" max="8" step="1">
+          </div>
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="whtr-height-in">Altura (Polegadas)</label>
+            <input type="number" id="whtr-height-in" class="oc-form-input" value="9" min="0" max="11.9" step="0.5">
+          </div>
+        </div>
+
+        <div class="oc-btn-row">
+          <button type="button" id="whtr-calc-btn" class="oc-btn-primary">Calcular</button>
+          <button type="button" id="whtr-reset-btn" class="oc-btn-secondary">Redefinir</button>
+        </div>
+      </div>
+
+      <div class="oc-card-result-panel">
+        <div class="oc-result-header-title">Relação Cintura-Altura (RCA / WHtR)</div>
+        <div id="whtr-result" class="oc-result-big-val">0,47</div>
+        <div><span id="whtr-badge" class="whtr-badge whtr-badge-healthy">Saudável (0,40 a 0,49)</span></div>
+        <div class="oc-result-breakdown">
+          <div id="whtr-steps" style="line-height:1.65; font-size:0.88rem; color:var(--vip-text-body);">
+            Percentual da Altura: 46,9% | Faixa Saudável de Cintura: 70,0 a 85,8 cm (27,6 a 33,8 in) | Limite 0,50: 87,5 cm
+          </div>
+        </div>
+        <div class="whtr-disclaimer">
+          <strong>Aviso Informativo:</strong> A relação cintura-altura é um indicador validado de triagem para adiposidade central e não substitui avaliação médica. Gestantes e crianças em crescimento devem consultar um profissional de saúde.
+        </div>
+      </div>
+    </div>
+
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Publicidade</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4766868021895107"
+             data-ad-slot="1078642244"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </div>
+
+    <article class="oc-content-section">
+      <h2>O Que É a Relação Cintura-Altura (RCA / WHtR)?</h2>
+      <p>A <strong>relação cintura-altura (RCA)</strong>, amplamente conhecida na literatura internacional como <strong>Waist-to-Height Ratio (WHtR)</strong>, é uma medida antropométrica simples e cientificamente validada que compara a circunferência da cintura com a estatura. Popularizada pela pesquisadora Dra. Margaret Ashwell e adotada nas diretrizes clínicas britânicas do NICE, a métrica resume-se em uma regra prática de saúde pública: <strong>mantenha sua cintura abaixo da metade da sua altura</strong>.</p>
+      <p>Ao contrário do peso corporal ou do Índice de Massa Corporal (IMC), que não distinguem massa muscular de gordura corporal, a RCA avalia diretamente a <strong>adiposidade central</strong>. A gordura visceral depositada ao redor do fígado, pâncreas e intestinos é metabolicamente ativa e libera substâncias inflamatórias ligadas à resistência à insulina, triglicerídeos elevados, hipertensão e doenças cardiovasculares. Ao dividir a cintura pela estatura, a RCA ajusta a medida abdominal à estrutura do corpo em um único índice.</p>
+
+      <h2>Fórmula Exata da Relação Cintura-Altura</h2>
+      <p>Para calcular sua RCA, basta usar uma fita métrica flexível e expressar cintura e altura na mesma unidade (ambas em centímetros ou ambas em polegadas):</p>
+      <ul>
+        <li><strong>Fórmula RCA / WHtR:</strong> <code>RCA = Circunferência da Cintura / Altura</code></li>
+        <li><strong>Percentual da Altura:</strong> <code>Percentual = (Cintura / Altura) x 100</code></li>
+        <li><strong>Faixa Saudável de Cintura:</strong> de <code>0,40 x Altura</code> até <code>0,49 x Altura</code></li>
+      </ul>
+      <p>Veja dois exemplos práticos. Primeiro, um adulto com <strong>175 cm</strong> de altura e <strong>82 cm</strong> de cintura. Dividindo 82 por 175 obtemos uma RCA de <strong>0,469</strong> (arredondada para <strong>0,47</strong>, ou <strong>46,9%</strong> da altura), situada confortavelmente na faixa saudável de 0,40 a 0,49. Sua faixa ideal de cintura vai de <code>0,40 x 175 = 70,0 cm</code> até <code>0,49 x 175 = 85,8 cm</code>.</p>
+      <p>Segundo, um adulto com <strong>5 pés e 9 polegadas</strong> (69 polegadas no total) e cintura de <strong>36 polegadas</strong>. Dividir 36 por 69 resulta em <strong>0,522</strong> (<strong>0,52</strong> ou <strong>52,2%</strong>). Por ultrapassar 0,50, o resultado entra na categoria de Risco Aumentado segundo o NICE, indicando que reduzir a gordura abdominal traz benefícios expressivos para a saúde metabólica.</p>
+
+      <h2>Categorias de Risco de Saúde NICE e Ashwell</h2>
+      <p>Grandes metanálises envolvendo mais de 300.000 adultos de diferentes etnias demonstram que a relação cintura-altura prevê melhor diabetes tipo 2, síndrome metabólica e risco cardiovascular do que o IMC isolado. Confira as quatro categorias clínicas padrão:</p>
+
+      <div class="whtr-table-wrap">
+        <table class="whtr-table">
+          <thead>
+            <tr>
+              <th>Faixa RCA / WHtR</th>
+              <th>Percentual da Altura</th>
+              <th>Categoria de Risco</th>
+              <th>Interpretação Clínica</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Abaixo de 0,40</td>
+              <td>&lt; 40,0%</td>
+              <td>Abaixo do Peso / Atenção</td>
+              <td>Gordura abdominal muito baixa; convém avaliar o estado nutricional se o IMC também estiver baixo.</td>
+            </tr>
+            <tr>
+              <td>0,40 a 0,49</td>
+              <td>40,0% a 49,9%</td>
+              <td>Saudável</td>
+              <td>Sem risco aumentado por adiposidade central; a cintura está abaixo da metade da altura.</td>
+            </tr>
+            <tr>
+              <td>0,50 a 0,59</td>
+              <td>50,0% a 59,9%</td>
+              <td>Risco Aumentado</td>
+              <td>Gordura abdominal elevada; maior risco de hipertensão, dislipidemia e diabetes tipo 2.</td>
+            </tr>
+            <tr>
+              <td>0,60 ou maior</td>
+              <td>&ge; 60,0%</td>
+              <td>Risco Alto</td>
+              <td>Adiposidade central acentuada; risco cardiometabólico elevado que recomenda acompanhamento médico.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Tabela de Cintura Saudável por Altura</h2>
+      <p>Consulte a tabela abaixo para ver a faixa saudável de cintura (0,40 a 0,49) e os limites de risco de 0,50 e 0,60 para diferentes estaturas adultas:</p>
+      <div class="whtr-table-wrap">
+        <table class="whtr-table">
+          <thead>
+            <tr>
+              <th>Altura (cm / ft-in)</th>
+              <th>Cintura Saudável (0,40 a 0,49)</th>
+              <th>Limite de Risco 0,50</th>
+              <th>Limite Risco Alto 0,60</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>155 cm (5 ft 1 in)</td><td>62,0 a 76,0 cm (24,4 a 29,9 in)</td><td>77,5 cm (30,5 in)</td><td>93,0 cm (36,6 in)</td></tr>
+            <tr><td>165 cm (5 ft 5 in)</td><td>66,0 a 80,9 cm (26,0 a 31,8 in)</td><td>82,5 cm (32,5 in)</td><td>99,0 cm (39,0 in)</td></tr>
+            <tr><td>175 cm (5 ft 9 in)</td><td>70,0 a 85,8 cm (27,6 a 33,8 in)</td><td>87,5 cm (34,4 in)</td><td>105,0 cm (41,3 in)</td></tr>
+            <tr><td>185 cm (6 ft 1 in)</td><td>74,0 a 90,7 cm (29,1 a 35,7 in)</td><td>92,5 cm (36,4 in)</td><td>111,0 cm (43,7 in)</td></tr>
+            <tr><td>195 cm (6 ft 5 in)</td><td>78,0 a 95,6 cm (30,7 a 37,6 in)</td><td>97,5 cm (38,4 in)</td><td>117,0 cm (46,1 in)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Relação Cintura-Altura vs. IMC e Relação Cintura-Quadril</h2>
+      <p>Cada métrica corporal tem pontos fortes específicos. Comparar a RCA com o IMC e a relação cintura-quadril mostra por que tantos profissionais de saúde adotam esse indicador:</p>
+      <h3>1. Corrige os pontos cegos do IMC</h3>
+      <p>Um atleta musculoso de 180 cm e 92 kg tem IMC de 28,4 (classificado como sobrepeso), mas com 80 cm de cintura apresenta uma RCA saudável de 0,44. Por outro lado, uma pessoa sedentária com IMC normal de 23,5 pode concentrar excesso de gordura visceral e marcar RCA de 0,53, revelando risco metabólico oculto.</p>
+      <h3>2. Limite universal para homens e mulheres</h3>
+      <p>A circunferência abdominal isolada exige valores de corte diferentes para homens, mulheres e grupos étnicos. Ao dividir pela altura, o limite de 0,50 funciona de forma consistente para ambos os sexos.</p>
+      <h3>3. Evolução mais clara do que a relação cintura-quadril</h3>
+      <p>Quando alguém reduz gordura na cintura e no quadril ao mesmo tempo, a relação cintura-quadril pode mal se alterar. Como a altura adulta é fixa, cada centímetro perdido na cintura melhora imediatamente sua RCA.</p>
+
+      <h2>Por Que a Gordura Visceral Importa Mais que a Gordura Subcutânea</h2>
+      <p>Nem toda gordura corporal representa o mesmo risco metabólico. A <strong>gordura subcutânea</strong> fica logo abaixo da pele nos quadris, coxas, braços e camada externa do abdômen, atuando principalmente como reserva energética e isolamento térmico. Já a <strong>gordura visceral</strong> acumula-se profundamente na cavidade abdominal ao redor de órgãos vitais como fígado, pâncreas e rins. Como o tecido adiposo visceral drena diretamente para a veia porta hepática, o excesso de ácidos graxos livres e citocinas inflamatórias prejudica rapidamente a sensibilidade à insulina e o metabolismo dos lipídios.</p>
+      <p>Essa diferença anatômica explica por que dois adultos com a mesma altura e o mesmo peso podem ter perfis de saúde completamente diferentes. Quem armazena peso sobretudo na parte inferior do corpo costuma manter glicemia e pressão arterial estáveis, enquanto alguém com cintura elevada e RCA acima de 0,50 apresenta maior risco de esteatose hepática, triglicerídeos altos e resistência à insulina.</p>
+
+      <h2>Estratégias Baseadas em Evidências para Reduzir a RCA</h2>
+      <p>Justamente por ser metabolicamente ativa, a gordura visceral costuma ser uma das primeiras a diminuir quando hábitos consistentes são adotados. Reduzir apenas 2 a 5 cm na circunferência da cintura já produz melhorias mensuráveis na pressão arterial e na glicemia:</p>
+      <h3>1. Priorizar Proteínas, Fibras Solúveis e Alimentos Naturais</h3>
+      <p>Manter um déficit calórico moderado e sustentável aliado a boa ingestão de proteínas magras (peixes, aves, ovos, leguminosas ou tofu) preserva a massa muscular. Fibras solúveis presentes em aveia, feijão, lentilha, legumes e frutas aumentam a saciedade e estão consistentemente associadas a menor acúmulo de gordura visceral.</p>
+      <h3>2. Combinar Exercício Aeróbico e Treino de Força</h3>
+      <p>Não é possível queimar gordura localizada apenas com abdominais, mas o exercício sistêmico reduz a gordura visceral com alta eficácia. Associar pelo menos 150 minutos semanais de atividade aeróbica moderada (caminhada rápida, ciclismo ou natação) a duas sessões semanais de musculação melhora a sensibilidade à insulina e reduz a cintura mesmo quando a balança muda lentamente.</p>
+      <h3>3. Cuidar do Sono e do Estresse Crônico</h3>
+      <p>Dormir menos de 6 horas por noite desregula os hormônios do apetite (eleva a grelina e reduz a leptina) e aumenta o cortisol, hormônio que favorece o acúmulo de gordura na região abdominal. Manter horários regulares de sono potencializa os resultados da alimentação e do treino.</p>
+
+      <h2>Considerações Especiais: Idade, Gestação e Atletas</h2>
+      <p>Embora a meta de 0,40 a 0,49 seja válida para a maioria dos adultos não gestantes, alguns contextos merecem atenção. Durante a <strong>gestação</strong>, o aumento da cintura é fisiológico e a RCA não deve ser usada para avaliar gordura corporal. Em <strong>idosos acima de 70 anos</strong>, uma discreta redução na estatura pode elevar levemente o índice sem ganho real de gordura. Em <strong>crianças e adolescentes</strong>, a interpretação deve sempre acompanhar as curvas pediátricas de crescimento.</p>
+
+      <h2>Com Que Frequência Acompanhar Sua Relação Cintura-Altura?</h2>
+      <p>Para acompanhamento preventivo em adultos com peso estável, medir a RCA a cada três ou seis meses é suficiente. Já para quem está em processo de reeducação alimentar ou treino regular, registrar a medida a cada duas ou quatro semanas oferece uma leitura clara da redução de gordura visceral, mesmo quando o peso na balança muda lentamente devido ao ganho de massa muscular. Caso o índice permaneça acima de 0,50, vale conversar com um médico para avaliar também glicemia, colesterol e pressão arterial.</p>
+
+      <h2>Como Medir a Cintura Corretamente</h2>
+      <p>Para resultados consistentes ao longo do tempo, siga o protocolo da Organização Mundial da Saúde (OMS) e do NICE:</p>
+      <ul>
+        <li>Fique em pé com os pés juntos, braços relaxados ao lado do corpo e peso bem distribuído.</li>
+        <li>Localize a borda inferior da última costela e o topo do osso do quadril (crista ilíaca).</li>
+        <li>Passe uma fita métrica flexível na horizontal exatamente no ponto médio entre esses dois pontos (em geral, 1 a 2 cm acima do umbigo).</li>
+        <li>Verifique se a fita está nivelada e firme na pele, sem apertar o abdômen.</li>
+        <li>Faça uma expiração normal sem encolher a barriga e leia a medida ao final da expiração.</li>
+      </ul>
+      <p>Para maior precisão no acompanhamento semanal, meça logo pela manhã em jejum, pois refeições e retenção de líquidos podem acrescentar de 1 a 3 cm temporários. Combine esta ferramenta com nossa <a href="/pt/calculadora-glicemia">Calculadora de Glicemia</a>, a <a href="/pt/calculadora-imc">Calculadora de IMC</a> ou explore todas as opções em <a href="/pt/calculadoras-saude">Calculadoras de Saúde</a>.</p>
+    </article>
+
+    <section class="oc-faq-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="oc-faq-title">Perguntas Frequentes</h2>
+      <div class="oc-faq-list">
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question"><span>Qual é uma relação cintura-altura (RCA / WHtR) saudável?</span><span>&#9662;</span></button>
+          <div class="oc-faq-answer">De acordo com as diretrizes britânicas NICE e as pesquisas de Ashwell, uma relação cintura-altura saudável para adultos fica entre 0,40 e 0,49. Manter a circunferência da cintura abaixo da metade da altura (menor que 0,50) está associado ao menor risco cardiometabólico.</div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question"><span>Como calcular a relação cintura-altura?</span><span>&#9662;</span></button>
+          <div class="oc-faq-answer">Divida a circunferência da cintura pela altura usando a mesma unidade de medida (ambas em centímetros ou ambas em polegadas): RCA = Cintura / Altura. Por exemplo, 82 cm divididos por 175 cm equivalem a 0,47 (46,9%).</div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question"><span>Por que a relação cintura-altura costuma ser mais precisa do que o IMC?</span><span>&#9662;</span></button>
+          <div class="oc-faq-answer">O IMC avalia apenas o peso total em relação à altura e não diferencia massa muscular de gordura visceral abdominal. A relação cintura-altura mede diretamente a adiposidade central ao redor dos órgãos internos.</div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question"><span>Onde exatamente devo medir a cintura?</span><span>&#9662;</span></button>
+          <div class="oc-faq-answer">Seguindo os protocolos da OMS e NICE, meça horizontalmente no ponto médio entre a borda inferior da última costela e o topo do osso do quadril (crista ilíaca), geralmente pouco acima do umbigo, após uma expiração normal relaxada.</div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question"><span>A regra de 0,50 vale tanto para homens quanto para mulheres?</span><span>&#9662;</span></button>
+          <div class="oc-faq-answer">Sim. Uma das maiores vantagens clínicas da relação cintura-altura é que a faixa saudável de 0,40 a 0,49 aplica-se igualmente a homens e mulheres adultos e a diferentes etnias.</div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question"><span>O que significa uma relação cintura-altura de 0,60 ou mais?</span><span>&#9662;</span></button>
+          <div class="oc-faq-answer">Um valor de 0,60 ou superior entra na categoria de Risco Alto de adiposidade central pelas diretrizes NICE, indicando excesso de gordura visceral e maior risco de hipertensão, resistência à insulina e doenças cardiovasculares.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/pt/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Ferramentas e calculadoras gratuitas de alta precisão online. Fórmulas verificadas com total privacidade no seu navegador.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Populares</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/pt/calculadora-retorno-sobre-investimento-roi">Calculadora de ROI</a></li>
+            <li><a href="/pt/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/pt/calculadora-porcentagem">Calculadora de Porcentagem</a></li>
+            <li><a href="/pt/calculadora-margem-lucro">Calculadora de Margem</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/temperature">Conversor de Temperatura</a></li>
+            <li><a href="/pt/currency">Conversor de Moedas</a></li>
+            <li><a href="/pt/length">Conversor de Comprimento</a></li>
+            <li><a href="/pt/weight-mass">Peso e Massa</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Legal e Confiança</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/about">Sobre</a></li>
+            <li><a href="/pt/contact">Contato</a></li>
+            <li><a href="/pt/privacy-policy">Política de Privacidade</a></li>
+            <li><a href="/pt/terms">Termos de Uso</a></li>
+            <li><a href="/pt/sitemap">Mapa do Site</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Todos os direitos reservados.</span>
+        <span>Plataforma independente de utilidades digitais de precisão.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    (function () {
+      let unit = 'metric';
+      const tabs = document.querySelectorAll('.whtr-mode-btn');
+      const metricBox = document.getElementById('whtr-metric-fields');
+      const imperialBox = document.getElementById('whtr-imperial-fields');
+      const elWaistCm = document.getElementById('whtr-waist-cm');
+      const elHeightCm = document.getElementById('whtr-height-cm');
+      const elWaistIn = document.getElementById('whtr-waist-in');
+      const elHeightFt = document.getElementById('whtr-height-ft');
+      const elHeightIn = document.getElementById('whtr-height-in');
+      const elRes = document.getElementById('whtr-result');
+      const elBadge = document.getElementById('whtr-badge');
+      const elSteps = document.getElementById('whtr-steps');
+
+      function fmt(n, dec) {
+        return Number(n).toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+
+      function classify(ratio) {
+        if (ratio < 0.40) return { label: 'Abaixo do Peso (< 0,40)', cls: 'whtr-badge-under' };
+        if (ratio < 0.50) return { label: 'Saudável (0,40 a 0,49)', cls: 'whtr-badge-healthy' };
+        if (ratio < 0.60) return { label: 'Risco Aumentado (0,50 a 0,59)', cls: 'whtr-badge-increased' };
+        return { label: 'Risco Alto (>= 0,60)', cls: 'whtr-badge-high' };
+      }
+
+      function calculate() {
+        let waistCm, heightCm;
+        if (unit === 'metric') {
+          waistCm = parseFloat(elWaistCm.value);
+          heightCm = parseFloat(elHeightCm.value);
+        } else {
+          const wIn = parseFloat(elWaistIn.value);
+          const hFt = parseFloat(elHeightFt.value) || 0;
+          const hIn = parseFloat(elHeightIn.value) || 0;
+          waistCm = wIn * 2.54;
+          heightCm = ((hFt * 12) + hIn) * 2.54;
+        }
+
+        if (isNaN(waistCm) || isNaN(heightCm) || waistCm <= 0 || heightCm <= 0) {
+          elRes.textContent = '0,00';
+          elSteps.textContent = 'Digite valores positivos válidos para cintura e altura.';
+          return;
+        }
+
+        const ratio = waistCm / heightCm;
+        const pct = ratio * 100;
+        const info = classify(ratio);
+        elRes.textContent = fmt(ratio, 2);
+        elBadge.textContent = info.label;
+        elBadge.className = 'whtr-badge ' + info.cls;
+
+        const minCm = heightCm * 0.40;
+        const maxCm = heightCm * 0.49;
+        const limitCm = heightCm * 0.50;
+        const minIn = minCm / 2.54;
+        const maxIn = maxCm / 2.54;
+        const limitIn = limitCm / 2.54;
+
+        if (unit === 'metric') {
+          elSteps.textContent = `Percentual da Altura: ${fmt(pct, 1)}% | Faixa Saudável de Cintura: ${fmt(minCm, 1)} a ${fmt(maxCm, 1)} cm (${fmt(minIn, 1)} a ${fmt(maxIn, 1)} in) | Limite 0,50: ${fmt(limitCm, 1)} cm`;
+        } else {
+          elSteps.textContent = `Percentual da Altura: ${fmt(pct, 1)}% | Faixa Saudável de Cintura: ${fmt(minIn, 1)} a ${fmt(maxIn, 1)} in (${fmt(minCm, 1)} a ${fmt(maxCm, 1)} cm) | Limite 0,50: ${fmt(limitIn, 1)} in`;
+        }
+      }
+
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          unit = btn.dataset.unit;
+          tabs.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          metricBox.classList.toggle('whtr-hidden', unit !== 'metric');
+          imperialBox.classList.toggle('whtr-hidden', unit !== 'imperial');
+          calculate();
+        });
+      });
+
+      [elWaistCm, elHeightCm, elWaistIn, elHeightFt, elHeightIn].forEach(el => el.addEventListener('input', calculate));
+      document.getElementById('whtr-calc-btn').addEventListener('click', calculate);
+      document.getElementById('whtr-reset-btn').addEventListener('click', () => {
+        elWaistCm.value = '82';
+        elHeightCm.value = '175';
+        elWaistIn.value = '32';
+        elHeightFt.value = '5';
+        elHeightIn.value = '9';
+        calculate();
+      });
+
+      document.querySelectorAll('.oc-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const answer = btn.nextElementSibling;
+          if (answer) {
+            answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+          }
+        });
+      });
+
+      calculate();
+    })();
+  </script>
+  <script id="oc-batch3-mobile-nav-js">
+    (function() {
+      const btn = document.getElementById('ocMobileMenuBtn');
+      const drawer = document.getElementById('ocMobileNav');
+      if (!btn || !drawer) return;
+      function setOpen(open) {
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+        if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+        else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+      }
+      btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+      document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    })();
+  </script>
+</body>
+</html>

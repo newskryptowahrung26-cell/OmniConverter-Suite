@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>Calculadora de Glicemia: Conversor mg/dL para mmol/L e HbA1c para eAG</title>
+  <meta name="description" content="Calculadora gratuita de glicemia para converter mg/dL em mmol/L, mmol/L em mg/dL e HbA1c (%) em Glicose Média Estimada (eAG) com faixas clínicas de referência.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/pt/calculadora-glicemia">
+
+  <!-- Approved Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+    .bs-mode-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .bs-mode-btn { flex: 1 1 140px; padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #334155; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .bs-mode-btn.is-active { background: #4f46e5; border-color: #4f46e5; color: #ffffff; }
+    .bs-table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+    .bs-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .bs-table th, .bs-table td { border: 1px solid #e2e8f0; padding: 0.65rem 0.85rem; text-align: left; }
+    .bs-table th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+    .bs-hidden { display: none; }
+    .bs-badge { display: inline-block; padding: 0.28rem 0.7rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-top: 0.5rem; }
+    .bs-badge-normal { background: #dcfce7; color: #166534; }
+    .bs-badge-elevated { background: #fef3c7; color: #92400e; }
+    .bs-badge-high { background: #fee2e2; color: #991b1b; }
+    .bs-badge-low { background: #dbeafe; color: #1e40af; }
+    .bs-disclaimer { margin-top: 0.85rem; padding: 0.7rem 0.9rem; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 0.8rem; color: #475569; line-height: 1.5; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Calculadora de Glicemia: mg/dL para mmol/L e HbA1c para eAG",
+        "url": "https://www.omniconverter.co.uk/pt/calculadora-glicemia",
+        "operatingSystem": "All",
+        "applicationCategory": "HealthApplication",
+        "dateModified": "2026-12-10",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BRL"
+        },
+        "description": "Converta níveis de glicemia entre mg/dL e mmol/L com o fator exato 18,0182 e calcule a Glicose Média Estimada (eAG) a partir da hemoglobina glicada HbA1c (%)."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Início",
+            "item": "https://www.omniconverter.co.uk/pt/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Calculadoras de Saúde",
+            "item": "https://www.omniconverter.co.uk/pt/calculadoras-saude"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Calculadora de Glicemia",
+            "item": "https://www.omniconverter.co.uk/pt/calculadora-glicemia"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Como converter glicemia de mg/dL para mmol/L?","acceptedAnswer":{"@type":"Answer","text":"Divida o valor da glicose em mg/dL por 18,0182 (a massa molar da glicose dividida por 10). Por exemplo, 100 mg/dL dividido por 18,0182 equivale a 5,55 mmol/L."}},{"@type":"Question","name":"Como converter mmol/L para mg/dL?","acceptedAnswer":{"@type":"Answer","text":"Multiplique o valor em mmol/L por 18,0182. Por exemplo, uma leitura de 6,0 mmol/L multiplicada por 18,0182 equivale aproximadamente a 108 mg/dL."}},{"@type":"Question","name":"Qual é a fórmula para converter HbA1c em Glicose Média Estimada (eAG)?","acceptedAnswer":{"@type":"Answer","text":"A fórmula do estudo ADAG recomendada pela Associação Americana de Diabetes é eAG (mg/dL) = 28,7 x HbA1c (%) - 46,7. Para obter o valor em mmol/L, divida o resultado em mg/dL por 18,0182."}},{"@type":"Question","name":"Qual é o valor normal da glicemia em jejum?","acceptedAnswer":{"@type":"Answer","text":"Após pelo menos 8 horas de jejum, o valor normal da glicemia plasmática fica entre 70 e 99 mg/dL (3,9 a 5,5 mmol/L). Valores entre 100 e 125 mg/dL indicam pré-diabetes e 126 mg/dL ou mais em dois exames distintos indicam diabetes."}},{"@type":"Question","name":"Qual é o valor normal da glicemia 2 horas após comer?","acceptedAnswer":{"@type":"Answer","text":"Para a maioria dos adultos sem diabetes, a glicemia medida 2 horas após o início de uma refeição deve ficar abaixo de 140 mg/dL (7,8 mmol/L). Valores entre 140 e 199 mg/dL indicam tolerância diminuída à glicose."}},{"@type":"Question","name":"Por que alguns países usam mg/dL e outros usam mmol/L?","acceptedAnswer":{"@type":"Answer","text":"Brasil, Portugal, Estados Unidos e Japão utilizam a concentração de massa em mg/dL. Reino Unido, Canadá, Austrália e grande parte da Europa adotam o padrão internacional SI de concentração molar em mmol/L."}}]}</script>
+
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/blood-sugar-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-glucosa-sangre">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/blutzucker-rechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/calculadora-glicemia">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/blood-sugar-calculator">
+
+  <meta property="og:title" content="Calculadora de Glicemia: mg/dL para mmol/L e HbA1c para eAG">
+  <meta property="og:description" content="Converta glicemia entre mg/dL e mmol/L ou calcule a Glicose Média Estimada (eAG) a partir da HbA1c com faixas clínicas de referência.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/pt/calculadora-glicemia">
+  <meta property="og:image" content="https://www.omniconverter.co.uk/logo.png">
+  <meta property="og:site_name" content="OmniConverter">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Glicemia: mg/dL para mmol/L e HbA1c para eAG">
+  <meta name="twitter:description" content="Converta glicemia entre mg/dL e mmol/L ou calcule a Glicose Média Estimada (eAG) a partir da HbA1c com faixas clínicas de referência.">
+  <meta name="twitter:image" content="https://www.omniconverter.co.uk/logo.png">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans oc-bg-body oc-fullwidth-pilot oc2-gl-list-left">
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/pt/" class="oc-brand" aria-label="OmniConverter Início">
+        <img src="/logo.png" alt="Logotipo OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Navegação Principal">
+        <a href="/pt/calculadoras-financeiras" class="oc-nav-item">Finanças</a>
+        <a href="/pt/calculadoras-saude" class="oc-nav-item active">Saúde</a>
+        <a href="/pt/calculadoras-matematica" class="oc-nav-item">Matemática</a>
+        <a href="/pt/calculadoras-construcao" class="oc-nav-item">Construção</a>
+        <a href="/pt/conversores-unidades" class="oc-nav-item">Conversores</a>
+        <a href="/pt/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar ferramentas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar ferramentas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="ocMobileNav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegação Móvel" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/pt/" class="oc-mobile-nav-link">Início</a>
+        <a href="/pt/calculadoras-financeiras" class="oc-mobile-nav-link">Calculadoras de Finanças</a>
+        <a href="/pt/calculadoras-saude" class="oc-mobile-nav-link">Calculadoras de Saúde</a>
+        <a href="/pt/blog" class="oc-mobile-nav-link">Blog e Guias</a>
+        <a href="/pt/sitemap" class="oc-mobile-nav-link">Mapa do Site</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <nav class="oc-breadcrumb" aria-label="Navegação estrutural">
+      <a href="/pt/">Início</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/pt/calculadoras-saude">Saúde</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <span style="color:var(--vip-text-headline); font-weight:600;">Calculadora de Glicemia</span>
+    </nav>
+
+    <div class="oc-calc-header">
+      <h1 class="oc-calc-title">Calculadora de Glicemia e Conversor HbA1c</h1>
+      <p class="oc-calc-desc">Converta instantaneamente sua glicose no sangue entre mg/dL e mmol/L com o fator exato 18,0182, ou transforme o percentual de HbA1c em Glicose Média Estimada (eAG).</p>
+    </div>
+
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Publicidade</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4766868021895107"
+             data-ad-slot="8769430001"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </div>
+
+    <div class="oc-calc-grid">
+      <div class="oc-card-input-panel" id="calculator-app" data-tool="blood-sugar" data-loc="pt">
+        <div class="bs-mode-tabs" role="tablist" aria-label="Modo de cálculo de glicemia">
+          <button type="button" class="bs-mode-btn is-active" data-mode="mgdl" role="tab" aria-selected="true">mg/dL para mmol/L</button>
+          <button type="button" class="bs-mode-btn" data-mode="mmol" role="tab" aria-selected="false">mmol/L para mg/dL</button>
+          <button type="button" class="bs-mode-btn" data-mode="a1c" role="tab" aria-selected="false">HbA1c (%) para eAG</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1.25rem;">
+          <div class="oc-form-group" id="bs-group-mgdl">
+            <label class="oc-form-label" for="bs-mgdl">Glicemia (mg/dL)</label>
+            <input type="number" id="bs-mgdl" class="oc-form-input" value="95" min="20" max="800" step="1">
+          </div>
+          <div class="oc-form-group bs-hidden" id="bs-group-mmol">
+            <label class="oc-form-label" for="bs-mmol">Glicemia (mmol/L)</label>
+            <input type="number" id="bs-mmol" class="oc-form-input" value="5.3" min="1.0" max="45.0" step="0.1">
+          </div>
+          <div class="oc-form-group bs-hidden" id="bs-group-a1c">
+            <label class="oc-form-label" for="bs-a1c">Nível de HbA1c (%)</label>
+            <input type="number" id="bs-a1c" class="oc-form-input" value="5.6" min="3.5" max="18.0" step="0.1">
+          </div>
+          <div class="oc-form-group" id="bs-group-timing">
+            <label class="oc-form-label" for="bs-timing">Momento da Medição</label>
+            <select id="bs-timing" class="oc-form-select">
+              <option value="fasting" selected>Em jejum (8+ horas sem comer)</option>
+              <option value="postmeal">2 horas após comer (Pós-prandial)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="oc-btn-row">
+          <button type="button" id="bs-calc-btn" class="oc-btn-primary">Calcular</button>
+          <button type="button" id="bs-reset-btn" class="oc-btn-secondary">Redefinir</button>
+        </div>
+      </div>
+
+      <div class="oc-card-result-panel">
+        <div id="bs-result-label" class="oc-result-header-title">Glicemia Convertida (mmol/L)</div>
+        <div id="bs-result" class="oc-result-big-val">5,27 mmol/L</div>
+        <div id="bs-category-wrap"><span id="bs-category-badge" class="bs-badge bs-badge-normal">Faixa Normal em Jejum</span></div>
+        <div class="oc-result-breakdown">
+          <div id="bs-steps" style="line-height:1.65; font-size:0.88rem; color:var(--vip-text-body);">
+            Entrada: 95 mg/dL | Fórmula exata: 95 / 18,0182 = 5,27 mmol/L | Normal em jejum: 70 a 99 mg/dL (3,9 a 5,5 mmol/L)
+          </div>
+        </div>
+        <div class="bs-disclaimer">
+          <strong>Aviso Médico:</strong> Esta calculadora destina-se apenas a fins educativos e informativos. Ela não substitui orientação, diagnóstico ou tratamento médico. Consulte sempre um profissional de saúde para interpretar exames laboratoriais.
+        </div>
+      </div>
+    </div>
+
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Publicidade</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4766868021895107"
+             data-ad-slot="1078642244"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </div>
+
+    <article class="oc-content-section">
+      <h2>Entendendo as Unidades de Glicemia: mg/dL vs. mmol/L</h2>
+      <p>O monitoramento da glicose no sangue é um dos exames clínicos e domiciliares mais realizados em todo o mundo, mas pacientes, viajantes e profissionais de saúde deparam-se frequentemente com dois sistemas de unidades diferentes. Conforme o país de origem do glicosímetro ou do laboratório, a concentração de açúcar no sangue é apresentada em <strong>miligramas por decilitro (mg/dL)</strong> ou em <strong>milimoles por litro (mmol/L)</strong>. Saber converter com precisão entre essas duas escalas evita interpretações equivocadas ao ler artigos médicos internacionais, viajar com sensores de glicose ou compartilhar resultados com especialistas no exterior.</p>
+      <p>A unidade de concentração de massa <strong>mg/dL</strong> mede o peso físico de glicose dissolvida em 100 mililitros (um decilitro) de plasma sanguíneo. É o padrão utilizado no Brasil, em Portugal, nos Estados Unidos, no Japão e na França. Já o <strong>mmol/L</strong> segue o Sistema Internacional de Unidades (SI) para concentração molar, expressando a quantidade de moléculas de glicose por litro de sangue. Esse padrão predomina no Reino Unido, no Canadá, na Austrália, na Nova Zelândia e em grande parte da Europa.</p>
+      <p>Como ambas as escalas representam exatamente a mesma concentração fisiológica de D-glicose no plasma, a conversão depende de uma constante física obtida a partir da massa molar da glicose (fórmula química C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>), que é de aproximadamente 180,182 gramas por mol. Dividindo esse valor por 10 para compatibilizar litros e decilitros, obtém-se o fator clínico exato de <strong>18,0182</strong> (frequentemente arredondado para 18 em cálculos mentais rápidos, mas mantido com todas as casas decimais em calculadoras de precisão).</p>
+
+      <h2>Fórmulas Exatas para Conversão de Glicemia</h2>
+      <p>Seja para traduzir uma medição de ponta de dedo em jejum ou um relatório de monitor contínuo de glicose (CGM), utilize estas duas equações exatas:</p>
+      <ul>
+        <li><strong>Converter mg/dL para mmol/L:</strong> <code>mmol/L = mg/dL / 18,0182</code> (equivalente a <code>mg/dL x 0,0555</code>)</li>
+        <li><strong>Converter mmol/L para mg/dL:</strong> <code>mg/dL = mmol/L x 18,0182</code></li>
+      </ul>
+      <p>Confira dois exemplos práticos. Se um paciente no Brasil mede sua glicemia em jejum e encontra <strong>108 mg/dL</strong>, dividir 108 por 18,0182 resulta em <strong>5,99 mmol/L</strong> (arredondado para 6,0 mmol/L). Por outro lado, se um paciente no Reino Unido registra <strong>7,4 mmol/L</strong> duas horas após o almoço, multiplicar 7,4 por 18,0182 fornece <strong>133,3 mg/dL</strong>, ou 133 mg/dL ao arredondar para o número inteiro mais próximo.</p>
+
+      <h2>Fórmula de HbA1c para Glicose Média Estimada (eAG)</h2>
+      <p>Enquanto o teste capilar captura um instante isolado do dia, o exame laboratorial de <strong>HbA1c (hemoglobina glicada)</strong> reflete a média da glicemia ao longo dos últimos 2 a 3 meses. A glicose circulante liga-se de forma não enzimática à hemoglobina presente nas hemácias. Como os glóbulos vermelhos têm vida média de 90 a 120 dias, o percentual de hemoglobina glicada oferece um retrato confiável do controle glicêmico de médio prazo.</p>
+      <p>Como a HbA1c é expressa em porcentagem (por exemplo, 5,7% ou 6,5%) e os glicosímetros diários exibem mg/dL ou mmol/L, o estudo internacional ADAG estabeleceu a equação linear adotada pela Associação Americana de Diabetes (ADA) para calcular a <strong>Glicose Média Estimada (eAG)</strong>:</p>
+      <ul>
+        <li><strong>eAG em mg/dL:</strong> <code>eAG (mg/dL) = (28,7 x HbA1c) - 46,7</code></li>
+        <li><strong>eAG em mmol/L:</strong> <code>eAG (mmol/L) = ((28,7 x HbA1c) - 46,7) / 18,0182</code></li>
+      </ul>
+      <p>Por exemplo, uma HbA1c de <strong>6,0%</strong> corresponde a uma eAG de <code>(28,7 x 6,0) - 46,7 = 125,5 mg/dL</code>, equivalente a <strong>6,97 mmol/L</strong>. Já uma HbA1c de <strong>7,0%</strong>, meta clínica frequente para muitos adultos não gestantes com diabetes, equivale a <strong>154,2 mg/dL</strong> (<strong>8,56 mmol/L</strong>). Cada aumento de 1,0 ponto percentual na HbA1c representa uma elevação média aproximada de 28,7 mg/dL (1,59 mmol/L) na glicose sanguínea.</p>
+
+      <h2>Faixas Clínicas de Referência da Glicemia</h2>
+      <p>A interpretação de qualquer leitura de glicose depende diretamente do intervalo desde a última refeição. Um resultado de 135 mg/dL (7,5 mmol/L) é considerado normal duas horas após uma refeição rica em carboidratos, mas esse mesmo valor após oito horas de jejum já se enquadraria na faixa diagnóstica de diabetes. A tabela abaixo resume os critérios de referência para adultos não gestantes publicados pela ADA e pela Organização Mundial da Saúde (OMS).</p>
+
+      <div class="bs-table-wrap">
+        <table class="bs-table">
+          <thead>
+            <tr>
+              <th>Categoria Clínica</th>
+              <th>Glicemia em Jejum</th>
+              <th>Glicemia 2 Horas Após Refeição</th>
+              <th>HbA1c (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Baixa (Hipoglicemia)</td>
+              <td>Abaixo de 70 mg/dL (&lt; 3,9 mmol/L)</td>
+              <td>Abaixo de 70 mg/dL (&lt; 3,9 mmol/L)</td>
+              <td>Não definida por HbA1c</td>
+            </tr>
+            <tr>
+              <td>Faixa Normal</td>
+              <td>70 a 99 mg/dL (3,9 a 5,5 mmol/L)</td>
+              <td>Abaixo de 140 mg/dL (&lt; 7,8 mmol/L)</td>
+              <td>Abaixo de 5,7%</td>
+            </tr>
+            <tr>
+              <td>Pré-diabetes / Elevada</td>
+              <td>100 a 125 mg/dL (5,6 a 6,9 mmol/L)</td>
+              <td>140 a 199 mg/dL (7,8 a 11,0 mmol/L)</td>
+              <td>5,7% a 6,4%</td>
+            </tr>
+            <tr>
+              <td>Faixa de Diabetes</td>
+              <td>126 mg/dL ou maior (&ge; 7,0 mmol/L)</td>
+              <td>200 mg/dL ou maior (&ge; 11,1 mmol/L)</td>
+              <td>6,5% ou maior</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Tabela Rápida de Conversão: mg/dL, mmol/L e HbA1c</h2>
+      <p>Consulte a tabela abaixo sempre que precisar comparar laudos laboratoriais ou verificar equivalências entre glicemia capilar e hemoglobina glicada:</p>
+      <div class="bs-table-wrap">
+        <table class="bs-table">
+          <thead>
+            <tr>
+              <th>mg/dL</th>
+              <th>mmol/L</th>
+              <th>HbA1c (%)</th>
+              <th>eAG (mg/dL)</th>
+              <th>eAG (mmol/L)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>70 mg/dL</td><td>3,89 mmol/L</td><td>5,0%</td><td>97 mg/dL</td><td>5,37 mmol/L</td></tr>
+            <tr><td>90 mg/dL</td><td>4,99 mmol/L</td><td>5,5%</td><td>111 mg/dL</td><td>6,17 mmol/L</td></tr>
+            <tr><td>100 mg/dL</td><td>5,55 mmol/L</td><td>5,7%</td><td>117 mg/dL</td><td>6,49 mmol/L</td></tr>
+            <tr><td>126 mg/dL</td><td>6,99 mmol/L</td><td>6,0%</td><td>126 mg/dL</td><td>6,97 mmol/L</td></tr>
+            <tr><td>140 mg/dL</td><td>7,77 mmol/L</td><td>6,5%</td><td>140 mg/dL</td><td>7,76 mmol/L</td></tr>
+            <tr><td>180 mg/dL</td><td>9,99 mmol/L</td><td>7,0%</td><td>154 mg/dL</td><td>8,56 mmol/L</td></tr>
+            <tr><td>200 mg/dL</td><td>11,10 mmol/L</td><td>8,0%</td><td>183 mg/dL</td><td>10,15 mmol/L</td></tr>
+            <tr><td>250 mg/dL</td><td>13,87 mmol/L</td><td>9,0%</td><td>212 mg/dL</td><td>11,74 mmol/L</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Fatores que Influenciam as Leituras Diárias de Glicose</h2>
+      <p>Mesmo em indivíduos saudáveis, a glicose sanguínea varia continuamente ao longo das 24 horas do dia em resposta à alimentação, aos hormônios, ao exercício físico e à qualidade do sono:</p>
+      <h3>1. Composição da Refeição e Carga Glicêmica</h3>
+      <p>Carboidratos refinados e bebidas açucaradas são absorvidos rapidamente no intestino delgado, provocando um pico pós-prandial entre 45 e 60 minutos após a ingestão. Associar carboidratos a fibras solúveis, proteínas magras e gorduras insaturadas retarda o esvaziamento gástrico e reduz a amplitude da curva glicêmica.</p>
+      <h3>2. Atividade Física e Captação Muscular</h3>
+      <p>A musculatura esquelética é o maior consumidor de glicose do corpo humano. Durante exercícios aeróbicos moderados ou treinos de força, as células musculares ativam transportadores GLUT4 de forma independente da insulina, retirando glicose diretamente da corrente sanguínea. Uma simples caminhada de 15 minutos após o jantar ajuda a reduzir o pico pós-prandial.</p>
+      <h3>3. Hormônios do Estresse e Fenômeno do Alvorecer</h3>
+      <p>Cortisol, adrenalina e hormônio do crescimento estimulam o fígado a liberar glicogênio armazenado na corrente sanguínea. Entre 4h e 8h da manhã, esse pico hormonal fisiológico pode elevar temporariamente a glicemia em jejum, fenômeno conhecido como efeito do alvorecer. Estresse agudo, infecções e privação de sono causam elevações semelhantes.</p>
+      <h3>4. Renovação das Hemácias e Limitações da HbA1c</h3>
+      <p>Como a HbA1c depende do tempo de vida dos glóbulos vermelhos, alterações hematológicas podem criar divergências entre a eAG e a média real do glicosímetro. Anemia ferropriva pode elevar falsamente a HbA1c, enquanto anemias hemolíticas, sangramentos recentes, gestação ou variantes da hemoglobina podem reduzi-la artificialmente.</p>
+
+      <h2>Monitoramento Contínuo de Glicose (CGM) e Tempo no Alvo (TIR)</h2>
+      <p>Além dos glicosímetros tradicionais de ponta de dedo e do exame trimestral de HbA1c, muitos adultos utilizam sensores de Monitoramento Contínuo de Glicose (CGM) que registram a glicose no fluido intersticial a cada poucos minutos. Em vez de analisar apenas uma média de três meses, endocrinologistas avaliam esses relatórios usando o indicador <strong>Tempo no Alvo (Time in Range, TIR)</strong>. Para a maioria dos adultos não gestantes com diabetes, a faixa recomendada internacionalmente é de <strong>70 a 180 mg/dL (3,9 a 10,0 mmol/L)</strong>, buscando permanecer ao menos 70% do dia dentro desse intervalo.</p>
+      <p>O Tempo no Alvo complementa a HbA1c porque duas pessoas podem ter exatamente a mesma HbA1c de 7,0% (eAG de 154 mg/dL) com perfis diários muito diferentes. Enquanto uma mantém a glicose estável entre 120 e 175 mg/dL, outra pode oscilar bruscamente entre quedas de 55 mg/dL e picos de 260 mg/dL. Reduzir a variabilidade glicêmica diminui o risco de hipoglicemia aguda e protege a saúde vascular no longo prazo.</p>
+
+      <h2>Sinais de Alerta de Hipoglicemia e Hiperglicemia</h2>
+      <p>Compreender os números do aparelho torna-se ainda mais útil quando aliado à percepção dos sintomas físicos. A <strong>hipoglicemia (abaixo de 70 mg/dL ou 3,9 mmol/L)</strong> desencadeia uma liberação de adrenalina que costuma provocar tremores, suor frio, palpitações, fome súbita e irritabilidade. Abaixo de 54 mg/dL (3,0 mmol/L), podem surgir confusão mental, tontura ou fala arrastada, exigindo correção imediata conforme orientação médica.</p>
+      <p>A <strong>hiperglicemia (persistentemente acima de 180 a 200 mg/dL ou 10,0 a 11,1 mmol/L)</strong> costuma evoluir de forma mais gradual. Os sintomas iniciais mais comuns incluem sede excessiva, vontade frequente de urinar, cansaço, dor de cabeça leve e visão turva. Se valores muito altos vierem acompanhados de náusea ou dor abdominal, é essencial verificar cetonas e procurar atendimento médico.</p>
+
+      <h2>Preparo para Glicemia de Jejum e Teste de Tolerância à Glicose (TOTG)</h2>
+      <p>Para obter um resultado confiável de glicemia plasmática de jejum em laboratório, recomenda-se jejuar por pelo menos 8 horas (e geralmente até 12 horas) antes da coleta. Água pura é permitida para manter a hidratação, mas café com leite, sucos, chás adoçados e balas devem ser evitados. No Teste Oral de Tolerância à Glicose (TOTG) com 75 gramas de glicose, o laboratório coleta uma amostra em jejum, fornece a solução padronizada e realiza nova coleta após duas horas para avaliar a resposta metabólica do organismo.</p>
+
+      <h2>Boas Práticas para Medir a Glicemia em Casa com Precisão</h2>
+      <p>Embora os glicosímetros modernos sigam rigorosas normas internacionais de acurácia (como a ISO 15197), erros de técnica ainda explicam grande parte das leituras imprecisas. Antes da punção, lave bem as mãos com água morna e sabão e seque-as completamente. Resíduos microscópicos de frutas, alimentos ou cremes hidratantes podem distorcer bastante o resultado. Faça a punção na lateral da ponta do dedo para reduzir o desconforto, evite espremer o dedo com força para não diluir a amostra com fluido intersticial e mantenha as tiras reagentes no frasco bem fechado.</p>
+      <p>Para uma avaliação ainda mais completa da saúde metabólica, utilize também nossa <a href="/pt/calculadora-relacao-cintura-altura">Calculadora de Relação Cintura-Altura</a>, a <a href="/pt/calculadora-imc">Calculadora de IMC</a> ou explore todas as ferramentas no <a href="/pt/calculadoras-saude">Diretório de Calculadoras de Saúde</a>.</p>
+    </article>
+
+    <section class="oc-faq-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="oc-faq-title">Perguntas Frequentes</h2>
+      <div class="oc-faq-list">
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question"><span>Como converter glicemia de mg/dL para mmol/L?</span><span>&#9662;</span></button>
+          <div class="oc-faq-answer">Divida o valor da glicose em mg/dL por 18,0182 (a massa molar da glicose dividida por 10). Por exemplo, 100 mg/dL dividido por 18,0182 equivale a 5,55 mmol/L.</div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question"><span>Como converter mmol/L para mg/dL?</span><span>&#9662;</span></button>
+          <div class="oc-faq-answer">Multiplique o valor em mmol/L por 18,0182. Por exemplo, uma leitura de 6,0 mmol/L multiplicada por 18,0182 equivale aproximadamente a 108 mg/dL.</div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question"><span>Qual é a fórmula para converter HbA1c em Glicose Média Estimada (eAG)?</span><span>&#9662;</span></button>
+          <div class="oc-faq-answer">A fórmula do estudo ADAG recomendada pela Associação Americana de Diabetes é eAG (mg/dL) = 28,7 x HbA1c (%) - 46,7. Para obter o valor em mmol/L, divida o resultado em mg/dL por 18,0182.</div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question"><span>Qual é o valor normal da glicemia em jejum?</span><span>&#9662;</span></button>
+          <div class="oc-faq-answer">Após pelo menos 8 horas de jejum, o valor normal da glicemia plasmática fica entre 70 e 99 mg/dL (3,9 a 5,5 mmol/L). Valores entre 100 e 125 mg/dL indicam pré-diabetes e 126 mg/dL ou mais em dois exames distintos indicam diabetes.</div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question"><span>Qual é o valor normal da glicemia 2 horas após comer?</span><span>&#9662;</span></button>
+          <div class="oc-faq-answer">Para a maioria dos adultos sem diabetes, a glicemia medida 2 horas após o início de uma refeição deve ficar abaixo de 140 mg/dL (7,8 mmol/L). Valores entre 140 e 199 mg/dL indicam tolerância diminuída à glicose.</div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question"><span>Por que alguns países usam mg/dL e outros usam mmol/L?</span><span>&#9662;</span></button>
+          <div class="oc-faq-answer">Brasil, Portugal, Estados Unidos e Japão utilizam a concentração de massa em mg/dL. Reino Unido, Canadá, Austrália e grande parte da Europa adotam o padrão internacional SI de concentração molar em mmol/L.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/pt/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Ferramentas e calculadoras gratuitas de alta precisão online. Fórmulas verificadas com total privacidade no seu navegador.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Populares</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/pt/calculadora-retorno-sobre-investimento-roi">Calculadora de ROI</a></li>
+            <li><a href="/pt/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/pt/calculadora-porcentagem">Calculadora de Porcentagem</a></li>
+            <li><a href="/pt/calculadora-margem-lucro">Calculadora de Margem</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/temperature">Conversor de Temperatura</a></li>
+            <li><a href="/pt/currency">Conversor de Moedas</a></li>
+            <li><a href="/pt/length">Conversor de Comprimento</a></li>
+            <li><a href="/pt/weight-mass">Peso e Massa</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Legal e Confiança</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/pt/about">Sobre</a></li>
+            <li><a href="/pt/contact">Contato</a></li>
+            <li><a href="/pt/privacy-policy">Política de Privacidade</a></li>
+            <li><a href="/pt/terms">Termos de Uso</a></li>
+            <li><a href="/pt/sitemap">Mapa do Site</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Todos os direitos reservados.</span>
+        <span>Plataforma independente de utilidades digitais de precisão.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    (function () {
+      const FACTOR = 18.0182;
+      let mode = 'mgdl';
+      const tabs = document.querySelectorAll('.bs-mode-btn');
+      const gMgdl = document.getElementById('bs-group-mgdl');
+      const gMmol = document.getElementById('bs-group-mmol');
+      const gA1c = document.getElementById('bs-group-a1c');
+      const gTiming = document.getElementById('bs-group-timing');
+      const elMgdl = document.getElementById('bs-mgdl');
+      const elMmol = document.getElementById('bs-mmol');
+      const elA1c = document.getElementById('bs-a1c');
+      const elTiming = document.getElementById('bs-timing');
+      const elResLbl = document.getElementById('bs-result-label');
+      const elRes = document.getElementById('bs-result');
+      const elBadge = document.getElementById('bs-category-badge');
+      const elSteps = document.getElementById('bs-steps');
+
+      function fmt(n, dec) {
+        return Number(n).toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+
+      function classifyGlucose(mgdl, timing) {
+        if (mgdl < 70) return { label: 'Glicemia Baixa (Faixa de Hipoglicemia)', cls: 'bs-badge-low' };
+        if (timing === 'fasting') {
+          if (mgdl < 100) return { label: 'Faixa Normal em Jejum', cls: 'bs-badge-normal' };
+          if (mgdl <= 125) return { label: 'Pré-diabetes / Elevada em Jejum', cls: 'bs-badge-elevated' };
+          return { label: 'Faixa de Diabetes (Jejum)', cls: 'bs-badge-high' };
+        } else {
+          if (mgdl < 140) return { label: 'Faixa Normal Pós-prandial', cls: 'bs-badge-normal' };
+          if (mgdl <= 199) return { label: 'Pré-diabetes / Elevada Pós-prandial', cls: 'bs-badge-elevated' };
+          return { label: 'Faixa de Diabetes (Pós-prandial)', cls: 'bs-badge-high' };
+        }
+      }
+
+      function classifyA1c(a1c) {
+        if (a1c < 5.7) return { label: 'HbA1c Normal (< 5,7%)', cls: 'bs-badge-normal' };
+        if (a1c < 6.5) return { label: 'Faixa de Pré-diabetes (5,7% a 6,4%)', cls: 'bs-badge-elevated' };
+        return { label: 'Faixa de Diabetes (>= 6,5%)', cls: 'bs-badge-high' };
+      }
+
+      function setBadge(info) {
+        elBadge.textContent = info.label;
+        elBadge.className = 'bs-badge ' + info.cls;
+      }
+
+      function updateModeUI() {
+        gMgdl.classList.toggle('bs-hidden', mode !== 'mgdl');
+        gMmol.classList.toggle('bs-hidden', mode !== 'mmol');
+        gA1c.classList.toggle('bs-hidden', mode !== 'a1c');
+        gTiming.classList.toggle('bs-hidden', mode === 'a1c');
+        calculate();
+      }
+
+      function calculate() {
+        const timing = elTiming.value;
+        if (mode === 'mgdl') {
+          const mgdl = parseFloat(elMgdl.value);
+          elResLbl.textContent = 'Glicemia Convertida (mmol/L)';
+          if (isNaN(mgdl) || mgdl <= 0) {
+            elRes.textContent = '0,00 mmol/L';
+            elSteps.textContent = 'Digite um valor de glicemia válido maior que 0 mg/dL.';
+            return;
+          }
+          const mmol = mgdl / FACTOR;
+          elRes.textContent = fmt(mmol, 2) + ' mmol/L';
+          setBadge(classifyGlucose(mgdl, timing));
+          elSteps.textContent = `Entrada: ${fmt(mgdl, 0)} mg/dL | Fórmula exata: ${fmt(mgdl, 0)} / 18,0182 = ${fmt(mmol, 2)} mmol/L | Normal em jejum: 70 a 99 mg/dL (3,9 a 5,5 mmol/L)`;
+        } else if (mode === 'mmol') {
+          const mmol = parseFloat(elMmol.value);
+          elResLbl.textContent = 'Glicemia Convertida (mg/dL)';
+          if (isNaN(mmol) || mmol <= 0) {
+            elRes.textContent = '0 mg/dL';
+            elSteps.textContent = 'Digite um valor de glicemia válido maior que 0 mmol/L.';
+            return;
+          }
+          const mgdl = mmol * FACTOR;
+          elRes.textContent = Math.round(mgdl) + ' mg/dL';
+          setBadge(classifyGlucose(mgdl, timing));
+          elSteps.textContent = `Entrada: ${fmt(mmol, 2)} mmol/L | Fórmula exata: ${fmt(mmol, 2)} x 18,0182 = ${fmt(mgdl, 1)} mg/dL | Normal em jejum: 3,9 a 5,5 mmol/L (70 a 99 mg/dL)`;
+        } else {
+          const a1c = parseFloat(elA1c.value);
+          elResLbl.textContent = 'Glicose Média Estimada (eAG)';
+          if (isNaN(a1c) || a1c <= 0) {
+            elRes.textContent = '0 mg/dL';
+            elSteps.textContent = 'Digite um percentual de HbA1c válido (por exemplo, 5,6%).';
+            return;
+          }
+          const eagMg = (28.7 * a1c) - 46.7;
+          const eagMmol = eagMg / FACTOR;
+          elRes.textContent = `${Math.round(eagMg)} mg/dL (${fmt(eagMmol, 1)} mmol/L)`;
+          setBadge(classifyA1c(a1c));
+          elSteps.textContent = `HbA1c: ${fmt(a1c, 1)}% | Fórmula ADAG: (28,7 x ${fmt(a1c, 1)}) - 46,7 = ${fmt(eagMg, 1)} mg/dL | Equivalente SI: ${fmt(eagMmol, 2)} mmol/L`;
+        }
+      }
+
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          mode = btn.dataset.mode;
+          tabs.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          updateModeUI();
+        });
+      });
+
+      [elMgdl, elMmol, elA1c, elTiming].forEach(el => el.addEventListener('input', calculate));
+      document.getElementById('bs-calc-btn').addEventListener('click', calculate);
+      document.getElementById('bs-reset-btn').addEventListener('click', () => {
+        elMgdl.value = '95';
+        elMmol.value = '5.3';
+        elA1c.value = '5.6';
+        elTiming.value = 'fasting';
+        calculate();
+      });
+
+      document.querySelectorAll('.oc-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const answer = btn.nextElementSibling;
+          if (answer) {
+            answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+          }
+        });
+      });
+
+      calculate();
+    })();
+  </script>
+  <script id="oc-batch3-mobile-nav-js">
+    (function() {
+      const btn = document.getElementById('ocMobileMenuBtn');
+      const drawer = document.getElementById('ocMobileNav');
+      if (!btn || !drawer) return;
+      function setOpen(open) {
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+        if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+        else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+      }
+      btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+      document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    })();
+  </script>
+</body>
+</html>

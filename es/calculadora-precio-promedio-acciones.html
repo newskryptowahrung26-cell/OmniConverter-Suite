@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>Calculadora de Precio Promedio de Acciones: Coste Medio Ponderado</title>
+  <meta name="description" content="Calculadora gratuita de precio promedio de acciones para calcular el coste medio ponderado por acción en múltiples compras, capital invertido y ganancia o pérdida latente.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/es/calculadora-precio-promedio-acciones">
+  <meta property="og:locale" content="es_ES">
+
+  <!-- Approved Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+    .cpm-mode-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .cpm-mode-btn { flex: 1 1 140px; padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #334155; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .cpm-mode-btn.is-active { background: #4f46e5; border-color: #4f46e5; color: #ffffff; }
+    .cpm-table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+    .cpm-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .cpm-table th, .cpm-table td { border: 1px solid #e2e8f0; padding: 0.65rem 0.85rem; text-align: left; }
+    .cpm-table th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+    .cpm-hidden { display: none; }
+    .lot-row { display: grid; grid-template-columns: 70px 1fr 1fr 36px; gap: 0.75rem; align-items: end; margin-bottom: 0.75rem; }
+    .lot-label { font-size: 0.85rem; font-weight: 700; color: #475569; padding-bottom: 0.65rem; }
+    .lot-remove-btn { height: 42px; width: 36px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #64748b; font-size: 1.1rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .lot-remove-btn:hover { background: #fee2e2; color: #dc2626; border-color: #fca5a5; }
+    @media (max-width: 640px) { .lot-row { grid-template-columns: 1fr 1fr 36px; } .lot-label { grid-column: 1 / -1; padding-bottom: 0; } }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Calculadora de Precio Promedio de Acciones",
+      "url": "https://www.omniconverter.co.uk/es/calculadora-precio-promedio-acciones",
+      "operatingSystem": "All",
+      "applicationCategory": "FinancialApplication",
+      "dateModified": "2026-12-10",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "description": "Calcula el precio promedio ponderado por acción en múltiples lotes de compra, el capital total invertido y la ganancia o pérdida no realizada.",
+      "inLanguage": "es"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://www.omniconverter.co.uk/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Finanzas",
+          "item": "https://www.omniconverter.co.uk/es/calculadoras-financieras"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Calculadora de Precio Promedio de Acciones",
+          "item": "https://www.omniconverter.co.uk/es/calculadora-precio-promedio-acciones"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se calcula el precio promedio de compra de una acción?","acceptedAnswer":{"@type":"Answer","text":"Multiplica el número de acciones de cada lote por su precio de compra, suma todos los importes para obtener el capital total invertido y divide el resultado entre el número total de acciones acumuladas."}},{"@type":"Question","name":"¿Por qué el promedio ponderado es distinto al promedio simple?","acceptedAnswer":{"@type":"Answer","text":"El promedio simple trata todas las compras por igual sin importar cuántas acciones compraste. El promedio ponderado tiene en cuenta el volumen de cada orden, por lo que una compra grande tiene mucho mayor peso en tu coste real."}},{"@type":"Question","name":"¿Qué significa promediar a la baja en bolsa?","acceptedAnswer":{"@type":"Answer","text":"Promediar a la baja consiste en comprar más acciones de una empresa que ya tienes en cartera cuando su cotización cae. Esto reduce tu precio medio ponderado y baja el nivel necesario para recuperar tu inversión."}},{"@type":"Question","name":"¿Sirve esta calculadora para ETFs y criptomonedas?","acceptedAnswer":{"@type":"Answer","text":"Sí. La fórmula del coste medio ponderado funciona exactamente igual para acciones, ETFs, fondos indexados, acciones fraccionadas y criptomonedas, ya que solo depende de las unidades compradas y su precio unitario."}},{"@type":"Question","name":"¿Cómo calculo mi ganancia o pérdida no realizada?","acceptedAnswer":{"@type":"Answer","text":"Introduce la cotización actual en el campo opcional de Precio de Mercado Actual. La herramienta calcula el valor actual de tu cartera, la diferencia frente al capital invertido y el rendimiento porcentual."}},{"@type":"Question","name":"¿Debo incluir las comisiones del bróker en el cálculo?","acceptedAnswer":{"@type":"Answer","text":"Para llevar un control fiscal exacto, conviene sumar las comisiones de compra al coste total del lote antes de dividir entre las acciones. Si operas con un bróker sin comisiones, el precio de ejecución es suficiente."}}]}</script>
+
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/stock-average-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-precio-promedio-acciones">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/aktien-durchschnittskurs-rechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/calculadora-preco-medio-acoes">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/stock-average-calculator">
+
+  <meta property="og:title" content="Calculadora de Precio Promedio de Acciones: Coste Medio Ponderado">
+  <meta property="og:description" content="Calcula tu precio medio ponderado por acción tras varias compras, el total invertido y tu resultado latente en segundos.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/es/calculadora-precio-promedio-acciones">
+  <meta property="og:image" content="https://www.omniconverter.co.uk/logo.png">
+  <meta property="og:site_name" content="OmniConverter">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Precio Promedio de Acciones: Coste Medio Ponderado">
+  <meta name="twitter:description" content="Calcula tu precio medio ponderado por acción tras varias compras, el total invertido y tu resultado latente en segundos.">
+  <meta name="twitter:image" content="https://www.omniconverter.co.uk/logo.png">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans oc-bg-body oc-fullwidth-pilot oc2-gl-list-left">
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/es/" class="oc-brand" aria-label="OmniConverter Inicio">
+        <img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Navegación Principal">
+        <a href="/es/calculadoras-financieras" class="oc-nav-item active">Finanzas</a>
+        <a href="/es/calculadoras-salud" class="oc-nav-item">Salud</a>
+        <a href="/es/calculadoras-matematicas" class="oc-nav-item">Matemáticas</a>
+        <a href="/es/calculadoras-construccion" class="oc-nav-item">Construcción</a>
+        <a href="/es/conversores-unidades" class="oc-nav-item">Conversores</a>
+        <a href="/es/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Buscar herramientas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar herramientas...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="ocMobileNav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Navegación Móvil" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/es/" class="oc-mobile-nav-link">Inicio</a>
+        <a href="/es/calculadoras-financieras" class="oc-mobile-nav-link">Calculadoras de Finanzas</a>
+        <a href="/es/calculadoras-salud" class="oc-mobile-nav-link">Calculadoras de Salud</a>
+        <a href="/es/blog" class="oc-mobile-nav-link">Blog y Guías</a>
+        <a href="/es/sitemap" class="oc-mobile-nav-link">Mapa del Sitio</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <nav class="oc-breadcrumb" aria-label="Ruta de navegación">
+      <a href="/es/">Inicio</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/es/calculadoras-financieras">Finanzas</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <span style="color:var(--vip-text-headline); font-weight:600;">Calculadora de Precio Promedio de Acciones</span>
+    </nav>
+
+    <div class="oc-calc-header">
+      <h1 class="oc-calc-title">Calculadora de Precio Promedio de Acciones</h1>
+      <p class="oc-calc-desc">Calcula al instante tu coste medio ponderado por acción en múltiples órdenes de compra, el capital invertido y tu ganancia o pérdida latente.</p>
+    </div>
+
+    <!-- Top Monetization Leaderboard Unit -->
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Publicidad</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4766868021895107"
+             data-ad-slot="8769430001"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </div>
+
+    <!-- Dual-Column Modern Calculation Grid -->
+    <div class="oc-calc-grid">
+      <div class="oc-card-input-panel" id="calculator-app" data-tool="stock-average" data-loc="es">
+        <div id="sa-lots-container"></div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1.25rem; margin-top:1rem;">
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="sa-market-price">Precio de Mercado Actual (Opcional)</label>
+            <input type="number" id="sa-market-price" class="oc-form-input" placeholder="ej. 52.00" min="0" step="any">
+          </div>
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="sa-currency">Moneda</label>
+            <select id="sa-currency" class="oc-form-select">
+              <option value="€" selected>EUR (€)</option>
+              <option value="$">USD ($)</option>
+              <option value="MX$">MXN (MX$)</option>
+              <option value="£">GBP (£)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="oc-btn-row" style="flex-wrap:wrap; gap:0.65rem;">
+          <button type="button" id="sa-add-lot-btn" class="oc-btn-secondary">+ Añadir Lote de Compra</button>
+          <button type="button" id="sa-calc-btn" class="oc-btn-primary">Calcular</button>
+          <button type="button" id="sa-reset-btn" class="oc-btn-secondary">Restablecer</button>
+        </div>
+      </div>
+
+      <div class="oc-card-result-panel">
+        <div id="sa-result-label" class="oc-result-header-title">Precio Promedio Ponderado por Acción</div>
+        <div id="sa-result" class="oc-result-big-val">€46,67</div>
+        <div class="oc-result-breakdown">
+          <div id="sa-steps" style="line-height:1.65; font-size:0.88rem; color:var(--vip-text-body);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ad Slot 2: Mid Content -->
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Publicidad</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4766868021895107"
+             data-ad-slot="1078642244"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </div>
+
+    <article class="oc-prose-container oc2-card">
+      <h2>¿Qué es una calculadora de precio promedio de acciones y por qué es esencial?</h2>
+      <p>Una calculadora de precio promedio de acciones determina el coste medio ponderado exacto de una posición bursátil cuando compras títulos de la misma empresa, ETF o criptomoneda en distintas fechas y a precios diferentes. En la práctica, muy pocos inversores destinan todo su capital en una sola orden. Lo habitual es construir una posición de forma escalonada mediante aportaciones periódicas (Dollar-Cost Averaging), reinversión de dividendos o compras tácticas aprovechando correcciones del mercado. Cada nueva entrada modifica tu precio medio real, tu punto de equilibrio y la base de cálculo para tus impuestos futuros.</p>
+      <p>Confiar en cálculos mentales o en una media aritmética simple conduce a decisiones imprecisas. Si compras 100 acciones a 80 € y más adelante adquieres 300 acciones a 40 €, tu coste real por acción es 50 € y no 60 €. Conocer con exactitud ese punto de equilibrio de 50 € te permite colocar órdenes límite con disciplina, controlar el peso de cada empresa en tu cartera y saber en qué momento exacto tu posición vuelve a estar en positivo.</p>
+
+      <h2>Fórmula del precio medio ponderado por acción</h2>
+      <p>El cálculo del precio promedio en bolsa se basa en la media aritmética ponderada, donde cada precio de ejecución se pondera según la cantidad de títulos adquiridos en ese lote:</p>
+
+      <div class="gds-formula-dark">
+        Capital Total Invertido = (Acciones_1 × Precio_1) + (Acciones_2 × Precio_2) + ... + (Acciones_n × Precio_n)<br>
+        Acciones Totales = Acciones_1 + Acciones_2 + ... + Acciones_n<br>
+        Precio Medio Ponderado = Capital Total Invertido / Acciones Totales
+      </div>
+
+      <p>Cuando además introduces el precio de mercado actual en el campo opcional, la calculadora determina automáticamente tu valoración vigente y el resultado latente:</p>
+      <ul>
+        <li><strong>Valor de Mercado Actual:</strong> Acciones Totales × Precio de Mercado Actual.</li>
+        <li><strong>Ganancia o Pérdida Latente:</strong> Valor de Mercado Actual menos Capital Total Invertido.</li>
+        <li><strong>Rentabilidad Porcentual (%):</strong> (Resultado Latente / Capital Total Invertido) × 100.</li>
+      </ul>
+
+      <h2>Guía paso a paso para calcular tu precio promedio</h2>
+      <p>Sigue estos cuatro pasos para auditar tu cartera actual o simular una nueva compra antes de enviar la orden a tu bróker:</p>
+      <ol>
+        <li><strong>Introduce tus compras existentes:</strong> Anota el número de acciones y el precio unitario del Lote 1 y del Lote 2. Los campos admiten decimales, por lo que puedes registrar acciones fraccionadas o participaciones de fondos sin problema.</li>
+        <li><strong>Añade todos los lotes adicionales:</strong> Pulsa el botón <em>+ Añadir Lote de Compra</em> para incorporar tantas compras históricas o simuladas como necesites. Si deseas descartar una fila, utiliza el botón de eliminar a la derecha.</li>
+        <li><strong>Comprueba tu resultado latente:</strong> Escribe la cotización actual del valor en el campo opcional de <em>Precio de Mercado Actual</em> para visualizar tu ganancia o pérdida acumulada en dinero y en porcentaje.</li>
+        <li><strong>Simula escenarios de promediado:</strong> Ajusta la cantidad de acciones de tu último lote hipotético para ver cuánto capital adicional necesitas invertir para reducir tu precio medio hasta un objetivo concreto.</li>
+      </ol>
+
+      <h2>Ejemplos prácticos de cálculo de precio promedio</h2>
+      <p>Analizar casos numéricos reales ayuda a comprender cómo el tamaño de cada lote transforma tu coste base.</p>
+
+      <div class="oc2-verified-example-section" style="margin:1.5rem 0;">
+        <h3>Ejemplo 1: Promediar a la baja tras una corrección</h3>
+        <ul>
+          <li><strong>Lote 1:</strong> 100 acciones compradas a 50,00 € = 5.000,00 € invertidos.</li>
+          <li><strong>Lote 2:</strong> 50 acciones compradas a 40,00 € = 2.000,00 € invertidos.</li>
+          <li><strong>Cálculo:</strong> 7.000,00 € totales / 150 acciones = <strong>46,67 € por acción</strong>.</li>
+          <li><strong>Efecto en el punto de equilibrio:</strong> En lugar de necesitar que la acción suba un 25 % desde 40 € hasta 50 €, ahora solo necesita recuperar un 16,68 % hasta 46,67 € para quedar en tablas.</li>
+        </ul>
+      </div>
+
+      <div class="oc2-verified-example-section" style="margin:1.5rem 0;">
+        <h3>Ejemplo 2: Aportaciones periódicas trimestrales (DCA)</h3>
+        <ul>
+          <li><strong>T1:</strong> 20 acciones a 120,00 € (2.400,00 €)</li>
+          <li><strong>T2:</strong> 25 acciones a 96,00 € (2.400,00 €)</li>
+          <li><strong>T3:</strong> 30 acciones a 80,00 € (2.400,00 €)</li>
+          <li><strong>T4:</strong> 24 acciones a 100,00 € (2.400,00 €)</li>
+          <li><strong>Cálculo:</strong> 9.600,00 € invertidos / 99 acciones = <strong>96,97 € de coste medio</strong>.</li>
+          <li><strong>Conclusión clave:</strong> Aunque la media simple de los cuatro precios es 99,00 €, el coste medio ponderado baja a 96,97 € porque aportar una cantidad fija permite comprar más títulos cuando la bolsa cae.</li>
+        </ul>
+      </div>
+
+      <div class="oc2-verified-example-section" style="margin:1.5rem 0;">
+        <h3>Ejemplo 3: Promediar al alza en una tendencia ganadora</h3>
+        <ul>
+          <li><strong>Lote 1:</strong> 80 acciones compradas a 35,00 € (2.800,00 €)</li>
+          <li><strong>Lote 2:</strong> 40 acciones añadidas tras buenos resultados a 55,00 € (2.200,00 €)</li>
+          <li><strong>Cálculo:</strong> 5.000,00 € / 120 acciones = <strong>41,67 € de precio promedio</strong>.</li>
+          <li><strong>Valoración a 60,00 €:</strong> 7.200,00 € de valor actual, lo que supone una ganancia latente de <strong>+2.200,00 € (+44,00 %)</strong>.</li>
+        </ul>
+      </div>
+
+      <h2>Comparativa: Promediar a la baja, DCA y Promediar al alza</h2>
+      <p>Cada enfoque de promediado responde a una estrategia distinta y conlleva riesgos específicos que conviene vigilar.</p>
+
+      <div class="cpm-table-wrap">
+        <table class="cpm-table">
+          <thead>
+            <tr>
+              <th>Estrategia</th>
+              <th>Cuándo se compra</th>
+              <th>Efecto en el coste medio</th>
+              <th>Riesgo principal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Promediar a la baja</td>
+              <td>Cuando el precio cae bajo la entrada</td>
+              <td>Reduce el coste medio</td>
+              <td>Sobreconcentración en una empresa con problemas estructurales</td>
+            </tr>
+            <tr>
+              <td>Dollar-Cost Averaging (DCA)</td>
+              <td>Fechas fijas con importe constante</td>
+              <td>Suaviza la volatilidad</td>
+              <td>Menor rentabilidad inicial en mercados alcistas continuos</td>
+            </tr>
+            <tr>
+              <td>Promediar al alza (Piramidar)</td>
+              <td>Al confirmar tendencia alcista</td>
+              <td>Eleva el coste medio</td>
+              <td>Menor colchón de beneficio si la tendencia gira bruscamente</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Cómo calcular cuántas acciones comprar para alcanzar un precio medio objetivo</h2>
+      <p>Si deseas saber exactamente cuántos títulos debes adquirir al precio actual de mercado para rebajar tu coste medio hasta un objetivo concreto, aplica esta fórmula:</p>
+      <div class="gds-formula-dark">
+        Acciones Adicionales = [Acciones Actuales × (Precio Medio Actual - Precio Objetivo)] / (Precio Objetivo - Precio de Mercado)
+      </div>
+      <p>Por ejemplo, si posees 100 acciones a 60 €, la acción cotiza hoy a 40 € y quieres bajar tu media a 48 €, el cálculo es <code>[100 × (60 - 48)] / (48 - 40) = 1.200 / 8 = 150 acciones</code>. Al comprar 150 títulos a 40 € (6.000 € adicionales), pasarás a tener 250 acciones por un total de 12.000 €, es decir, exactamente 48,00 € por acción.</p>
+
+      <h2>Reglas de gestión del riesgo al promediar posiciones</h2>
+      <p>Reducir tu precio promedio en pantalla no disminuye el riesgo total de tu cartera; al contrario, aumenta el dinero expuesto a un único emisor. Los gestores profesionales aplican cuatro reglas de control:</p>
+      <ul>
+        <li><strong>Revisa los fundamentales antes de comprar más:</strong> Nunca promedies a la baja solo porque una acción haya caído un 40 %. Verifica que sus ingresos, márgenes y deuda siguen siendo sólidos.</li>
+        <li><strong>Establece un peso máximo por valor:</strong> Define un límite claro, por ejemplo entre el 5 % y el 8 % de tu cartera total. Si el nuevo lote supera ese techo, mantén la posición sin ampliar.</li>
+        <li><strong>Ten en cuenta la regla fiscal FIFO:</strong> En España y muchos países de Latinoamérica, al vender parcialmente una posición se aplica el método FIFO (primera entrada, primera salida) para calcular plusvalías, aunque el precio medio siga siendo la referencia clave de rentabilidad global.</li>
+        <li><strong>Ajusta splits y dividendos reinvertidos:</strong> Si una empresa realiza un split 4 a 1, multiplica tus acciones anteriores por cuatro y divide su precio histórico entre cuatro para mantener intacto el capital invertido.</li>
+      </ul>
+
+      <h2>Complementa tu análisis de cartera</h2>
+      <p>Conocer tu precio medio ponderado es el primer paso para evaluar tu patrimonio. A partir de tu capital invertido y tu valor actual, puedes medir tu retorno total con nuestra <a href="/es/calculadora-retorno-inversion-roi">Calculadora de ROI</a> o calcular la tasa de crecimiento anual compuesta de tus inversiones con la <a href="/es/calculadora-cagr">Calculadora de CAGR</a>.</p>
+
+      
+      <h2>Cómo evalúan los gestores profesionales las compras escalonadas</h2>
+      <p>Los inversores institucionales no analizan cada orden de compra de forma aislada, sino dentro de un presupuesto global de riesgo por empresa. Cuando una acción cae un 20 % tras tu primera compra, añadir un segundo lote reduce el precio medio ponderado y acorta la distancia hasta el punto de equilibrio, pero al mismo tiempo incrementa el capital total expuesto a ese emisor. Antes de promediar a la baja, conviene responder tres preguntas clave: sigue intacta la capacidad de generación de caja de la empresa, respeta el nuevo tamaño total el peso máximo permitido en tu cartera y ofrece esta compra adicional una mejor relación rentabilidad-riesgo que otras alternativas disponibles en el mercado.</p>
+      <p>También es fundamental distinguir entre el precio medio que muestra la plataforma de tu bróker y el coste fiscal aplicable al vender parcialmente. La mayoría de los brókeres muestran el coste medio ponderado para que veas rápidamente tu ganancia o pérdida latente global. Sin embargo, al realizar una venta parcial, la normativa tributaria en España y muchos países de América Latina aplica el criterio FIFO (primera entrada, primera salida), lo que significa que Hacienda considera vendidas primero las acciones más antiguas. Registrar con exactitud cada lote de compra, su fecha, las comisiones pagadas y el tipo de cambio si operas en divisas extranjeras evita errores en la declaración de la renta y te permite planificar ventas parciales con mayor eficiencia fiscal.</p>
+      <h2>Errores frecuentes al calcular el precio medio en bolsa</h2>
+      <ul>
+        <li><strong>Olvidar los splits y contrasplits:</strong> Si una compañía realiza un desdoblamiento 5 a 1, debes multiplicar por cinco tus acciones anteriores y dividir entre cinco su precio histórico antes de combinarlas con compras posteriores.</li>
+        <li><strong>Ignorar dividendos reinvertidos (DRIP):</strong> Cada reinversión automática compra nuevas acciones o fracciones al precio de mercado de esa fecha. Incluir esos lotes evita subestimar tu coste base real y pagar impuestos de más al vender.</li>
+        <li><strong>Mezclar divisas sin conversión:</strong> Si compras acciones estadounidenses en dólares desde una cuenta en euros, convierte cada lote al tipo de cambio del día de compra para conocer tu coste medio real en tu moneda base.</li>
+      </ul>
+
+      <div class="mt-8 pt-6 border-t border-slate-200">
+        <h4 class="text-sm font-semibold uppercase text-slate-500 tracking-wider">Calculadoras Financieras Relacionadas</h4>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <a href="/es/calculadora-retorno-inversion-roi" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Calculadora de ROI</a>
+          <a href="/es/calculadora-margen" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Calculadora de Margen</a>
+          <a href="/es/calculadora-porcentajes" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Calculadora de Porcentajes</a>
+          <a href="/es/calculadora-cpm" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Calculadora de CPM</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="oc-panel2-faq-section" style="margin-top: 2rem;">
+      <div class="oc-panel2-faq-header">
+        <span>Preguntas Frecuentes</span>
+        <span style="font-size: 0.9375rem; color: #64748b;">&#9662;</span>
+      </div>
+      <div class="space-y-3">
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>¿Cómo se calcula el precio promedio de compra de una acción?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Multiplica el número de acciones de cada lote por su precio de compra, suma todos los importes para obtener el capital total invertido y divide el resultado entre el número total de acciones acumuladas.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>¿Por qué el promedio ponderado es distinto al promedio simple?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            El promedio simple trata todas las compras por igual sin importar cuántas acciones compraste. El promedio ponderado tiene en cuenta el volumen de cada orden, por lo que una compra grande tiene mucho mayor peso en tu coste real.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>¿Qué significa promediar a la baja en bolsa?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Promediar a la baja consiste en comprar más acciones de una empresa que ya tienes en cartera cuando su cotización cae. Esto reduce tu precio medio ponderado y baja el nivel necesario para recuperar tu inversión.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>¿Sirve esta calculadora para ETFs y criptomonedas?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Sí. La fórmula del coste medio ponderado funciona exactamente igual para acciones, ETFs, fondos indexados, acciones fraccionadas y criptomonedas, ya que solo depende de las unidades compradas y su precio unitario.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>¿Cómo calculo mi ganancia o pérdida no realizada?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Introduce la cotización actual en el campo opcional de Precio de Mercado Actual. La herramienta calcula el valor actual de tu cartera, la diferencia frente al capital invertido y el rendimiento porcentual.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>¿Debo incluir las comisiones del bróker en el cálculo?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Para llevar un control fiscal exacto, conviene sumar las comisiones de compra al coste total del lote antes de dividir entre las acciones. Si operas con un bróker sin comisiones, el precio de ejecución es suficiente.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/es/" class="oc-footer-brand-link"><img src="/logo.png" alt="Logotipo de OmniConverter" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Herramientas y calculadoras gratuitas de alta precisión online. Fórmulas verificadas con privacidad total en tu navegador.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Calculadoras Populares</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/calculadora-hipoteca">Calculadora de Hipoteca</a></li>
+            <li><a href="/es/calculadora-retorno-inversion-roi">Calculadora de ROI</a></li>
+            <li><a href="/es/calculadora-imc">Calculadora de IMC</a></li>
+            <li><a href="/es/calculadora-porcentajes">Calculadora de Porcentajes</a></li>
+            <li><a href="/es/calculadora-margen">Calculadora de Margen</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Conversores</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/temperature">Conversor de Temperatura</a></li>
+            <li><a href="/es/currency">Conversor de Divisas</a></li>
+            <li><a href="/es/length">Conversor de Longitud</a></li>
+            <li><a href="/es/weight-mass">Peso y Masa</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Legal y Confianza</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/es/about">Acerca de</a></li>
+            <li><a href="/es/contact">Contacto</a></li>
+            <li><a href="/es/privacy-policy">Política de Privacidad</a></li>
+            <li><a href="/es/terms">Términos de Uso</a></li>
+            <li><a href="/es/sitemap">Mapa del Sitio</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Todos los derechos reservados.</span>
+        <span>Plataforma independiente de utilidades digitales de precisión.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    (function () {
+      const container = document.getElementById('sa-lots-container');
+      const elCur = document.getElementById('sa-currency');
+      const elMarket = document.getElementById('sa-market-price');
+      const elRes = document.getElementById('sa-result');
+      const elSteps = document.getElementById('sa-steps');
+      const locCode = 'es-ES';
+
+      function fmtNum(n, dec) {
+        return Number(n).toLocaleString(locCode, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+
+      function createLotRow(idx, sharesVal, priceVal) {
+        const row = document.createElement('div');
+        row.className = 'lot-row';
+        row.innerHTML = `
+          <div class="lot-label">Lote ${idx}</div>
+          <div class="oc-form-group" style="margin-bottom:0;">
+            <label class="oc-form-label">Acciones</label>
+            <input type="number" class="oc-form-input sa-shares" value="${sharesVal}" min="0" step="any">
+          </div>
+          <div class="oc-form-group" style="margin-bottom:0;">
+            <label class="oc-form-label">Precio / Acción</label>
+            <input type="number" class="oc-form-input sa-price" value="${priceVal}" min="0" step="any">
+          </div>
+          <button type="button" class="lot-remove-btn" title="Eliminar lote" aria-label="Eliminar lote">&times;</button>
+        `;
+        row.querySelectorAll('input').forEach(inp => inp.addEventListener('input', calculate));
+        row.querySelector('.lot-remove-btn').addEventListener('click', () => {
+          if (container.querySelectorAll('.lot-row').length > 1) {
+            row.remove();
+            renumberLots();
+            calculate();
+          }
+        });
+        return row;
+      }
+
+      function renumberLots() {
+        container.querySelectorAll('.lot-row').forEach((row, i) => {
+          row.querySelector('.lot-label').textContent = 'Lote ' + (i + 1);
+        });
+      }
+
+      function initDefaultLots() {
+        container.innerHTML = '';
+        container.appendChild(createLotRow(1, 100, 50));
+        container.appendChild(createLotRow(2, 50, 40));
+      }
+
+      function calculate() {
+        const cur = elCur.value;
+        let totalShares = 0;
+        let totalCost = 0;
+        container.querySelectorAll('.lot-row').forEach(row => {
+          const sh = parseFloat(row.querySelector('.sa-shares').value) || 0;
+          const pr = parseFloat(row.querySelector('.sa-price').value) || 0;
+          if (sh > 0 && pr >= 0) {
+            totalShares += sh;
+            totalCost += sh * pr;
+          }
+        });
+
+        if (totalShares <= 0) {
+          elRes.textContent = cur + fmtNum(0, 2);
+          elSteps.textContent = 'Introduce al menos un lote con un número de acciones mayor que 0.';
+          return;
+        }
+
+        const avgPrice = totalCost / totalShares;
+        elRes.textContent = cur + fmtNum(avgPrice, 2);
+
+        let lines = `Acciones Totales: ${fmtNum(totalShares, 2)} | Total Invertido: ${cur}${fmtNum(totalCost, 2)}`;
+        const mkt = parseFloat(elMarket.value);
+        if (!isNaN(mkt) && mkt > 0) {
+          const mktVal = totalShares * mkt;
+          const pnl = mktVal - totalCost;
+          const pnlPct = totalCost > 0 ? (pnl / totalCost) * 100 : 0;
+          const sign = pnl >= 0 ? '+' : '';
+          lines += ` | Valor de Mercado: ${cur}${fmtNum(mktVal, 2)} | P&L Latente: ${sign}${cur}${fmtNum(pnl, 2)} (${sign}${fmtNum(pnlPct, 2)}%)`;
+        }
+        elSteps.textContent = lines;
+      }
+
+      document.getElementById('sa-add-lot-btn').addEventListener('click', () => {
+        const count = container.querySelectorAll('.lot-row').length;
+        container.appendChild(createLotRow(count + 1, 50, 45));
+        calculate();
+      });
+
+      document.getElementById('sa-calc-btn').addEventListener('click', calculate);
+      document.getElementById('sa-reset-btn').addEventListener('click', () => {
+        initDefaultLots();
+        elMarket.value = '';
+        elCur.value = '€';
+        calculate();
+      });
+
+      elCur.addEventListener('change', calculate);
+      elMarket.addEventListener('input', calculate);
+
+      document.querySelectorAll('.oc-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const a = btn.nextElementSibling;
+          if (a) a.style.display = a.style.display === 'block' ? 'none' : 'block';
+        });
+      });
+
+      initDefaultLots();
+      calculate();
+    })();
+  </script>
+  <script id="oc-batch3-mobile-nav-js">
+    (function() {
+      const btn = document.getElementById('ocMobileMenuBtn');
+      const drawer = document.getElementById('ocMobileNav');
+      if (!btn || !drawer) return;
+      function setOpen(open) {
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+        if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+        else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+      }
+      btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+      document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    })();
+  </script>
+</body>
+</html>

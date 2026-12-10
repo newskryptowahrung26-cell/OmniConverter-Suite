@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>Blutzucker-Rechner: mg/dL in mmol/L &amp; HbA1c in eAG umrechnen</title>
+  <meta name="description" content="Kostenloser Blutzucker-Rechner zum Umrechnen von mg/dL in mmol/L, mmol/L in mg/dL und HbA1c (%) in geschätzte mittlere Glukose (eAG) mit klinischen Referenzbereichen.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/blutzucker-rechner">
+
+  <!-- Approved Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+    .bs-mode-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .bs-mode-btn { flex: 1 1 140px; padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #334155; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .bs-mode-btn.is-active { background: #4f46e5; border-color: #4f46e5; color: #ffffff; }
+    .bs-table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+    .bs-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .bs-table th, .bs-table td { border: 1px solid #e2e8f0; padding: 0.65rem 0.85rem; text-align: left; }
+    .bs-table th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+    .bs-hidden { display: none; }
+    .bs-badge { display: inline-block; padding: 0.28rem 0.7rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-top: 0.5rem; }
+    .bs-badge-normal { background: #dcfce7; color: #166534; }
+    .bs-badge-elevated { background: #fef3c7; color: #92400e; }
+    .bs-badge-high { background: #fee2e2; color: #991b1b; }
+    .bs-badge-low { background: #dbeafe; color: #1e40af; }
+    .bs-disclaimer { margin-top: 0.85rem; padding: 0.7rem 0.9rem; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 0.8rem; color: #475569; line-height: 1.5; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Blutzucker-Rechner: mg/dL in mmol/L & HbA1c in eAG",
+        "url": "https://www.omniconverter.co.uk/de/blutzucker-rechner",
+        "operatingSystem": "All",
+        "applicationCategory": "HealthApplication",
+        "dateModified": "2026-12-10",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        "description": "Rechnen Sie Blutzuckerwerte exakt zwischen mg/dL und mmol/L mit dem Faktor 18,0182 um und bestimmen Sie die geschätzte mittlere Glukose (eAG) aus dem HbA1c-Wert."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Startseite",
+            "item": "https://www.omniconverter.co.uk/de/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Gesundheitsrechner",
+            "item": "https://www.omniconverter.co.uk/de/gesundheitsrechner"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Blutzucker-Rechner",
+            "item": "https://www.omniconverter.co.uk/de/blutzucker-rechner"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie rechne ich Blutzucker von mg/dL in mmol/L um?","acceptedAnswer":{"@type":"Answer","text":"Teilen Sie den Blutzuckerwert in mg/dL durch 18,0182 (die molare Masse von Glukose geteilt durch 10). Beispiel: 100 mg/dL geteilt durch 18,0182 ergibt 5,55 mmol/L."}},{"@type":"Question","name":"Wie rechne ich mmol/L in mg/dL um?","acceptedAnswer":{"@type":"Answer","text":"Multiplizieren Sie den Blutzuckerwert in mmol/L mit 18,0182. Beispiel: Ein Messwert von 6,0 mmol/L mal 18,0182 entspricht rund 108 mg/dL."}},{"@type":"Question","name":"Wie lautet die Formel für HbA1c in geschätzte mittlere Glukose (eAG)?","acceptedAnswer":{"@type":"Answer","text":"Die von der American Diabetes Association empfohlene ADAG-Formel lautet: eAG (mg/dL) = 28,7 x HbA1c (%) - 46,7. Für den Wert in mmol/L wird das Ergebnis durch 18,0182 geteilt."}},{"@type":"Question","name":"Welcher Nüchternblutzucker gilt als normal?","acceptedAnswer":{"@type":"Answer","text":"Nach mindestens 8 Stunden ohne Nahrungsaufnahme gilt ein Nüchternblutzucker von 70 bis 99 mg/dL (3,9 bis 5,5 mmol/L) als normal. Werte von 100 bis 125 mg/dL weisen auf Prädiabetes hin, ab 126 mg/dL (7,0 mmol/L) liegt der Diabetes-Bereich vor."}},{"@type":"Question","name":"Welcher Blutzuckerwert ist 2 Stunden nach dem Essen normal?","acceptedAnswer":{"@type":"Answer","text":"Bei den meisten Erwachsenen ohne Diabetes liegt der Blutzucker 2 Stunden nach Beginn einer Mahlzeit unter 140 mg/dL (7,8 mmol/L). Werte zwischen 140 und 199 mg/dL deuten auf eine gestörte Glukosetoleranz hin."}},{"@type":"Question","name":"Warum gibt es im deutschsprachigen Raum sowohl mg/dL als auch mmol/L?","acceptedAnswer":{"@type":"Answer","text":"In Westdeutschland und Österreich wird historisch meist mg/dL verwendet, während in Ostdeutschland, der Schweiz, Großbritannien und vielen anderen Ländern die internationale SI-Einheit mmol/L üblich ist."}}]}</script>
+
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/blood-sugar-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-glucosa-sangre">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/blutzucker-rechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/calculadora-glicemia">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/blood-sugar-calculator">
+
+  <meta property="og:title" content="Blutzucker-Rechner: mg/dL in mmol/L &amp; HbA1c in eAG umrechnen">
+  <meta property="og:description" content="Rechnen Sie Blutzucker zwischen mg/dL und mmol/L um oder berechnen Sie die geschätzte mittlere Glukose (eAG) aus dem HbA1c-Wert.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/de/blutzucker-rechner">
+  <meta property="og:image" content="https://www.omniconverter.co.uk/logo.png">
+  <meta property="og:site_name" content="OmniConverter">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blutzucker-Rechner: mg/dL in mmol/L &amp; HbA1c in eAG umrechnen">
+  <meta name="twitter:description" content="Rechnen Sie Blutzucker zwischen mg/dL und mmol/L um oder berechnen Sie die geschätzte mittlere Glukose (eAG) aus dem HbA1c-Wert.">
+  <meta name="twitter:image" content="https://www.omniconverter.co.uk/logo.png">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans oc-bg-body oc-fullwidth-pilot oc2-gl-list-left">
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/finanzrechner" class="oc-nav-item">Finanzen</a>
+        <a href="/de/gesundheitsrechner" class="oc-nav-item active">Gesundheit</a>
+        <a href="/de/mathematikrechner" class="oc-nav-item">Mathe</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bau</a>
+        <a href="/de/einheitenumrechner" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/finanzrechner" class="oc-mobile-nav-link">Finanzrechner</a>
+        <a href="/de/gesundheitsrechner" class="oc-mobile-nav-link">Gesundheitsrechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Blog &amp; Ratgeber</a>
+        <a href="/de/sitemap" class="oc-mobile-nav-link">Alle Tools</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <nav class="oc-breadcrumb" aria-label="Brotkrümelnavigation">
+      <a href="/de/">Startseite</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/de/gesundheitsrechner">Gesundheit</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <span style="color:var(--vip-text-headline); font-weight:600;">Blutzucker-Rechner</span>
+    </nav>
+
+    <div class="oc-calc-header">
+      <h1 class="oc-calc-title">Blutzucker-Rechner &amp; HbA1c-Umrechner</h1>
+      <p class="oc-calc-desc">Rechnen Sie Blutzuckerwerte sofort zwischen mg/dL und mmol/L mit dem exakten Faktor 18,0182 um oder berechnen Sie die geschätzte mittlere Glukose (eAG) aus dem HbA1c-Wert.</p>
+    </div>
+
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Werbung</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4766868021895107"
+             data-ad-slot="8769430001"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </div>
+
+    <div class="oc-calc-grid">
+      <div class="oc-card-input-panel" id="calculator-app" data-tool="blood-sugar" data-loc="de">
+        <div class="bs-mode-tabs" role="tablist" aria-label="Blutzucker Berechnungsmodus">
+          <button type="button" class="bs-mode-btn is-active" data-mode="mgdl" role="tab" aria-selected="true">mg/dL in mmol/L</button>
+          <button type="button" class="bs-mode-btn" data-mode="mmol" role="tab" aria-selected="false">mmol/L in mg/dL</button>
+          <button type="button" class="bs-mode-btn" data-mode="a1c" role="tab" aria-selected="false">HbA1c (%) in eAG</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1.25rem;">
+          <div class="oc-form-group" id="bs-group-mgdl">
+            <label class="oc-form-label" for="bs-mgdl">Blutzucker (mg/dL)</label>
+            <input type="number" id="bs-mgdl" class="oc-form-input" value="95" min="20" max="800" step="1">
+          </div>
+          <div class="oc-form-group bs-hidden" id="bs-group-mmol">
+            <label class="oc-form-label" for="bs-mmol">Blutzucker (mmol/L)</label>
+            <input type="number" id="bs-mmol" class="oc-form-input" value="5.3" min="1.0" max="45.0" step="0.1">
+          </div>
+          <div class="oc-form-group bs-hidden" id="bs-group-a1c">
+            <label class="oc-form-label" for="bs-a1c">HbA1c-Wert (%)</label>
+            <input type="number" id="bs-a1c" class="oc-form-input" value="5.6" min="3.5" max="18.0" step="0.1">
+          </div>
+          <div class="oc-form-group" id="bs-group-timing">
+            <label class="oc-form-label" for="bs-timing">Messzeitpunkt</label>
+            <select id="bs-timing" class="oc-form-select">
+              <option value="fasting" selected>Nüchtern (8+ Stunden ohne Essen)</option>
+              <option value="postmeal">2 Stunden nach dem Essen (Postprandial)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="oc-btn-row">
+          <button type="button" id="bs-calc-btn" class="oc-btn-primary">Berechnen</button>
+          <button type="button" id="bs-reset-btn" class="oc-btn-secondary">Zurücksetzen</button>
+        </div>
+      </div>
+
+      <div class="oc-card-result-panel">
+        <div id="bs-result-label" class="oc-result-header-title">Umgerechneter Blutzucker (mmol/L)</div>
+        <div id="bs-result" class="oc-result-big-val">5,27 mmol/L</div>
+        <div id="bs-category-wrap"><span id="bs-category-badge" class="bs-badge bs-badge-normal">Normaler Nüchternbereich</span></div>
+        <div class="oc-result-breakdown">
+          <div id="bs-steps" style="line-height:1.65; font-size:0.88rem; color:var(--vip-text-body);">
+            Eingabe: 95 mg/dL | Exakte Formel: 95 / 18,0182 = 5,27 mmol/L | Normal nüchtern: 70 bis 99 mg/dL (3,9 bis 5,5 mmol/L)
+          </div>
+        </div>
+        <div class="bs-disclaimer">
+          <strong>Medizinischer Hinweis:</strong> Dieser Rechner dient ausschließlich Informations- und Bildungszwecken. Er ersetzt keine ärztliche Beratung, Diagnose oder Therapie. Lassen Sie Laborwerte und Blutzuckerprofile stets von medizinischem Fachpersonal beurteilen.
+        </div>
+      </div>
+    </div>
+
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Werbung</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4766868021895107"
+             data-ad-slot="1078642244"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </div>
+
+    <article class="oc-content-section">
+      <h2>Blutzucker-Einheiten verstehen: mg/dL im Vergleich zu mmol/L</h2>
+      <p>Die Messung des Blutzuckerspiegels gehört weltweit zu den häufigsten klinischen und häuslichen Routinekontrollen. Dennoch begegnen Patienten, Reisende und medizinisches Fachpersonal im Alltag zwei unterschiedlichen Maßsystemen. Je nach Region, Labor oder Messgerät wird die Glukosekonzentration im Blut entweder in <strong>Milligramm pro Deziliter (mg/dL)</strong> oder in <strong>Millimol pro Liter (mmol/L)</strong> angegeben. Gerade im deutschsprachigen Raum ist eine präzise Umrechnung besonders hilfreich, weil in Westdeutschland und Österreich traditionell mg/dL dominiert, während in Ostdeutschland und der Schweiz häufig mmol/L verwendet wird.</p>
+      <p>Die Einheit <strong>mg/dL</strong> beschreibt die Massenkonzentration, also das physikalische Gewicht der gelösten Glukose in 100 Millilitern (einem Deziliter) Blutplasma. Neben Westdeutschland und Österreich nutzen unter anderem die USA, Japan und Frankreich dieses System. Im Gegensatz dazu ist <strong>mmol/L</strong> die internationale SI-Einheit für die Stoffmengenkonzentration und gibt die Anzahl der Glukosemoleküle pro Liter Blut an. Dieses System ist Standard in der Schweiz, Großbritannien, Kanada, Australien sowie in den meisten nord- und osteuropäischen Ländern.</p>
+      <p>Da beide Skalen exakt dieselbe physiologische D-Glukosekonzentration erfassen, beruht die Umrechnung auf einer festen physikalischen Konstante aus der molaren Masse von Glukose (Summenformel C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>). Diese beträgt rund 180,182 Gramm pro Mol. Nach Umrechnung von Litern auf Deziliter ergibt sich der exakte klinische Umrechnungsfaktor <strong>18,0182</strong>. Für schnelle Kopfrechnungen wird oft mit 18 gerechnet, doch medizinische Rechner arbeiten mit 18,0182 für maximale Genauigkeit.</p>
+
+      <h2>Exakte Formeln zur Blutzucker-Umrechnung</h2>
+      <p>Ob Sie eine einzelne kapillare Messung oder den Bericht eines kontinuierlichen Glukosesensors (CGM) übertragen möchten, gelten folgende zwei Formeln:</p>
+      <ul>
+        <li><strong>mg/dL in mmol/L umrechnen:</strong> <code>mmol/L = mg/dL / 18,0182</code> (entspricht <code>mg/dL x 0,0555</code>)</li>
+        <li><strong>mmol/L in mg/dL umrechnen:</strong> <code>mg/dL = mmol/L x 18,0182</code></li>
+      </ul>
+      <p>Zwei kurze Praxisbeispiele verdeutlichen die Anwendung. Misst ein Patient am Morgen einen Nüchternwert von <strong>108 mg/dL</strong>, ergibt die Division durch 18,0182 genau <strong>5,99 mmol/L</strong> (gerundet 6,0 mmol/L). Zeigt ein Messgerät in der Schweiz zwei Stunden nach dem Mittagessen <strong>7,4 mmol/L</strong> an, liefert die Multiplikation mit 18,0182 einen Wert von <strong>133,3 mg/dL</strong>, also rund 133 mg/dL.</p>
+
+      <h2>HbA1c in geschätzte mittlere Glukose (eAG) umrechnen</h2>
+      <p>Während eine Fingerstichmessung lediglich eine Momentaufnahme darstellt, spiegelt der Laborwert <strong>HbA1c (glykiertes Hämoglobin)</strong> den durchschnittlichen Blutzuckerspiegel der vergangenen 8 bis 12 Wochen wider. Glukose im Blut bindet sich nicht-enzymatisch an das Hämoglobin der roten Blutkörperchen. Da Erythrozyten etwa 90 bis 120 Tage im Kreislauf verbleiben, erlaubt der prozentuale Anteil des verzuckerten Hämoglobins eine verlässliche Aussage über die langfristige Stoffwechsellage.</p>
+      <p>Weil der HbA1c-Wert in Prozent (zum Beispiel 5,7% oder 6,5%) angegeben wird, tägliche Messgeräte jedoch mg/dL oder mmol/L anzeigen, entwickelte die internationale ADAG-Studie (A1c-Derived Average Glucose) eine von der American Diabetes Association (ADA) anerkannte Umrechnungsformel für die <strong>geschätzte mittlere Glukose (eAG)</strong>:</p>
+      <ul>
+        <li><strong>eAG in mg/dL:</strong> <code>eAG (mg/dL) = (28,7 x HbA1c) - 46,7</code></li>
+        <li><strong>eAG in mmol/L:</strong> <code>eAG (mmol/L) = ((28,7 x HbA1c) - 46,7) / 18,0182</code></li>
+      </ul>
+      <p>Ein HbA1c von <strong>6,0%</strong> entspricht demnach einer mittleren Glukose von <code>(28,7 x 6,0) - 46,7 = 125,5 mg/dL</code> beziehungsweise <strong>6,97 mmol/L</strong>. Ein HbA1c von <strong>7,0%</strong>, häufig ein klinischer Zielwert für nicht schwangere Erwachsene mit Diabetes, entspricht <strong>154,2 mg/dL</strong> (<strong>8,56 mmol/L</strong>). Jeder Anstieg des HbA1c um einen Prozentpunkt bedeutet im Durchschnitt rund 28,7 mg/dL (1,59 mmol/L) mehr Blutzucker.</p>
+
+      <h2>Klinische Referenzbereiche für Blutzuckerwerte</h2>
+      <p>Die Einordnung eines Blutzuckerwerts hängt entscheidend vom Zeitpunkt der letzten Mahlzeit ab. Ein Wert von 135 mg/dL (7,5 mmol/L) ist zwei Stunden nach einer kohlenhydratreichen Mahlzeit völlig unauffällig, läge nach acht Stunden Nüchternheit jedoch bereits im Diabetes-Bereich. Die folgende Übersicht fasst die gängigen Referenzbereiche für nicht schwangere Erwachsene gemäß ADA und Weltgesundheitsorganisation (WHO) zusammen.</p>
+
+      <div class="bs-table-wrap">
+        <table class="bs-table">
+          <thead>
+            <tr>
+              <th>Klinische Kategorie</th>
+              <th>Nüchternblutzucker</th>
+              <th>2 Stunden nach dem Essen</th>
+              <th>HbA1c (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Niedrig (Hypoglykämie)</td>
+              <td>Unter 70 mg/dL (&lt; 3,9 mmol/L)</td>
+              <td>Unter 70 mg/dL (&lt; 3,9 mmol/L)</td>
+              <td>Nicht über HbA1c definiert</td>
+            </tr>
+            <tr>
+              <td>Normalbereich</td>
+              <td>70 bis 99 mg/dL (3,9 bis 5,5 mmol/L)</td>
+              <td>Unter 140 mg/dL (&lt; 7,8 mmol/L)</td>
+              <td>Unter 5,7%</td>
+            </tr>
+            <tr>
+              <td>Prädiabetes / Erhöht</td>
+              <td>100 bis 125 mg/dL (5,6 bis 6,9 mmol/L)</td>
+              <td>140 bis 199 mg/dL (7,8 bis 11,0 mmol/L)</td>
+              <td>5,7% bis 6,4%</td>
+            </tr>
+            <tr>
+              <td>Diabetes-Bereich</td>
+              <td>126 mg/dL oder höher (&ge; 7,0 mmol/L)</td>
+              <td>200 mg/dL oder höher (&ge; 11,1 mmol/L)</td>
+              <td>6,5% oder höher</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Schnelle Umrechnungstabelle: mg/dL, mmol/L und HbA1c</h2>
+      <p>Diese Referenztabelle hilft beim schnellen Vergleich von Laborberichten, Messgeräten und Langzeitwerten:</p>
+      <div class="bs-table-wrap">
+        <table class="bs-table">
+          <thead>
+            <tr>
+              <th>mg/dL</th>
+              <th>mmol/L</th>
+              <th>HbA1c (%)</th>
+              <th>eAG (mg/dL)</th>
+              <th>eAG (mmol/L)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>70 mg/dL</td><td>3,89 mmol/L</td><td>5,0%</td><td>97 mg/dL</td><td>5,37 mmol/L</td></tr>
+            <tr><td>90 mg/dL</td><td>4,99 mmol/L</td><td>5,5%</td><td>111 mg/dL</td><td>6,17 mmol/L</td></tr>
+            <tr><td>100 mg/dL</td><td>5,55 mmol/L</td><td>5,7%</td><td>117 mg/dL</td><td>6,49 mmol/L</td></tr>
+            <tr><td>126 mg/dL</td><td>6,99 mmol/L</td><td>6,0%</td><td>126 mg/dL</td><td>6,97 mmol/L</td></tr>
+            <tr><td>140 mg/dL</td><td>7,77 mmol/L</td><td>6,5%</td><td>140 mg/dL</td><td>7,76 mmol/L</td></tr>
+            <tr><td>180 mg/dL</td><td>9,99 mmol/L</td><td>7,0%</td><td>154 mg/dL</td><td>8,56 mmol/L</td></tr>
+            <tr><td>200 mg/dL</td><td>11,10 mmol/L</td><td>8,0%</td><td>183 mg/dL</td><td>10,15 mmol/L</td></tr>
+            <tr><td>250 mg/dL</td><td>13,87 mmol/L</td><td>9,0%</td><td>212 mg/dL</td><td>11,74 mmol/L</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Welche Faktoren den täglichen Blutzucker beeinflussen</h2>
+      <p>Selbst bei stoffwechselgesunden Menschen ist der Blutzucker kein statischer Wert, sondern schwankt im Tagesverlauf kontinuierlich durch Ernährung, Hormone, Bewegung und Schlafqualität:</p>
+      <h3>1. Mahlzeitenzusammensetzung und glykämische Last</h3>
+      <p>Einfache Kohlenhydrate und gesüßte Getränke gelangen rasch aus dem Dünndarm ins Blut und erzeugen innerhalb von 45 bis 60 Minuten einen steilen Anstieg. Wer Kohlenhydrate mit Ballaststoffen, hochwertigem Eiweiß und gesunden Fetten kombiniert, verlangsamt die Magenentleerung und glättet die Blutzuckerkurve deutlich.</p>
+      <h3>2. Körperliche Aktivität und Muskelaufnahme</h3>
+      <p>Die Skelettmuskulatur ist der größte Glukoseverbraucher des Körpers. Bei moderater Ausdauerbewegung oder Krafttraining öffnen Muskelzellen GLUT4-Transporter unabhängig von Insulin und nehmen Glukose direkt aus dem Blut auf. Bereits ein 15-minütiger Spaziergang nach dem Abendessen kann den postprandialen Wert spürbar senken.</p>
+      <h3>3. Stresshormone und Dawn-Phänomen</h3>
+      <p>Cortisol, Adrenalin und Wachstumshormone regen die Leber an, gespeichertes Glykogen ins Blut freizusetzen. Zwischen 4:00 und 8:00 Uhr morgens führt dieser natürliche Hormonschub bei vielen Menschen zu leicht erhöhten Nüchternwerten (Dawn-Phänomen). Auch akuter Stress, Infekte oder Schlafmangel können den Blutzucker vorübergehend anheben.</p>
+      <h3>4. Lebensdauer roter Blutkörperchen und Grenzen des HbA1c</h3>
+      <p>Da der HbA1c-Wert von der Lebensdauer der Erythrozyten abhängt, können bestimmte hämatologische Faktoren die Umrechnung in eAG verzerren. Eisenmangelanämie kann den HbA1c falsch hoch erscheinen lassen, während hämolytische Anämien, Blutverluste, Schwangerschaft oder Hämoglobinvarianten zu falsch niedrigen Werten führen können.</p>
+
+      <h2>Kontinuierliche Glukosemessung (CGM) und Zeit im Zielbereich (TIR)</h2>
+      <p>Neben klassischen Fingerstichmessungen und der vierteljährlichen Bestimmung des HbA1c-Werts im Labor nutzen heute viele Erwachsene Systeme zur kontinuierlichen Glukosemessung (CGM). Diese Sensoren erfassen den Glukoseverlauf im Unterhautfettgewebe rund um die Uhr im Abstand weniger Minuten. Zur klinischen Bewertung dient vor allem die <strong>Zeit im Zielbereich (Time in Range, TIR)</strong>. Für die meisten nicht schwangeren Erwachsenen mit Diabetes liegt der international empfohlene Zielkorridor zwischen <strong>70 und 180 mg/dL (3,9 bis 10,0 mmol/L)</strong>, wobei mindestens 70 Prozent der Zeit innerhalb dieses Bereichs angestrebt werden.</p>
+      <p>Die Zeit im Zielbereich ergänzt den HbA1c-Wert optimal, weil zwei Personen denselben HbA1c von 7,0% (eAG 154 mg/dL) haben können, obwohl ihre Tagesprofile völlig unterschiedlich verlaufen. Eine Person bewegt sich ruhig zwischen 120 und 175 mg/dL, während die andere stark zwischen 55 mg/dL und 260 mg/dL schwankt. Eine geringere glykämische Variabilität senkt das Risiko akuter Unterzuckerungen und entlastet langfristig Blutgefäße und Nerven.</p>
+
+      <h2>Warnzeichen für Unterzuckerung und Überzuckerung erkennen</h2>
+      <p>Zahlen auf dem Messgerät lassen sich am sichersten einordnen, wenn man auch körperliche Signale kennt. Eine <strong>Unterzuckerung (Hypoglykämie unter 70 mg/dL bzw. 3,9 mmol/L)</strong> löst eine Adrenalinreaktion aus, die häufig zu Zittern, kaltem Schweiß, Herzklopfen, plötzlichem Heißhunger, Unruhe und Konzentrationsstörungen führt. Fällt der Wert unter 54 mg/dL (3,0 mmol/L), können Verwirrtheit, Schwindel oder Sprachstörungen auftreten, die rasches Handeln gemäß ärztlichem Notfallplan erfordern.</p>
+      <p>Eine <strong>Überzuckerung (Hyperglykämie anhaltend über 180 bis 200 mg/dL bzw. 10,0 bis 11,1 mmol/L)</strong> entwickelt sich meist schleichender. Typische frühe Anzeichen sind starker Durst, häufiges Wasserlassen, Müdigkeit, trockene Haut, Kopfschmerzen und vorübergehend unscharfes Sehen. Treten bei sehr hohen Werten zusätzlich Übelkeit, Bauchschmerzen oder ein fruchtiger Atemgeruch auf, sollte bei bekanntem Diabetes unbedingt auf Ketone getestet und umgehend ärztliche Hilfe in Anspruch genommen werden.</p>
+
+      <h2>Vorbereitung auf Nüchternblutzucker und Glukosetoleranztest (oGTT)</h2>
+      <p>Für eine aussagekräftige venöse Nüchternblutzuckermessung in der Arztpraxis sollten Sie mindestens 8 Stunden (und in der Regel höchstens 12 Stunden) vor der Blutentnahme keine Kalorien zu sich nehmen. Stilles Wasser ist erlaubt und sogar sinnvoll, damit der Kreislauf stabil bleibt, während gesüßte Getränke, Kaffee mit Milch, Säfte und Kaugummis vermieden werden sollten. Beim oralen Glukosetoleranztest (oGTT) mit 75 Gramm Glukose wird zunächst der Nüchternwert bestimmt, anschließend eine standardisierte Zuckerlösung getrunken und nach zwei Stunden erneut Blut abgenommen, um die körpereigene Insulinantwort präzise zu prüfen.</p>
+
+      <h2>Wann sollten Sie Blutzuckerwerte ärztlich abklären lassen?</h2>
+      <p>Ein einzelner leicht erhöhter Messwert nach einer sehr kohlenhydratreichen Mahlzeit oder nach einer kurzen Nacht ist noch keine Diagnose. Zeigen sich jedoch wiederholt Nüchternwerte von 100 mg/dL (5,6 mmol/L) oder höher, Werte über 140 mg/dL (7,8 mmol/L) zwei Stunden nach normalen Mahlzeiten oder unerklärliche Unterzuckerungen, empfiehlt sich eine strukturierte Laborabklärung. Ärztinnen und Ärzte kombinieren Nüchternplasmaglukose, HbA1c, Blutfette und Blutdruck, um das individuelle kardiometabolische Profil sicher zu beurteilen.</p>
+
+      <h2>Tipps für präzise Blutzuckermessungen zu Hause</h2>
+      <p>Moderne Blutzuckermessgeräte unterliegen strengen Genauigkeitsnormen (wie ISO 15197), dennoch entstehen viele Messabweichungen durch Anwendungsfehler. Waschen Sie vor dem Stich die Hände gründlich mit warmem Wasser und Seife und trocknen Sie sie vollständig ab. Selbst winzige Spuren von Obstsaft oder Handcreme können den Messwert massiv verfälschen. Stechen Sie seitlich in die Fingerbeere, vermeiden Sie starkes Quetschen des Fingers (da Gewebeflüssigkeit die Probe verdünnt) und lagern Sie Teststreifen stets trocken in der verschlossenen Dose.</p>
+      <p>Zur ganzheitlichen Einschätzung Ihrer Stoffwechselgesundheit können Sie außerdem unseren <a href="/de/taille-groesse-verhaeltnis-rechner">Taille-Größe-Verhältnis-Rechner</a>, den <a href="/de/bmi-rechner">BMI-Rechner</a> oder alle Tools im Bereich <a href="/de/gesundheitsrechner">Gesundheitsrechner</a> nutzen.</p>
+    </article>
+
+    <section class="oc-faq-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="oc-faq-title">Häufig gestellte Fragen (FAQ)</h2>
+      <div class="oc-faq-list">
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question"><span>Wie rechne ich Blutzucker von mg/dL in mmol/L um?</span><span>&#9662;</span></button>
+          <div class="oc-faq-answer">Teilen Sie den Blutzuckerwert in mg/dL durch 18,0182 (die molare Masse von Glukose geteilt durch 10). Beispiel: 100 mg/dL geteilt durch 18,0182 ergibt 5,55 mmol/L.</div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question"><span>Wie rechne ich mmol/L in mg/dL um?</span><span>&#9662;</span></button>
+          <div class="oc-faq-answer">Multiplizieren Sie den Blutzuckerwert in mmol/L mit 18,0182. Beispiel: Ein Messwert von 6,0 mmol/L mal 18,0182 entspricht rund 108 mg/dL.</div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question"><span>Wie lautet die Formel für HbA1c in geschätzte mittlere Glukose (eAG)?</span><span>&#9662;</span></button>
+          <div class="oc-faq-answer">Die von der American Diabetes Association empfohlene ADAG-Formel lautet: eAG (mg/dL) = 28,7 x HbA1c (%) - 46,7. Für den Wert in mmol/L wird das Ergebnis durch 18,0182 geteilt.</div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question"><span>Welcher Nüchternblutzucker gilt als normal?</span><span>&#9662;</span></button>
+          <div class="oc-faq-answer">Nach mindestens 8 Stunden ohne Nahrungsaufnahme gilt ein Nüchternblutzucker von 70 bis 99 mg/dL (3,9 bis 5,5 mmol/L) als normal. Werte von 100 bis 125 mg/dL weisen auf Prädiabetes hin, ab 126 mg/dL (7,0 mmol/L) liegt der Diabetes-Bereich vor.</div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question"><span>Welcher Blutzuckerwert ist 2 Stunden nach dem Essen normal?</span><span>&#9662;</span></button>
+          <div class="oc-faq-answer">Bei den meisten Erwachsenen ohne Diabetes liegt der Blutzucker 2 Stunden nach Beginn einer Mahlzeit unter 140 mg/dL (7,8 mmol/L). Werte zwischen 140 und 199 mg/dL deuten auf eine gestörte Glukosetoleranz hin.</div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question"><span>Warum gibt es im deutschsprachigen Raum sowohl mg/dL als auch mmol/L?</span><span>&#9662;</span></button>
+          <div class="oc-faq-answer">In Westdeutschland und Österreich wird historisch meist mg/dL verwendet, während in Ostdeutschland, der Schweiz, Großbritannien und vielen anderen Ländern die internationale SI-Einheit mmol/L üblich ist.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Mathematisch geprüft und datenschutzfreundlich direkt im Browser.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/roi-rechner">ROI-Rechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Margenrechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Umrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über uns</a></li>
+            <li><a href="/de/contact">Kontakt</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Alle Rechte vorbehalten.</span>
+        <span>Unabhängige Plattform für präzise Online-Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    (function () {
+      const FACTOR = 18.0182;
+      let mode = 'mgdl';
+      const tabs = document.querySelectorAll('.bs-mode-btn');
+      const gMgdl = document.getElementById('bs-group-mgdl');
+      const gMmol = document.getElementById('bs-group-mmol');
+      const gA1c = document.getElementById('bs-group-a1c');
+      const gTiming = document.getElementById('bs-group-timing');
+      const elMgdl = document.getElementById('bs-mgdl');
+      const elMmol = document.getElementById('bs-mmol');
+      const elA1c = document.getElementById('bs-a1c');
+      const elTiming = document.getElementById('bs-timing');
+      const elResLbl = document.getElementById('bs-result-label');
+      const elRes = document.getElementById('bs-result');
+      const elBadge = document.getElementById('bs-category-badge');
+      const elSteps = document.getElementById('bs-steps');
+
+      function fmt(n, dec) {
+        return Number(n).toLocaleString('de-DE', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+
+      function classifyGlucose(mgdl, timing) {
+        if (mgdl < 70) return { label: 'Niedriger Blutzucker (Hypoglykämie-Bereich)', cls: 'bs-badge-low' };
+        if (timing === 'fasting') {
+          if (mgdl < 100) return { label: 'Normaler Nüchternbereich', cls: 'bs-badge-normal' };
+          if (mgdl <= 125) return { label: 'Prädiabetes / Erhöht (Nüchtern)', cls: 'bs-badge-elevated' };
+          return { label: 'Diabetes-Bereich (Nüchtern)', cls: 'bs-badge-high' };
+        } else {
+          if (mgdl < 140) return { label: 'Normaler Postprandialbereich', cls: 'bs-badge-normal' };
+          if (mgdl <= 199) return { label: 'Prädiabetes / Erhöht (Nach dem Essen)', cls: 'bs-badge-elevated' };
+          return { label: 'Diabetes-Bereich (Nach dem Essen)', cls: 'bs-badge-high' };
+        }
+      }
+
+      function classifyA1c(a1c) {
+        if (a1c < 5.7) return { label: 'Normaler HbA1c-Bereich (< 5,7%)', cls: 'bs-badge-normal' };
+        if (a1c < 6.5) return { label: 'Prädiabetes-Bereich (5,7% bis 6,4%)', cls: 'bs-badge-elevated' };
+        return { label: 'Diabetes-Bereich (>= 6,5%)', cls: 'bs-badge-high' };
+      }
+
+      function setBadge(info) {
+        elBadge.textContent = info.label;
+        elBadge.className = 'bs-badge ' + info.cls;
+      }
+
+      function updateModeUI() {
+        gMgdl.classList.toggle('bs-hidden', mode !== 'mgdl');
+        gMmol.classList.toggle('bs-hidden', mode !== 'mmol');
+        gA1c.classList.toggle('bs-hidden', mode !== 'a1c');
+        gTiming.classList.toggle('bs-hidden', mode === 'a1c');
+        calculate();
+      }
+
+      function calculate() {
+        const timing = elTiming.value;
+        if (mode === 'mgdl') {
+          const mgdl = parseFloat(elMgdl.value);
+          elResLbl.textContent = 'Umgerechneter Blutzucker (mmol/L)';
+          if (isNaN(mgdl) || mgdl <= 0) {
+            elRes.textContent = '0,00 mmol/L';
+            elSteps.textContent = 'Bitte geben Sie einen gültigen Blutzuckerwert über 0 mg/dL ein.';
+            return;
+          }
+          const mmol = mgdl / FACTOR;
+          elRes.textContent = fmt(mmol, 2) + ' mmol/L';
+          setBadge(classifyGlucose(mgdl, timing));
+          elSteps.textContent = `Eingabe: ${fmt(mgdl, 0)} mg/dL | Exakte Formel: ${fmt(mgdl, 0)} / 18,0182 = ${fmt(mmol, 2)} mmol/L | Normal nüchtern: 70 bis 99 mg/dL (3,9 bis 5,5 mmol/L)`;
+        } else if (mode === 'mmol') {
+          const mmol = parseFloat(elMmol.value);
+          elResLbl.textContent = 'Umgerechneter Blutzucker (mg/dL)';
+          if (isNaN(mmol) || mmol <= 0) {
+            elRes.textContent = '0 mg/dL';
+            elSteps.textContent = 'Bitte geben Sie einen gültigen Blutzuckerwert über 0 mmol/L ein.';
+            return;
+          }
+          const mgdl = mmol * FACTOR;
+          elRes.textContent = Math.round(mgdl) + ' mg/dL';
+          setBadge(classifyGlucose(mgdl, timing));
+          elSteps.textContent = `Eingabe: ${fmt(mmol, 2)} mmol/L | Exakte Formel: ${fmt(mmol, 2)} x 18,0182 = ${fmt(mgdl, 1)} mg/dL | Normal nüchtern: 3,9 bis 5,5 mmol/L (70 bis 99 mg/dL)`;
+        } else {
+          const a1c = parseFloat(elA1c.value);
+          elResLbl.textContent = 'Geschätzte mittlere Glukose (eAG)';
+          if (isNaN(a1c) || a1c <= 0) {
+            elRes.textContent = '0 mg/dL';
+            elSteps.textContent = 'Bitte geben Sie einen gültigen HbA1c-Prozentwert ein (z. B. 5,6%).';
+            return;
+          }
+          const eagMg = (28.7 * a1c) - 46.7;
+          const eagMmol = eagMg / FACTOR;
+          elRes.textContent = `${Math.round(eagMg)} mg/dL (${fmt(eagMmol, 1)} mmol/L)`;
+          setBadge(classifyA1c(a1c));
+          elSteps.textContent = `HbA1c: ${fmt(a1c, 1)}% | ADAG-Formel: (28,7 x ${fmt(a1c, 1)}) - 46,7 = ${fmt(eagMg, 1)} mg/dL | SI-Wert: ${fmt(eagMmol, 2)} mmol/L`;
+        }
+      }
+
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          mode = btn.dataset.mode;
+          tabs.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          updateModeUI();
+        });
+      });
+
+      [elMgdl, elMmol, elA1c, elTiming].forEach(el => el.addEventListener('input', calculate));
+      document.getElementById('bs-calc-btn').addEventListener('click', calculate);
+      document.getElementById('bs-reset-btn').addEventListener('click', () => {
+        elMgdl.value = '95';
+        elMmol.value = '5.3';
+        elA1c.value = '5.6';
+        elTiming.value = 'fasting';
+        calculate();
+      });
+
+      document.querySelectorAll('.oc-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const answer = btn.nextElementSibling;
+          if (answer) {
+            answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+          }
+        });
+      });
+
+      calculate();
+    })();
+  </script>
+  <script id="oc-batch3-mobile-nav-js">
+    (function() {
+      const btn = document.getElementById('ocMobileMenuBtn');
+      const drawer = document.getElementById('ocMobileNav');
+      if (!btn || !drawer) return;
+      function setOpen(open) {
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Navigationsmenü schließen' : 'Navigationsmenü öffnen');
+        if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+        else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+      }
+      btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+      document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    })();
+  </script>
+</body>
+</html>

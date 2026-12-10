@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>CAGR-Rechner: Durchschnittliche jährliche Wachstumsrate berechnen</title>
+  <meta name="description" content="Kostenloser CAGR-Rechner zur Berechnung der durchschnittlichen jährlichen Wachstumsrate (Compound Annual Growth Rate), Gesamtwachstum, Gewinn und Wachstumsfaktor.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/cagr-rechner">
+  <meta property="og:locale" content="de_DE">
+
+  <!-- Approved Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+    .cpm-mode-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .cpm-mode-btn { flex: 1 1 140px; padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #334155; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .cpm-mode-btn.is-active { background: #4f46e5; border-color: #4f46e5; color: #ffffff; }
+    .cpm-table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+    .cpm-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .cpm-table th, .cpm-table td { border: 1px solid #e2e8f0; padding: 0.65rem 0.85rem; text-align: left; }
+    .cpm-table th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+    .cpm-hidden { display: none; }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "CAGR-Rechner: Jährliche Wachstumsrate",
+      "url": "https://www.omniconverter.co.uk/de/cagr-rechner",
+      "operatingSystem": "All",
+      "applicationCategory": "FinancialApplication",
+      "dateModified": "2026-12-10",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "description": "Berechnen Sie die Compound Annual Growth Rate (CAGR), das prozentuale Gesamtwachstum, den absoluten Gewinn und den Wachstumsfaktor.",
+      "inLanguage": "de"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://www.omniconverter.co.uk/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Finanzen",
+          "item": "https://www.omniconverter.co.uk/de/finanzrechner"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CAGR-Rechner",
+          "item": "https://www.omniconverter.co.uk/de/cagr-rechner"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie lautet die exakte CAGR-Formel?","acceptedAnswer":{"@type":"Answer","text":"Die Formel lautet CAGR = (Endwert / Anfangswert)^(1 / Anzahl der Jahre) - 1. Multipliziert mit 100 ergibt sich die durchschnittliche jährliche Wachstumsrate in Prozent."}},{"@type":"Question","name":"Was ist der Unterschied zwischen CAGR und Gesamt-ROI?","acceptedAnswer":{"@type":"Answer","text":"Der ROI zeigt die kumulierte Gesamtrendite ohne Zeitfaktor. Der CAGR rechnet diese Rendite auf eine jährliche Zinseszinsrate um, sodass Anlagen unterschiedlicher Laufzeit vergleichbar werden."}},{"@type":"Question","name":"Welcher CAGR gilt am Aktienmarkt als gut?","acceptedAnswer":{"@type":"Answer","text":"Breite Aktienindizes wie der MSCI World oder S&P 500 erzielten historisch rund 7 % bis 10 % nominalen CAGR pro Jahr über lange Zeiträume."}},{"@type":"Question","name":"Kann der CAGR negativ sein?","acceptedAnswer":{"@type":"Answer","text":"Ja. Liegt der Endwert unter dem Anfangswert, ist der Wachstumsfaktor kleiner als 1,00x und der CAGR weist eine negative jährliche Veränderungsrate aus."}},{"@type":"Question","name":"Berücksichtigt der CAGR Zwischenschwankungen oder Sparraten?","acceptedAnswer":{"@type":"Answer","text":"Nein. Der CAGR glättet den Verlauf zwischen Start- und Endwert ohne Zwischenzahlungen. Bei unregelmäßigen Ein- und Auszahlungen nutzt man den internen Zinsfuß (IRR / XINTZINSFUSS)."}},{"@type":"Question","name":"Was bedeutet der Wachstumsfaktor (Multiple)?","acceptedAnswer":{"@type":"Answer","text":"Der Wachstumsfaktor ist Endwert geteilt durch Anfangswert. Ein Faktor von 2,15x bedeutet, dass sich Ihr eingesetztes Kapital mehr als verdoppelt hat."}}]}</script>
+
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/cagr-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-cagr">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/cagr-rechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/calculadora-cagr">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/cagr-calculator">
+
+  <meta property="og:title" content="CAGR-Rechner: Durchschnittliche jährliche Wachstumsrate berechnen">
+  <meta property="og:description" content="Berechnen Sie die durchschnittliche jährliche Wachstumsrate (CAGR), das Gesamtwachstum und den Wachstumsfaktor Ihrer Geldanlage sofort online.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/de/cagr-rechner">
+  <meta property="og:image" content="https://www.omniconverter.co.uk/logo.png">
+  <meta property="og:site_name" content="OmniConverter">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CAGR-Rechner: Durchschnittliche jährliche Wachstumsrate berechnen">
+  <meta name="twitter:description" content="Berechnen Sie die durchschnittliche jährliche Wachstumsrate (CAGR), das Gesamtwachstum und den Wachstumsfaktor Ihrer Geldanlage sofort online.">
+  <meta name="twitter:image" content="https://www.omniconverter.co.uk/logo.png">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans oc-bg-body oc-fullwidth-pilot oc2-gl-list-left">
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/finanzrechner" class="oc-nav-item active">Finanzen</a>
+        <a href="/de/gesundheitsrechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/mathematikrechner" class="oc-nav-item">Mathe</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bau</a>
+        <a href="/de/einheitenumrechner" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/finanzrechner" class="oc-mobile-nav-link">Finanzrechner</a>
+        <a href="/de/gesundheitsrechner" class="oc-mobile-nav-link">Gesundheitsrechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Blog &amp; Ratgeber</a>
+        <a href="/de/sitemap" class="oc-mobile-nav-link">Alle Tools</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <nav class="oc-breadcrumb" aria-label="Brotkrümelnavigation">
+      <a href="/de/">Startseite</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/de/finanzrechner">Finanzen</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <span style="color:var(--vip-text-headline); font-weight:600;">CAGR-Rechner</span>
+    </nav>
+
+    <div class="oc-calc-header">
+      <h1 class="oc-calc-title">CAGR-Rechner</h1>
+      <p class="oc-calc-desc">Berechnen Sie Ihre exakte durchschnittliche jährliche Wachstumsrate (CAGR), das Gesamtwachstum in Prozent, den Gesamtgewinn und den Wachstumsfaktor.</p>
+    </div>
+
+    <!-- Top Monetization Leaderboard Unit -->
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Werbung</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4766868021895107"
+             data-ad-slot="8769430001"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </div>
+
+    <!-- Dual-Column Modern Calculation Grid -->
+    <div class="oc-calc-grid">
+      <div class="oc-card-input-panel" id="calculator-app" data-tool="cagr" data-loc="de">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1.25rem;">
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="cagr-begin">Anfangswert</label>
+            <input type="number" id="cagr-begin" class="oc-form-input" value="10000" min="0.01" step="100">
+          </div>
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="cagr-end">Endwert</label>
+            <input type="number" id="cagr-end" class="oc-form-input" value="21500" min="0" step="100">
+          </div>
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="cagr-years">Anzahl der Jahre (Perioden)</label>
+            <input type="number" id="cagr-years" class="oc-form-input" value="5" min="0.1" step="0.5">
+          </div>
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="cagr-currency">Währung</label>
+            <select id="cagr-currency" class="oc-form-select">
+              <option value="€" selected>EUR (€)</option>
+              <option value="CHF ">CHF (CHF)</option>
+              <option value="$">USD ($)</option>
+              <option value="£">GBP (£)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="oc-btn-row">
+          <button type="button" id="cagr-calc-btn" class="oc-btn-primary">Berechnen</button>
+          <button type="button" id="cagr-reset-btn" class="oc-btn-secondary">Zurücksetzen</button>
+        </div>
+      </div>
+
+      <div class="oc-card-result-panel">
+        <div id="cagr-result-label" class="oc-result-header-title">Jährliche Wachstumsrate (CAGR)</div>
+        <div id="cagr-result" class="oc-result-big-val">16.54%</div>
+        <div class="oc-result-breakdown">
+          <div id="cagr-steps" style="line-height:1.65; font-size:0.88rem; color:var(--vip-text-body);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ad Slot 2: Mid Content -->
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Werbung</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4766868021895107"
+             data-ad-slot="1078642244"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </div>
+
+    <article class="oc-prose-container oc2-card">
+      <h2>Was ist ein CAGR-Rechner und warum ist die Kennzahl so wichtig?</h2>
+      <p>Ein CAGR-Rechner ermittelt die durchschnittliche jährliche Wachstumsrate (<em>Compound Annual Growth Rate</em>) einer Geldanlage, eines Depots oder eines Unternehmensumsatzes über mehrere Jahre. Der CAGR beschreibt jenen konstanten jährlichen Prozentsatz, mit dem ein Anfangskapital samt Zinseszinseffekt wachsen müsste, um exakt den Endwert zu erreichen.</p>
+      <p>Erst durch diese Annualisierung lassen sich unterschiedliche Zeiträume fair vergleichen: Ein Plus von 60 % in 3 Jahren (16,96 % CAGR) ist deutlich stärker als ein Plus von 80 % in 7 Jahren (8,76 % CAGR).</p>
+
+      <h2>Die CAGR-Formel im Detail</h2>
+      <div class="gds-formula-dark">
+        Wachstumsfaktor = Endwert / Anfangswert<br>
+        CAGR = (Endwert / Anfangswert)^(1 / n) - 1<br>
+        Gesamtwachstum (%) = ((Endwert - Anfangswert) / Anfangswert) × 100
+      </div>
+
+      <h2>Praxisbeispiel zur CAGR-Berechnung</h2>
+      <div class="oc2-verified-example-section" style="margin:1.5rem 0;">
+        <h3>Beispiel: Fünfjähriges Depotwachstum</h3>
+        <ul>
+          <li><strong>Anfangswert:</strong> 10.000,00 €</li>
+          <li><strong>Endwert:</strong> 21.500,00 €</li>
+          <li><strong>Laufzeit:</strong> 5 Jahre</li>
+          <li><strong>Ergebnis:</strong> CAGR = <strong>16,54 %</strong>, Gesamtwachstum = <strong>+115,00 %</strong>, Gesamtgewinn = <strong>+11.500,00 €</strong>, Faktor = <strong>2,15x</strong>.</li>
+        </ul>
+      </div>
+
+      <h2>CAGR im Vergleich zur einfachen Durchschnittsrendite</h2>
+      <div class="cpm-table-wrap">
+        <table class="cpm-table">
+          <thead>
+            <tr>
+              <th>Kennzahl</th>
+              <th>Berechnungsart</th>
+              <th>Zinseszins enthalten?</th>
+              <th>Einsatzbereich</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CAGR</td>
+              <td>Geometrisches Mittel</td>
+              <td>Ja</td>
+              <td>Realistische Mehrjahresrendite</td>
+            </tr>
+            <tr>
+              <td>Arithmetischer Schnitt</td>
+              <td>Einfacher Mittelwert</td>
+              <td>Nein</td>
+              <td>Grobe Übersicht einzelner Jahreswerte</td>
+            </tr>
+            <tr>
+              <td>Gesamt-ROI</td>
+              <td>Kumulierte Veränderung</td>
+              <td>Kein Zeitbezug</td>
+              <td>Gesamtergebnis einer Einzelinvestition</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Verwandte Finanzrechner</h2>
+      <p>Nutzen Sie ergänzend unseren <a href="/de/roi-rechner">ROI-Rechner</a> oder den <a href="/de/aktien-durchschnittskurs-rechner">Aktien-Durchschnittskurs-Rechner</a> für Ihre Depotanalyse.</p>
+
+      
+      <h2>Schritt-für-Schritt-Anleitung für den CAGR-Rechner</h2>
+      <p>Ob Sie ein ETF-Depot auswerten, Unternehmensumsätze über mehrere Geschäftsjahre vergleichen oder eine Immobilienrendite prüfen: Mit vier Schritten erhalten Sie sofort das exakte Ergebnis:</p>
+      <ol>
+        <li><strong>Anfangswert eintragen:</strong> Geben Sie das Startkapital, den ursprünglichen Aktienkurs oder den Basisumsatz zu Beginn des Zeitraums ein. Der Anfangswert muss größer als null sein.</li>
+        <li><strong>Endwert eintragen:</strong> Geben Sie den aktuellen Depotwert, Schlusskurs oder Umsatz am Ende des Zeitraums ein. Liegt der Endwert unter dem Anfangswert, berechnet das Tool automatisch einen negativen CAGR.</li>
+        <li><strong>Laufzeit in Jahren angeben:</strong> Sowohl ganze Jahre (z. B. 5 oder 10) als auch Nachkommastellen (z. B. 3,5 Jahre für 42 Monate) werden unterstützt. Achten Sie darauf, die Anzahl der Zinsperioden zu zählen: Von Januar 2021 bis Januar 2026 sind es genau 5 Jahre, nicht 6.</li>
+        <li><strong>Alle vier Kennzahlen auswerten:</strong> Prüfen Sie den jährlichen CAGR (%), das prozentuale Gesamtwachstum, den absoluten Gewinn und den Wachstumsfaktor (z. B. 2,15x).</li>
+      </ol>
+
+      <h2>Weitere Praxisbeispiele: Negativer CAGR und gebrochene Laufzeiten</h2>
+      <div class="oc2-verified-example-section" style="margin:1.5rem 0;">
+        <h3>Beispiel 2: Negativer CAGR nach einer Marktphase mit Verlusten</h3>
+        <ul>
+          <li><strong>Anfangswert:</strong> 50.000,00 €</li>
+          <li><strong>Endwert:</strong> 36.000,00 €</li>
+          <li><strong>Laufzeit:</strong> 3 Jahre</li>
+          <li><strong>Berechnung:</strong> (36.000 / 50.000)^(1/3) - 1 = <strong>-10,37 % CAGR</strong> (Gesamtwachstum: -28,00 %, Verlust: -14.000,00 €, Faktor: 0,72x).</li>
+        </ul>
+      </div>
+
+      <div class="oc2-verified-example-section" style="margin:1.5rem 0;">
+        <h3>Beispiel 3: Haltedauer von 3,5 Jahren</h3>
+        <ul>
+          <li><strong>Anfangswert:</strong> 25.000,00 €</li>
+          <li><strong>Endwert:</strong> 40.000,00 €</li>
+          <li><strong>Laufzeit:</strong> 3,5 Jahre (42 Monate)</li>
+          <li><strong>Berechnung:</strong> (40.000 / 25.000)^(1/3,5) - 1 = <strong>14,37 % CAGR</strong> (Wachstumsfaktor 1,60x, +60,00 % Gesamtwachstum).</li>
+        </ul>
+      </div>
+
+      <h2>Zusammenhang zwischen CAGR und der 72er-Regel</h2>
+      <p>Mit der bekannten 72er-Regel lässt sich aus dem CAGR sofort abschätzen, nach wie vielen Jahren sich Ihr Kapital verdoppelt (Wachstumsfaktor 2,00x). Teilen Sie einfach 72 durch den jährlichen CAGR in Prozent: Bei 8 % CAGR verdoppelt sich das Vermögen in rund <code>72 / 8 = 9 Jahren</code>, bei 12 % CAGR bereits in etwa <code>72 / 12 = 6 Jahren</code>. Möchten Sie Ihr Kapital in 5 Jahren verdoppeln, benötigen Sie eine jährliche Wachstumsrate von exakt 14,87 %.</p>
+
+      <h2>Historische CAGR-Benchmarks nach Anlageklasse</h2>
+      <ul>
+        <li><strong>Tagesgeld und kurzlaufende Staatsanleihen:</strong> Langfristig oft 2 % bis 4 % nominal pro Jahr, meist nahe der Inflationsrate.</li>
+        <li><strong>Unternehmensanleihen (Investment Grade):</strong> Typischerweise 4 % bis 6 % nominal pro Jahr abhängig vom Zinsumfeld.</li>
+        <li><strong>Breite Aktienindizes (MSCI World / S&amp;P 500):</strong> Historisch rund 7 % bis 10 % nominaler CAGR pro Jahr über Zeiträume von 20 bis 30 Jahren.</li>
+        <li><strong>Wachstumsstarke Technologieunternehmen:</strong> Häufig 20 % bis 50 % jährliches Umsatzwachstum in frühen Skalierungsphasen.</li>
+      </ul>
+
+      <h2>Grenzen des CAGR: Worauf Anleger zusätzlich achten sollten</h2>
+      <p>Trotz seiner hohen Aussagekraft hat der CAGR drei methodische Grenzen, die bei jeder Finanzanalyse berücksichtigt werden sollten:</p>
+      <ul>
+        <li><strong>Zwischenschwankungen bleiben unsichtbar:</strong> Zwei Fonds können über fünf Jahre denselben CAGR von 10 % erzielen, obwohl ein Fonds ruhig wächst und der andere zwischenzeitlich 40 % verliert. Prüfen Sie daher stets auch Volatilität und maximalen Drawdown.</li>
+        <li><strong>Stichtagsabhängigkeit:</strong> Da nur Start- und Endwert in die Formel einfließen, kann ein ungünstig gewählter Stichtag kurz vor oder nach einem Börsencrash das Bild verzerren. Rollierende 5- und 10-Jahres-Zeiträume liefern ein stabileres Bild.</li>
+        <li><strong>Keine laufenden Ein- und Auszahlungen:</strong> Der CAGR unterstellt eine Einmalanlage ohne spätere Sparraten oder Entnahmen. Für regelmäßige ETF-Sparpläne ist der interne Zinsfuß (IRR / XINTZINSFUSS) die präzisere Kennzahl.</li>
+      </ul>
+
+      
+      <h2>Einsatz des CAGR in Unternehmensbewertung und Finanzplanung</h2>
+      <p>Nicht nur bei privaten Wertpapierdepots, sondern auch im Corporate Finance, Private Equity und Controlling zählt die Compound Annual Growth Rate zu den wichtigsten Kennzahlen überhaupt. Analysten vergleichen den historischen 3- und 5-Jahres-Umsatz-CAGR eines Unternehmens mit dem Branchenschnitt, um Marktanteilsgewinne objektiv zu messen. In Discounted-Cashflow-Modellen (DCF) dient der vergangene CAGR als Ausgangspunkt für mehrjährige Umsatz- und Gewinnprognosen, die mit zunehmender Unternehmensgröße realistisch abgeflacht werden.</p>
+      <p>Durch einfaches Umstellen der Formel lässt sich aus einem Startkapital, einem erwarteten jährlichen CAGR und der geplanten Anlagedauer auch der künftige Endwert berechnen:</p>
+      <div class="gds-formula-dark">
+        Prognostizierter Endwert = Anfangswert × (1 + CAGR)^n
+      </div>
+      <p>Legen Sie beispielsweise 10.000 € zu einem durchschnittlichen jährlichen Wachstum von 10 % über 15 Jahre an, ergibt sich ein Endvermögen von <code>10.000 € × (1,10)^15 = 41.772,48 €</code> (Wachstumsfaktor 4,18x, absoluter Gewinn +31.772,48 €). Schon kleine Unterschiede bei Gebühren oder Rendite verändern das langfristige Ergebnis dramatisch.</p>
+      <h2>Referenztabelle: Wachstumsfaktoren nach CAGR und Laufzeit</h2>
+      <div class="cpm-table-wrap">
+        <table class="cpm-table">
+          <thead>
+            <tr>
+              <th>Jährlicher CAGR</th>
+              <th>Faktor nach 5 Jahren</th>
+              <th>Faktor nach 10 Jahren</th>
+              <th>Faktor nach 20 Jahren</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>5,00 %</td>
+              <td>1,28x</td>
+              <td>1,63x</td>
+              <td>2,65x</td>
+            </tr>
+            <tr>
+              <td>8,00 %</td>
+              <td>1,47x</td>
+              <td>2,16x</td>
+              <td>4,66x</td>
+            </tr>
+            <tr>
+              <td>10,00 %</td>
+              <td>1,61x</td>
+              <td>2,59x</td>
+              <td>6,73x</td>
+            </tr>
+            <tr>
+              <td>15,00 %</td>
+              <td>2,01x</td>
+              <td>4,05x</td>
+              <td>16,37x</td>
+            </tr>
+            <tr>
+              <td>20,00 %</td>
+              <td>2,49x</td>
+              <td>6,19x</td>
+              <td>38,34x</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>Nominaler vs. realer CAGR: Inflation und Kosten richtig einordnen</h2>
+      <p>Ein häufiger Fehler bei langfristigen Renditevergleichen besteht darin, nominale Wachstumsraten ohne Kaufkraftverlust zu betrachten. Wächst ein Depot über zehn Jahre mit einem nominalen CAGR von 8,0 % pro Jahr, während die jährliche Inflation im Durchschnitt bei 2,5 % liegt, beträgt die reale jährliche Wachstumsrate nach der Fisher-Gleichung rund 5,37 %. Ebenso sollten bei Fonds- und ETF-Vergleichen stets dieselbe Währung, derselbe Zeitraum und die Einbeziehung wiederangelegter Dividenden (Performance-Index statt Kursindex) sichergestellt werden.</p>
+      <h2>Checkliste für aussagekräftige CAGR-Analysen</h2>
+      <ul>
+        <li><strong>Gleiche Währung verwenden:</strong> Rechnen Sie US-Dollar-Anlagen vor dem Vergleich mit Euro-Portfolios einheitlich um.</li>
+        <li><strong>Dividenden berücksichtigen:</strong> Nutzen Sie Total-Return-Werte, damit Ausschüttungen die jährliche Wachstumsrate nicht künstlich nach unten verzerren.</li>
+        <li><strong>Rollierende Zeiträume prüfen:</strong> Vergleichen Sie mehrere 5- oder 10-Jahres-Fenster, statt sich auf einen einzigen günstigen Starttermin zu verlassen.</li>
+        <li><strong>Risiko mitbewerten:</strong> Ein hoher CAGR bei extremer Schwankungsbreite ist anders zu beurteilen als ein stetiger Wertzuwachs mit geringem Drawdown.</li>
+      </ul>
+
+      
+      <h2>CAGR in der Praxis: SaaS-Kennzahlen, E-Commerce und Vermögensaufbau</h2>
+      <p>Die durchschnittliche jährliche Wachstumsrate ist längst nicht nur für Aktienfonds relevant. In digitalen Geschäftsmodellen und SaaS-Unternehmen nutzen Gründer und Risikokapitalgeber den CAGR der wiederkehrenden Jahresumsätze (ARR), um die Skalierungsgeschwindigkeit objektiv zu vergleichen. Im Handel und produzierenden Gewerbe hilft der Umsatz- und Gewinn-CAGR über fünf Jahre dabei, strukturelle Wachstumstrends von kurzfristigen Konjunkturschwankungen zu trennen. Für Privatanleger wiederum zeigt der persönliche Depot-CAGR auf einen Blick, ob die bisherige Anlagestrategie ausreicht, um langfristige Ziele wie die Altersvorsorge oder den Erwerb einer Immobilie planmäßig zu erreichen.</p>
+      <h2>Wie sich Gebühren und Steuern auf Ihren langfristigen CAGR auswirken</h2>
+      <p>Bereits scheinbar kleine laufende Kosten haben über Jahrzehnte einen enormen Zinseszinseffekt. Erzielt ein Aktienportfolio vor Kosten einen CAGR von 8,0 % pro Jahr, reduziert eine jährliche Verwaltungsgebühr von 1,5 % die Nettorendite auf rund 6,5 %. Über 20 Jahre sinkt der Wachstumsfaktor dadurch von 4,66x auf 3,52x. Aus 10.000 € Startkapital werden also 35.236 € statt 46.610 €. Wer sowohl Brutto- als auch Netto-CAGR nach Gebühren und Steuern vergleicht, erkennt sofort, wie viel Rendite durch kostengünstige Produkte wie breit gestreute ETFs dauerhaft im eigenen Depot verbleibt.</p>
+      <h2>Wann Sie statt CAGR besser den internen Zinsfuß (IRR) nutzen</h2>
+      <p>Wenn Sie ein einmaliges Startkapital anlegen und über mehrere Jahre unverändert liegen lassen, ist der CAGR die exakte und einfachste Renditekennzahl. Sobald jedoch laufende monatliche Sparraten, unregelmäßige Nachkäufe oder zwischenzeitliche Teilentnahmen hinzukommen, bildet der einfache Vergleich von Anfangs- und Endwert die reale Kapitalverzinsung nicht mehr korrekt ab. In solchen Fällen empfiehlt sich der interne Zinsfuß (IRR beziehungsweise XINTZINSFUSS in Tabellenkalkulationen), der jeden einzelnen Zahlungsstrom taggenau gewichtet.</p>
+      <h2>Fazit für fundierte Anlageentscheidungen</h2>
+      <p>Mit diesem kostenlosen CAGR-Rechner verwandeln Sie komplexe Mehrjahresverläufe in Sekunden in eine klare jährliche Wachstumsrate samt Gesamtwachstum, absolutem Gewinn und Wachstumsfaktor. So vergleichen Sie Wertpapiere, Fonds, Immobilien und Unternehmenskennzahlen jederzeit objektiv und auf einer einheitlichen mathematischen Basis.</p>
+
+            <h2>Häufige Fragen aus der Praxis zur Interpretation des CAGR</h2>
+      <p>Viele Anleger fragen sich, ob ein hoher CAGR über kurze Zeiträume von ein bis zwei Jahren genauso aussagekräftig ist wie ein moderater CAGR über zehn Jahre. Grundsätzlich gilt: Je länger der betrachtete Zeitraum, desto belastbarer ist die durchschnittliche jährliche Wachstumsrate. Kurzfristige Ergebnisse werden stark von einzelnen Börsenjahren oder Basiseffekten geprägt. Vergleichen Sie deshalb bei Aktien, ETFs und Unternehmenskennzahlen nach Möglichkeit immer Zeiträume von mindestens fünf bis zehn Jahren. Ein weiterer Praxistipp betrifft die Kombination aus CAGR und Zielplanung: Wenn Sie genau wissen, welches Vermögen Sie in zehn Jahren erreichen möchten, können Sie im Rechner verschiedene Endwerte testen, bis der angezeigte CAGR realistisch zu Ihrer gewählten Anlageklasse und Risikobereitschaft passt. Auf diese Weise verbinden Sie mathematische Präzision direkt mit Ihrer persönlichen Finanz- und Ruhestandsplanung und behalten jederzeit einen realistischen Überblick über Ihre langfristigen Renditeziele und den Einfluss des Zinseszinseffekts über viele Jahre hinweg.</p>
+
+      <div class="mt-8 pt-6 border-t border-slate-200">
+        <h4 class="text-sm font-semibold uppercase text-slate-500 tracking-wider">Verwandte Finanzrechner</h4>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <a href="/de/roi-rechner" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">ROI-Rechner</a>
+          <a href="/de/gewinnspannen-rechner" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Margenrechner</a>
+          <a href="/de/prozentrechner" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Prozentrechner</a>
+          <a href="/de/cpm-rechner" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">CPM-Rechner</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="oc-panel2-faq-section" style="margin-top: 2rem;">
+      <div class="oc-panel2-faq-header">
+        <span>Häufig gestellte Fragen</span>
+        <span style="font-size: 0.9375rem; color: #64748b;">&#9662;</span>
+      </div>
+      <div class="space-y-3">
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>Wie lautet die exakte CAGR-Formel?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Die Formel lautet CAGR = (Endwert / Anfangswert)^(1 / Anzahl der Jahre) - 1. Multipliziert mit 100 ergibt sich die durchschnittliche jährliche Wachstumsrate in Prozent.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>Was ist der Unterschied zwischen CAGR und Gesamt-ROI?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Der ROI zeigt die kumulierte Gesamtrendite ohne Zeitfaktor. Der CAGR rechnet diese Rendite auf eine jährliche Zinseszinsrate um, sodass Anlagen unterschiedlicher Laufzeit vergleichbar werden.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>Welcher CAGR gilt am Aktienmarkt als gut?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Breite Aktienindizes wie der MSCI World oder S&P 500 erzielten historisch rund 7 % bis 10 % nominalen CAGR pro Jahr über lange Zeiträume.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>Kann der CAGR negativ sein?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Ja. Liegt der Endwert unter dem Anfangswert, ist der Wachstumsfaktor kleiner als 1,00x und der CAGR weist eine negative jährliche Veränderungsrate aus.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>Berücksichtigt der CAGR Zwischenschwankungen oder Sparraten?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Nein. Der CAGR glättet den Verlauf zwischen Start- und Endwert ohne Zwischenzahlungen. Bei unregelmäßigen Ein- und Auszahlungen nutzt man den internen Zinsfuß (IRR / XINTZINSFUSS).
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>Was bedeutet der Wachstumsfaktor (Multiple)?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Der Wachstumsfaktor ist Endwert geteilt durch Anfangswert. Ein Faktor von 2,15x bedeutet, dass sich Ihr eingesetztes Kapital mehr als verdoppelt hat.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Mathematisch geprüft und datenschutzfreundlich direkt im Browser.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/roi-rechner">ROI-Rechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Margenrechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Umrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über uns</a></li>
+            <li><a href="/de/contact">Kontakt</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Alle Rechte vorbehalten.</span>
+        <span>Unabhängige Plattform für präzise Online-Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    (function () {
+      const elBegin = document.getElementById('cagr-begin');
+      const elEnd = document.getElementById('cagr-end');
+      const elYears = document.getElementById('cagr-years');
+      const elCur = document.getElementById('cagr-currency');
+      const elRes = document.getElementById('cagr-result');
+      const elSteps = document.getElementById('cagr-steps');
+      const locCode = 'de-DE';
+
+      function fmtNum(n, dec) {
+        return Number(n).toLocaleString(locCode, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+
+      function calculate() {
+        const cur = elCur.value;
+        const begin = parseFloat(elBegin.value) || 0;
+        const end = parseFloat(elEnd.value) || 0;
+        const years = parseFloat(elYears.value) || 0;
+
+        if (begin <= 0 || years <= 0 || end < 0) {
+          elRes.textContent = '0.00%';
+          elSteps.textContent = 'Bitte geben Sie einen Anfangswert und eine Laufzeit größer als 0 ein.';
+          return;
+        }
+
+        const multiple = end / begin;
+        const cagr = (Math.pow(multiple, 1 / years) - 1) * 100;
+        const totalGrowthPct = ((end - begin) / begin) * 100;
+        const totalGain = end - begin;
+        const sign = totalGain >= 0 ? '+' : '';
+
+        elRes.textContent = fmtNum(cagr, 2) + '%';
+        elSteps.textContent = `Gesamtwachstum: ${sign}${fmtNum(totalGrowthPct, 2)}% | Gesamtgewinn: ${sign}${cur}${fmtNum(totalGain, 2)} | Wachstumsfaktor: ${fmtNum(multiple, 2)}x`;
+      }
+
+      [elBegin, elEnd, elYears, elCur].forEach(el => {
+        el.addEventListener('input', calculate);
+        el.addEventListener('change', calculate);
+      });
+
+      document.getElementById('cagr-calc-btn').addEventListener('click', calculate);
+      document.getElementById('cagr-reset-btn').addEventListener('click', () => {
+        elBegin.value = '10000';
+        elEnd.value = '21500';
+        elYears.value = '5';
+        elCur.value = '€';
+        calculate();
+      });
+
+      document.querySelectorAll('.oc-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const a = btn.nextElementSibling;
+          if (a) a.style.display = a.style.display === 'block' ? 'none' : 'block';
+        });
+      });
+
+      calculate();
+    })();
+  </script>
+  <script id="oc-batch3-mobile-nav-js">
+    (function() {
+      const btn = document.getElementById('ocMobileMenuBtn');
+      const drawer = document.getElementById('ocMobileNav');
+      if (!btn || !drawer) return;
+      function setOpen(open) {
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Navigationsmenü schließen' : 'Navigationsmenü öffnen');
+        if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+        else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+      }
+      btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+      document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    })();
+  </script>
+</body>
+</html>

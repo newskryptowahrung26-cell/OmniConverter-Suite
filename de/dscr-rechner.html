@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>DSCR-Rechner: Schuldendienstdeckungsgrad &amp;amp; Cashflow berechnen</title>
+  <meta name="description" content="Kostenloser DSCR-Rechner für Immobilieninvestoren und Banken. Berechnen Sie den Schuldendienstdeckungsgrad (DSCR), NOI, Bonitätsstufe und jährlichen Netto-Cashflow.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/dscr-rechner">
+  <meta property="og:locale" content="de_DE">
+
+  <!-- Approved Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+    .cpm-mode-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .cpm-mode-btn { flex: 1 1 140px; padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #334155; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .cpm-mode-btn.is-active { background: #4f46e5; border-color: #4f46e5; color: #ffffff; }
+    .cpm-table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+    .cpm-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .cpm-table th, .cpm-table td { border: 1px solid #e2e8f0; padding: 0.65rem 0.85rem; text-align: left; }
+    .cpm-table th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+    .cpm-hidden { display: none; }
+    .dscr-badge { display: inline-block; padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; margin-top: 0.5rem; }
+    .dscr-strong { background: #dcfce7; color: #166534; }
+    .dscr-ok { background: #fef9c3; color: #854d0e; }
+    .dscr-weak { background: #fee2e2; color: #991b1b; }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "DSCR-Rechner: Schuldendienstdeckungsgrad",
+      "url": "https://www.omniconverter.co.uk/de/dscr-rechner",
+      "operatingSystem": "All",
+      "applicationCategory": "FinancialApplication",
+      "dateModified": "2026-12-10",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "description": "Berechnen Sie den Schuldendienstdeckungsgrad (DSCR) aus Nettobetriebseinkommen (NOI) oder Bruttomiete minus Betriebskosten sowie den jährlichen Netto-Cashflow.",
+      "inLanguage": "de"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://www.omniconverter.co.uk/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Finanzen",
+          "item": "https://www.omniconverter.co.uk/de/finanzrechner"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "DSCR-Rechner",
+          "item": "https://www.omniconverter.co.uk/de/dscr-rechner"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie lautet die DSCR-Formel?","acceptedAnswer":{"@type":"Answer","text":"Die Formel lautet DSCR = Nettobetriebseinkommen (NOI) / Jährlicher Gesamtkapitaldienst. Der Kapitaldienst umfasst alle jährlichen Zins- und Tilgungszahlungen des Darlehens."}},{"@type":"Question","name":"Welcher DSCR gilt bei Banken als gut?","acceptedAnswer":{"@type":"Answer","text":"Die meisten Immobilienbanken und gewerblichen Kreditgeber verlangen einen Mindest-DSCR von 1,20x bis 1,25x. Werte ab 1,25x gelten als stark und ermöglichen attraktive Finanzierungskonditionen."}},{"@type":"Question","name":"Was bedeutet ein DSCR unter 1,00x?","acceptedAnswer":{"@type":"Answer","text":"Ein DSCR unter 1,00x bedeutet einen negativen Cashflow: Die Immobilie oder das Unternehmen erwirtschaftet nicht genug laufendes Einkommen, um Zins und Tilgung ohne Zuschüsse zu decken."}},{"@type":"Question","name":"Welche Kosten werden beim NOI abgezogen?","acceptedAnswer":{"@type":"Answer","text":"Vom Bruttomietertrag werden nicht umlagefähige Betriebskosten, Verwaltung, Instandhaltung, Versicherungen und Grundsteuer abgezogen. Zinsen, Tilgung und steuerliche Abschreibungen gehören nicht dazu."}},{"@type":"Question","name":"Wie kann ich einen zu niedrigen DSCR verbessern?","acceptedAnswer":{"@type":"Answer","text":"Ein höherer Eigenkapitalanteil, eine längere Tilgungsstreckung, günstigere Zinsen, die Senkung von Betriebskosten sowie marktgerechte Mietanpassungen erhöhen den DSCR spürbar."}},{"@type":"Question","name":"Wird der DSCR nur bei Immobilien verwendet?","acceptedAnswer":{"@type":"Answer","text":"Nein. Neben der gewerblichen Immobilienfinanzierung nutzen Banken den Schuldendienstdeckungsgrad auch bei Unternehmens- und Projektfinanzierungen auf Basis von EBITDA oder operativem Cashflow."}}]}</script>
+
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/dscr-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-dscr">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/dscr-rechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/calculadora-dscr">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/dscr-calculator">
+
+  <meta property="og:title" content="DSCR-Rechner: Schuldendienstdeckungsgrad &amp;amp; Cashflow berechnen">
+  <meta property="og:description" content="Berechnen Sie den Schuldendienstdeckungsgrad (DSCR), prüfen Sie Bankanforderungen und ermitteln Sie Ihren jährlichen Netto-Cashflow sofort online.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/de/dscr-rechner">
+  <meta property="og:image" content="https://www.omniconverter.co.uk/logo.png">
+  <meta property="og:site_name" content="OmniConverter">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DSCR-Rechner: Schuldendienstdeckungsgrad &amp;amp; Cashflow berechnen">
+  <meta name="twitter:description" content="Berechnen Sie den Schuldendienstdeckungsgrad (DSCR), prüfen Sie Bankanforderungen und ermitteln Sie Ihren jährlichen Netto-Cashflow sofort online.">
+  <meta name="twitter:image" content="https://www.omniconverter.co.uk/logo.png">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans oc-bg-body oc-fullwidth-pilot oc2-gl-list-left">
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/finanzrechner" class="oc-nav-item active">Finanzen</a>
+        <a href="/de/gesundheitsrechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/mathematikrechner" class="oc-nav-item">Mathe</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bau</a>
+        <a href="/de/einheitenumrechner" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/finanzrechner" class="oc-mobile-nav-link">Finanzrechner</a>
+        <a href="/de/gesundheitsrechner" class="oc-mobile-nav-link">Gesundheitsrechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Blog &amp; Ratgeber</a>
+        <a href="/de/sitemap" class="oc-mobile-nav-link">Alle Tools</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <nav class="oc-breadcrumb" aria-label="Brotkrümelnavigation">
+      <a href="/de/">Startseite</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/de/finanzrechner">Finanzen</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <span style="color:var(--vip-text-headline); font-weight:600;">DSCR-Rechner</span>
+    </nav>
+
+    <div class="oc-calc-header">
+      <h1 class="oc-calc-title">DSCR-Rechner</h1>
+      <p class="oc-calc-desc">Berechnen Sie Ihren Schuldendienstdeckungsgrad (DSCR), die Kreditwürdigkeitseinstufung und den jährlichen Netto-Cashflow für Immobilien und Gewerbekredite.</p>
+    </div>
+
+    <!-- Top Monetization Leaderboard Unit -->
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Werbung</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4766868021895107"
+             data-ad-slot="8769430001"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </div>
+
+    <!-- Dual-Column Modern Calculation Grid -->
+    <div class="oc-calc-grid">
+      <div class="oc-card-input-panel" id="calculator-app" data-tool="dscr" data-loc="de">
+        <div class="cpm-mode-tabs" role="tablist" aria-label="NOI-Eingabemodus">
+          <button type="button" class="cpm-mode-btn is-active" data-mode="noi" role="tab" aria-selected="true">NOI direkt eingeben</button>
+          <button type="button" class="cpm-mode-btn" data-mode="gross" role="tab" aria-selected="false">Bruttomiete - Kosten</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1.25rem;">
+          <div class="oc-form-group" id="dscr-group-noi">
+            <label class="oc-form-label" for="dscr-noi">Jährliches Nettobetriebseinkommen (NOI)</label>
+            <input type="number" id="dscr-noi" class="oc-form-input" value="150000" min="0" step="1000">
+          </div>
+          <div class="oc-form-group cpm-hidden" id="dscr-group-gross">
+            <label class="oc-form-label" for="dscr-gross">Jährliche Bruttomieteinnahmen</label>
+            <input type="number" id="dscr-gross" class="oc-form-input" value="220000" min="0" step="1000">
+          </div>
+          <div class="oc-form-group cpm-hidden" id="dscr-group-opex">
+            <label class="oc-form-label" for="dscr-opex">Jährliche Betriebskosten</label>
+            <input type="number" id="dscr-opex" class="oc-form-input" value="70000" min="0" step="1000">
+          </div>
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="dscr-debt">Jährlicher Kapitaldienst (Zins + Tilgung)</label>
+            <input type="number" id="dscr-debt" class="oc-form-input" value="120000" min="1" step="1000">
+          </div>
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="dscr-currency">Währung</label>
+            <select id="dscr-currency" class="oc-form-select">
+              <option value="€" selected>EUR (€)</option>
+              <option value="CHF ">CHF (CHF)</option>
+              <option value="$">USD ($)</option>
+              <option value="£">GBP (£)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="oc-btn-row">
+          <button type="button" id="dscr-calc-btn" class="oc-btn-primary">Berechnen</button>
+          <button type="button" id="dscr-reset-btn" class="oc-btn-secondary">Zurücksetzen</button>
+        </div>
+      </div>
+
+      <div class="oc-card-result-panel">
+        <div id="dscr-result-label" class="oc-result-header-title">Schuldendienstdeckungsgrad (DSCR)</div>
+        <div id="dscr-result" class="oc-result-big-val">1.25x</div>
+        <div><span id="dscr-badge" class="dscr-badge dscr-strong">Stark (>= 1,25x)</span></div>
+        <div class="oc-result-breakdown" style="margin-top:0.75rem;">
+          <div id="dscr-steps" style="line-height:1.65; font-size:0.88rem; color:var(--vip-text-body);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ad Slot 2: Mid Content -->
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Werbung</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4766868021895107"
+             data-ad-slot="1078642244"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </div>
+
+    <article class="oc-prose-container oc2-card">
+      <h2>Was ist ein DSCR-Rechner und warum ist der Schuldendienstdeckungsgrad entscheidend?</h2>
+      <p>Ein DSCR-Rechner ermittelt den Schuldendienstdeckungsgrad (<em>Debt Service Coverage Ratio</em>) einer vermieteten Immobilie oder eines Unternehmens. Bei gewerblichen Immobilienfinanzierungen, Mehrfamilienhäusern und Unternehmenskrediten ist der DSCR die wichtigste Kennzahl der Kreditprüfung: Er zeigt sofort, ob das laufende Nettobetriebseinkommen (NOI) ausreicht, um den jährlichen Kapitaldienst aus Zins und Tilgung zuverlässig zu bedienen.</p>
+      <p>Wer den eigenen DSCR bereits vor dem Bankgespräch exakt kalkuliert, vermeidet Finanzierungsabsagen und verhandelt auf Augenhöhe. Ein Objekt mit 1,28x DSCR erhält in der Regel bessere Zinssätze und höhere Beleihungsausläufe als ein Objekt mit 1,08x. Mit unserem Rechner können Sie entweder den NOI direkt eintragen oder Bruttomieteinnahmen und Betriebskosten getrennt eingeben.</p>
+
+      <h2>Die DSCR-Formel im Überblick</h2>
+      <div class="gds-formula-dark">
+        NOI = Bruttomieteinnahmen - Betriebskosten<br>
+        DSCR = Nettobetriebseinkommen (NOI) / Jährlicher Kapitaldienst (Zins + Tilgung)<br>
+        Jährlicher Netto-Cashflow = NOI - Jährlicher Kapitaldienst
+      </div>
+      <p>Das <strong>Nettobetriebseinkommen (NOI)</strong> entspricht den laufenden Mieteinnahmen abzüglich nicht umlagefähiger Bewirtschaftungskosten wie Verwaltung, Instandhaltungsrücklage, Versicherung und Mietausfallwagnis. Der <strong>Kapitaldienst</strong> umfasst alle zwölf Monatsraten aus Zinsen und Tilgung.</p>
+
+      <h2>Einordnung der DSCR-Werte durch Kreditgeber</h2>
+      <div class="cpm-table-wrap">
+        <table class="cpm-table">
+          <thead>
+            <tr>
+              <th>DSCR-Bereich</th>
+              <th>Einstufung</th>
+              <th>Sicherheits-Puffer</th>
+              <th>Typische Bankreaktion</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1,25x und höher</td>
+              <td>Stark</td>
+              <td>Mindestens 25 % Überschuss</td>
+              <td>Beste Zinskonditionen und reguläre Finanzierungszusage</td>
+            </tr>
+            <tr>
+              <td>1,00x bis 1,24x</td>
+              <td>Akzeptabel</td>
+              <td>0 % bis 24 % Überschuss</td>
+              <td>Prüfung mit Auflagen, höherem Eigenkapital oder Zinsaufschlag</td>
+            </tr>
+            <tr>
+              <td>Unter 1,00x</td>
+              <td>Negativer Cashflow</td>
+              <td>Unterdeckung</td>
+              <td>In der Regel Ablehnung ohne deutliche Eigenkapitalerhöhung</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Praxisbeispiele für die DSCR-Berechnung</h2>
+      <div class="oc2-verified-example-section" style="margin:1.5rem 0;">
+        <h3>Beispiel 1: Mehrfamilienhaus mit solidem Überschuss</h3>
+        <ul>
+          <li><strong>Bruttomieteinnahmen:</strong> 220.000 € pro Jahr.</li>
+          <li><strong>Betriebskosten:</strong> 70.000 € pro Jahr.</li>
+          <li><strong>NOI:</strong> 220.000 € - 70.000 € = <strong>150.000 €</strong>.</li>
+          <li><strong>Jährlicher Kapitaldienst:</strong> 120.000 € (10.000 €/Monat).</li>
+          <li><strong>Ergebnis:</strong> DSCR = <strong>1,25x (Stark)</strong> mit einem Netto-Cashflow von <strong>+30.000 €/Jahr</strong> (+2.500 €/Monat).</li>
+        </ul>
+      </div>
+
+      <div class="oc2-verified-example-section" style="margin:1.5rem 0;">
+        <h3>Beispiel 2: Kapitalanlage mit knappem Puffer</h3>
+        <ul>
+          <li><strong>NOI:</strong> 28.800 € pro Jahr.</li>
+          <li><strong>Jährlicher Kapitaldienst:</strong> 26.400 € pro Jahr.</li>
+          <li><strong>Ergebnis:</strong> DSCR = <strong>1,09x (Akzeptabel)</strong>, Netto-Cashflow <strong>+2.400 €/Jahr</strong> (+200 €/Monat).</li>
+        </ul>
+      </div>
+
+      <div class="oc2-verified-example-section" style="margin:1.5rem 0;">
+        <h3>Beispiel 3: Bestandsobjekt mit Leerstand</h3>
+        <ul>
+          <li><strong>NOI:</strong> 84.000 € pro Jahr.</li>
+          <li><strong>Jährlicher Kapitaldienst:</strong> 96.000 € pro Jahr.</li>
+          <li><strong>Ergebnis:</strong> DSCR = <strong>0,88x (Negativer Cashflow)</strong>, jährliche Unterdeckung <strong>-12.000 €</strong>.</li>
+        </ul>
+      </div>
+
+      <h2>Maximal tragfähigen Kapitaldienst berechnen</h2>
+      <p>Banken rechnen häufig rückwärts vom geforderten Mindest-DSCR auf die maximal zulässige Jahresrate:</p>
+      <div class="gds-formula-dark">
+        Maximaler Kapitaldienst = NOI / Geforderter Mindest-DSCR
+      </div>
+      <p>Bei 150.000 € NOI und einem Mindest-DSCR von 1,25x liegt der maximale jährliche Kapitaldienst bei <code>150.000 / 1,25 = 120.000 €</code>. Die passende Darlehenshöhe berechnen Sie direkt mit unserem <a href="/de/hypothekenrechner">Hypothekenrechner</a>.</p>
+
+      <h2>Fünf Hebel zur Verbesserung des DSCR</h2>
+      <ul>
+        <li><strong>Mehr Eigenkapital einbringen:</strong> Ein kleineres Darlehen senkt den jährlichen Kapitaldienst unmittelbar.</li>
+        <li><strong>Anfängliche Tilgung anpassen:</strong> Eine moderat niedrigere Anfangstilgung erhöht den kurzfristigen Deckungsgrad.</li>
+        <li><strong>Bewirtschaftungskosten prüfen:</strong> Günstigere Versicherungen und effiziente Verwaltung steigern den NOI direkt.</li>
+        <li><strong>Leerstand abbauen:</strong> Professionelle Vermietung stabilisiert die laufenden Bruttoeinnahmen.</li>
+        <li><strong>Zusatzerlöse erschließen:</strong> Stellplätze, Garagen oder Photovoltaik-Mieterstrom verbessern das Nettobetriebseinkommen.</li>
+      </ul>
+
+      <h2>Weitere Rechner für Immobilien- und Finanzanalysen</h2>
+      <p>Ergänzen Sie Ihre Objektprüfung mit unserem <a href="/de/roi-rechner">ROI-Rechner</a> für die Eigenkapitalrendite oder dem <a href="/de/cagr-rechner">CAGR-Rechner</a> für langfristige Wertsteigerungen.</p>
+
+      
+      <h2>DSCR bei Gewerbeimmobilien, Mehrfamilienhäusern und Unternehmenskrediten</h2>
+      <p>Obwohl die Grundformel des Schuldendienstdeckungsgrads überall gleich bleibt, wenden Banken je nach Finanzierungsart leicht unterschiedliche Prüfstandards an. Bei Mehrfamilienhäusern, Bürogebäuden, Einzelhandelsflächen und Logistikimmobilien ermitteln Kreditanalysten das Nettobetriebseinkommen (NOI) aus den tatsächlichen Mieteinnahmen der letzten zwölf Monate und ziehen pauschale Sicherheitsabschläge für Mietausfallwagnis (oft 3 % bis 5 %), Verwaltungskosten und Instandhaltungsrücklagen ab. Dieses nachhaltige Nettobetriebseinkommen wird anschließend ins Verhältnis zum jährlichen Kapitaldienst aus Zins und Tilgung gesetzt.</p>
+      <p>Bei klassischen Unternehmensfinanzierungen tritt an die Stelle des Immobilien-NOI meist das operative Ergebnis vor Zinsen, Steuern und Abschreibungen (EBITDA), bereinigt um laufende Ertragsteuern und notwendige Ersatzinvestitionen. Im Nenner stehen sämtliche jährlichen Zins- und Tilgungsleistungen aller Bankdarlehen sowie Finanzierungsleasingverträge. Wer diese bankübliche Systematik vorab versteht, kann seine Unterlagen gezielt aufbereiten und Rückfragen der Kreditabteilung souverän beantworten.</p>
+      <h2>Stresstests: So prüfen Sie Ihren DSCR gegen Leerstand und Zinsänderungen</h2>
+      <p>Eine Immobilie, die im Ausgangsszenario knapp 1,25x erreicht, kann bei unerwartetem Leerstand oder nach Ablauf einer Zinsbindung schnell unter 1,00x rutschen. Professionelle Immobilieninvestoren führen vor jedem Kauf drei klare Stresstests in diesem Rechner durch:</p>
+      <ul>
+        <li><strong>Leerstands-Stresstest:</strong> Senken Sie die Bruttomieteinnahmen im Modus <em>Bruttomiete - Kosten</em> testweise um 10 % bis 15 %, um zu prüfen, ob der Kapitaldienst auch bei Mieterwechseln gedeckt bleibt.</li>
+        <li><strong>Kostensteigerungs-Test:</strong> Erhöhen Sie die jährlichen Betriebskosten um 8 % bis 12 %, um steigende Versicherungsprämien, Handwerkerpreise und nicht umlagefähige Nebenkosten realistisch abzubilden.</li>
+        <li><strong>Anschlussfinanzierungs-Test:</strong> Wenn Ihre Zinsbindung in fünf oder zehn Jahren ausläuft, simulieren Sie den jährlichen Kapitaldienst mit einem um 1,5 bis 2,0 Prozentpunkte höheren Zinssatz.</li>
+      </ul>
+      <h2>Typische Fehler bei der DSCR-Kalkulation vermeiden</h2>
+      <p>Viele private Käufer überschätzen den DSCR in ihrer ersten Wirtschaftlichkeitsberechnung, weil sie wichtige Bewirtschaftungskosten weglassen. Wer auf eine realistische Instandhaltungsrücklage verzichtet, Eigenverwaltung mit null Euro ansetzt oder zeitlich befristete Sondererträge als dauerhafte Mieteinnahmen zählt, erhält auf dem Papier einen zu optimistischen Deckungsgrad. Im Kreditprüfungsverfahren korrigiert die Bank diese Positionen sofort nach unten. Eine konservative Kalkulation schützt vor Finanzierungsengpässen und sichert langfristig positiven Cashflow.</p>
+      <h2>Checkliste für das Finanzierungsgespräch mit der Bank</h2>
+      <ol>
+        <li><strong>Aktuelle Mieterliste vorbereiten:</strong> Dokumentieren Sie Kaltmieten, Laufzeiten und Nebenkostenvorauszahlungen lückenlos.</li>
+        <li><strong>Bewirtschaftungskosten transparent trennen:</strong> Unterscheiden Sie sauber zwischen laufenden Betriebskosten und einmaligen Sanierungsmaßnahmen.</li>
+        <li><strong>Mindest-DSCR frühzeitig erfragen:</strong> Klären Sie im Erstgespräch, ob die Bank 1,20x, 1,25x oder 1,30x für Ihre Objektklasse voraussetzt.</li>
+        <li><strong>Liquiditätsreserve nachweisen:</strong> Rücklagen in Höhe von sechs bis zwölf Monatsraten stärken Ihre Verhandlungsposition spürbar.</li>
+      </ol>
+
+      
+      <h2>DSCR im Zusammenspiel mit Beleihungsauslauf (LTV) und Debt Yield</h2>
+      <p>Bei gewerblichen Immobilienfinanzierungen und größeren Mehrfamilienhäusern betrachten Kreditinstitute den Schuldendienstdeckungsgrad (DSCR) niemals isoliert. Stattdessen prüfen sie drei zentrale Kennzahlen parallel: den Beleihungsauslauf (Loan-to-Value, kurz LTV, meist begrenzt auf 60 % bis 75 % des Beleihungswerts), den DSCR für die laufende Kapitaldienstfähigkeit sowie den sogenannten Debt Yield (Nettobetriebseinkommen geteilt durch die Darlehenssumme, oft mindestens 8 % bis 10 %). Maßgeblich für die maximale Kredithöhe ist stets jener Wert, der den strengsten Rahmen setzt.</p>
+      <p>In Phasen höherer Bauzinsen wird der DSCR sehr häufig zum entscheidenden Engpass, noch bevor der maximale Beleihungsauslauf ausgeschöpft ist. Ein Wohn- und Geschäftshaus mit einem Marktwert von 2.000.000 € ließe bei 75 % LTV rechnerisch ein Darlehen von 1.500.000 € zu. Steigen jedoch die Zinsen, reicht das jährliche Nettobetriebseinkommen unter Umständen nur für eine Darlehenssumme von 1.250.000 €, um einen geforderten Mindest-DSCR von 1,25x einzuhalten. Wer diese Grenze frühzeitig mit einem DSCR-Rechner identifiziert, kann Kaufpreisverhandlungen fundiert führen, mehr Eigenkapital einplanen oder eine angepasste Tilgungsstruktur wählen.</p>
+      <h2>Sensitivitätstabelle: Wie Zins und Miete den DSCR verändern</h2>
+      <div class="cpm-table-wrap">
+        <table class="cpm-table">
+          <thead>
+            <tr>
+              <th>Szenario</th>
+              <th>Jährlicher NOI</th>
+              <th>Jährlicher Kapitaldienst</th>
+              <th>DSCR</th>
+              <th>Netto-Cashflow / Jahr</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Basisfall</td>
+              <td>150.000 €</td>
+              <td>120.000 €</td>
+              <td>1,25x</td>
+              <td>+30.000 €</td>
+            </tr>
+            <tr>
+              <td>Mietplus (+10 %)</td>
+              <td>165.000 €</td>
+              <td>120.000 €</td>
+              <td>1,38x</td>
+              <td>+45.000 €</td>
+            </tr>
+            <tr>
+              <td>Leerstand (-10 % NOI)</td>
+              <td>135.000 €</td>
+              <td>120.000 €</td>
+              <td>1,13x</td>
+              <td>+15.000 €</td>
+            </tr>
+            <tr>
+              <td>Zinsanstieg (+15 % Rate)</td>
+              <td>150.000 €</td>
+              <td>138.000 €</td>
+              <td>1,09x</td>
+              <td>+12.000 €</td>
+            </tr>
+            <tr>
+              <td>Doppelter Stress</td>
+              <td>135.000 €</td>
+              <td>138.000 €</td>
+              <td>0,98x</td>
+              <td>-3.000 €</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>Warum der absolute Netto-Cashflow genauso wichtig ist wie der DSCR</h2>
+      <p>Ein DSCR von 1,25x klingt zunächst solide, doch die absolute Höhe des jährlichen und monatlichen Netto-Cashflows entscheidet im Alltag über die finanzielle Belastbarkeit des Objekts. Bei einer kleinen vermieteten Eigentumswohnung entspricht ein DSCR von 1,25x möglicherweise nur einem monatlichen Überschuss von 200 €. Fällt dort eine neue Heizung oder ein Mieterwechsel mit Renovierung an, ist der Überschuss eines ganzen Jahres rasch aufgebraucht. Professionelle Bestandshalter kombinieren deshalb einen starken DSCR ab 1,25x stets mit einer separaten Instandhaltungs- und Liquiditätsrücklage auf einem Rücklagenkonto. So bleibt das Objekt auch bei unerwarteten Reparaturen oder vorübergehendem Leerstand dauerhaft selbsttragend.</p>
+      <h2>DSCR bei Anschlussfinanzierungen und Portfolio-Erweiterungen</h2>
+      <p>Spätestens zwölf bis achtzehn Monate vor Ablauf einer Zinsbindung sollten Eigentümer den aktuellen DSCR ihres Objekts erneut berechnen. Durch zwischenzeitliche Tilgung sinkt die Restschuld, während moderate Mieterhöhungen den NOI stärken. Gleichzeitig können gestiegene Marktzinsen die neue Annuität erhöhen. Ein rechtzeitiger Überblick über den aktualisierten Schuldendienstdeckungsgrad verschafft Ihnen genügend Spielraum, um Sondertilgungen zu nutzen, Angebote mehrerer Banken einzuholen oder die Tilgungshöhe für die nächste Zinsbindungsperiode optimal abzustimmen.</p>
+
+      
+      <h2>Besonderheiten bei gewerblichen Mietverträgen und Indexmieten</h2>
+      <p>Bei Gewerbeimmobilien wie Büros, Praxen oder Logistikhallen spielen Laufzeit und Bonität der Hauptmieter eine entscheidende Rolle für den geforderten DSCR. Steht ein großer Teil der Mieteinnahmen von einem einzigen Ankermieter ab oder läuft der Hauptmietvertrag in weniger als drei Jahren aus, verlangen Banken häufig einen höheren Schuldendienstdeckungsgrad von 1,35x bis 1,50x, um das Wiedervermietungsrisiko abzufedern. Indexmietverträge, die an den Verbraucherpreisindex gekoppelt sind, stärken hingegen die Planbarkeit des künftigen NOI, sofern die Mieter die regulären Anpassungen wirtschaftlich tragen können.</p>
+      <h2>DSCR bei Bestandsentwicklung und Wertsteigerungsstrategien (Value-Add)</h2>
+      <p>Investoren, die sanierungsbedürftige Objekte mit hohem Leerstand erwerben, starten in den ersten zwölf bis vierundzwanzig Monaten oft mit einem DSCR unter 1,00x. In solchen Fällen lässt sich eine klassische Bankfinanzierung meist nur über eine Zwischenfinanzierung, ein höheres Eigenkapital oder ein temporäres tilgungsfreies Jahr darstellen. Sobald die Renovierung abgeschlossen ist und die Flächen zu marktgerechten Mieten voll vermietet sind, steigt das Nettobetriebseinkommen deutlich an. Anschließend kann das Objekt auf Basis des stabilisierten DSCR von 1,25x oder höher zu günstigeren Konditionen langfristig umgeschuldet werden.</p>
+      <h2>Praxistipp für die laufende Objektüberwachung</h2>
+      <p>Berechnen Sie den DSCR Ihrer vermieteten Immobilien mindestens einmal jährlich nach Erstellung der Nebenkostenabrechnung. So erkennen Sie schleichende Kostensteigerungen bei Versicherungen, Grundsteuer oder Instandhaltung frühzeitig und können Gegenmaßnahmen einleiten, bevor der finanzielle Puffer unter die kritische Marke von 1,15x fällt.</p>
+
+            <p>Durch eine jährliche Aktualisierung Ihrer Miet- und Kostenstruktur behalten Sie nicht nur gegenüber Ihrer finanzierenden Bank jederzeit volle Transparenz, sondern erkennen auch frühzeitig, ob Sondertilgungen oder gezielte Modernisierungen den Schuldendienstdeckungsgrad und damit den langfristigen Wert Ihrer Immobilie nachhaltig verbessern können.</p>
+
+      <div class="mt-8 pt-6 border-t border-slate-200">
+        <h4 class="text-sm font-semibold uppercase text-slate-500 tracking-wider">Verwandte Finanzrechner</h4>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <a href="/de/roi-rechner" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">ROI-Rechner</a>
+          <a href="/de/gewinnspannen-rechner" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Margenrechner</a>
+          <a href="/de/prozentrechner" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Prozentrechner</a>
+          <a href="/de/cpm-rechner" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">CPM-Rechner</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="oc-panel2-faq-section" style="margin-top: 2rem;">
+      <div class="oc-panel2-faq-header">
+        <span>Häufig gestellte Fragen</span>
+        <span style="font-size: 0.9375rem; color: #64748b;">&#9662;</span>
+      </div>
+      <div class="space-y-3">
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>Wie lautet die DSCR-Formel?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Die Formel lautet DSCR = Nettobetriebseinkommen (NOI) / Jährlicher Gesamtkapitaldienst. Der Kapitaldienst umfasst alle jährlichen Zins- und Tilgungszahlungen des Darlehens.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>Welcher DSCR gilt bei Banken als gut?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Die meisten Immobilienbanken und gewerblichen Kreditgeber verlangen einen Mindest-DSCR von 1,20x bis 1,25x. Werte ab 1,25x gelten als stark und ermöglichen attraktive Finanzierungskonditionen.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>Was bedeutet ein DSCR unter 1,00x?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Ein DSCR unter 1,00x bedeutet einen negativen Cashflow: Die Immobilie oder das Unternehmen erwirtschaftet nicht genug laufendes Einkommen, um Zins und Tilgung ohne Zuschüsse zu decken.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>Welche Kosten werden beim NOI abgezogen?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Vom Bruttomietertrag werden nicht umlagefähige Betriebskosten, Verwaltung, Instandhaltung, Versicherungen und Grundsteuer abgezogen. Zinsen, Tilgung und steuerliche Abschreibungen gehören nicht dazu.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>Wie kann ich einen zu niedrigen DSCR verbessern?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Ein höherer Eigenkapitalanteil, eine längere Tilgungsstreckung, günstigere Zinsen, die Senkung von Betriebskosten sowie marktgerechte Mietanpassungen erhöhen den DSCR spürbar.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>Wird der DSCR nur bei Immobilien verwendet?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Nein. Neben der gewerblichen Immobilienfinanzierung nutzen Banken den Schuldendienstdeckungsgrad auch bei Unternehmens- und Projektfinanzierungen auf Basis von EBITDA oder operativem Cashflow.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Mathematisch geprüft und datenschutzfreundlich direkt im Browser.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/roi-rechner">ROI-Rechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Margenrechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Umrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über uns</a></li>
+            <li><a href="/de/contact">Kontakt</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Alle Rechte vorbehalten.</span>
+        <span>Unabhängige Plattform für präzise Online-Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    (function () {
+      let mode = 'noi';
+      const tabs = document.querySelectorAll('.cpm-mode-btn');
+      const gNoi = document.getElementById('dscr-group-noi');
+      const gGross = document.getElementById('dscr-group-gross');
+      const gOpex = document.getElementById('dscr-group-opex');
+      const elNoi = document.getElementById('dscr-noi');
+      const elGross = document.getElementById('dscr-gross');
+      const elOpex = document.getElementById('dscr-opex');
+      const elDebt = document.getElementById('dscr-debt');
+      const elCur = document.getElementById('dscr-currency');
+      const elRes = document.getElementById('dscr-result');
+      const elBadge = document.getElementById('dscr-badge');
+      const elSteps = document.getElementById('dscr-steps');
+      const locCode = 'de-DE';
+
+      function fmtNum(n, dec) {
+        return Number(n).toLocaleString(locCode, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+
+      function updateModeUI() {
+        gNoi.classList.toggle('cpm-hidden', mode !== 'noi');
+        gGross.classList.toggle('cpm-hidden', mode === 'noi');
+        gOpex.classList.toggle('cpm-hidden', mode === 'noi');
+        calculate();
+      }
+
+      function calculate() {
+        const cur = elCur.value;
+        const noi = mode === 'noi'
+          ? (parseFloat(elNoi.value) || 0)
+          : ((parseFloat(elGross.value) || 0) - (parseFloat(elOpex.value) || 0));
+        const debt = parseFloat(elDebt.value) || 0;
+
+        if (debt <= 0) {
+          elRes.textContent = '0.00x';
+          elBadge.className = 'dscr-badge dscr-weak';
+          elBadge.textContent = 'Ungültiger Kapitaldienst';
+          elSteps.textContent = 'Bitte geben Sie einen jährlichen Kapitaldienst größer als 0 ein.';
+          return;
+        }
+
+        const dscr = noi / debt;
+        const annualCf = noi - debt;
+        const monthlyCf = annualCf / 12;
+        elRes.textContent = fmtNum(dscr, 2) + 'x';
+
+        if (dscr >= 1.25) {
+          elBadge.className = 'dscr-badge dscr-strong';
+          elBadge.textContent = 'Stark (>= 1,25x)';
+        } else if (dscr >= 1.0) {
+          elBadge.className = 'dscr-badge dscr-ok';
+          elBadge.textContent = 'Akzeptabel (1,00x - 1,24x)';
+        } else {
+          elBadge.className = 'dscr-badge dscr-weak';
+          elBadge.textContent = 'Negativer Cashflow (< 1,00x)';
+        }
+
+        const sign = annualCf >= 0 ? '+' : '';
+        elSteps.textContent = `NOI: ${cur}${fmtNum(noi, 2)} | Jährlicher Kapitaldienst: ${cur}${fmtNum(debt, 2)} | Jährlicher Netto-Cashflow: ${sign}${cur}${fmtNum(annualCf, 2)} | Monatlicher Netto-Cashflow: ${sign}${cur}${fmtNum(monthlyCf, 2)}`;
+      }
+
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          mode = btn.dataset.mode;
+          tabs.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          updateModeUI();
+        });
+      });
+
+      [elNoi, elGross, elOpex, elDebt, elCur].forEach(el => {
+        el.addEventListener('input', calculate);
+        el.addEventListener('change', calculate);
+      });
+
+      document.getElementById('dscr-calc-btn').addEventListener('click', calculate);
+      document.getElementById('dscr-reset-btn').addEventListener('click', () => {
+        elNoi.value = '150000';
+        elGross.value = '220000';
+        elOpex.value = '70000';
+        elDebt.value = '120000';
+        elCur.value = '€';
+        calculate();
+      });
+
+      document.querySelectorAll('.oc-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const a = btn.nextElementSibling;
+          if (a) a.style.display = a.style.display === 'block' ? 'none' : 'block';
+        });
+      });
+
+      calculate();
+    })();
+  </script>
+  <script id="oc-batch3-mobile-nav-js">
+    (function() {
+      const btn = document.getElementById('ocMobileMenuBtn');
+      const drawer = document.getElementById('ocMobileNav');
+      if (!btn || !drawer) return;
+      function setOpen(open) {
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Navigationsmenü schließen' : 'Navigationsmenü öffnen');
+        if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+        else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+      }
+      btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+      document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    })();
+  </script>
+</body>
+</html>

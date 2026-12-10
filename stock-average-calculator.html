@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>Stock Average Calculator: Weighted Average Cost Per Share</title>
+  <meta name="description" content="Free stock average calculator to compute your weighted average share price across multiple purchase lots, total invested capital, and unrealized P&amp;L.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/stock-average-calculator">
+
+  <!-- Approved Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+    .cpm-mode-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .cpm-mode-btn { flex: 1 1 140px; padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #334155; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .cpm-mode-btn.is-active { background: #4f46e5; border-color: #4f46e5; color: #ffffff; }
+    .cpm-table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+    .cpm-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .cpm-table th, .cpm-table td { border: 1px solid #e2e8f0; padding: 0.65rem 0.85rem; text-align: left; }
+    .cpm-table th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+    .cpm-hidden { display: none; }
+    .lot-row { display: grid; grid-template-columns: 70px 1fr 1fr 36px; gap: 0.75rem; align-items: end; margin-bottom: 0.75rem; }
+    .lot-label { font-size: 0.85rem; font-weight: 700; color: #475569; padding-bottom: 0.65rem; }
+    .lot-remove-btn { height: 42px; width: 36px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #64748b; font-size: 1.1rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .lot-remove-btn:hover { background: #fee2e2; color: #dc2626; border-color: #fca5a5; }
+    @media (max-width: 640px) { .lot-row { grid-template-columns: 1fr 1fr 36px; } .lot-label { grid-column: 1 / -1; padding-bottom: 0; } }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Stock Average Calculator: Weighted Average Share Price",
+      "url": "https://www.omniconverter.co.uk/stock-average-calculator",
+      "operatingSystem": "All",
+      "applicationCategory": "FinancialApplication",
+      "dateModified": "2026-12-10",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Calculate weighted average cost per share across multiple purchase lots, total shares owned, total capital invested, and unrealized profit or loss."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.omniconverter.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Finance Calculators",
+          "item": "https://www.omniconverter.co.uk/finance-calculators"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Stock Average Calculator",
+          "item": "https://www.omniconverter.co.uk/stock-average-calculator"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you calculate the average price of a stock?","acceptedAnswer":{"@type":"Answer","text":"Multiply the number of shares in each purchase lot by its execution price, sum all lot costs to get total capital invested, and divide by the total number of shares owned. This gives your weighted average cost per share."}},{"@type":"Question","name":"Why is weighted average different from a simple average of share prices?","acceptedAnswer":{"@type":"Answer","text":"A simple average treats every buy order equally regardless of size. A weighted average accounts for share quantity, so buying 500 shares at $40 pulls your cost basis down much more than buying 10 shares at $40."}},{"@type":"Question","name":"What is averaging down in stock investing?","acceptedAnswer":{"@type":"Answer","text":"Averaging down means buying additional shares of a stock you already own after its market price drops. This lowers your weighted average cost per share and reduces the price needed to break even."}},{"@type":"Question","name":"Does the stock average calculator work for ETFs and crypto?","acceptedAnswer":{"@type":"Answer","text":"Yes. The weighted average cost formula works identically for stocks, ETFs, mutual funds, fractional shares, and cryptocurrencies because it only depends on units purchased and price per unit."}},{"@type":"Question","name":"How do I calculate unrealized profit or loss from my average price?","acceptedAnswer":{"@type":"Answer","text":"Enter the current market price in the optional field. Unrealized P&L equals (Current Market Price - Average Cost Per Share) multiplied by Total Shares, and percentage return equals Unrealized P&L divided by Total Invested."}},{"@type":"Question","name":"Should I include brokerage commissions in my purchase price?","acceptedAnswer":{"@type":"Answer","text":"For tax-accurate cost basis tracking, add any brokerage commission or platform fee to the total lot cost before dividing by shares. Many modern brokers offer zero-commission equity trades, in which case execution price alone is exact."}}]}</script>
+
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/stock-average-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-precio-promedio-acciones">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/aktien-durchschnittskurs-rechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/calculadora-preco-medio-acoes">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/stock-average-calculator">
+
+  <meta property="og:title" content="Stock Average Calculator: Weighted Average Cost Per Share">
+  <meta property="og:description" content="Calculate your weighted average cost per share across multiple stock purchases, track total shares, and check unrealized profit or loss instantly.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/stock-average-calculator">
+  <meta property="og:image" content="https://www.omniconverter.co.uk/logo.png">
+  <meta property="og:site_name" content="OmniConverter">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stock Average Calculator: Weighted Average Cost Per Share">
+  <meta name="twitter:description" content="Calculate your weighted average cost per share across multiple stock purchases, track total shares, and check unrealized profit or loss instantly.">
+  <meta name="twitter:image" content="https://www.omniconverter.co.uk/logo.png">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans oc-bg-body oc-fullwidth-pilot oc2-gl-list-left">
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item active">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/finance-calculators" class="oc-mobile-nav-link">Finance Calculators</a>
+        <a href="/health-calculators" class="oc-mobile-nav-link">Health Calculators</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights &amp; Blog</a>
+        <a href="/sitemap" class="oc-mobile-nav-link">All Tools Directory</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <nav class="oc-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/finance-calculators">Finance</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <span style="color:var(--vip-text-headline); font-weight:600;">Stock Average Calculator</span>
+    </nav>
+
+    <div class="oc-calc-header">
+      <h1 class="oc-calc-title">Stock Average Calculator</h1>
+      <p class="oc-calc-desc">Calculate your exact weighted average cost per share across multiple buy orders, total capital invested, and optional unrealized P&amp;L.</p>
+    </div>
+
+    <!-- Top Monetization Leaderboard Unit -->
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Advertisement</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4766868021895107"
+             data-ad-slot="8769430001"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </div>
+
+    <!-- Dual-Column Modern Calculation Grid -->
+    <div class="oc-calc-grid">
+      <div class="oc-card-input-panel" id="calculator-app" data-tool="stock-average" data-loc="en">
+        <div id="sa-lots-container"></div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1.25rem; margin-top:1rem;">
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="sa-market-price">Current Market Price (Optional)</label>
+            <input type="number" id="sa-market-price" class="oc-form-input" placeholder="e.g. 52.00" min="0" step="any">
+          </div>
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="sa-currency">Currency</label>
+            <select id="sa-currency" class="oc-form-select">
+              <option value="$" selected>USD ($)</option>
+              <option value="£">GBP (£)</option>
+              <option value="€">EUR (€)</option>
+              <option value="C$">CAD (C$)</option>
+              <option value="₹">INR (₹)</option>
+              <option value="R$">BRL (R$)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="oc-btn-row" style="flex-wrap:wrap; gap:0.65rem;">
+          <button type="button" id="sa-add-lot-btn" class="oc-btn-secondary">+ Add Purchase Lot</button>
+          <button type="button" id="sa-calc-btn" class="oc-btn-primary">Calculate</button>
+          <button type="button" id="sa-reset-btn" class="oc-btn-secondary">Reset</button>
+        </div>
+      </div>
+
+      <div class="oc-card-result-panel">
+        <div id="sa-result-label" class="oc-result-header-title">Weighted Average Cost Per Share</div>
+        <div id="sa-result" class="oc-result-big-val">$46.67</div>
+        <div class="oc-result-breakdown">
+          <div id="sa-steps" style="line-height:1.65; font-size:0.88rem; color:var(--vip-text-body);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ad Slot 2: Mid Content -->
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Advertisement</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4766868021895107"
+             data-ad-slot="1078642244"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </div>
+
+    <article class="oc-prose-container oc2-card">
+      <h2>What Is a Stock Average Calculator and Why Does Cost Basis Matter?</h2>
+      <p>A stock average calculator determines your exact weighted average cost per share when you buy the same stock, ETF, or cryptocurrency across multiple transactions at different prices. In active portfolio management, investors rarely deploy their entire capital in a single trade. Instead, they scale into positions over weeks, months, or years through dollar-cost averaging, dividend reinvestment, or opportunistic buying during market pullbacks. Every new purchase lot changes your blended entry price, which directly determines your breakeven point, your unrealized profit or loss, and your future capital gains tax liability.</p>
+      <p>Relying on mental arithmetic or a simple unweighted mean of your entry prices leads to costly errors. If you purchase 100 shares of a company at $80 and later buy 300 shares at $40, your true average cost is $50 per share, not $60. Knowing that exact $50 breakeven threshold lets you set disciplined limit orders, evaluate position sizing rules, and measure whether a recovery rally has actually returned your position to profitability.</p>
+
+      <h2>The Weighted Average Cost Per Share Formula</h2>
+      <p>The mathematical foundation of stock averaging is the weighted arithmetic mean, where each purchase price is weighted by the number of shares acquired in that specific lot:</p>
+
+      <div class="gds-formula-dark">
+        Total Invested = (Shares_1 × Price_1) + (Shares_2 × Price_2) + ... + (Shares_n × Price_n)<br>
+        Total Shares = Shares_1 + Shares_2 + ... + Shares_n<br>
+        Weighted Average Cost = Total Invested / Total Shares
+      </div>
+
+      <p>When you also enter an optional current market price, the calculator computes your live position valuation and unrealized gain or loss using two companion equations:</p>
+      <ul>
+        <li><strong>Current Market Value:</strong> Total Shares × Current Market Price.</li>
+        <li><strong>Unrealized Profit or Loss ($):</strong> Current Market Value minus Total Invested.</li>
+        <li><strong>Unrealized Return (%):</strong> (Unrealized P&amp;L / Total Invested) × 100.</li>
+      </ul>
+
+      <h2>Step-by-Step Guide to Using the Stock Average Calculator</h2>
+      <p>Follow these four steps to audit an existing brokerage position or simulate a planned buy order before submitting it to the market:</p>
+      <ol>
+        <li><strong>Enter Your Existing Lots:</strong> Input the exact share count and execution price for Lot 1 and Lot 2. You can enter fractional shares (such as 12.45 shares from a DRIP or fractional brokerage account) because the input fields accept decimal precision.</li>
+        <li><strong>Add Additional Purchase Lots:</strong> Click the <em>+ Add Purchase Lot</em> button to append as many historical or hypothetical buy orders as you need. You can remove any extra row at any time using the remove button on the right.</li>
+        <li><strong>Simulate a Live Price Check:</strong> Enter the stock's current trading price in the optional <em>Current Market Price</em> field to see your instant unrealized gain or loss in both currency terms and percentage terms.</li>
+        <li><strong>Compare Breakeven Scenarios:</strong> Adjust the share count of your newest hypothetical lot to see how much additional capital is required to lower your average cost to a target breakeven price.</li>
+      </ol>
+
+      <h2>Worked Stock Averaging Examples</h2>
+      <p>Reviewing concrete numerical examples illustrates how lot sizing shapes your blended cost basis and breakeven distance.</p>
+
+      <div class="oc2-verified-example-section" style="margin:1.5rem 0;">
+        <h3>Example 1: Averaging Down During a Market Pullback</h3>
+        <ul>
+          <li><strong>Lot 1:</strong> 100 shares bought at $50.00 = $5,000.00 invested.</li>
+          <li><strong>Lot 2:</strong> 50 shares bought at $40.00 = $2,000.00 invested.</li>
+          <li><strong>Calculation:</strong> $7,000.00 total invested / 150 total shares = <strong>$46.67 per share</strong>.</li>
+          <li><strong>Breakeven Impact:</strong> Instead of needing the stock to climb 25% from $40 back to $50, it only needs to rise 16.68% to $46.67 for the combined position to break even.</li>
+        </ul>
+      </div>
+
+      <div class="oc2-verified-example-section" style="margin:1.5rem 0;">
+        <h3>Example 2: Dollar-Cost Averaging Across Four Quarters</h3>
+        <ul>
+          <li><strong>Q1:</strong> 20 shares at $120.00 ($2,400.00)</li>
+          <li><strong>Q2:</strong> 25 shares at $96.00 ($2,400.00)</li>
+          <li><strong>Q3:</strong> 30 shares at $80.00 ($2,400.00)</li>
+          <li><strong>Q4:</strong> 24 shares at $100.00 ($2,400.00)</li>
+          <li><strong>Calculation:</strong> $9,600.00 total invested / 99 total shares = <strong>$96.97 average cost</strong>.</li>
+          <li><strong>Key Insight:</strong> Notice that the simple average of the four prices ($120, $96, $80, $100) is $99.00, yet the investor's true weighted cost is $96.97 because fixed-dollar contributions automatically buy more shares when prices are lower.</li>
+        </ul>
+      </div>
+
+      <div class="oc2-verified-example-section" style="margin:1.5rem 0;">
+        <h3>Example 3: Averaging Up on a Winning Growth Position</h3>
+        <ul>
+          <li><strong>Lot 1:</strong> 80 shares bought at $35.00 ($2,800.00)</li>
+          <li><strong>Lot 2:</strong> 40 shares added after earnings beat at $55.00 ($2,200.00)</li>
+          <li><strong>Calculation:</strong> $5,000.00 / 120 shares = <strong>$41.67 average cost</strong>.</li>
+          <li><strong>Current Value at $60.00:</strong> $7,200.00 market value, yielding an unrealized profit of <strong>+$2,200.00 (+44.00%)</strong>.</li>
+        </ul>
+      </div>
+
+      <h2>Averaging Down vs. Dollar-Cost Averaging vs. Averaging Up</h2>
+      <p>Investors use share averaging under three distinct strategies, each with different risk profiles and portfolio consequences.</p>
+
+      <div class="cpm-table-wrap">
+        <table class="cpm-table">
+          <thead>
+            <tr>
+              <th>Strategy</th>
+              <th>When Shares Are Added</th>
+              <th>Effect on Average Cost</th>
+              <th>Primary Risk to Monitor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Averaging Down</td>
+              <td>After price drops below entry</td>
+              <td>Lowers cost basis</td>
+              <td>Over-concentrating in a fundamentally impaired company</td>
+            </tr>
+            <tr>
+              <td>Dollar-Cost Averaging (DCA)</td>
+              <td>Fixed schedule with fixed cash</td>
+              <td>Smooths entry over cycles</td>
+              <td>Slight cash drag in strongly rising bull markets</td>
+            </tr>
+            <tr>
+              <td>Averaging Up (Pyramiding)</td>
+              <td>After price confirms uptrend</td>
+              <td>Raises cost basis</td>
+              <td>Narrower profit cushion if trend reverses sharply</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How to Calculate Shares Needed to Reach a Target Average Price</h2>
+      <p>One of the most practical questions traders ask is: how many additional shares must I buy at today's price to lower my average cost to a specific target? You can solve this algebraically before placing a trade:</p>
+      <div class="gds-formula-dark">
+        Additional Shares = [Current Shares × (Current Average - Target Average)] / (Target Average - Current Market Price)
+      </div>
+      <p>For example, suppose you own 100 shares at an average cost of $60, the stock currently trades at $40, and you want to lower your average cost to $48. Plugging those numbers into the formula gives <code>[100 × (60 - 48)] / (48 - 40) = 1,200 / 8 = 150 shares</code>. Buying 150 shares at $40 costs $6,000, bringing your total to 250 shares for $12,000, which is exactly $48.00 per share. Note that your target average must always lie strictly between your current average and the current market price.</p>
+
+      <h2>Risk Management Rules When Averaging Into Positions</h2>
+      <p>Lowering your average price on paper does not reduce your total capital at risk; it increases your dollar exposure to a single ticker. Institutional portfolio managers enforce strict guardrails before averaging down:</p>
+      <ul>
+        <li><strong>Verify Fundamental Thesis First:</strong> Never average down solely because a stock looks cheap relative to its 52-week high. Confirm that revenue, cash flow, and balance-sheet solvency remain intact rather than catching a falling knife.</li>
+        <li><strong>Cap Maximum Position Weight:</strong> Set a hard portfolio ceiling, such as 5% to 8% of total equity value for any single stock. If an additional lot would breach your position limit, hold your existing shares rather than over-allocating.</li>
+        <li><strong>Account for Tax-Lot Accounting Methods:</strong> While this calculator computes your blended average cost, many jurisdictions (including the United States) default to FIFO (First-In, First-Out) or allow Specific Identification when you sell partial shares. Always check your broker's tax-lot settings before harvesting losses or trimming gains.</li>
+        <li><strong>Watch Out for Wash-Sale Rules:</strong> If you sell a losing lot for a tax deduction and buy back the same or a substantially identical security within 30 days before or after the sale, wash-sale rules disallow the immediate loss and add it back into your new cost basis.</li>
+      </ul>
+
+      <h2>Common Mistakes in Stock Cost-Basis Tracking</h2>
+      <p>Even experienced retail investors make avoidable errors when tracking multi-lot positions across spreadsheets or multiple brokerage accounts:</p>
+      <ul>
+        <li><strong>Forgetting Stock Splits and Reverse Splits:</strong> In a 4-for-1 stock split, your share count quadruples and your historical purchase price per share divides by four. Your total invested capital remains unchanged, so always adjust historical lots to split-adjusted figures before combining them with post-split purchases.</li>
+        <li><strong>Ignoring Reinvested Dividends (DRIP):</strong> Each automatic dividend reinvestment buys new fractional shares at the market price on the payout date. Including those DRIP lots in your average calculator ensures your true tax cost basis is not understated, which prevents overpaying capital gains tax when you eventually sell.</li>
+        <li><strong>Mixing Currencies Without FX Conversion:</strong> If you buy foreign stocks in USD, EUR, or GBP across different dates, convert every lot into your home reporting currency using the exchange rate on each purchase date before calculating your weighted average.</li>
+      </ul>
+
+      <h2>Using Weighted Average Cost Alongside Other Portfolio Metrics</h2>
+      <p>Your weighted average cost per share is the starting point for broader return analysis. Once you know your total invested capital and current market value, you can evaluate your total percentage return with our <a href="/roi-calculator">ROI Calculator</a> or measure your annualized multi-year growth rate with our <a href="/cagr-calculator">CAGR Calculator</a>. Combining accurate cost-basis tracking with disciplined position sizing turns emotional trading into repeatable, math-driven portfolio management.</p>
+
+      
+      <h2>How Institutional Desks Evaluate Multi-Lot Position Scaling</h2>
+      <p>Professional equity desks rarely treat every purchase lot as an isolated trade. Instead, they track both the blended weighted average cost and the marginal risk-reward profile of each incremental tranche. When a stock drops 20% after your initial entry, adding a second lot at the lower price improves your breakeven percentage, but it also increases your total dollar exposure to that issuer's idiosyncratic risk. Before adding capital, portfolio managers ask three structured questions: has the core earnings power changed, does the new total position weight remain within single-stock concentration limits, and is the expected return on the incremental dollars superior to every alternative idea on the watchlist?</p>
+      <p>Another practical nuance is the distinction between brokerage display averages and tax-lot cost basis. Most retail brokerage dashboards display your weighted average cost per share so you can see at a glance whether the overall position is green or red. However, when you sell only half of your shares, tax authorities in many countries require you to identify which specific tax lots were sold. Under First-In, First-Out (FIFO), the oldest shares are sold first, which can realize a larger capital gain or loss than the blended average suggests. Keeping a clean record of every lot's share count and execution price ensures you can optimize both portfolio performance and after-tax returns.</p>
+
+      <div class="mt-8 pt-6 border-t border-slate-200">
+        <h4 class="text-sm font-semibold uppercase text-slate-500 tracking-wider">Related Financial Calculators</h4>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <a href="/roi-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">ROI Calculator</a>
+          <a href="/margin-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Margin Calculator</a>
+          <a href="/percentage-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Percentage Calculator</a>
+          <a href="/cpm-calculator" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">CPM Calculator</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="oc-panel2-faq-section" style="margin-top: 2rem;">
+      <div class="oc-panel2-faq-header">
+        <span>Frequently Asked Questions</span>
+        <span style="font-size: 0.9375rem; color: #64748b;">&#9662;</span>
+      </div>
+      <div class="space-y-3">
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>How do you calculate the average price of a stock?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Multiply the number of shares in each purchase lot by its execution price, sum all lot costs to get total capital invested, and divide by the total number of shares owned. This gives your weighted average cost per share.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>Why is weighted average different from a simple average of share prices?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            A simple average treats every buy order equally regardless of size. A weighted average accounts for share quantity, so buying 500 shares at $40 pulls your cost basis down much more than buying 10 shares at $40.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>What is averaging down in stock investing?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Averaging down means buying additional shares of a stock you already own after its market price drops. This lowers your weighted average cost per share and reduces the price needed to break even.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>Does the stock average calculator work for ETFs and crypto?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Yes. The weighted average cost formula works identically for stocks, ETFs, mutual funds, fractional shares, and cryptocurrencies because it only depends on units purchased and price per unit.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>How do I calculate unrealized profit or loss from my average price?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Enter the current market price in the optional field. Unrealized P&L equals (Current Market Price - Average Cost Per Share) multiplied by Total Shares, and percentage return equals Unrealized P&L divided by Total Invested.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>Should I include brokerage commissions in my purchase price?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            For tax-accurate cost basis tracking, add any brokerage commission or platform fee to the total lot cost before dividing by shares. Many modern brokers offer zero-commission equity trades, in which case execution price alone is exact.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Top Calculators</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+            <li><a href="/roi-calculator">ROI Calculator</a></li>
+            <li><a href="/bmi-calculator">BMI Calculator</a></li>
+            <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+            <li><a href="/margin-calculator">Margin Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Unit Converters</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/temperature">Temperature Converter</a></li>
+            <li><a href="/currency">Currency Exchange FX</a></li>
+            <li><a href="/length">Length Converter</a></li>
+            <li><a href="/weight-mass">Weight &amp; Mass</a></li>
+            <li><a href="/volume-capacity">Volume &amp; Capacity</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Trust &amp; Legal</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/about">About &amp; Editorial Board</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li><a href="/methodology">Calculation Methodology</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/sitemap">Sitemap &amp; Index</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. All rights reserved. Calculations for informational purposes.</span>
+        <span>Independent precision digital utilities platform.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    (function () {
+      const container = document.getElementById('sa-lots-container');
+      const elCur = document.getElementById('sa-currency');
+      const elMarket = document.getElementById('sa-market-price');
+      const elRes = document.getElementById('sa-result');
+      const elSteps = document.getElementById('sa-steps');
+      const locCode = 'en-US';
+
+      function fmtNum(n, dec) {
+        return Number(n).toLocaleString(locCode, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+
+      function createLotRow(idx, sharesVal, priceVal) {
+        const row = document.createElement('div');
+        row.className = 'lot-row';
+        row.innerHTML = `
+          <div class="lot-label">Lot ${idx}</div>
+          <div class="oc-form-group" style="margin-bottom:0;">
+            <label class="oc-form-label">Shares</label>
+            <input type="number" class="oc-form-input sa-shares" value="${sharesVal}" min="0" step="any">
+          </div>
+          <div class="oc-form-group" style="margin-bottom:0;">
+            <label class="oc-form-label">Price / Share</label>
+            <input type="number" class="oc-form-input sa-price" value="${priceVal}" min="0" step="any">
+          </div>
+          <button type="button" class="lot-remove-btn" title="Remove lot" aria-label="Remove lot">&times;</button>
+        `;
+        row.querySelectorAll('input').forEach(inp => inp.addEventListener('input', calculate));
+        row.querySelector('.lot-remove-btn').addEventListener('click', () => {
+          if (container.querySelectorAll('.lot-row').length > 1) {
+            row.remove();
+            renumberLots();
+            calculate();
+          }
+        });
+        return row;
+      }
+
+      function renumberLots() {
+        container.querySelectorAll('.lot-row').forEach((row, i) => {
+          row.querySelector('.lot-label').textContent = 'Lot ' + (i + 1);
+        });
+      }
+
+      function initDefaultLots() {
+        container.innerHTML = '';
+        container.appendChild(createLotRow(1, 100, 50));
+        container.appendChild(createLotRow(2, 50, 40));
+      }
+
+      function calculate() {
+        const cur = elCur.value;
+        let totalShares = 0;
+        let totalCost = 0;
+        container.querySelectorAll('.lot-row').forEach(row => {
+          const sh = parseFloat(row.querySelector('.sa-shares').value) || 0;
+          const pr = parseFloat(row.querySelector('.sa-price').value) || 0;
+          if (sh > 0 && pr >= 0) {
+            totalShares += sh;
+            totalCost += sh * pr;
+          }
+        });
+
+        if (totalShares <= 0) {
+          elRes.textContent = cur + fmtNum(0, 2);
+          elSteps.textContent = 'Enter at least one purchase lot with shares greater than 0.';
+          return;
+        }
+
+        const avgPrice = totalCost / totalShares;
+        elRes.textContent = cur + fmtNum(avgPrice, 2);
+
+        let lines = `Total Shares: ${fmtNum(totalShares, 2)} | Total Invested: ${cur}${fmtNum(totalCost, 2)}`;
+        const mkt = parseFloat(elMarket.value);
+        if (!isNaN(mkt) && mkt > 0) {
+          const mktVal = totalShares * mkt;
+          const pnl = mktVal - totalCost;
+          const pnlPct = totalCost > 0 ? (pnl / totalCost) * 100 : 0;
+          const sign = pnl >= 0 ? '+' : '';
+          lines += ` | Market Value: ${cur}${fmtNum(mktVal, 2)} | Unrealized P&L: ${sign}${cur}${fmtNum(pnl, 2)} (${sign}${fmtNum(pnlPct, 2)}%)`;
+        }
+        elSteps.textContent = lines;
+      }
+
+      document.getElementById('sa-add-lot-btn').addEventListener('click', () => {
+        const count = container.querySelectorAll('.lot-row').length;
+        container.appendChild(createLotRow(count + 1, 50, 45));
+        calculate();
+      });
+
+      document.getElementById('sa-calc-btn').addEventListener('click', calculate);
+      document.getElementById('sa-reset-btn').addEventListener('click', () => {
+        initDefaultLots();
+        elMarket.value = '';
+        elCur.value = '$';
+        calculate();
+      });
+
+      elCur.addEventListener('change', calculate);
+      elMarket.addEventListener('input', calculate);
+
+      document.querySelectorAll('.oc-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const a = btn.nextElementSibling;
+          if (a) a.style.display = a.style.display === 'block' ? 'none' : 'block';
+        });
+      });
+
+      initDefaultLots();
+      calculate();
+    })();
+  </script>
+  <script id="oc-batch3-mobile-nav-js">
+    (function() {
+      const btn = document.getElementById('ocMobileMenuBtn');
+      const drawer = document.getElementById('ocMobileNav');
+      if (!btn || !drawer) return;
+      function setOpen(open) {
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+        else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+      }
+      btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+      document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    })();
+  </script>
+</body>
+</html>

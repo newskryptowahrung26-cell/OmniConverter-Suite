@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>Aktien-Durchschnittskurs-Rechner: Gewichteter Einstandskurs</title>
+  <meta name="description" content="Kostenloser Aktien-Durchschnittskurs-Rechner zur Berechnung des gewichteten Einstandskurses über mehrere Käufe, Gesamtkapital und unrealisierten Gewinn oder Verlust.">
+  <link rel="canonical" href="https://www.omniconverter.co.uk/de/aktien-durchschnittskurs-rechner">
+  <meta property="og:locale" content="de_DE">
+
+  <!-- Approved Google AdSense Integration -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4766868021895107" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-4766868021895107">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KPY6T7PFD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0KPY6T7PFD');
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+
+  <style id="oc-batch3-branding-nav-css">
+    .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-footer-brand-link { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: inherit; margin-bottom: 0.65rem; }
+    .oc-footer-brand-link .oc-footer-brand-title { margin-bottom: 0; }
+    .oc-footer-logo { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
+    .oc-mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vip-border, #e2e8f0); border-radius: 10px; background: #ffffff; color: var(--vip-text, #0f172a); cursor: pointer; flex-shrink: 0; }
+    .oc-mobile-menu-btn:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+    .oc-mobile-nav-drawer { display: none; border-top: 1px solid var(--vip-border, #e2e8f0); background: #ffffff; padding: 0.75rem 1rem 1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .oc-mobile-nav-drawer.is-open { display: block; }
+    .oc-mobile-nav-list { display: flex; flex-direction: column; gap: 0.25rem; max-width: 1200px; margin: 0 auto; }
+    .oc-mobile-nav-link { display: block; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.96rem; font-weight: 600; color: var(--vip-text, #0f172a); text-decoration: none; }
+    .oc-mobile-nav-link:hover, .oc-mobile-nav-link:focus-visible { background: #eef2ff; color: #4f46e5; }
+    @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
+    .cpm-mode-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .cpm-mode-btn { flex: 1 1 140px; padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #334155; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .cpm-mode-btn.is-active { background: #4f46e5; border-color: #4f46e5; color: #ffffff; }
+    .cpm-table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+    .cpm-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .cpm-table th, .cpm-table td { border: 1px solid #e2e8f0; padding: 0.65rem 0.85rem; text-align: left; }
+    .cpm-table th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+    .cpm-hidden { display: none; }
+    .lot-row { display: grid; grid-template-columns: 70px 1fr 1fr 36px; gap: 0.75rem; align-items: end; margin-bottom: 0.75rem; }
+    .lot-label { font-size: 0.85rem; font-weight: 700; color: #475569; padding-bottom: 0.65rem; }
+    .lot-remove-btn { height: 42px; width: 36px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #64748b; font-size: 1.1rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .lot-remove-btn:hover { background: #fee2e2; color: #dc2626; border-color: #fca5a5; }
+    @media (max-width: 640px) { .lot-row { grid-template-columns: 1fr 1fr 36px; } .lot-label { grid-column: 1 / -1; padding-bottom: 0; } }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Aktien-Durchschnittskurs-Rechner: Gewichteter Einstandskurs",
+      "url": "https://www.omniconverter.co.uk/de/aktien-durchschnittskurs-rechner",
+      "operatingSystem": "All",
+      "applicationCategory": "FinancialApplication",
+      "dateModified": "2026-12-10",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "description": "Berechnen Sie den gewichteten Durchschnittskurs pro Aktie über mehrere Kauftranchen, die Gesamtstückzahl, das investierte Kapital und den unrealisierten Gewinn oder Verlust.",
+      "inLanguage": "de"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://www.omniconverter.co.uk/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Finanzen",
+          "item": "https://www.omniconverter.co.uk/de/finanzrechner"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Aktien-Durchschnittskurs-Rechner",
+          "item": "https://www.omniconverter.co.uk/de/aktien-durchschnittskurs-rechner"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie berechnet man den durchschnittlichen Einstandskurs einer Aktie?","acceptedAnswer":{"@type":"Answer","text":"Multiplizieren Sie die Stückzahl jeder Kauftranche mit dem jeweiligen Kaufkurs, addieren Sie alle Kaufbeträge zum gesamten investierten Kapital und teilen Sie dieses Ergebnis durch die Gesamtstückzahl."}},{"@type":"Question","name":"Warum unterscheidet sich der gewichtete Durchschnittskurs vom einfachen Mittelwert?","acceptedAnswer":{"@type":"Answer","text":"Der einfache Mittelwert behandelt jeden Kauf gleich, unabhängig von der Stückzahl. Der gewichtete Durchschnitt berücksichtigt die genaue Aktienanzahl jeder Tranche, sodass größere Käufe den Einstandskurs deutlich stärker beeinflussen."}},{"@type":"Question","name":"Was bedeutet Verbilligen (Averaging Down) bei Aktien?","acceptedAnswer":{"@type":"Answer","text":"Beim Verbilligen kaufen Anleger weitere Anteile einer bereits gehaltenen Aktie zu einem niedrigeren Kurs nach. Dadurch sinkt der durchschnittliche Einstandskurs und die Gewinnschwelle rückt näher."}},{"@type":"Question","name":"Funktioniert der Rechner auch für ETFs und Kryptowährungen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Die Formel für den gewichteten Durchschnittspreis gilt identisch für Aktien, ETF-Sparpläne, Fonds, Bruchstücke (Fractional Shares) und Kryptowährungen."}},{"@type":"Question","name":"Wie berechne ich meinen unrealisierten Buchgewinn oder Buchverlust?","acceptedAnswer":{"@type":"Answer","text":"Tragen Sie den aktuellen Börsenkurs in das optionale Feld für den Marktpreis ein. Der Rechner ermittelt automatisch den aktuellen Depotwert sowie Gewinn oder Verlust in Euro und Prozent."}},{"@type":"Question","name":"Sollten Ordergebühren in den Kaufkurs einbezogen werden?","acceptedAnswer":{"@type":"Answer","text":"Für eine steuerlich und rechnerisch exakte Kostenbasis empfiehlt es sich, Ordergebühren und Fremdkosten auf den jeweiligen Kaufbetrag aufzuschlagen, bevor durch die Stückzahl geteilt wird."}}]}</script>
+
+  <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/stock-average-calculator">
+  <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/calculadora-precio-promedio-acciones">
+  <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/aktien-durchschnittskurs-rechner">
+  <link rel="alternate" hreflang="pt" href="https://www.omniconverter.co.uk/pt/calculadora-preco-medio-acoes">
+  <link rel="alternate" hreflang="x-default" href="https://www.omniconverter.co.uk/stock-average-calculator">
+
+  <meta property="og:title" content="Aktien-Durchschnittskurs-Rechner: Gewichteter Einstandskurs">
+  <meta property="og:description" content="Berechnen Sie Ihren gewichteten Einstandskurs pro Aktie über mehrere Tranchen, Ihr investiertes Kapital und Ihren unrealisierten Gewinn sofort online.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.omniconverter.co.uk/de/aktien-durchschnittskurs-rechner">
+  <meta property="og:image" content="https://www.omniconverter.co.uk/logo.png">
+  <meta property="og:site_name" content="OmniConverter">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aktien-Durchschnittskurs-Rechner: Gewichteter Einstandskurs">
+  <meta name="twitter:description" content="Berechnen Sie Ihren gewichteten Einstandskurs pro Aktie über mehrere Tranchen, Ihr investiertes Kapital und Ihren unrealisierten Gewinn sofort online.">
+  <meta name="twitter:image" content="https://www.omniconverter.co.uk/logo.png">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans oc-bg-body oc-fullwidth-pilot oc2-gl-list-left">
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/de/" class="oc-brand" aria-label="OmniConverter Startseite">
+        <img src="/logo.png" alt="OmniConverter Logo" class="oc-brand-logo" width="32" height="32">
+        <span>OmniConverter</span>
+      </a>
+
+      <nav class="oc-nav-desktop" aria-label="Hauptnavigation">
+        <a href="/de/finanzrechner" class="oc-nav-item active">Finanzen</a>
+        <a href="/de/gesundheitsrechner" class="oc-nav-item">Gesundheit</a>
+        <a href="/de/mathematikrechner" class="oc-nav-item">Mathe</a>
+        <a href="/de/quadratmeter-rechner" class="oc-nav-item">Bau</a>
+        <a href="/de/einheitenumrechner" class="oc-nav-item">Umrechner</a>
+        <a href="/de/blog" class="oc-nav-item">Blog</a>
+      </nav>
+
+      <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Tools suchen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Tools suchen...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="ocMobileNav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/de/" class="oc-mobile-nav-link">Startseite</a>
+        <a href="/de/finanzrechner" class="oc-mobile-nav-link">Finanzrechner</a>
+        <a href="/de/gesundheitsrechner" class="oc-mobile-nav-link">Gesundheitsrechner</a>
+        <a href="/de/blog" class="oc-mobile-nav-link">Blog &amp; Ratgeber</a>
+        <a href="/de/sitemap" class="oc-mobile-nav-link">Alle Tools</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="oc-calc-main oc-fw-main">
+    <nav class="oc-breadcrumb" aria-label="Brotkrümelnavigation">
+      <a href="/de/">Startseite</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <a href="/de/finanzrechner">Finanzen</a>
+      <span class="oc-breadcrumb-separator">/</span>
+      <span style="color:var(--vip-text-headline); font-weight:600;">Aktien-Durchschnittskurs-Rechner</span>
+    </nav>
+
+    <div class="oc-calc-header">
+      <h1 class="oc-calc-title">Aktien-Durchschnittskurs-Rechner</h1>
+      <p class="oc-calc-desc">Berechnen Sie Ihren exakten gewichteten Einstandskurs pro Aktie über mehrere Kauftranchen, das investierte Kapital und den optionalen Buchgewinn oder Buchverlust.</p>
+    </div>
+
+    <!-- Top Monetization Leaderboard Unit -->
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Werbung</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4766868021895107"
+             data-ad-slot="8769430001"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </div>
+
+    <!-- Dual-Column Modern Calculation Grid -->
+    <div class="oc-calc-grid">
+      <div class="oc-card-input-panel" id="calculator-app" data-tool="stock-average" data-loc="de">
+        <div id="sa-lots-container"></div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1.25rem; margin-top:1rem;">
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="sa-market-price">Aktueller Marktpreis (Optional)</label>
+            <input type="number" id="sa-market-price" class="oc-form-input" placeholder="z.B. 52.00" min="0" step="any">
+          </div>
+          <div class="oc-form-group">
+            <label class="oc-form-label" for="sa-currency">Währung</label>
+            <select id="sa-currency" class="oc-form-select">
+              <option value="€" selected>EUR (€)</option>
+              <option value="CHF ">CHF (CHF)</option>
+              <option value="$">USD ($)</option>
+              <option value="£">GBP (£)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="oc-btn-row" style="flex-wrap:wrap; gap:0.65rem;">
+          <button type="button" id="sa-add-lot-btn" class="oc-btn-secondary">+ Kauftranche hinzufügen</button>
+          <button type="button" id="sa-calc-btn" class="oc-btn-primary">Berechnen</button>
+          <button type="button" id="sa-reset-btn" class="oc-btn-secondary">Zurücksetzen</button>
+        </div>
+      </div>
+
+      <div class="oc-card-result-panel">
+        <div id="sa-result-label" class="oc-result-header-title">Gewichteter Einstandskurs pro Aktie</div>
+        <div id="sa-result" class="oc-result-big-val">€46,67</div>
+        <div class="oc-result-breakdown">
+          <div id="sa-steps" style="line-height:1.65; font-size:0.88rem; color:var(--vip-text-body);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ad Slot 2: Mid Content -->
+    <div class="oc-ad-wrapper">
+      <div class="oc-ad-buffer">
+        <span class="oc-ad-label">Werbung</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4766868021895107"
+             data-ad-slot="1078642244"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </div>
+
+    <article class="oc-prose-container oc2-card">
+      <h2>Was ist ein Aktien-Durchschnittskurs-Rechner und warum ist der Einstandskurs wichtig?</h2>
+      <p>Ein Aktien-Durchschnittskurs-Rechner ermittelt Ihren exakten gewichteten Einstandskurs pro Aktie, wenn Sie dasselbe Wertpapier, einen ETF oder eine Kryptowährung über mehrere Kaufzeitpunkte hinweg zu unterschiedlichen Kursen erwerben. Im praktischen Portfoliomanagement investieren Anleger selten das gesamte Kapital in einer einzigen Order. Stattdessen werden Positionen über Sparpläne (Cost-Average-Effekt), wiederangelegte Dividenden oder gezielte Nachkäufe bei Marktkorrekturen aufgebaut. Jede neue Tranche verändert Ihren durchschnittlichen Einstiegskurs und verschiebt damit direkt Ihre Gewinnschwelle (Break-even).</p>
+      <p>Wer sich auf Kopfrechnen oder den einfachen ungewichteten Mittelwert der Kaufkurse verlässt, riskiert teure Fehleinschätzungen. Kaufen Sie zunächst 100 Aktien zu 80 € und später 300 Aktien zu 40 €, liegt Ihr tatsächlicher Einstandskurs bei 50 € pro Aktie und nicht bei 60 €. Erst mit diesem präzisen Wert können Sie Limit-Orders sauber planen, Positionsgrößen steuern und realistisch bewerten, wie stark ein Titel steigen muss, um wieder in die Gewinnzone zurückzukehren.</p>
+
+      <h2>Die Formel für den gewichteten Durchschnittskurs</h2>
+      <p>Die Berechnung basiert auf dem gewichteten arithmetischen Mittel, bei dem jeder Kaufkurs mit der dazugehörigen Stückzahl gewichtet wird:</p>
+
+      <div class="gds-formula-dark">
+        Investiertes Kapital = (Stück_1 × Kurs_1) + (Stück_2 × Kurs_2) + ... + (Stück_n × Kurs_n)<br>
+        Gesamtstückzahl = Stück_1 + Stück_2 + ... + Stück_n<br>
+        Gewichteter Einstandskurs = Investiertes Kapital / Gesamtstückzahl
+      </div>
+
+      <p>Wenn Sie zusätzlich den aktuellen Marktpreis eintragen, berechnet das Tool sofort Ihre laufende Depotbewertung:</p>
+      <ul>
+        <li><strong>Aktueller Marktwert:</strong> Gesamtstückzahl × Aktueller Marktpreis.</li>
+        <li><strong>Unrealisierter Gewinn oder Verlust:</strong> Aktueller Marktwert minus Investiertes Kapital.</li>
+        <li><strong>Prozentuale Rendite (%):</strong> (Unrealisierter G/V / Investiertes Kapital) × 100.</li>
+      </ul>
+
+      <h2>Schritt-für-Schritt-Anleitung zur Nutzung des Rechners</h2>
+      <p>Mit diesen vier Schritten prüfen Sie eine bestehende Position oder simulieren einen geplanten Nachkauf vor der Orderaufgabe:</p>
+      <ol>
+        <li><strong>Bestehende Käufe eintragen:</strong> Geben Sie Stückzahl und Ausführungskurs für Kauf 1 und Kauf 2 ein. Da Dezimalzahlen unterstützt werden, lassen sich auch ETF-Sparpläne mit Bruchstücken exakt abbilden.</li>
+        <li><strong>Weitere Kauftranchen ergänzen:</strong> Klicken Sie auf <em>+ Kauftranche hinzufügen</em>, um beliebig viele historische oder geplante Käufe hinzuzufügen. Über das Schließen-Symbol rechts lässt sich jede zusätzliche Zeile wieder entfernen.</li>
+        <li><strong>Buchgewinn oder Buchverlust prüfen:</strong> Tragen Sie im optionalen Feld den aktuellen Börsenkurs ein, um sofort Marktwert und prozentuale Abweichung zu sehen.</li>
+        <li><strong>Nachkauf-Szenarien simulieren:</strong> Variieren Sie die Stückzahl der letzten Tranche, um zu testen, wie viel Kapital nötig ist, um Ihren Einstandskurs auf ein gewünschtes Zielniveau zu senken.</li>
+      </ol>
+
+      <h2>Rechenbeispiele aus der Börsenpraxis</h2>
+      <p>Konkrete Zahlenbeispiele zeigen, wie stark die Gewichtung einzelner Tranchen den Einstandskurs beeinflusst.</p>
+
+      <div class="oc2-verified-example-section" style="margin:1.5rem 0;">
+        <h3>Beispiel 1: Verbilligen nach einem Kursrückgang</h3>
+        <ul>
+          <li><strong>Kauf 1:</strong> 100 Aktien zu 50,00 € = 5.000,00 € Kapitaleinsatz.</li>
+          <li><strong>Kauf 2:</strong> 50 Aktien zu 40,00 € = 2.000,00 € Kapitaleinsatz.</li>
+          <li><strong>Berechnung:</strong> 7.000,00 € / 150 Aktien = <strong>46,67 € pro Aktie</strong>.</li>
+          <li><strong>Wirkung auf Break-even:</strong> Statt eines Anstiegs von 25 % (von 40 € auf 50 €) genügt nun ein Kursplus von 16,68 % auf 46,67 €, damit die Gesamtposition wieder im Plus liegt.</li>
+        </ul>
+      </div>
+
+      <div class="oc2-verified-example-section" style="margin:1.5rem 0;">
+        <h3>Beispiel 2: Quartalsweiser Sparplan (Cost-Average-Effekt)</h3>
+        <ul>
+          <li><strong>Q1:</strong> 20 Anteile zu 120,00 € (2.400,00 €)</li>
+          <li><strong>Q2:</strong> 25 Anteile zu 96,00 € (2.400,00 €)</li>
+          <li><strong>Q3:</strong> 30 Anteile zu 80,00 € (2.400,00 €)</li>
+          <li><strong>Q4:</strong> 24 Anteile zu 100,00 € (2.400,00 €)</li>
+          <li><strong>Berechnung:</strong> 9.600,00 € / 99 Anteile = <strong>96,97 € Durchschnittskurs</strong>.</li>
+          <li><strong>Kernpunkt:</strong> Der einfache Mittelwert der vier Kurse läge bei 99,00 €, doch der echte gewichtete Einstandskurs beträgt nur 96,97 €, weil bei niedrigen Kursen automatisch mehr Anteile gekauft werden.</li>
+        </ul>
+      </div>
+
+      <div class="oc2-verified-example-section" style="margin:1.5rem 0;">
+        <h3>Beispiel 3: Nachkauf im Aufwärtstrend (Pyramidisieren)</h3>
+        <ul>
+          <li><strong>Kauf 1:</strong> 80 Aktien zu 35,00 € (2.800,00 €)</li>
+          <li><strong>Kauf 2:</strong> 40 Aktien nach starken Quartalszahlen zu 55,00 € (2.200,00 €)</li>
+          <li><strong>Berechnung:</strong> 5.000,00 € / 120 Aktien = <strong>41,67 € Einstandskurs</strong>.</li>
+          <li><strong>Bewertung bei 60,00 €:</strong> 7.200,00 € Marktwert entsprechen einem Buchgewinn von <strong>+2.200,00 € (+44,00 %)</strong>.</li>
+        </ul>
+      </div>
+
+      <h2>Vergleich: Verbilligen, Sparplan (DCA) und Pyramidisieren</h2>
+      <p>Je nach Marktlage verfolgen Investoren unterschiedliche Strategien beim schrittweisen Positionsaufbau.</p>
+
+      <div class="cpm-table-wrap">
+        <table class="cpm-table">
+          <thead>
+            <tr>
+              <th>Strategie</th>
+              <th>Zeitpunkt des Nachkaufs</th>
+              <th>Wirkung auf Einstandskurs</th>
+              <th>Hauptrisiko</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Verbilligen (Averaging Down)</td>
+              <td>Nach Kursrückgang unter Einstieg</td>
+              <td>Senkt den Einstandskurs</td>
+              <td>Klumpenrisiko bei fundamental geschwächten Unternehmen</td>
+            </tr>
+            <tr>
+              <td>Cost-Average-Sparplan (DCA)</td>
+              <td>Fester Rhythmus mit festem Betrag</td>
+              <td>Glättet Kursschwankungen</td>
+              <td>Leichter Renditeabstand in stark steigenden Märkten</td>
+            </tr>
+            <tr>
+              <td>Pyramidisieren (Averaging Up)</td>
+              <td>Bei bestätigtem Aufwärtstrend</td>
+              <td>Erhöht den Einstandskurs</td>
+              <td>Kleinerer Gewinnpuffer bei plötzlicher Trendwende</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Benötigte Stückzahl für einen Ziel-Einstandskurs berechnen</h2>
+      <p>Wenn Sie vorab wissen möchten, wie viele Aktien Sie zum aktuellen Kurs kaufen müssen, um Ihren Durchschnittskurs auf einen bestimmten Zielwert zu senken, nutzen Sie diese Formel:</p>
+      <div class="gds-formula-dark">
+        Zusätzliche Aktien = [Aktuelle Stückzahl × (Aktueller Schnitt - Zielkurs)] / (Zielkurs - Marktpreis)
+      </div>
+      <p>Besitzen Sie beispielsweise 100 Aktien zu 60 €, steht der Kurs aktuell bei 40 € und Ihr Ziel-Einstandskurs ist 48 €, ergibt sich <code>[100 × (60 - 48)] / (48 - 40) = 1.200 / 8 = 150 Aktien</code>. Mit 150 zusätzlichen Aktien zu 40 € (6.000 €) halten Sie insgesamt 250 Aktien für 12.000 €, also exakt 48,00 € pro Stück.</p>
+
+      <h2>Risikomanagement und Steuerhinweise im DACH-Raum</h2>
+      <p>Ein niedrigerer Durchschnittskurs auf dem Papier verringert nicht Ihr Gesamtrisiko, sondern erhöht den Kapitaleinsatz in einem einzelnen Titel. Beachten Sie folgende Grundsätze:</p>
+      <ul>
+        <li><strong>Fundamentaldaten zuerst prüfen:</strong> Verbilligen Sie niemals blind, nur weil eine Aktie optisch günstig wirkt. Prüfen Sie Umsatzentwicklung, Verschuldung und Cashflow.</li>
+        <li><strong>Maximale Positionsgröße begrenzen:</strong> Legen Sie ein festes Limit pro Einzelaktie fest (oft 5 % bis 8 % des Gesamtdepots), damit ein Nachkauf Ihr Portfolio nicht aus dem Gleichgewicht bringt.</li>
+        <li><strong>FIFO-Prinzip bei Teilverkäufen beachten:</strong> In Deutschland gilt bei Teilverkäufen im Wertpapierdepot steuerlich das FIFO-Verfahren (First-In, First-Out). Die zuerst gekauften Stücke werden steuerlich zuerst verkauft, auch wenn Ihr Broker im Depot den gewichteten Durchschnittskurs anzeigt.</li>
+        <li><strong>Aktiensplits korrekt anpassen:</strong> Bei einem Split im Verhältnis 4:1 vervierfacht sich die historische Stückzahl und der frühere Kaufkurs wird durch vier geteilt, sodass das investierte Kapital unverändert bleibt.</li>
+      </ul>
+
+      <h2>Weiterführende Finanzrechner für Ihr Depot</h2>
+      <p>Sobald Ihr Einstandskurs feststeht, können Sie Ihre Gesamtrendite mit unserem <a href="/de/roi-rechner">ROI-Rechner</a> analysieren oder die durchschnittliche jährliche Wachstumsrate Ihrer Geldanlage mit dem <a href="/de/cagr-rechner">CAGR-Rechner</a> berechnen.</p>
+
+      
+      <h2>Wie professionelle Portfoliomanager Tranchenkäufe steuern</h2>
+      <p>Professionelle Vermögensverwalter betrachten Nachkäufe niemals losgelöst vom Gesamtrisiko des Portfolios. Fällt eine Aktie nach dem ersten Einstieg um 20 Prozent, senkt eine zweite Tranche zwar den gewichteten Einstandskurs und verkürzt den Weg zur Gewinnschwelle, doch gleichzeitig steigt das gebundene Kapital in einem einzelnen Unternehmen. Vor jedem Nachkauf prüfen erfahrene Anleger daher drei feste Kriterien: Erstens, sind Umsatzwachstum, Margen und Bilanzqualität weiterhin intakt? Zweitens, bleibt die Gesamtposition nach dem Nachkauf unterhalb der persönlichen Obergrenze von beispielsweise fünf bis acht Prozent des Depotwerts? Drittens, bietet der Nachkauf ein besseres Chance-Risiko-Verhältnis als eine neue Position in einer anderen Branche?</p>
+      <p>Ein weiterer wichtiger Punkt im deutschsprachigen Raum ist der Unterschied zwischen dem angezeigten Depot-Durchschnittskurs und der steuerlichen Berechnung bei Teilverkäufen. Fast alle Broker zeigen im Depot den gewichteten Einstandskurs an, damit Anleger sofort erkennen, ob die Gesamtposition im Plus oder im Minus liegt. Verkaufen Sie jedoch nur einen Teil Ihrer Aktien, wenden deutsche Depotbanken automatisch das FIFO-Prinzip (First-In, First-Out) an. Die zuerst gekauften Stücke gelten steuerlich als zuerst veräußert, wodurch der steuerpflichtige Veräußerungsgewinn deutlich vom durchschnittlichen Buchgewinn abweichen kann. Wer mehrere Tranchen sauber dokumentiert, behält sowohl die wirtschaftliche Rendite als auch die Abgeltungsteuer jederzeit im Blick.</p>
+      <h2>Häufige Fehler bei der Berechnung des Einstandskurses</h2>
+      <ul>
+        <li><strong>Aktiensplits nicht anpassen:</strong> Nach einem Aktiensplit im Verhältnis 4 zu 1 vervierfacht sich die historische Stückzahl und der ursprüngliche Kaufkurs wird geviertelt. Ohne diese Anpassung ergibt sich ein völlig falscher Durchschnittskurs.</li>
+        <li><strong>Ordergebühren und Handelsplatzentgelte vergessen:</strong> Bei kleineren Kaufbeträgen können Transaktionskosten von 5 € bis 15 € den effektiven Einstandskurs pro Aktie spürbar erhöhen. Rechnen Sie Nebenkosten für eine exakte Kostenbasis stets hinzu.</li>
+        <li><strong>Wiederangelegte Ausschüttungen übersehen:</strong> Bei thesaurierenden oder automatisch reinvestierten Dividenden entstehen neue Bruchstücke zu aktuellen Marktkursen. Werden diese Tranchen nicht erfasst, wird der durchschnittliche Einstandskurs verzerrt.</li>
+        <li><strong>Fremdwährungen ohne Wechselkurs mischen:</strong> Kaufen Sie US-Aktien über mehrere Monate hinweg aus einem Euro-Verrechnungskonto, beeinflusst der jeweilige EUR/USD-Wechselkurs Ihren tatsächlichen Einstandskurs in Euro.</li>
+      </ul>
+      <h2>Praxis-Checkliste vor dem nächsten Nachkauf</h2>
+      <p>Nutzen Sie vor jeder weiteren Kauforder diese kurze Checkliste: Prüfen Sie zunächst im Rechner, wie stark sich Ihr gewichteter Einstandskurs durch den geplanten Betrag tatsächlich verbessert. Wenn ein erheblicher Kapitaleinsatz den Durchschnittskurs nur noch um ein bis zwei Prozent senkt, steht das zusätzliche Risiko oft in keinem guten Verhältnis zum Nutzen. Vergleichen Sie außerdem Ihren neuen Break-even-Kurs mit historischen Unterstützungszonen und Analystenschätzungen, um realistische Zeithorizonte für eine Erholung einzuplanen.</p>
+
+      
+      <h2>Teilverkäufe, Gewinnmitnahmen und Auswirkungen auf den Durchschnittskurs</h2>
+      <p>Ein häufiges Missverständnis unter Privatanlegern betrifft Teilverkäufe einer Position: Wenn Sie 200 Aktien zu einem gewichteten Durchschnittskurs von 50,00 € halten und davon 80 Aktien bei 65,00 € verkaufen, bleibt der durchschnittliche Einstandskurs der verbleibenden 120 Aktien aus betriebswirtschaftlicher Sicht bei 50,00 € unverändert. Zwar haben Sie einen realisierten Gewinn von 1.200,00 € erzielt, doch die Kostenbasis der Restaktien sinkt dadurch nicht automatisch. Steuerlich ermittelt die Depotbank in Deutschland den genauen Veräußerungsgewinn nach der FIFO-Regel anhand der ältesten Kauftranchen.</p>
+      <p>Für langfristige Anleger empfiehlt es sich, nach jeder größeren Depotbewegung sowohl den neuen Gesamteinstand als auch den Anteil am Gesamtportfolio zu dokumentieren. Wer Sparpläne auf globale Aktien-ETFs mit Einmalanlagen kombiniert, profitiert besonders von einer transparenten Berechnung des gewichteten Durchschnittskurses: Sie sehen jederzeit, ab welchem Indexstand Ihr gesamtes eingesetztes Kapital in der Gewinnzone liegt, und können emotionale Fehlentscheidungen in turbulenten Marktphasen vermeiden. Zudem hilft der Vergleich von aktuellem Marktpreis und Einstandskurs dabei, geplante Rebalancing-Schritte zwischen Aktien, Anleihen und Liquidität diszipliniert umzusetzen.</p>
+
+      
+      <h2>Zusammenfassung für den praktischen Börsenalltag</h2>
+      <p>Mit einem regelmäßig gepflegten Überblick über Ihren gewichteten Einstandskurs treffen Sie ruhigere und fundiertere Anlageentscheidungen. Ob Einzelaktie, globaler ETF-Sparplan oder langfristige Wachstumsposition: Prüfen Sie vor jedem weiteren Kauf das neue Verhältnis von Kapitaleinsatz zu Break-even-Kurs, damit Ihr Portfolio stets ausgewogen und innerhalb Ihrer persönlichen Risikogrenzen bleibt.</p>
+
+      <div class="mt-8 pt-6 border-t border-slate-200">
+        <h4 class="text-sm font-semibold uppercase text-slate-500 tracking-wider">Verwandte Finanzrechner</h4>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <a href="/de/roi-rechner" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">ROI-Rechner</a>
+          <a href="/de/gewinnspannen-rechner" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Margenrechner</a>
+          <a href="/de/prozentrechner" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">Prozentrechner</a>
+          <a href="/de/cpm-rechner" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded text-xs hover:bg-indigo-50 hover:text-indigo-600 transition-colors">CPM-Rechner</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="oc-panel2-faq-section" style="margin-top: 2rem;">
+      <div class="oc-panel2-faq-header">
+        <span>Häufig gestellte Fragen</span>
+        <span style="font-size: 0.9375rem; color: #64748b;">&#9662;</span>
+      </div>
+      <div class="space-y-3">
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>Wie berechnet man den durchschnittlichen Einstandskurs einer Aktie?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Multiplizieren Sie die Stückzahl jeder Kauftranche mit dem jeweiligen Kaufkurs, addieren Sie alle Kaufbeträge zum gesamten investierten Kapital und teilen Sie dieses Ergebnis durch die Gesamtstückzahl.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>Warum unterscheidet sich der gewichtete Durchschnittskurs vom einfachen Mittelwert?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Der einfache Mittelwert behandelt jeden Kauf gleich, unabhängig von der Stückzahl. Der gewichtete Durchschnitt berücksichtigt die genaue Aktienanzahl jeder Tranche, sodass größere Käufe den Einstandskurs deutlich stärker beeinflussen.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>Was bedeutet Verbilligen (Averaging Down) bei Aktien?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Beim Verbilligen kaufen Anleger weitere Anteile einer bereits gehaltenen Aktie zu einem niedrigeren Kurs nach. Dadurch sinkt der durchschnittliche Einstandskurs und die Gewinnschwelle rückt näher.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>Funktioniert der Rechner auch für ETFs und Kryptowährungen?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Ja. Die Formel für den gewichteten Durchschnittspreis gilt identisch für Aktien, ETF-Sparpläne, Fonds, Bruchstücke (Fractional Shares) und Kryptowährungen.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>Wie berechne ich meinen unrealisierten Buchgewinn oder Buchverlust?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Tragen Sie den aktuellen Börsenkurs in das optionale Feld für den Marktpreis ein. Der Rechner ermittelt automatisch den aktuellen Depotwert sowie Gewinn oder Verlust in Euro und Prozent.
+          </div>
+        </div>
+        <div class="oc-faq-item">
+          <button type="button" class="oc-faq-question">
+            <span>Sollten Ordergebühren in den Kaufkurs einbezogen werden?</span>
+            <span>&#9662;</span>
+          </button>
+          <div class="oc-faq-answer">
+            Für eine steuerlich und rechnerisch exakte Kostenbasis empfiehlt es sich, Ordergebühren und Fremdkosten auf den jeweiligen Kaufbetrag aufzuschlagen, bevor durch die Stückzahl geteilt wird.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/de/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter Logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Präzise, kostenlose Online-Rechner und Einheitenumrechner. Mathematisch geprüft und datenschutzfreundlich direkt im Browser.</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Beliebte Rechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/hypothekenrechner">Hypothekenrechner</a></li>
+            <li><a href="/de/roi-rechner">ROI-Rechner</a></li>
+            <li><a href="/de/bmi-rechner">BMI-Rechner</a></li>
+            <li><a href="/de/prozentrechner">Prozentrechner</a></li>
+            <li><a href="/de/gewinnspannen-rechner">Margenrechner</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Umrechner</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/temperature">Temperaturumrechner</a></li>
+            <li><a href="/de/currency">Währungsrechner</a></li>
+            <li><a href="/de/length">Längenumrechner</a></li>
+            <li><a href="/de/weight-mass">Gewicht &amp; Masse</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">Rechtliches</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/de/about">Über uns</a></li>
+            <li><a href="/de/contact">Kontakt</a></li>
+            <li><a href="/de/privacy-policy">Datenschutz</a></li>
+            <li><a href="/de/terms">Nutzungsbedingungen</a></li>
+            <li><a href="/de/sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>&copy; 2026 OmniConverter. Alle Rechte vorbehalten.</span>
+        <span>Unabhängige Plattform für präzise Online-Werkzeuge.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/omni-search.js" defer></script>
+  <script>
+    (function () {
+      const container = document.getElementById('sa-lots-container');
+      const elCur = document.getElementById('sa-currency');
+      const elMarket = document.getElementById('sa-market-price');
+      const elRes = document.getElementById('sa-result');
+      const elSteps = document.getElementById('sa-steps');
+      const locCode = 'de-DE';
+
+      function fmtNum(n, dec) {
+        return Number(n).toLocaleString(locCode, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+
+      function createLotRow(idx, sharesVal, priceVal) {
+        const row = document.createElement('div');
+        row.className = 'lot-row';
+        row.innerHTML = `
+          <div class="lot-label">Kauf ${idx}</div>
+          <div class="oc-form-group" style="margin-bottom:0;">
+            <label class="oc-form-label">Stückzahl</label>
+            <input type="number" class="oc-form-input sa-shares" value="${sharesVal}" min="0" step="any">
+          </div>
+          <div class="oc-form-group" style="margin-bottom:0;">
+            <label class="oc-form-label">Kurs / Aktie</label>
+            <input type="number" class="oc-form-input sa-price" value="${priceVal}" min="0" step="any">
+          </div>
+          <button type="button" class="lot-remove-btn" title="Tranche entfernen" aria-label="Tranche entfernen">&times;</button>
+        `;
+        row.querySelectorAll('input').forEach(inp => inp.addEventListener('input', calculate));
+        row.querySelector('.lot-remove-btn').addEventListener('click', () => {
+          if (container.querySelectorAll('.lot-row').length > 1) {
+            row.remove();
+            renumberLots();
+            calculate();
+          }
+        });
+        return row;
+      }
+
+      function renumberLots() {
+        container.querySelectorAll('.lot-row').forEach((row, i) => {
+          row.querySelector('.lot-label').textContent = 'Kauf ' + (i + 1);
+        });
+      }
+
+      function initDefaultLots() {
+        container.innerHTML = '';
+        container.appendChild(createLotRow(1, 100, 50));
+        container.appendChild(createLotRow(2, 50, 40));
+      }
+
+      function calculate() {
+        const cur = elCur.value;
+        let totalShares = 0;
+        let totalCost = 0;
+        container.querySelectorAll('.lot-row').forEach(row => {
+          const sh = parseFloat(row.querySelector('.sa-shares').value) || 0;
+          const pr = parseFloat(row.querySelector('.sa-price').value) || 0;
+          if (sh > 0 && pr >= 0) {
+            totalShares += sh;
+            totalCost += sh * pr;
+          }
+        });
+
+        if (totalShares <= 0) {
+          elRes.textContent = cur + fmtNum(0, 2);
+          elSteps.textContent = 'Bitte geben Sie mindestens eine Kauftranche mit Stückzahl größer als 0 ein.';
+          return;
+        }
+
+        const avgPrice = totalCost / totalShares;
+        elRes.textContent = cur + fmtNum(avgPrice, 2);
+
+        let lines = `Gesamtstückzahl: ${fmtNum(totalShares, 2)} | Investiertes Kapital: ${cur}${fmtNum(totalCost, 2)}`;
+        const mkt = parseFloat(elMarket.value);
+        if (!isNaN(mkt) && mkt > 0) {
+          const mktVal = totalShares * mkt;
+          const pnl = mktVal - totalCost;
+          const pnlPct = totalCost > 0 ? (pnl / totalCost) * 100 : 0;
+          const sign = pnl >= 0 ? '+' : '';
+          lines += ` | Marktwert: ${cur}${fmtNum(mktVal, 2)} | Unrealisierter G/V: ${sign}${cur}${fmtNum(pnl, 2)} (${sign}${fmtNum(pnlPct, 2)}%)`;
+        }
+        elSteps.textContent = lines;
+      }
+
+      document.getElementById('sa-add-lot-btn').addEventListener('click', () => {
+        const count = container.querySelectorAll('.lot-row').length;
+        container.appendChild(createLotRow(count + 1, 50, 45));
+        calculate();
+      });
+
+      document.getElementById('sa-calc-btn').addEventListener('click', calculate);
+      document.getElementById('sa-reset-btn').addEventListener('click', () => {
+        initDefaultLots();
+        elMarket.value = '';
+        elCur.value = '€';
+        calculate();
+      });
+
+      elCur.addEventListener('change', calculate);
+      elMarket.addEventListener('input', calculate);
+
+      document.querySelectorAll('.oc-faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const a = btn.nextElementSibling;
+          if (a) a.style.display = a.style.display === 'block' ? 'none' : 'block';
+        });
+      });
+
+      initDefaultLots();
+      calculate();
+    })();
+  </script>
+  <script id="oc-batch3-mobile-nav-js">
+    (function() {
+      const btn = document.getElementById('ocMobileMenuBtn');
+      const drawer = document.getElementById('ocMobileNav');
+      if (!btn || !drawer) return;
+      function setOpen(open) {
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Navigationsmenü schließen' : 'Navigationsmenü öffnen');
+        if (open) { drawer.removeAttribute('hidden'); drawer.classList.add('is-open'); }
+        else { drawer.setAttribute('hidden', ''); drawer.classList.remove('is-open'); }
+      }
+      btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains('is-open')); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+      document.addEventListener('click', (e) => { if (drawer.classList.contains('is-open') && !drawer.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    })();
+  </script>
+</body>
+</html>
