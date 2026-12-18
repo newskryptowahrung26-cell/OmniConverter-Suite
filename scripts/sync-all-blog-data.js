@@ -245,7 +245,22 @@ function updateHubDirectory(hubFile, posts, lang) {
 
   const newSection = `<!-- DIRECTORY_BLOCK -->\n    <section class="content-section" style="margin-top:2rem;">\n      <h2 style="font-size:1.2rem; font-weight:800; margin-bottom:1rem;">${dirTitle} (${posts.length} Guides)</h2>\n      <ul style="line-height:1.9; color:var(--text-muted); padding-left:1.5rem; display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:0.4rem;">\n${listItems}\n      </ul>\n    </section>`;
 
-  if (html.includes('<!-- DIRECTORY_BLOCK -->')) {
+  if (html.includes('<!-- P0:BLOG_DIR:START -->') && html.includes('<!-- P0:BLOG_DIR:END -->')) {
+    const startIdx = html.indexOf('<!-- P0:BLOG_DIR:START -->');
+    const endIdx = html.indexOf('<!-- P0:BLOG_DIR:END -->');
+    let dirInner = html.slice(startIdx, endIdx).replace(/\n<!-- AUTO_DIR_EXTRA:START -->[\s\S]*?<!-- AUTO_DIR_EXTRA:END -->/g, '');
+    const extraPosts = posts.filter(p => !dirInner.includes(`href="${p.slug}"`) && !dirInner.includes(`href='${p.slug}'`));
+    if (extraPosts.length > 0) {
+      const extraHeading = lang === 'es' ? 'Nuevas Guías Publicadas' : lang === 'de' ? 'Neu veröffentlichte Ratgeber' : lang === 'pt' ? 'Novos Guias Publicados' : 'Newly Published Guides';
+      const extraLinks = extraPosts.map(p => `          <a href="${p.slug}" style="display:inline-block;padding:0.4rem 0.7rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.85rem;color:#1e293b;text-decoration:none;">${p.title}</a>`).join('\n');
+      const extraBlock = `\n<!-- AUTO_DIR_EXTRA:START -->\n      <div style="margin-top:1.25rem;">\n        <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin:0 0 0.65rem 0;">${extraHeading} (${extraPosts.length})</h3>\n        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">\n${extraLinks}\n        </div>\n      </div>\n<!-- AUTO_DIR_EXTRA:END -->\n`;
+      const closeSecIdx = dirInner.lastIndexOf('</section>');
+      if (closeSecIdx !== -1) {
+        dirInner = dirInner.slice(0, closeSecIdx) + extraBlock + dirInner.slice(closeSecIdx);
+      }
+    }
+    html = html.slice(0, startIdx) + dirInner + html.slice(endIdx);
+  } else if (html.includes('<!-- DIRECTORY_BLOCK -->')) {
     html = html.replace(/<!-- DIRECTORY_BLOCK -->[\s\S]*?<\/section>/i, () => newSection);
   } else if (/<!-- ORPHAN_LINKS_BLOCK -->[\s\S]*?<\/section>/i.test(html)) {
     html = html.replace(/<!-- ORPHAN_LINKS_BLOCK -->[\s\S]*?<\/section>/i, () => newSection);

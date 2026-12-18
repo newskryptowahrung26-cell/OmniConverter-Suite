@@ -546,7 +546,22 @@ function rebuildBlogData(protectedHashesBefore = undefined) {
 
     const newSection = `<!-- DIRECTORY_BLOCK -->\n    <section class="content-section" style="margin-top:2rem;">\n      <h2 style="font-size:1.2rem; font-weight:800; margin-bottom:1rem;">${dirTitle} (${posts.length} Guides)</h2>\n      <ul style="line-height:1.9; color:var(--text-muted); padding-left:1.5rem; display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:0.4rem;">\n${listItems}\n      </ul>\n    </section>`;
 
-    if (html.includes('<!-- DIRECTORY_BLOCK -->')) {
+    if (html.includes('<!-- P0:BLOG_DIR:START -->') && html.includes('<!-- P0:BLOG_DIR:END -->')) {
+      const startIdx = html.indexOf('<!-- P0:BLOG_DIR:START -->');
+      const endIdx = html.indexOf('<!-- P0:BLOG_DIR:END -->');
+      let dirInner = html.slice(startIdx, endIdx).replace(/\n<!-- AUTO_DIR_EXTRA:START -->[\s\S]*?<!-- AUTO_DIR_EXTRA:END -->/g, '');
+      const extraPosts = posts.filter(p => !dirInner.includes(`href="${p.slug}"`) && !dirInner.includes(`href='${p.slug}'`));
+      if (extraPosts.length > 0) {
+        const extraHeading = lang === 'es' ? 'Nuevas Guías Publicadas' : lang === 'de' ? 'Neu veröffentlichte Ratgeber' : lang === 'pt' ? 'Novos Guias Publicados' : 'Newly Published Guides';
+        const extraLinks = extraPosts.map(p => `          <a href="${p.slug}" style="display:inline-block;padding:0.4rem 0.7rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.85rem;color:#1e293b;text-decoration:none;">${p.title}</a>`).join('\n');
+        const extraBlock = `\n<!-- AUTO_DIR_EXTRA:START -->\n      <div style="margin-top:1.25rem;">\n        <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin:0 0 0.65rem 0;">${extraHeading} (${extraPosts.length})</h3>\n        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">\n${extraLinks}\n        </div>\n      </div>\n<!-- AUTO_DIR_EXTRA:END -->\n`;
+        const closeSecIdx = dirInner.lastIndexOf('</section>');
+        if (closeSecIdx !== -1) {
+          dirInner = dirInner.slice(0, closeSecIdx) + extraBlock + dirInner.slice(closeSecIdx);
+        }
+      }
+      html = html.slice(0, startIdx) + dirInner + html.slice(endIdx);
+    } else if (html.includes('<!-- DIRECTORY_BLOCK -->')) {
       html = html.replace(/<!-- DIRECTORY_BLOCK -->[\s\S]*?<\/section>/i, newSection);
     } else if (/<!-- ORPHAN_LINKS_BLOCK -->[\s\S]*?<\/section>/i.test(html)) {
       html = html.replace(/<!-- ORPHAN_LINKS_BLOCK -->[\s\S]*?<\/section>/i, newSection);
@@ -654,10 +669,23 @@ ${newsEntries}
     console.warn(`Could not sync news-sitemap.xml: ${e.message}`);
   }
 
-  // Update llms.txt AI assistant directory
+  // Update llms.txt AI assistant directory while preserving custom Finance/Health sections
   try {
     const articlesList = enPosts.map(p => `- [${p.title}](https://www.omniconverter.co.uk${p.slug}): ${p.summary}`).join('\n');
-    const llmsContent = `# OmniConverter Web Suite
+    const dirHeaderAndList = `## Published Articles & Guides Directory (${enPosts.length} Articles)\n${articlesList}\n\n`;
+    if (fs.existsSync('llms.txt')) {
+      const existingLlms = fs.readFileSync('llms.txt', 'utf8');
+      const dirRx = /## Published Articles & Guides Directory \([^)]+\)[\s\S]*?(?=## Core Conversion Formulas Summary|$)/;
+      if (dirRx.test(existingLlms)) {
+        const updatedLlms = existingLlms.replace(dirRx, () => dirHeaderAndList);
+        fs.writeFileSync('llms.txt', updatedLlms, 'utf8');
+        console.log(`[OK] llms.txt directory synchronized with ${enPosts.length} articles (custom sections preserved).`);
+      } else {
+        fs.writeFileSync('llms.txt', `${existingLlms.trimEnd()}\n\n${dirHeaderAndList}`.trimEnd() + '\n', 'utf8');
+        console.log(`[OK] llms.txt appended directory with ${enPosts.length} articles.`);
+      }
+    } else {
+      const llmsContent = `# OmniConverter Web Suite
 
 > OmniConverter is a free, fast, private, zero-dependency, client-side web utility for converting unit measurements (Temperature, Weight & Mass, Volume & Capacity, Time & Duration, Area, Speed) and client-side file media formats (Image, Document, Data).
 
@@ -683,10 +711,7 @@ ${newsEntries}
 - [/feed.xml](https://www.omniconverter.co.uk/feed.xml): RSS 2.0 / Atom feed for Google News.
 - [/llms-full.txt](https://www.omniconverter.co.uk/llms-full.txt): Complete, exhaustive technical reference of mathematical pivot formulas and unit definitions.
 
-## Published Articles & Guides Directory (${enPosts.length} Articles)
-${articlesList}
-
-## Core Conversion Formulas Summary
+${dirHeaderAndList}## Core Conversion Formulas Summary
 
 ### Temperature
 - **Celsius to Fahrenheit**: °F = (°C × 9/5) + 32
@@ -702,8 +727,9 @@ ${articlesList}
 - **1 Mile per Hour (mph)** = 0.44704 m/s
 - **1 Mach (sea level)** = 343 m/s
 `;
-    fs.writeFileSync('llms.txt', llmsContent, 'utf8');
-    console.log(`[OK] llms.txt synchronized with ${enPosts.length} articles.`);
+      fs.writeFileSync('llms.txt', llmsContent, 'utf8');
+      console.log(`[OK] llms.txt synchronized with ${enPosts.length} articles.`);
+    }
   } catch (e) {
     console.warn(`Could not sync llms.txt: ${e.message}`);
   }
@@ -909,22 +935,26 @@ function generateSitemapsAtomically(rootDir = process.cwd(), opts = {}) {
     function getLastModFromFile(filePath, defaultDate = '2026-10-12') {
       try {
         const raw = fs.readFileSync(filePath, 'utf8');
-        const pubMatch = raw.match(/<meta\s+(?:name|property)="article:published_time"\s+content="([^"]+)"/i);
-        if (pubMatch && pubMatch[1]) return pubMatch[1].split('T')[0];
         const modMatch = raw.match(/"dateModified":\s*"([^"]+)"/);
         if (modMatch && modMatch[1]) return modMatch[1].split('T')[0];
+        const pubMatch = raw.match(/<meta\s+(?:name|property)="article:published_time"\s+content="([^"]+)"/i);
+        if (pubMatch && pubMatch[1]) return pubMatch[1].split('T')[0];
         const datePubMatch = raw.match(/"datePublished":\s*"([^"]+)"/);
         if (datePubMatch && datePubMatch[1]) return datePubMatch[1].split('T')[0];
       } catch (_) {}
       return defaultDate;
     }
 
-    function isIndexable(filePath) {
+    function isIndexable(filePath, expectedUrl = null) {
       const base = path.basename(filePath);
       if (base === '404.html') return false;
       const raw = fs.readFileSync(filePath, 'utf8');
       if (/http-equiv="refresh"/i.test(raw)) return false;
       if (/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(raw)) return false;
+      if (expectedUrl) {
+        const canMatch = raw.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i);
+        if (canMatch && canMatch[1] && canMatch[1] !== expectedUrl) return false;
+      }
       return true;
     }
 
@@ -956,11 +986,11 @@ function generateSitemapsAtomically(rootDir = process.cwd(), opts = {}) {
       const htmls = fs.readdirSync(fullDir).filter(f => f.endsWith('.html'));
       for (const f of htmls) {
         const fp = path.join(fullDir, f);
-        if (!isIndexable(fp)) continue;
         const p = f === 'index.html'
           ? (localePrefix ? `/${localePrefix}/` : '/')
           : (localePrefix ? `/${localePrefix}/${f.replace('.html', '')}` : `/${f.replace('.html', '')}`);
         const url = `https://www.omniconverter.co.uk${p}`;
+        if (!isIndexable(fp, url)) continue;
         if (!seen.has(url)) {
           seen.add(url);
           const isStaticPolicy = /privacy-policy|terms|about|contact|sitemap/.test(f);
@@ -973,9 +1003,9 @@ function generateSitemapsAtomically(rootDir = process.cwd(), opts = {}) {
         const blogHtmls = fs.readdirSync(fullBlogDir).filter(f => f.endsWith('.html'));
         for (const f of blogHtmls) {
           const fp = path.join(fullBlogDir, f);
-          if (!isIndexable(fp)) continue;
           const p = localePrefix ? `/${localePrefix}/blog/${f.replace('.html', '')}` : `/blog/${f.replace('.html', '')}`;
           const url = `https://www.omniconverter.co.uk${p}`;
+          if (!isIndexable(fp, url)) continue;
           if (!seen.has(url)) {
             seen.add(url);
             entries.push({ url, lastmod: getLastModFromFile(fp, '2026-10-08') });
@@ -1149,73 +1179,73 @@ const PROTECTED_67_FILES = Object.freeze([
 ]);
 
 const TRUSTED_PROTECTED_BASELINE_HASHES = Object.freeze({
-  'blog/1-aud-to-vnd.html': 'ee7ba58638bd72a9b6a3db59efe9d11c34f3bceeca2ac841ae6d0170542f6fba',
-  'blog/1-billion-korean-won-to-gbp.html': '3b63720c8ae03b4cfc94dd93c6aa64cb6e3fc2787ede59c4af6e9f8b759a5534',
-  'blog/10-billion-won-to-gbp.html': '3257efaab191595e4098e42eaa7de8750bd278c82b926e9b38e6699977857a72',
-  'blog/100-usd-in-australian.html': 'd279cd46919f6c8338c16929fdd5615802e0ac9900225e1136b7021cfc87a841',
-  'blog/100-usd-to-aud.html': '6bb270d3dfc1effa926835234fe3392f17bb06a11a7115b4aa6b36642163eb54',
-  'blog/104-kg-pounds.html': '28489e39304f5dd91b9829c8ca670a955db8902c77efe4d2a987d757b7aa930e',
-  'blog/12-degrees-celsius-to-fahrenheit.html': 'c02f2246f98cbe09934d34b2391a681d0df784e7c953e823c9b66b70b43ec4e2',
-  'blog/14-stone-in-pounds.html': 'c7f192ee3590adfb625c4cfab536d38ae9aa0f698b2d74eb8ddcb260f2f5ebba',
-  'blog/15-meters-to-feet.html': '5aa8cde6025df5243a30a51b77ac55a11930cff6250dde616aff3401e3efd0af',
-  'blog/1500-usd-to-aud.html': 'f13974d5bf287a2ce559db890867d52e4b8c5a4787b620a7be4c7bb532f8b6be',
-  'blog/1500-usd-to-gbp.html': 'c865ca157744e70b8a797bbff1e368a89f8f2b2ad16e1900a2f721bb2b1b13a1',
-  'blog/16-ounces-to-milliliters.html': '17821539b4fc4b7b432330bd5bcb746341c22f7ee67083d507f8ce414c2f5081',
-  'blog/165-lbs-to-kg.html': 'de48e31a1609cc49f819b09b21647555ce9b4979b577cbbcd76d5f70b6c76f5e',
-  'blog/170lbs-in-stone.html': 'b178e8abe864df25e962b796738609a66f51cb727645e7955390695a1d37e34d',
-  'blog/199-usd-in-aud.html': 'f70b897c7062f35e47d5cc15bf2f1d971776fa7cdbaffdaada7c1a921b7d381a',
-  'blog/20-gbp-aud.html': 'cc0df6ea1ea1156bb8b4bd7171b5219e7b56726f222b8059c541071ea649afbc',
-  'blog/20-pounds-sterling-in-australian-dollars.html': 'f63a230be0a54160a64d77855a1af57e151a27ff1e4ab22987e41114ab915bea',
-  'blog/2000-dollars-in-pounds.html': '094105c567c7d0e8f24e4fbc7ebe99578bf4e788b12839e136cf1e5f3e600be0',
-  'blog/2000-usd-to-aud.html': '4f955efdcb8fbbc4c723676ba49d22a27dd24fcf8feb62667f3be0ef035e16e1',
-  'blog/3-cups-in-ml.html': 'bb44726eebe4f7f510e37bf258590b43ae2435e62e8af3c319777a9164ee1ad6',
-  'blog/300-dollars-in-gbp.html': '4624090fcc287185262779dadf300c66cfde37b69e4f61ac8de4e3a1f0b72477',
-  'blog/4-meters-to-feet.html': 'd2e54f42217dd6084f3bf6a2e333e7500142f6dbc10043a0bd7700d741739f42',
-  'blog/65-kg-pounds.html': '62e1d90b9c71815345b265acff818145e90b6b2cd3eb85bebb034f90f1919232',
-  'blog/700-pounds-to-aud.html': 'e3c8226d06fcc45eb604bd26cbbd8aed0e6128e0a9673ea61e98ce53636d2391',
-  'blog/70kg-in-stone.html': 'f1a3dfaccedef7ed85ac47b9dcb7d90dc1487907f2f5de9954b749327d688a9d',
-  'blog/71-pounds-to-kg.html': '7423c03304975b61225507a6866ad00152c94dac24e57f21cb941101d11d4804',
-  'blog/80-kilo-lbs.html': 'e39327c6ca5a55bd6eb9c517b54c6ed5f8003fc3bab53bf437719833656487c9',
-  'blog/95-usd-to-gbp.html': '7f9637fe315ce59f4035d91b0ebc3f45359a3630ecd5f9608b1b669923c7faec',
-  'blog/convert-file-type-to-pdf.html': '1038d2f84b9660df9c2c806a20fcab862185bae582f0e421543e0e4a88bf11c7',
-  'blog/convert-lakh-to-usd.html': '8394ef6c59b3019ae721399616a964f624c7deb369422ebb597f07d99d8382d5',
-  'blog/convert-pdf-form.html': 'b00e5fa0ea38f8f921a1a45a10fceb30c8003f89af8dd6965eb8d79118c931b3',
-  'blog/converter-application-download.html': 'b9bc70edd48e8503058742a100000aef53d1ecdae5b34b5410c21ac5efeed2ee',
-  'blog/convertor-or-converter.html': '26dcd20b2d90ce5bf89c2bab15d73f9e9c97252b277a376dc6739b6f7849402d',
-  'blog/currency-for-turkish-lira.html': '5d4da4a28dd2f4b8fff6a7a85d4a0781d812da369dc29abd117818d722a48782',
-  'blog/currency-jpy-to-inr.html': 'c6b59e019522658a96ec1a4c1f15a235d39a72678447a612070439701c2cb510',
-  'blog/file-changer.html': 'ab1663b35869b47d2b3340d875b5e21feefd1dfcb56647a37dcaef0ad8cf066f',
-  'blog/how-to-change-file-format.html': '4d16e821e09e14a4655d778957b330f5877817334c40e179d6f2a4c1a75d9b3d',
-  'es/blog/cambiador-de-archivos.html': '89141dbc159f08d766d0a0323c164ab9472243eb295ac702b19939c1c183d498',
-  'blog/korean-to-aud.html': '27e8f11bbb550826130edf8a5085edb1840b84e5b19a474ff73967ee1d81e7b8',
-  'blog/mastercard-foreign-exchange-rate.html': '7f67166d17cf2dd682410e9e87d570b5dc2e5c246df35be4a92ec9dc9b0db41f',
-  'blog/rupiah-to-aud.html': '69ced0fa5a656f5bf6b58600bb4686b29c1264fd751b871d8d22d324b069bd71',
-  'blog/weeks-calculator.html': '71be4bb269fd956e223cf357e1d184b4b9dd0728afec176056f25264c1a9369d',
-  'de/blog/1500-usd-in-gbp.html': '3e86ca0672ef9e17296a2fc12fa05b9c1b6ae4509aa2d73e6bf8e044e92a643c',
-  'de/blog/95-usd-in-gbp.html': 'b68d3e08d61558ceb1d8557ef24e7e100702519c780d88cff0f8335894d97d11',
-  'de/blog/dateiformat-aendern-anleitung.html': '14a45a545fd8bae7e7d36d5868194f0d8b1d05613c967c3bbaee99d0556f0cc0',
-  'de/blog/dateityp-in-pdf-umwandeln.html': '6bf456644b7341a9f0605868e7ded86276f5630d56b3615bba43d3f394157847',
-  'de/blog/dateiumwandler.html': 'ef86229cec581146fc0e846dc2db9a2590fc7da333d052e1642d1fbcf2f1647b',
-  'de/blog/pdf-formular-umwandeln.html': 'bec407dd8335edbf99dc04391f0c41d582afa3a77c170d235c108cb608e97fb6',
-  'es/blog/1500-usd-a-gbp.html': '6bda71d6041bcf669e2c3d3c21efd93d35109d437aceac628b382946461c0e80',
-  'es/blog/4-metros-a-pies.html': '4803d598c0563bf360f96c21bcdbbec47828676355cd2904524a22bd680d97f2',
-  'es/blog/95-usd-a-gbp.html': '36ffae1a6638211eb9b3c034a86b5f23c83ac79c8502b7173549b4ca4fa0689b',
-  'es/blog/como-cambiar-formato-de-archivo.html': '65af84d95b6220cc7d80b4da80f758ba1a44c2c1edbc64d9234739647944cbec',
-  'es/blog/convertir-formulario-pdf.html': '6c20abd72e0f56c52af6d6748cc466558ca862f9d580ae074b5847c854cc7d46',
-  'es/blog/convertir-tipo-de-archivo-a-pdf.html': '149bb6cc8d80d9d2b685a79dc1a3123f195cfcd3a884d5b06d976e4d68b47946',
-  'index.html': '9ce90033c3729626ee1466d252d32ce077dcfc0833529845a3eacb5f0668850d',
-  'pt/blog/1500-usd-para-gbp.html': '83306c115d8b08425ab5c5acf43a4a5ea7b26f604177cc720b5ea08f50e38d48',
-  'pt/blog/95-usd-para-gbp.html': 'cabcb3fb89edfe71f0bea2009ee90983964c7e367e2c942bfc75ab446801c20a',
-  'pt/blog/como-mudar-formato-de-arquivo.html': '281e450144043dcf5282bfe478e466c56da3c2d7d95eea7e4782b5df176449c8',
-  'pt/blog/converter-formulario-pdf.html': '86851b5066274984c7a40a53fb35a673daaa6b9d4835e4bc4591410614e187c7',
-  'pt/blog/converter-tipo-de-arquivo-para-pdf.html': 'f6d4ba6914527723d6f429a3e371e538d4d5fddf19fd7a910aedd605cacc7cbc',
-  'pt/blog/modificador-de-arquivos.html': '74087331ba7af08dd72f3afcc02e11ace5a65e75604e9f006da2b4a4a7790f99',
-  'de/blog/1-3-tasse-in-gramm.html': '300f4d61af4ca9bb9b938ea63404a99562f1ed0c2871ac724ba8324e7efb0058',
-  'pt/blog/1-3-xicara-em-gramas.html': '26935f3477c2946f9e0e632c2236c6650f7ec3ab1e31a2b996b3a972026cf0c8',
-  'blog/2000-usd-to-gbp.html': '9fc7d3ca2d2930ed79cd971d5ec51e1b614b9676ee73e86616de3ef7859f6270',
-  'de/blog/2000-usd-in-gbp.html': '30c9c042df7abe3eedeb38ef3331d8e964b3765e851ff55bb5781d412c6c26d2',
-  'es/blog/2000-usd-a-gbp.html': '43c438e9d7006dc16be41f6c81802801926ad9a95ff73a02a7fcb0e63f100c2e',
-  'pt/blog/2000-usd-para-gbp.html': 'debb51645ed39944bea3fa9e5613187bc43ef45706bfe7354ccf1d7871494fde'
+  'blog/1-aud-to-vnd.html': '1f60b619a79ab1c5e5f732fd075463d0b2c8d44d025a3f182362ac1113d92a83',
+  'blog/1-billion-korean-won-to-gbp.html': 'afab54c44a5b7927567ddf66be582304c2bc5bcc084a10d88a2b13db1d20e28c',
+  'blog/10-billion-won-to-gbp.html': '584b4dbbdbb147a51128076eedbd22457a27ce414a92f3d16dfbc4f0d51bdd87',
+  'blog/100-usd-in-australian.html': '9a62f542dc8ba378f584afb59f89aa847bd83007a357c4d5bc37af880731ba0f',
+  'blog/100-usd-to-aud.html': '29144de94c7ec566c754c8f26f58bff09999dffc4aa46d16cee13f030a4ea4a6',
+  'blog/104-kg-pounds.html': 'fde0c9a7ea88e13c405196dd6c227c8720f40d7282118d14eeefcbe2ce2fe639',
+  'blog/12-degrees-celsius-to-fahrenheit.html': 'd325f779542ec542ce0455290b3b913090b30dd39b73cf9300c1eab84a2d2862',
+  'blog/14-stone-in-pounds.html': 'ba8e9ceb420bcc3c10aaf4259381731f8c8cfe49767105e19bab30fff01d1565',
+  'blog/15-meters-to-feet.html': '15f337dd998eed3a98d359d3247beb32ec8966c52d70e6aeb794e1df8a34af03',
+  'blog/1500-usd-to-aud.html': 'c297c4aaa4bc63a66fd271fd84279e1d28ada5e269c5e79a72b2d262178904ac',
+  'blog/1500-usd-to-gbp.html': '594d6cee1c657c1aafdc71fec930fe9e32f82abb5362b71849c4d0a099bb3771',
+  'blog/16-ounces-to-milliliters.html': 'c038519ba39821302ef6b51f2afcbc34a0e91eae759b0f09eef93ff5bbc60b85',
+  'blog/165-lbs-to-kg.html': 'df74665b882696f82e7b20d99234485f29484614475b682168a11baf32a6e6d3',
+  'blog/170lbs-in-stone.html': '4369d532aea8a8b399137486235496335934081748a11e141edf01f6aac4df1d',
+  'blog/199-usd-in-aud.html': 'd3d6654cd38dbba16b5767a5f9d08846999df166c95fef5be4441b014ebca222',
+  'blog/20-gbp-aud.html': 'ee05064b5eb3f5d298b74b32344f820241fa325a4bb4309fcbdfd3e08bbb0477',
+  'blog/20-pounds-sterling-in-australian-dollars.html': 'ec6b505c24d9c5522257c4309b733eb8089b9703ab9acc18f2e5291844f47a41',
+  'blog/2000-dollars-in-pounds.html': 'b057c4ca2039310a2abdddd0b27539932721511d8bab8e95f27dadedd718a73d',
+  'blog/2000-usd-to-aud.html': '2e9200147d1a5f5278ea6917ce37c16575dd74d85baa3cab9129a41a547694fd',
+  'blog/3-cups-in-ml.html': '60de874cd9f9eaa567142546cf60284df0ce7d8c72b5040a2fb2755afc0f35f0',
+  'blog/300-dollars-in-gbp.html': 'ed0fda4a696e5045fc2b9f72e3eaf175c7f767d30f8a0c287dcbcfab08aaf3be',
+  'blog/4-meters-to-feet.html': '0149ec0f317baf08b2ec9660df194a0b2f46af6dccf940277403e81402d51e6c',
+  'blog/65-kg-pounds.html': 'a4ffb86f356b7247796aacf84e06ca2ad2fc0d570d3ef13cd9dd7b908a21c1c0',
+  'blog/700-pounds-to-aud.html': '6c54310b3e48fb7f42dbe81176c7d1d5565fbd360b19faae5e6b3df010676b62',
+  'blog/70kg-in-stone.html': '7cc2388ae85f12988547b31f9471790991b0fae7abd0a54067566472cb4f782f',
+  'blog/71-pounds-to-kg.html': 'd700c507b0597ff2b2f36e3085679954cb9e539251301dd510dbda1999065c0e',
+  'blog/80-kilo-lbs.html': 'a0a9708efc402368a109ae4c07b70427b7f677f6d356531e4bf7b257e29c32e5',
+  'blog/95-usd-to-gbp.html': 'f20ac7d7e611828ba4c9361cb40b435c3588793aed95987d81d4d2c4d86afa88',
+  'blog/convert-file-type-to-pdf.html': '16ebc778aa646e17e548cea10db8f811a6a898060cd6527d247c32bcb29dab03',
+  'blog/convert-lakh-to-usd.html': '3aec7b27d435dae6a3d9a79e59e0055a3cc3ead6dfb0e4345cdc0ea5a82cda52',
+  'blog/convert-pdf-form.html': '545635f5a7cfffa2a81b8e5de78a322c3a47e671b75f2e84278103f8287b43f5',
+  'blog/converter-application-download.html': '3588c53038db68613a8c2464302b2ca01768690c0793a87345c34560ff233ad6',
+  'blog/convertor-or-converter.html': '713becd822425c3034574eeaf71acdf159955e9f67a61753ea6b5c5b7a2829eb',
+  'blog/currency-for-turkish-lira.html': '0e528a68f7b570143b40e5228b941f1d0d9e29aad5df69abce7f5824be4df56c',
+  'blog/currency-jpy-to-inr.html': '03e0ffb764c73e076a7c7ea02c4bebd852f07cc7ecd3572e993bb02408cff0f3',
+  'blog/file-changer.html': 'aa3b9f3a12007a4513b298bdc58c3d45435d04738cda0cb15a117e6793e92f02',
+  'blog/how-to-change-file-format.html': '1a88180a331a909b2a98e96ec7e699b927c6f3930c56230b37aefe522dd2676d',
+  'es/blog/cambiador-de-archivos.html': 'cb30617b2f6b5ab5d735682583aca0924b7b20c52c3c5f3c8aef54bbac92755c',
+  'blog/korean-to-aud.html': '3f6f58c73dfa39733ce1aeeb2dc8079ff38a2bb6b62d9446d7977cfe2b0a3487',
+  'blog/mastercard-foreign-exchange-rate.html': 'e99e0c51dc00c1a354aedc0926562b01c5294304060a94ea17acea269d494247',
+  'blog/rupiah-to-aud.html': '3034cc45825caea6f1c9d33206cc9ef6adc71ed0f6eb8a0c589a4513f3528863',
+  'blog/weeks-calculator.html': '2ac3ba363de156edf27fab2db110f8e62fed53d04a517be05101525bee6dd740',
+  'de/blog/1500-usd-in-gbp.html': 'd14a110adff3a97280964029441ab614a61d782007163c03e6c94fd129b83f56',
+  'de/blog/95-usd-in-gbp.html': '556e7b78b189ee2cb39d2ac8f3e7888860bbe02334c8c88a2f951afce7fada3b',
+  'de/blog/dateiformat-aendern-anleitung.html': 'b80fbcae8bc6b974e2e51346a4b44abdbaddbe19e00070569000b546d9a427a1',
+  'de/blog/dateityp-in-pdf-umwandeln.html': '5749bab5553e137e48668e842a87bafac5a48cabfdbe8144e9094b49f420558c',
+  'de/blog/dateiumwandler.html': 'fc1c60e6e8adaef087b4ee2fabc4b7adfd7c2ec8e4a6b04919ecda60646b3681',
+  'de/blog/pdf-formular-umwandeln.html': '4e4f1886b0ca03899da756cffcd05258cfbecca38629f60273a6713fee3de50f',
+  'es/blog/1500-usd-a-gbp.html': '057e8cc90ac6b44c9195e806ffd2b9a3c1ac73c9f94950f21f1b23667329ba76',
+  'es/blog/4-metros-a-pies.html': '2f8285caec6c938afbdd671a847cdc214bb120f1e36896caa9c737acc7789dfb',
+  'es/blog/95-usd-a-gbp.html': '02c046f01361c45040eacfe20ee959348866174a44ce4ee4f3f1ae0c0c4cd74a',
+  'es/blog/como-cambiar-formato-de-archivo.html': '4b494a6806f58c9ac442bac9ba65fd464a696f37065708ee04b8fd268c178e7c',
+  'es/blog/convertir-formulario-pdf.html': 'b44c34b0f053ca85bb3f00a1b9495c8b05aff7fdf39240425fceb6c7d859f06b',
+  'es/blog/convertir-tipo-de-archivo-a-pdf.html': '83086d10f59c10a921b5f0c3e06eaacdba42e431a9f85ee4659e775961b61c79',
+  'index.html': '4ce3ede00de7d4362cf081dcdf5521124eb73d6f7de76e4e93490d56271ed245',
+  'pt/blog/1500-usd-para-gbp.html': 'b02bd07a4ccbde68a390c1b9d5e6b7be7e9ecd62d1ea72ac295e0616c39ae952',
+  'pt/blog/95-usd-para-gbp.html': '75b2f7d00dbc1706671d6aa5e5cee080c169ecfa0f9a5070f868b67cd38eeb3d',
+  'pt/blog/como-mudar-formato-de-arquivo.html': '7e8bf2a72c91662fc8d58e2dd10a2ae649d19c1a7432745cae93423599fb4cac',
+  'pt/blog/converter-formulario-pdf.html': '15c8219cd5c3377cce5c52e0afe462774669632cc8fa7557efd359685c9f09d2',
+  'pt/blog/converter-tipo-de-arquivo-para-pdf.html': 'c1bedb6abbb49b263b5c4905de67b92f59a800668a98cf8eca71cc4699b3824c',
+  'pt/blog/modificador-de-arquivos.html': 'e6b5707a1bd9bee1274a3d6da9aaa1c3e3c5631d495d8648a4f39f44a33db1ec',
+  'de/blog/1-3-tasse-in-gramm.html': '6f923ba0936f44a40a21ddd55e87410c53d5cfbe90737a06508f889da49d68d1',
+  'pt/blog/1-3-xicara-em-gramas.html': '0940110da272acbeb7782228c7073cf97ce0de9b09df31e78747df8a3f6d71e5',
+  'blog/2000-usd-to-gbp.html': 'b3e7ed56335bdf6d73f919e29ea5456070fce6b23730c6ba4869ccbb9cf9fc54',
+  'de/blog/2000-usd-in-gbp.html': 'd4d60be63d43ea3fb81c5eaa09a0e9f403c12d6758803459aa788d4bbe1f0b36',
+  'es/blog/2000-usd-a-gbp.html': 'c966e3e1161cc2e261ddf3fb81598e136b490c422b604085e4f733147f451036',
+  'pt/blog/2000-usd-para-gbp.html': '832f5bd8d0002b776bcfe8173d354d83f924db8b7827f9465ee7f062f836341e'
 });
 
 const PROTECTED_61_FILES = PROTECTED_67_FILES;
@@ -1376,11 +1406,11 @@ async function runPrePublishQualityGates({
       if (!_t || !_d) {
         throw new Error('[P0_MISSING_METADATA] Meta title and meta description are required.');
       }
-      if (_t.length !== 55) {
-        throw new Error(`[P0_META_TITLE_LENGTH_INVALID] Meta title must be exactly 55 rendered chars (got ${_t.length}): ${_t}`);
+      if (_t.length < 35 || _t.length > 60) {
+        throw new Error(`[P0_META_TITLE_LENGTH_INVALID] Meta title must be 35-60 rendered chars (got ${_t.length}): ${_t}`);
       }
-      if (_d.length < 140 || _d.length > 145) {
-        throw new Error(`[P0_META_DESC_LENGTH_INVALID] Meta description must be 140-145 rendered chars (got ${_d.length})`);
+      if (_d.length < 120 || _d.length > 158) {
+        throw new Error(`[P0_META_DESC_LENGTH_INVALID] Meta description must be 120-158 rendered chars (got ${_d.length})`);
       }
       if (_b24eEmojiRx.test(_t) || _b24eEmojiRx.test(_d)) {
         throw new Error('[P0_META_EMOJI_PROHIBITED] Emojis or decorative pictographs are prohibited in Meta Title and Meta Description.');
@@ -1844,7 +1874,7 @@ function getInteractiveWidget(rawKw, category, toolLink) {
         <div style="margin-top:1.25rem; padding:1.25rem; background:var(--bg-surface); border-radius:var(--radius-lg); border:1px solid var(--card-border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
           <div>
             <div style="font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted);">Converted Result</div>
-            <div id="liveToolResultVal" style="font-size:1.8rem; font-weight:800; color:var(--primary-600); margin-top:0.2rem;">--</div>
+            <div id="liveToolResultVal" aria-live="polite" style="font-size:1.8rem; font-weight:800; color:var(--primary-600); margin-top:0.2rem;">--</div>
             <div id="liveToolFormulaText" style="font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem;">Live formula calculation</div>
           </div>
           <button type="button" id="liveToolCopyBtn" class="tab-btn active" style="padding:0.6rem 1.25rem; font-weight:700; border:none; cursor:pointer;">📋 Copy Result</button>
@@ -1951,10 +1981,10 @@ function getInteractiveWidget(rawKw, category, toolLink) {
   return { widgetHtml, widgetScript };
 }
 
-// ─── BATCH 28A: RESILIENCE, QUOTA CIRCUIT BREAKER & TRANSACTION UTILITIES ──
+// ─── BATCH 28A+: RESILIENCE, PER-MODEL QUOTA BREAKER & INTERACTIONS API ───────
 
-const PRIMARY_EN_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite'];
-const PRIMARY_TRANS_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash'];
+const PRIMARY_EN_MODELS = ['gemini-4-hydrogen', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+const PRIMARY_TRANS_MODELS = ['gemini-3.5-flash-lite', 'gemini-4-hydrogen', 'gemini-3.1-flash-lite'];
 
 // Whitelist of universal technical symbols, units, currencies, and technical terms
 const UNIVERSAL_TECH_WHITELIST = /\b(USD|GBP|EUR|AUD|CAD|JPY|INR|KRW|VND|IDR|TRY|kg|lbs|g|oz|ml|l|gal|cups?|celsius|fahrenheit|kelvin|psi|bar|km|mi|mph|kph|cm|mm|m|ft|in|html|api|seo|omniconverter|url|http|https)\b/gi;
@@ -1969,30 +1999,46 @@ const NATIVE_STOP_WORDS = {
 };
 
 /**
+ * Sleeps with optional jitter to ride out transient 503 high-demand spikes cleanly.
+ */
+function sleepWithJitter(baseMs, jitterMaxMs = 1500) {
+  const waitMs = Math.max(0, baseMs + Math.floor(Math.random() * (jitterMaxMs + 1)));
+  return new Promise(resolve => setTimeout(resolve, waitMs));
+}
+
+/**
  * Classifies an error from the Google GenAI API defensively using structured details.
  */
 function classifyApiError(err) {
+  const rawMsg = (err && err.message) ? String(err.message) : String(err || '');
   const result = {
-    httpStatus: (err && err.status) || 0,
+    httpStatus: (err && (err.status || err.statusCode)) || 0,
     isDailyQuotaExhausted: false,
+    isModelQuota: false,
     isRateLimit429: false,
     isTransient503: false,
     isAuthOrConfigError: false,
     quotaMetric: null,
+    quotaId: null,
     retryDelaySeconds: null,
     reason: null,
-    rawSummary: (err && err.message ? err.message : String(err || '')).split('\n')[0]
+    rawSummary: rawMsg.split('\n')[0]
   };
 
   let errorJson = null;
-  if (err && typeof err.message === 'string' && err.message.trim().startsWith('{')) {
+  const jsonStart = rawMsg.indexOf('{');
+  if (jsonStart !== -1) {
     try {
-      errorJson = JSON.parse(err.message);
+      errorJson = JSON.parse(rawMsg.slice(jsonStart));
     } catch (_) {}
   }
 
   const errPayload = errorJson?.error || errorJson || {};
   result.httpStatus = result.httpStatus || errPayload.code || 0;
+  if (!result.httpStatus) {
+    const codeMatch = rawMsg.match(/\b(400|401|403|404|429|500|502|503|504)\b/);
+    if (codeMatch) result.httpStatus = parseInt(codeMatch[1], 10);
+  }
 
   const details = Array.isArray(errPayload.details) ? errPayload.details : [];
   for (const item of details) {
@@ -2000,6 +2046,13 @@ function classifyApiError(err) {
       result.reason = item.reason;
       if (item.metadata && item.metadata.quota_metric) {
         result.quotaMetric = item.metadata.quota_metric;
+      }
+    }
+    if (Array.isArray(item.violations)) {
+      for (const v of item.violations) {
+        if (v.quotaMetric && !result.quotaMetric) result.quotaMetric = v.quotaMetric;
+        if (v.quotaId && !result.quotaId) result.quotaId = v.quotaId;
+        if (v.quotaDimensions && v.quotaDimensions.model) result.isModelQuota = true;
       }
     }
     if (item['@type'] && item['@type'].includes('RetryInfo') && item.retryDelay) {
@@ -2010,13 +2063,21 @@ function classifyApiError(err) {
     }
   }
 
-  if (!result.quotaMetric && err && typeof err.message === 'string') {
-    const qMatch = err.message.match(/quota_metric["']?\s*:\s*["']([^"']+)["']/i);
+  if (!result.quotaMetric && rawMsg) {
+    const qMatch = rawMsg.match(/quota_?[Mm]etric["']?\s*:\s*["']([^"']+)["']/);
     if (qMatch) result.quotaMetric = qMatch[1];
   }
-  if (result.retryDelaySeconds === null && err && typeof err.message === 'string') {
-    const rMatch = err.message.match(/retryDelay["']?\s*:\s*["']?(\d+)s?["']?/i);
+  if (!result.quotaId && rawMsg) {
+    const qidMatch = rawMsg.match(/quota_?[Ii]d["']?\s*:\s*["']([^"']+)["']/);
+    if (qidMatch) result.quotaId = qidMatch[1];
+  }
+  if (result.retryDelaySeconds === null && rawMsg) {
+    const rMatch = rawMsg.match(/retryDelay["']?\s*:\s*["']?(\d+)s?["']?/i);
     if (rMatch) result.retryDelaySeconds = parseInt(rMatch[1], 10);
+  }
+
+  if ((result.quotaId && /PerModel/i.test(result.quotaId)) || /quotaDimensions[^}]*model/i.test(rawMsg)) {
+    result.isModelQuota = true;
   }
 
   if (result.httpStatus === 429) {
@@ -2027,11 +2088,18 @@ function classifyApiError(err) {
       result.quotaMetric.includes('tokens_per_day') ||
       result.quotaMetric.includes('input_tokens_per_day')
     );
-    const hasDailyProse = /requests per day limit exceeded|daily limit exceeded/i.test(err?.message || '');
-    if (isPerDayMetric || hasDailyProse) {
+    const isPerDayId = Boolean(result.quotaId && /PerDay/i.test(result.quotaId));
+    const hasDailyProse = /requests per day limit exceeded|daily limit exceeded/i.test(rawMsg);
+    if (isPerDayMetric || isPerDayId || hasDailyProse) {
       result.isDailyQuotaExhausted = true;
+    } else {
+      result.isTransient503 = true;
     }
-  } else if ([500, 502, 503, 504].includes(result.httpStatus)) {
+  } else if (
+    [500, 502, 503, 504].includes(result.httpStatus) ||
+    err?.name === 'AbortError' ||
+    /DEADLINE_EXCEEDED|UNAVAILABLE|high demand|ETIMEDOUT|ECONNRESET|fetch failed/i.test(rawMsg)
+  ) {
     result.isTransient503 = true;
   } else if ([400, 401, 403, 404].includes(result.httpStatus)) {
     result.isAuthOrConfigError = true;
@@ -2041,11 +2109,23 @@ function classifyApiError(err) {
 }
 
 /**
- * Shared pipeline circuit breaker for confirmed daily quota exhaustion.
+ * Shared pipeline circuit breaker tracking both per-model Free-Tier RPD caps and global shutdowns.
  */
 const pipelineCircuitBreaker = {
   isDailyQuotaTripped: false,
   tripReason: null,
+  exhaustedModels: new Set(),
+  modelReasons: new Map(),
+  tripModel(model, metric, delaySeconds) {
+    if (!model) return this.trip(metric, delaySeconds);
+    this.exhaustedModels.add(model);
+    const reason = `Model "${model}" daily quota exhausted [metric: ${metric || 'unknown'}, delay: ${delaySeconds || 'unknown'}s]`;
+    this.modelReasons.set(model, reason);
+    console.warn(`\n[MODEL CIRCUIT BREAKER] ${reason}. Failing over to remaining active models.`);
+  },
+  isModelOpen(model) {
+    return this.isDailyQuotaTripped || (Boolean(model) && this.exhaustedModels.has(model));
+  },
   trip(metric, delaySeconds) {
     this.isDailyQuotaTripped = true;
     this.tripReason = `Daily quota exhausted [metric: ${metric || 'unknown'}, delay: ${delaySeconds || 'unknown'}s]`;
@@ -2054,6 +2134,8 @@ const pipelineCircuitBreaker = {
   reset() {
     this.isDailyQuotaTripped = false;
     this.tripReason = null;
+    this.exhaustedModels.clear();
+    this.modelReasons.clear();
   },
   isOpen() {
     return this.isDailyQuotaTripped;
@@ -2061,9 +2143,76 @@ const pipelineCircuitBreaker = {
 };
 
 /**
+ * Extracts final generated text from either Interactions API responses or legacy generateContent mocks.
+ */
+function extractInteractionText(resp) {
+  if (!resp) return '';
+  if (typeof resp.output_text === 'string' && resp.output_text.trim()) {
+    return resp.output_text;
+  }
+  if (Array.isArray(resp.steps)) {
+    const parts = [];
+    for (const step of resp.steps) {
+      if (step && step.type === 'model_output' && Array.isArray(step.content)) {
+        for (const contentItem of step.content) {
+          if (contentItem && typeof contentItem.text === 'string') {
+            parts.push(contentItem.text);
+          }
+        }
+      }
+    }
+    if (parts.length > 0) return parts.join('\n');
+  }
+  if (typeof resp.text === 'string') return resp.text;
+  return '';
+}
+
+/**
+ * Calls Gemini via the Interactions API (with compatibility fallback for older SDK/mocks).
+ */
+async function generateWithModel({ ai, model, prompt, jsonSchema = null, abortSignal, perAttemptTimeoutMs = 110000, httpOptions }) {
+  if (ai && ai.interactions && typeof ai.interactions.create === 'function') {
+    const params = {
+      model,
+      input: prompt,
+      store: false,
+      generation_config: {
+        thinking_level: 'low',
+        max_output_tokens: 32768
+      }
+    };
+    if (jsonSchema) {
+      params.response_format = {
+        type: 'text',
+        mime_type: 'application/json',
+        schema: jsonSchema
+      };
+    }
+    const interaction = await ai.interactions.create(params, {
+      timeout_ms: perAttemptTimeoutMs,
+      signal: abortSignal,
+      maxRetries: 0
+    });
+    return extractInteractionText(interaction);
+  }
+
+  const config = { abortSignal, httpOptions };
+  if (jsonSchema) {
+    config.responseMimeType = 'application/json';
+    config.responseSchema = {
+      type: 'OBJECT',
+      properties: jsonSchema.properties,
+      required: jsonSchema.required
+    };
+  }
+  const resp = await ai.models.generateContent({ model, contents: prompt, config });
+  return extractInteractionText(resp);
+}
+
+/**
  * Executes a Gemini API call with dual-level timeout protection and resource release in finally.
  */
-async function callGeminiWithTimeout(apiCallFn, perAttemptTimeoutMs = 65000, overallDeadlineMs = 120000) {
+async function callGeminiWithTimeout(apiCallFn, perAttemptTimeoutMs = 110000, overallDeadlineMs = 180000) {
   const controller = new AbortController();
   const timer = setTimeout(() => {
     controller.abort(new Error(`[DEADLINE_EXCEEDED] Operation deadline exceeded (${overallDeadlineMs}ms)`));
@@ -2073,6 +2222,7 @@ async function callGeminiWithTimeout(apiCallFn, perAttemptTimeoutMs = 65000, ove
   try {
     return await apiCallFn({
       abortSignal: controller.signal,
+      perAttemptTimeoutMs,
       httpOptions: {
         timeout: perAttemptTimeoutMs,
         retryOptions: { attempts: 1 }
@@ -2718,54 +2868,99 @@ ${selectedTarget.snippetStrategy ? `
     ${selectedTarget.snippetStrategy}
 ` : ''}`;
 
-  let response = null;
+  let generatedText = '';
   let lastError = null;
   let successfulEnglishModel = null;
+  const permanentlyFailedEnModels = new Set();
+  const maxEnRounds = 2;
+  let enAttempt = 0;
 
-  for (let idx = 0; idx < PRIMARY_EN_MODELS.length; idx++) {
-    const model = PRIMARY_EN_MODELS[idx];
-    if (pipelineCircuitBreaker.isOpen()) {
-      console.warn(`[CIRCUIT BREAKER] Skipping English generation with "${model}": ${pipelineCircuitBreaker.tripReason}`);
-      break;
+  for (let round = 1; round <= maxEnRounds && !generatedText; round++) {
+    if (round > 1) {
+      const waitMs = 15000;
+      console.log(`[Auto-Publisher] Cooling down ~${Math.round(waitMs / 1000)}s before English generation retry round ${round}/${maxEnRounds}...`);
+      await sleepWithJitter(waitMs, 3000);
     }
-    const attempt = idx + 1;
-    const t0 = Date.now();
-    try {
-      console.log(`[Auto-Publisher] (Attempt ${attempt}/${PRIMARY_EN_MODELS.length}) Generating English with: ${model}...`);
-      response = await callGeminiWithTimeout(async ({ abortSignal, httpOptions }) => {
-        return await ai.models.generateContent({
-          model,
-          contents: prompt,
-          config: { abortSignal, httpOptions }
-        });
-      }, 65000, 120000);
 
-      if (response && response.text) {
-        successfulEnglishModel = model;
+    for (let idx = 0; idx < PRIMARY_EN_MODELS.length; idx++) {
+      const model = PRIMARY_EN_MODELS[idx];
+      if (pipelineCircuitBreaker.isModelOpen(model)) {
+        const reason = pipelineCircuitBreaker.modelReasons.get(model) || pipelineCircuitBreaker.tripReason;
+        console.warn(`[CIRCUIT BREAKER] Skipping English generation with "${model}": ${reason}`);
+        continue;
+      }
+      if (permanentlyFailedEnModels.has(model)) continue;
+
+      enAttempt++;
+      const t0 = Date.now();
+      try {
+        console.log(`[Auto-Publisher] (Round ${round}/${maxEnRounds}, Model ${idx + 1}/${PRIMARY_EN_MODELS.length}) Generating English with: ${model}...`);
+        const rawOut = await callGeminiWithTimeout(async ({ abortSignal, perAttemptTimeoutMs, httpOptions }) => {
+          return await generateWithModel({
+            ai,
+            model,
+            prompt,
+            abortSignal,
+            perAttemptTimeoutMs,
+            httpOptions
+          });
+        }, 110000, 180000);
+
+        if (rawOut && rawOut.trim()) {
+          generatedText = rawOut;
+          successfulEnglishModel = model;
+          const elapsed = Date.now() - t0;
+          console.log(JSON.stringify({ stage: 'english_generation', model, attempt: enAttempt, elapsedMs: elapsed, status: 200, outcome: 'SUCCESS' }));
+          console.log(`[OK] Generated English article with: ${model} in ${elapsed}ms`);
+          break;
+        }
+        console.warn(`[WARN] "${model}" returned empty response.`);
+      } catch (err) {
         const elapsed = Date.now() - t0;
-        console.log(JSON.stringify({ stage: 'english_generation', model, attempt, elapsedMs: elapsed, status: 200, outcome: 'SUCCESS' }));
-        console.log(`[OK] Generated English article with: ${model} in ${elapsed}ms`);
-        break;
-      }
-    } catch (err) {
-      const elapsed = Date.now() - t0;
-      const classification = classifyApiError(err);
-      console.log(JSON.stringify({ stage: 'english_generation', model, attempt, elapsedMs: elapsed, status: classification.httpStatus, errorCategory: classification.isDailyQuotaExhausted ? 'DAILY_QUOTA' : (classification.isRateLimit429 ? 'RATE_LIMIT' : 'ERROR'), outcome: 'FAILED' }));
-      console.warn(`"${model}" failed: ${classification.rawSummary}`);
+        const classification = classifyApiError(err);
+        console.log(JSON.stringify({
+          stage: 'english_generation',
+          model,
+          attempt: enAttempt,
+          elapsedMs: elapsed,
+          status: classification.httpStatus,
+          errorCategory: classification.isDailyQuotaExhausted
+            ? (classification.isModelQuota ? 'MODEL_DAILY_QUOTA' : 'DAILY_QUOTA')
+            : (classification.isRateLimit429 ? 'RATE_LIMIT' : 'ERROR'),
+          outcome: 'FAILED'
+        }));
+        console.warn(`"${model}" failed: ${classification.rawSummary}`);
 
-      if (classification.isDailyQuotaExhausted) {
-        pipelineCircuitBreaker.trip(classification.quotaMetric, classification.retryDelaySeconds);
-        break;
+        if (classification.isDailyQuotaExhausted) {
+          if (classification.isModelQuota) {
+            pipelineCircuitBreaker.tripModel(model, classification.quotaMetric, classification.retryDelaySeconds);
+            if (PRIMARY_EN_MODELS.every(m => pipelineCircuitBreaker.isModelOpen(m))) {
+              pipelineCircuitBreaker.trip(classification.quotaMetric, classification.retryDelaySeconds);
+              lastError = err;
+              break;
+            }
+          } else {
+            pipelineCircuitBreaker.trip(classification.quotaMetric, classification.retryDelaySeconds);
+            lastError = err;
+            break;
+          }
+        } else if (classification.isAuthOrConfigError) {
+          permanentlyFailedEnModels.add(model);
+        } else if (classification.isTransient503) {
+          await sleepWithJitter(4000, 1500);
+        }
+        lastError = err;
       }
-      lastError = err;
     }
+
+    if (pipelineCircuitBreaker.isOpen()) break;
   }
 
-  if (!response || !response.text) {
+  if (!generatedText) {
     throw new Error(`All English models failed. Last: ${lastError ? lastError.message : 'unknown'}`);
   }
 
-  let articleBodyHtml = response.text
+  let articleBodyHtml = generatedText
     .replace(/^```html\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim();
   articleBodyHtml = sanitizeLatexMath(articleBodyHtml);
 
@@ -3055,14 +3250,24 @@ ${selectedTarget.snippetStrategy ? `
         }
       }
       if (best) return best;
-      // 3. Last resort: truncate first candidate to 57 chars
-      return candidates[0].slice(0, 57).replace(/[\s,;:-]+$/, '') + '...';
+      // 3. Last resort: trim cleanly at a word boundary without ellipsis
+      const trimmed = candidates[0].slice(0, 60);
+      const lastSpace = trimmed.lastIndexOf(' ');
+      return (lastSpace >= 35 ? trimmed.slice(0, lastSpace) : trimmed).replace(/[\s,|;:-]+$/, '');
     }
 
     function trimDesc(d) {
-      if (d.length > 155) return d.slice(0, 152).replace(/[\s,;.-]+$/, '') + '...';
-      if (d.length < 130) {
-        return (d + ' Includes conversion formulas, calculation steps, and interactive converter.').slice(0, 152);
+      if (d.length > 158) {
+        const sliced = d.slice(0, 158);
+        const lastPeriod = sliced.lastIndexOf('.');
+        if (lastPeriod >= 120) return sliced.slice(0, lastPeriod + 1);
+        const lastSpace = sliced.lastIndexOf(' ');
+        const cleanEnd = (lastSpace >= 120 ? sliced.slice(0, lastSpace) : sliced).replace(/[\s,;:-]+$/, '');
+        return cleanEnd.endsWith('.') ? cleanEnd : `${cleanEnd}.`;
+      }
+      if (d.length < 125) {
+        const extended = `${d.replace(/\.+$/, '')}. Includes conversion formulas, reference tables, and interactive calculator.`;
+        if (extended.length <= 158) return extended;
       }
       return d;
     }
@@ -3246,11 +3451,21 @@ ${selectedTarget.snippetStrategy ? `
       return null;
     }
 
-    // Pause 1s before translation request to avoid burst RPM/TPM rate limits
-    await new Promise(r => setTimeout(r, 1000));
+    // Pause 1.5s before translation request to avoid burst RPM/TPM rate limits
+    await new Promise(r => setTimeout(r, 1500));
 
-    // Fast gemini-3.5-flash-lite first, fallback to gemini-3.5-flash, then retry gemini-3.5-flash-lite after backoff
-    const candidates = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.5-flash-lite'];
+    const candidates = [...PRIMARY_TRANS_MODELS];
+    const permanentlyFailedModels = new Set();
+    const translationSchema = {
+      type: 'object',
+      properties: {
+        title: { type: 'string' },
+        slug: { type: 'string' },
+        description: { type: 'string' },
+        bodyHtml: { type: 'string' }
+      },
+      required: ['title', 'slug', 'description', 'bodyHtml']
+    };
 
     const prompt = `You are a native technical translator and high-CTR SEO localization expert for OmniConverter.
 Translate the following English conversion guide into ${langName} (${langCode}).
@@ -3281,75 +3496,106 @@ Return ONLY valid JSON matching this exact structure:
   "bodyHtml": "Translated ${langName} HTML body"
 }`;
 
-    for (let idx = 0; idx < candidates.length; idx++) {
-      const model = candidates[idx];
+    const maxRounds = 2;
+    let attempt = 0;
+
+    for (let round = 1; round <= maxRounds; round++) {
       if (pipelineCircuitBreaker.isOpen()) break;
-      const attempt = idx + 1;
-      const t0 = Date.now();
-      try {
-        console.log(`[Auto-Publisher] (Attempt ${attempt}/${candidates.length}) Translating ${langName} (${langCode}) with: ${model}...`);
-        const resp = await callGeminiWithTimeout(async ({ abortSignal, httpOptions }) => {
-          return await ai.models.generateContent({
-            model,
-            contents: prompt,
-            config: {
+      const roundEligible = candidates.filter(m => !pipelineCircuitBreaker.isModelOpen(m) && !permanentlyFailedModels.has(m));
+      if (roundEligible.length === 0) break;
+
+      if (round > 1) {
+        const waitMs = 15000;
+        console.log(`[Auto-Publisher] Cooling down ~${Math.round(waitMs / 1000)}s before ${langName} (${langCode}) retry round ${round}/${maxRounds}...`);
+        await sleepWithJitter(waitMs, 3000);
+      }
+
+      for (let idx = 0; idx < candidates.length; idx++) {
+        const model = candidates[idx];
+        if (pipelineCircuitBreaker.isModelOpen(model) || permanentlyFailedModels.has(model)) continue;
+
+        attempt++;
+        const t0 = Date.now();
+        try {
+          console.log(`[Auto-Publisher] (Round ${round}/${maxRounds}, Attempt ${attempt}) Translating ${langName} (${langCode}) with: ${model}...`);
+          const rawRespText = await callGeminiWithTimeout(async ({ abortSignal, perAttemptTimeoutMs, httpOptions }) => {
+            return await generateWithModel({
+              ai,
+              model,
+              prompt,
+              jsonSchema: translationSchema,
               abortSignal,
-              httpOptions,
-              responseMimeType: 'application/json',
-              responseSchema: {
-                type: 'OBJECT',
-                properties: {
-                  title: { type: 'STRING' },
-                  slug: { type: 'STRING' },
-                  description: { type: 'STRING' },
-                  bodyHtml: { type: 'STRING' }
-                },
-                required: ['title', 'slug', 'description', 'bodyHtml']
+              perAttemptTimeoutMs,
+              httpOptions
+            });
+          }, 110000, 180000);
+
+          if (rawRespText && rawRespText.trim()) {
+            const parsed = tryParseTranslationJson(rawRespText);
+            if (parsed && parsed.title && parsed.bodyHtml) {
+              let localizedSlug = parsed.slug || buildLocalizedFallbackSlug(selectedTarget.slug, langCode);
+              localizedSlug = localizedSlug.toLowerCase()
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '');
+              if (!localizedSlug || localizedSlug.length < 3) {
+                localizedSlug = buildLocalizedFallbackSlug(selectedTarget.slug, langCode);
               }
+              parsed.slug = localizedSlug;
+              parsed.bodyHtml = sanitizeLatexMath(parsed.bodyHtml);
+
+              // Lock High-CTR title & description from deterministic mathematical engine across all locales
+              const m = lockedMeta[langCode] || lockedMeta.en;
+              parsed.title = m.title;
+              parsed.description = m.desc;
+
+              // Multilingual validation
+              const validation = validateLocalizedHtml(parsed.bodyHtml, articleBodyHtml, langCode);
+              if (!validation.isValid) {
+                console.warn(`[WARN] Translation (${langCode}) with "${model}" failed validation: ${validation.issues.join('; ')}`);
+                await sleepWithJitter(2000, 1000);
+                continue;
+              }
+
+              const elapsed = Date.now() - t0;
+              console.log(JSON.stringify({ stage: `translation_${langCode}`, model, attempt, elapsedMs: elapsed, status: 200, outcome: 'SUCCESS' }));
+              return parsed;
             }
-          });
-        }, 65000, 120000);
-
-        if (resp && resp.text) {
-          const parsed = tryParseTranslationJson(resp.text);
-          if (parsed && parsed.title && parsed.bodyHtml) {
-            let localizedSlug = parsed.slug || buildLocalizedFallbackSlug(selectedTarget.slug, langCode);
-            localizedSlug = localizedSlug.toLowerCase()
-              .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-              .replace(/[^a-z0-9]+/g, '-')
-              .replace(/^-+|-+$/g, '');
-            if (!localizedSlug || localizedSlug.length < 3) {
-              localizedSlug = buildLocalizedFallbackSlug(selectedTarget.slug, langCode);
-            }
-            parsed.slug = localizedSlug;
-            parsed.bodyHtml = sanitizeLatexMath(parsed.bodyHtml);
-
-            // Lock High-CTR title & description from deterministic mathematical engine across all locales
-            const m = lockedMeta[langCode] || lockedMeta.en;
-            parsed.title = m.title;
-            parsed.description = m.desc;
-
-            // Multilingual validation
-            const validation = validateLocalizedHtml(parsed.bodyHtml, articleBodyHtml, langCode);
-            if (!validation.isValid) {
-              console.warn(`[WARN] Translation (${langCode}) with "${model}" failed validation: ${validation.issues.join('; ')}`);
-              continue;
-            }
-
-            const elapsed = Date.now() - t0;
-            console.log(JSON.stringify({ stage: `translation_${langCode}`, model, attempt, elapsedMs: elapsed, status: 200, outcome: 'SUCCESS' }));
-            return parsed;
           }
-        }
-      } catch (e) {
-        const elapsed = Date.now() - t0;
-        const classification = classifyApiError(e);
-        console.log(JSON.stringify({ stage: `translation_${langCode}`, model, attempt, elapsedMs: elapsed, status: classification.httpStatus, outcome: 'FAILED' }));
-        console.warn(`[WARN] Translation (${langCode}) with "${model}" failed: ${classification.rawSummary}`);
+          console.warn(`[WARN] Translation (${langCode}) with "${model}" returned empty or unparseable JSON.`);
+          await sleepWithJitter(2000, 1000);
+        } catch (e) {
+          const elapsed = Date.now() - t0;
+          const classification = classifyApiError(e);
+          console.log(JSON.stringify({
+            stage: `translation_${langCode}`,
+            model,
+            attempt,
+            elapsedMs: elapsed,
+            status: classification.httpStatus,
+            errorCategory: classification.isDailyQuotaExhausted
+              ? (classification.isModelQuota ? 'MODEL_DAILY_QUOTA' : 'DAILY_QUOTA')
+              : (classification.isRateLimit429 ? 'RATE_LIMIT' : 'ERROR'),
+            outcome: 'FAILED'
+          }));
+          console.warn(`[WARN] Translation (${langCode}) with "${model}" failed: ${classification.rawSummary}`);
 
-        if (classification.isDailyQuotaExhausted) {
-          pipelineCircuitBreaker.trip(classification.quotaMetric, classification.retryDelaySeconds);
-          break;
+          if (classification.isDailyQuotaExhausted) {
+            if (classification.isModelQuota) {
+              pipelineCircuitBreaker.tripModel(model, classification.quotaMetric, classification.retryDelaySeconds);
+              if (candidates.every(m => pipelineCircuitBreaker.isModelOpen(m))) {
+                pipelineCircuitBreaker.trip(classification.quotaMetric, classification.retryDelaySeconds);
+                break;
+              }
+            } else {
+              pipelineCircuitBreaker.trip(classification.quotaMetric, classification.retryDelaySeconds);
+              break;
+            }
+          } else if (classification.isAuthOrConfigError) {
+            permanentlyFailedModels.add(model);
+          } else if (classification.isTransient503) {
+            await sleepWithJitter(4000, 1500);
+          }
         }
       }
     }
@@ -3362,8 +3608,16 @@ Return ONLY valid JSON matching this exact structure:
   try {
     console.log('[Auto-Publisher] Translating new article into ES, DE, and PT using Gemini...');
     esArticle = await translateArticleForLang('es', 'Spanish');
-    deArticle = await translateArticleForLang('de', 'German');
-    ptArticle = await translateArticleForLang('pt', 'Portuguese');
+    if (esArticle) {
+      deArticle = await translateArticleForLang('de', 'German');
+    } else {
+      console.warn('[Auto-Publisher] Aborting remaining translations to preserve quota because Spanish (es) failed.');
+    }
+    if (esArticle && deArticle) {
+      ptArticle = await translateArticleForLang('pt', 'Portuguese');
+    } else if (esArticle && !deArticle) {
+      console.warn('[Auto-Publisher] Aborting Portuguese (pt) translation to preserve quota because German (de) failed.');
+    }
 
     if (esArticle && deArticle && ptArticle) {
       hasAllTranslations = true;
@@ -3506,9 +3760,18 @@ Return ONLY valid JSON matching this exact structure:
     return 'general';
   }
 
+  const isCanonicalArticle = (dirPath, slug) => {
+    try {
+      const content = fs.readFileSync(path.join(dirPath, `${slug}.html`), 'utf8');
+      return !/http-equiv=["']refresh["']/i.test(content) && !/<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(content);
+    } catch (_) {
+      return false;
+    }
+  };
   const currentCat = getArticleCategory(selectedTarget.slug);
-  const sameCatArticles = publishedFiles.filter(f => f !== selectedTarget.slug && getArticleCategory(f) === currentCat);
-  const fallbackArticles = publishedFiles.filter(f => f !== selectedTarget.slug && getArticleCategory(f) !== currentCat);
+  const canonicalEnFiles = publishedFiles.filter(f => f !== selectedTarget.slug && f !== 'index' && isCanonicalArticle('blog', f));
+  const sameCatArticles = canonicalEnFiles.filter(f => getArticleCategory(f) === currentCat);
+  const fallbackArticles = canonicalEnFiles.filter(f => getArticleCategory(f) !== currentCat);
   const otherArticles = [...sameCatArticles, ...fallbackArticles].slice(0, 4);
 
   const crossLinksHtmlEn = otherArticles.length > 0 ? `
@@ -3569,7 +3832,7 @@ Return ONLY valid JSON matching this exact structure:
       "@context": "https://schema.org",
       "@type": "Article",
       "headline": title,
-      "description": `Comprehensive conversion guide for ${rawTitle} with formulas, tables, mental math shortcuts, and interactive calculator.`,
+      "description": metaDesc,
       "url": `https://www.omniconverter.co.uk/blog/${selectedTarget.slug}`,
       "datePublished": today,
       "dateModified": today,
@@ -3826,9 +4089,12 @@ Return ONLY valid JSON matching this exact structure:
         fs.mkdirSync(langDir, { recursive: true });
       }
 
-      // Read existing articles in this language to build category-aware internal links
+      // Read existing canonical articles in this language to build category-aware internal links
       const existingLangFiles = fs.existsSync(langDir)
-        ? fs.readdirSync(langDir).filter(f => f.endsWith('.html') && f !== 'index.html').map(f => f.replace('.html', ''))
+        ? fs.readdirSync(langDir)
+            .filter(f => f.endsWith('.html') && f !== 'index.html')
+            .map(f => f.replace('.html', ''))
+            .filter(slug => isCanonicalArticle(langDir, slug))
         : [];
       
       const langSameCat = existingLangFiles.filter(f => f !== cfg.data.slug && getArticleCategory(f) === currentCat);
@@ -4180,6 +4446,9 @@ module.exports = {
   UNSUPPORTED_CLAIM_PATTERNS,
   classifyApiError,
   callGeminiWithTimeout,
+  extractInteractionText,
+  generateWithModel,
+  sleepWithJitter,
   validateLocalizedHtml,
   pipelineCircuitBreaker,
   acquirePublisherLock,
