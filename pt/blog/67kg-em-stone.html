@@ -182,16 +182,17 @@
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1rem; align-items:flex-end;">
           <div>
             <label for="liveToolInput" style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:0.4rem; color:var(--text-muted);">Enter Value</label>
-            <input type="number" id="liveToolInput" value="100" step="any" style="width:100%; padding:0.75rem 1rem; border:1px solid var(--card-border); border-radius:var(--radius-md); background:var(--bg-surface); color:var(--text-main); font-size:1.1rem; font-weight:700; box-sizing:border-box;">
+            <input type="number" id="liveToolInput" value="67" step="any" style="width:100%; padding:0.75rem 1rem; border:1px solid var(--card-border); border-radius:var(--radius-md); background:var(--bg-surface); color:var(--text-main); font-size:1.1rem; font-weight:700; box-sizing:border-box;">
           </div>
           <div>
             <label for="liveToolFromUnit" style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:0.4rem; color:var(--text-muted);">From Unit</label>
             <select id="liveToolFromUnit" style="width:100%; padding:0.75rem 1rem; border:1px solid var(--card-border); border-radius:var(--radius-md); background:var(--bg-surface); color:var(--text-main); font-size:1rem; font-weight:600; box-sizing:border-box;">
               <option value="kg" selected>Kilograms (kg)</option>
-              <option value="lb" >Pounds (lbs)</option>
-              <option value="oz" >Ounces (oz)</option>
-              <option value="g" >Grams (g)</option>
-              <option value="st" >Stones (st)</option>
+              <option value="lb">Pounds (lbs)</option>
+              <option value="st">Stones (st)</option>
+              <option value="g">Grams (g)</option>
+              <option value="oz">Ounces (oz)</option>
+              <option value="tola">Tola (tola)</option>
             </select>
           </div>
           <div style="display:flex; justify-content:center; align-items:center;">
@@ -200,11 +201,12 @@
           <div>
             <label for="liveToolToUnit" style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:0.4rem; color:var(--text-muted);">To Unit</label>
             <select id="liveToolToUnit" style="width:100%; padding:0.75rem 1rem; border:1px solid var(--card-border); border-radius:var(--radius-md); background:var(--bg-surface); color:var(--text-main); font-size:1rem; font-weight:600; box-sizing:border-box;">
-              <option value="kg" >Kilograms (kg)</option>
-              <option value="lb" selected>Pounds (lbs)</option>
-              <option value="oz" >Ounces (oz)</option>
-              <option value="g" >Grams (g)</option>
-              <option value="st" >Stones (st)</option>
+              <option value="kg">Kilograms (kg)</option>
+              <option value="lb">Pounds (lbs)</option>
+              <option value="st" selected>Stones (st)</option>
+              <option value="g">Grams (g)</option>
+              <option value="oz">Ounces (oz)</option>
+              <option value="tola">Tola (tola)</option>
             </select>
           </div>
         </div>
@@ -212,8 +214,8 @@
         <div style="margin-top:1.25rem; padding:1.25rem; background:var(--bg-surface); border-radius:var(--radius-lg); border:1px solid var(--card-border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
           <div>
             <div style="font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted);">Converted Result</div>
-            <div id="liveToolResultVal" style="font-size:1.8rem; font-weight:800; color:var(--primary-600); margin-top:0.2rem;">--</div>
-            <div id="liveToolFormulaText" style="font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem;">Live formula calculation</div>
+            <div id="liveToolResultVal" style="font-size:1.8rem; font-weight:800; color:var(--primary-600); margin-top:0.2rem;">10.551 st</div>
+            <div id="liveToolFormulaText" style="font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem;">1 kg = 0.15747 st</div>
           </div>
           <button type="button" id="liveToolCopyBtn" class="tab-btn active" style="padding:0.6rem 1.25rem; font-weight:700; border:none; cursor:pointer;">📋 Copy Result</button>
         </div>
@@ -251,7 +253,7 @@
         <a href="/pt/blog/65-kg-para-libras" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">65 Quilos para Libras</a>
         <a href="/pt/blog/69-kg-para-lbs" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">69 kg para lbs: Conversão e Fórmula</a>
         <a href="/pt/blog/69kg-em-stone" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">69kg em Stone: Conversão e Guia</a>
-        <a href="/pt/blog/700-pounds-para-aud" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">700 Libras (£700) para Dólares Australianos (AUD): Guia Prático</a>
+        <a href="/pt/blog/70kg-em-stone" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">70 kg em Stones: Tabela, Fórmula e Como Converter</a>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
         <a href="/pt/weight-mass" style="display:inline-block;padding:0.5rem 0.9rem;background:#4f46e5;color:#ffffff;border-radius:8px;font-size:0.86rem;font-weight:700;text-decoration:none;">Abrir Conversor Completo →</a>

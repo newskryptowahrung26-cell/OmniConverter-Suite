@@ -162,7 +162,7 @@
     @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
   </style>
   <link rel="stylesheet" href="/assets/omni-article-lightbox.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was bietet Mastercard Wechselkurse und Auslandsgebühren?","acceptedAnswer":{"@type":"Answer","text":"Prüfen Sie Mastercard Wechselkurse und Auslandsgebühren auf einen Blick. Vergleichen Sie aktuelle Kurse und häufige Beträge. Ohne Anmeldung."}},{"@type":"Question","name":"Ist Mastercard Wechselkurse und Auslandsgebühren kostenlos und präzise?","acceptedAnswer":{"@type":"Answer","text":"Ja, Mastercard Wechselkurse und Auslandsgebühren ist zu 100 % kostenlos und verwendet geprüfte Standardformeln direkt im Browser."}}]}</script>
+
   <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/blog/mastercard-wechselkurse">
   <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/blog/mastercard-foreign-exchange-rate">
   <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/blog/tasa-de-cambio-mastercard">
@@ -288,15 +288,17 @@
           <div>
             <label for="liveToolFromUnit" style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:0.4rem; color:var(--text-muted);">Von</label>
             <select id="liveToolFromUnit" style="width:100%; padding:0.75rem 1rem; border:1px solid var(--card-border); border-radius:var(--radius-md); background:var(--bg-surface); color:var(--text-main); font-size:1rem; font-weight:600; box-sizing:border-box;">
-              
-          <option value="USD" selected>US Dollar ($ USD)</option>
-          <option value="EUR">Euro (€ EUR)</option>
-          <option value="GBP">British Pound (£ GBP)</option>
-          <option value="AUD">Australian Dollar ($ AUD)</option>
-          <option value="CAD">Canadian Dollar ($ CAD)</option>
-          <option value="INR">Indian Rupee (₹ INR)</option>
-          <option value="VND">Vietnamese Dong (₫ VND)</option>
-        
+              <option value="USD" selected>US Dollar ($ USD)</option>
+              <option value="GBP">British Pound (£ GBP)</option>
+              <option value="EUR">Euro (€ EUR)</option>
+              <option value="AUD">Australian Dollar (A$ AUD)</option>
+              <option value="CAD">Canadian Dollar (C$ CAD)</option>
+              <option value="JPY">Japanese Yen (¥ JPY)</option>
+              <option value="INR">Indian Rupee (₹ INR)</option>
+              <option value="KRW">South Korean Won (₩ KRW)</option>
+              <option value="VND">Vietnamese Dong (₫ VND)</option>
+              <option value="IDR">Indonesian Rupiah (Rp IDR)</option>
+              <option value="TRY">Turkish Lira (₺ TRY)</option>
             </select>
           </div>
           <div style="display:flex; justify-content:center; align-items:center;">
@@ -305,15 +307,17 @@
           <div>
             <label for="liveToolToUnit" style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:0.4rem; color:var(--text-muted);">Nach</label>
             <select id="liveToolToUnit" style="width:100%; padding:0.75rem 1rem; border:1px solid var(--card-border); border-radius:var(--radius-md); background:var(--bg-surface); color:var(--text-main); font-size:1rem; font-weight:600; box-sizing:border-box;">
-              
-          <option value="EUR" selected>Euro (€ EUR)</option>
-          <option value="USD">US Dollar ($ USD)</option>
-          <option value="GBP">British Pound (£ GBP)</option>
-          <option value="AUD">Australian Dollar ($ AUD)</option>
-          <option value="CAD">Canadian Dollar ($ CAD)</option>
-          <option value="INR">Indian Rupee (₹ INR)</option>
-          <option value="VND">Vietnamese Dong (₫ VND)</option>
-        
+              <option value="USD">US Dollar ($ USD)</option>
+              <option value="GBP">British Pound (£ GBP)</option>
+              <option value="EUR" selected>Euro (€ EUR)</option>
+              <option value="AUD">Australian Dollar (A$ AUD)</option>
+              <option value="CAD">Canadian Dollar (C$ CAD)</option>
+              <option value="JPY">Japanese Yen (¥ JPY)</option>
+              <option value="INR">Indian Rupee (₹ INR)</option>
+              <option value="KRW">South Korean Won (₩ KRW)</option>
+              <option value="VND">Vietnamese Dong (₫ VND)</option>
+              <option value="IDR">Indonesian Rupiah (Rp IDR)</option>
+              <option value="TRY">Turkish Lira (₺ TRY)</option>
             </select>
           </div>
         </div>
@@ -321,8 +325,8 @@
         <div style="margin-top:1.25rem; padding:1.25rem; background:var(--bg-surface); border-radius:var(--radius-lg); border:1px solid var(--card-border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
           <div>
             <div style="font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted);">Umgerechnetes Ergebnis</div>
-            <div id="liveToolResultVal" style="font-size:1.8rem; font-weight:800; color:var(--primary-600); margin-top:0.2rem;">€87.84 EUR</div>
-            <div id="liveToolFormulaText" style="font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem;">100 USD × 0.8784 = €87.84 EUR (Live Benchmark)</div>
+            <div id="liveToolResultVal" style="font-size:1.8rem; font-weight:800; color:var(--primary-600); margin-top:0.2rem;">87.84 EUR</div>
+            <div id="liveToolFormulaText" style="font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem;">1 USD = 0.8784 EUR</div>
           </div>
           
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
@@ -426,34 +430,28 @@
     </section>
 
 
-<!-- P1:THIN_EXPAND:START -->
+
+<!-- A2Z:UNIQUE_REF:START -->
 <section class="oc2-card" style="margin-top:1.75rem;padding:1.5rem;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;">
-  <h2 style="font-size:1.3rem;font-weight:800;color:#0f172a;margin:0 0 0.75rem 0;">Umfassender Leitfaden: Mastercard Wechselkurse und Auslandsgebühren</h2>
-  <p>Eine exakte Umrechnung für <strong>Mastercard Wechselkurse und Auslandsgebühren</strong> ist im Alltag, im internationalen Handel, in der Wissenschaft sowie bei Reise- und Fitnessplanungen unverzichtbar. Wer internationale Maßangaben, Gewichte, Temperaturen oder Währungen vergleicht, benötigt verlässliche Faktoren ohne Rundungsfehler. Der interaktive Rechner auf dieser Seite arbeitet mit 64-Bit-Gleitkomma-Präzision (IEEE 754), sodass auch große oder dezimale Eingaben wie 100 exakt verarbeitet werden.</p>
-  <h3 style="font-size:1.08rem;font-weight:700;color:#0f172a;margin:1.1rem 0 0.5rem 0;">Schritt-für-Schritt-Anwendung und Qualitätskontrolle</h3>
-  <p>Um das genaueste Ergebnis zu erhalten, geben Sie zunächst Ihren Ausgangswert direkt in das Eingabefeld ein und prüfen Sie die gewählte Ausgangs- und Zieleinheit. Bei abweichenden Werten können Sie jederzeit eigene Zahlen testen, um Vergleichstabellen für Rezepte, Versandgewichte, Trainingsziele oder Projektkalkulationen zu erstellen. Achten Sie bei internationalen Dokumenten stets darauf, ob Punkte oder Kommas als Dezimaltrennzeichen verwendet werden, und vergleichen Sie das Ergebnis mit der Formel im oberen Bereich.</p>
-  <h3 style="font-size:1.08rem;font-weight:700;color:#0f172a;margin:1.1rem 0 0.5rem 0;">Typische Anwendungsfälle in der Praxis</h3>
-  <ul>
-    <li><strong>Internationale Standards vergleichen:</strong> Zwischen metrischem SI-System (Deutschland, Österreich, Schweiz) und angloamerikanischem System (USA, Großbritannien) sicher umrechnen.</li>
-    <li><strong>Präzise Planung im Alltag:</strong> Ob Körpergewicht, Reisegepäck, Raummaße, Rezepte oder Kostenkalkulationen: Mit einer geprüften Umrechnung vermeiden Sie kostspielige Fehlschätzungen.</li>
-    <li><strong>Schnelle Gegenprüfung für Schule, Studium und Beruf:</strong> Nutzen Sie das Ergebnis als verlässliche Referenz neben Tabellenkalkulationen, technischen Datenblättern und Lieferantenangaben.</li>
-  </ul>
-  <p>Alle Berechnungen auf OmniConverter laufen vollständig lokal in Ihrem Browser ab. Es werden keine Eingaben an externe Server gesendet, und alle mathematischen Konstanten entsprechen den aktuellen internationalen Normen (NIST und BIPM). Wenn Sie benachbarte Werte vergleichen möchten, nutzen Sie die verwandten Umrechnungen direkt unterhalb dieses Abschnitts oder wechseln Sie zum vollständigen Einheitenumrechner.</p>
+  <h2 style="font-size:1.3rem;font-weight:800;color:#0f172a;margin:0 0 0.75rem 0;">Währungsvergleich &amp; Gebührenbeispiel: 100 USD in EUR</h2>
+  <p>Bei einem beispielhaften Referenzkurs von <strong>1 USD = 0.8784 EUR</strong> entsprechen <strong>100 USD</strong> rund <strong>87.84 EUR</strong>. Je nach Zahlungsweg unterscheidet sich der tatsächliche Auszahlungsbetrag durch Wechselkursaufschläge: Ein moderner Online-Transfer mit 0,5 % Spread liefert etwa <strong>87.40 EUR</strong>, während eine klassische Filialbank mit 3,5 % Aufschlag nur rund <strong>84.77 EUR</strong> gutschreibt.</p>
+  <p>Wählen Sie bei Auslandszahlungen zwischen USD und EUR am Terminal oder Geldautomaten stets die jeweilige Landeswährung ohne automatische Sofortumrechnung (DCC), um teure versteckte Kursmargen zu vermeiden.</p>
+  
 </section>
-<!-- P1:THIN_EXPAND:END -->
+<!-- A2Z:UNIQUE_REF:END -->
 <!-- P0:REL_CONV:START -->
 <section id="oc-p0-related-conversions" class="oc2-card" style="margin-top:1.75rem;padding:1.35rem;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;">
       <h2 style="font-size:1.2rem;font-weight:800;color:#0f172a;margin:0 0 0.85rem 0;">Verwandte Umrechnungen &amp; Ratgeber</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.6rem;margin-bottom:1rem;">
-        <a href="/de/blog/dateiformat-aendern-anleitung" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Dateiformat ändern: Anleitung Schritt für Schritt</a>
-        <a href="/de/blog/dateityp-in-pdf-umwandeln" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Dateityp in PDF umwandeln</a>
-        <a href="/de/blog/dateiumwandler" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Dateiumwandler und Formatwechsler</a>
-        <a href="/de/blog/pdf-formular-umwandeln" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">PDF-Formular umwandeln</a>
-        <a href="/de/blog/umrechner-app-herunterladen" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Umrechner-App herunterladen</a>
-        <a href="/de/blog/wochenrechner" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Wochenrechner: Wochen und Tage berechnen</a>
+        <a href="/de/blog/indonesische-waehrung-ratgeber" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Indonesische Währung: Ratgeber zur Rupiah (IDR)</a>
+        <a href="/de/blog/koreanischer-won-in-aud" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Koreanischer Won in Australische Dollar (AUD)</a>
+        <a href="/de/blog/lakh-in-usd-umrechnen" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Lakh in US-Dollar umrechnen</a>
+        <a href="/de/blog/rupiah-in-aud" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Indonesische Rupiah in Australische Dollar (IDR in AUD)</a>
+        <a href="/de/blog/waehrung-jpy-in-inr" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Japanischer Yen in Indische Rupien (JPY in INR)</a>
+        <a href="/de/blog/waehrung-tuerkische-lira" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Währung Türkische Lira (TRY)</a>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
-        <a href="/de/blog" style="display:inline-block;padding:0.5rem 0.9rem;background:#4f46e5;color:#ffffff;border-radius:8px;font-size:0.86rem;font-weight:700;text-decoration:none;">Zum vollständigen Umrechner →</a>
+        <a href="/de/currency" style="display:inline-block;padding:0.5rem 0.9rem;background:#4f46e5;color:#ffffff;border-radius:8px;font-size:0.86rem;font-weight:700;text-decoration:none;">Zum vollständigen Umrechner →</a>
         <a href="/de/blog" style="display:inline-block;padding:0.5rem 0.9rem;background:#eef2ff;color:#3730a3;border-radius:8px;font-size:0.86rem;font-weight:700;text-decoration:none;">Alle Ratgeber →</a>
       </div>
     </section>

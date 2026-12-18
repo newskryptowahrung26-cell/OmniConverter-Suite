@@ -171,7 +171,7 @@
     @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
   </style>
   <link rel="stylesheet" href="/assets/omni-article-lightbox.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does How Many mL in a Teaspoon? (1 tsp is mL) provide?","acceptedAnswer":{"@type":"Answer","text":"Convert teaspoons to millilitres: 1 US teaspoon equals 4.93 mL (5 mL metric). Clear kitchen baking tables, liquid medicine math, and charts."}},{"@type":"Question","name":"Is How Many mL in a Teaspoon? (1 tsp is mL) free and accurate?","acceptedAnswer":{"@type":"Answer","text":"Yes, How Many mL in a Teaspoon? (1 tsp is mL) is 100% free and uses verified standard formulas directly in your browser."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is 1 teaspoon equal to 5 mL?","acceptedAnswer":{"@type":"Answer","text":"1 US teaspoon equals 4.93 mL, which is commonly rounded to 5 mL in kitchen cooking. In the UK, Australia, and New Zealand, 1 metric teaspoon is defined as exactly 5.00 mL."}},{"@type":"Question","name":"How many teaspoons make 1 tablespoon?","acceptedAnswer":{"@type":"Answer","text":"There are exactly 3 teaspoons in 1 tablespoon."}},{"@type":"Question","name":"How many teaspoons are in 1 fluid ounce?","acceptedAnswer":{"@type":"Answer","text":"There are 6 US teaspoons in 1 US fluid ounce."}}]}</script>
   <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/blog/1-teeloeffel-in-ml">
   <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/blog/1-tsp-is-ml">
   <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/blog/1-cucharadita-en-ml">
@@ -301,11 +301,14 @@
           <div>
             <label for="liveToolFromUnit" style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:0.4rem; color:var(--text-muted);">From Unit</label>
             <select id="liveToolFromUnit" style="width:100%; padding:0.75rem 1rem; border:1px solid var(--card-border); border-radius:var(--radius-md); background:var(--bg-surface); color:var(--text-main); font-size:1rem; font-weight:600; box-sizing:border-box;">
-              <option value="tsp_metric" selected>Metric Teaspoon (5 mL)</option>
-              <option value="tsp_us">US Teaspoon (4.93 mL)</option>
               <option value="ml">Milliliters (mL)</option>
-              <option value="tbsp">Tablespoons (tbsp)</option>
+              <option value="l">Liters (L)</option>
+              <option value="cup_us">US Cups (cup)</option>
+              <option value="cup_metric">Metric Cups (250 mL)</option>
               <option value="floz">Fluid Ounces (fl oz)</option>
+              <option value="gal">US Gallons (gal)</option>
+              <option value="tbsp">Tablespoons (tbsp)</option>
+              <option value="tsp" selected>Teaspoons (tsp)</option>
             </select>
           </div>
           <div style="display:flex; justify-content:center; align-items:center;">
@@ -315,10 +318,13 @@
             <label for="liveToolToUnit" style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:0.4rem; color:var(--text-muted);">To Unit</label>
             <select id="liveToolToUnit" style="width:100%; padding:0.75rem 1rem; border:1px solid var(--card-border); border-radius:var(--radius-md); background:var(--bg-surface); color:var(--text-main); font-size:1rem; font-weight:600; box-sizing:border-box;">
               <option value="ml" selected>Milliliters (mL)</option>
-              <option value="tsp_metric">Metric Teaspoon (5 mL)</option>
-              <option value="tsp_us">US Teaspoon (4.93 mL)</option>
-              <option value="tbsp">Tablespoons (tbsp)</option>
+              <option value="l">Liters (L)</option>
+              <option value="cup_us">US Cups (cup)</option>
+              <option value="cup_metric">Metric Cups (250 mL)</option>
               <option value="floz">Fluid Ounces (fl oz)</option>
+              <option value="gal">US Gallons (gal)</option>
+              <option value="tbsp">Tablespoons (tbsp)</option>
+              <option value="tsp">Teaspoons (tsp)</option>
             </select>
           </div>
         </div>
@@ -326,8 +332,8 @@
         <div style="margin-top:1.25rem; padding:1.25rem; background:var(--bg-surface); border-radius:var(--radius-lg); border:1px solid var(--card-border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
           <div>
             <div style="font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted);">Converted Result</div>
-            <div id="liveToolResultVal" style="font-size:1.8rem; font-weight:800; color:var(--primary-600); margin-top:0.2rem;">5.00 mL</div>
-            <div id="liveToolFormulaText" style="font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem;">1 Metric tsp = 5.00 mL (US Customary tsp = 4.93 mL)</div>
+            <div id="liveToolResultVal" style="font-size:1.8rem; font-weight:800; color:var(--primary-600); margin-top:0.2rem;">4.9289 ml</div>
+            <div id="liveToolFormulaText" style="font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem;">1 tsp = 4.928922 ml</div>
           </div>
           
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
@@ -488,7 +494,8 @@
         <a href="/blog/1-4-cup-is-ml" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">1/4 Cup in mL: 59.15 mL (US) or 62.5 mL (Metric)</a>
         <a href="/blog/1-cup-milk-in-milliliters" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">1 Cup Milk in Milliliters: Exact Fluid Volume Guide</a>
         <a href="/blog/1-gallon-in-litres" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">1 Gallon in Litres: Liquid Volume Calculation &amp; Guide</a>
-        <a href="/blog/3-cups-in-ml" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">3 Cups in mL: Exact US Customary (709.76 mL) vs Metric Cup (750 mL) Guide</a>
+        <a href="/blog/16-ounces-to-milliliters" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">16 oz to mL: How Many Milliliters Are in 16 Fluid Ounces? (473.18 mL)</a>
+        <a href="/blog/3-cups-in-ml" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">3 Cups in mL: Exact US Customary (709.76 mL) vs Metric Cup (750 mL)...</a>
         <a href="/blog/500-ml-to-cups" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">500 mL to Cups: How Many Cups is 500 mL?</a>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">

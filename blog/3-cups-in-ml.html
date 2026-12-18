@@ -162,7 +162,7 @@
     @media (max-width: 1023px) { .oc-mobile-menu-btn { display: inline-flex; } }
   </style>
   <link rel="stylesheet" href="/assets/omni-article-lightbox.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you calculate 3 Cups in mL: Exact US Customary (709.76 mL) vs Metric Cup (750 mL) Guide accurately?","acceptedAnswer":{"@type":"Answer","text":"Explore 3 Cups in mL: Exact US Customary (709.76 mL) vs Metric Cup (750 mL) Guide with practical examples and clear math. Follow. Free online."}},{"@type":"Question","name":"Is 3 Cups in mL: Exact US Customary (709.76 mL) vs Metric Cup (750 mL) Guide free and accurate?","acceptedAnswer":{"@type":"Answer","text":"Yes, 3 Cups in mL: Exact US Customary (709.76 mL) vs Metric Cup (750 mL) Guide is 100% free and uses verified standard formulas directly in your browser."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is 3 cups equal to 750 ml?","acceptedAnswer":{"@type":"Answer","text":"Not quite. 3 US customary cups equal approximately 710 ml. However, if you are using metric cups (common in Australia, New Zealand, Canada, and the UK), 1 metric cup equals exactly 250 ml, which makes 3 metric cups equal to precisely 750 ml. Always check your recipe's regional origin."}},{"@type":"Question","name":"How many fluid ounces are in 3 cups?","acceptedAnswer":{"@type":"Answer","text":"There are exactly 8 fluid ounces in 1 US customary cup. Therefore, 3 cups multiplied by 8 fluid ounces equals 24 US fluid ounces."}},{"@type":"Question","name":"How do I measure 3 cups if I only have a 1-cup measuring tool?","acceptedAnswer":{"@type":"Answer","text":"Simply fill your 1-cup measuring utensil to the brim and pour it into your mixing bowl three separate times. Ensure that dry ingredients are leveled off flat across the rim with a straight edge for accuracy."}},{"@type":"Question","name":"Does 3 cups of flour weigh the same as 3 cups of water?","acceptedAnswer":{"@type":"Answer","text":"No. Water has a consistent density where 1 ml equals 1 gram, meaning 3 cups of water weighs 710 grams. Flour is less dense and aerated; 3 cups of all-purpose flour typically weighs only about 360 to 380 grams."}},{"@type":"Question","name":"What is 3 cups in liters?","acceptedAnswer":{"@type":"Answer","text":"Since 3 cups is approximately 710.33 milliliters, and there are 1,000 milliliters in 1 liter, 3 cups is equal to 0.71 liters (or just over three-quarters of a liter)."}}]}</script>
   <link rel="alternate" hreflang="de" href="https://www.omniconverter.co.uk/de/blog/3-tassen-in-ml">
   <link rel="alternate" hreflang="en" href="https://www.omniconverter.co.uk/blog/3-cups-in-ml">
   <link rel="alternate" hreflang="es" href="https://www.omniconverter.co.uk/es/blog/3-tazas-en-ml">
@@ -286,13 +286,14 @@
           <div>
             <label for="liveToolFromUnit" style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:0.4rem; color:var(--text-muted);">From Unit</label>
             <select id="liveToolFromUnit" style="width:100%; padding:0.75rem 1rem; border:1px solid var(--card-border); border-radius:var(--radius-md); background:var(--bg-surface); color:var(--text-main); font-size:1rem; font-weight:600; box-sizing:border-box;">
-              <option value="ml" >Milliliters (mL)</option>
-              <option value="l" >Liters (L)</option>
-              <option value="cup" selected>US Cups (cup)</option>
-              <option value="gal" >US Gallons (gal)</option>
-              <option value="floz" >Fluid Ounces (fl oz)</option>
-              <option value="tbsp" >Tablespoons (tbsp)</option>
-              <option value="tsp" >Teaspoons (tsp)</option>
+              <option value="ml">Milliliters (mL)</option>
+              <option value="l">Liters (L)</option>
+              <option value="cup_us" selected>US Cups (cup)</option>
+              <option value="cup_metric">Metric Cups (250 mL)</option>
+              <option value="floz">Fluid Ounces (fl oz)</option>
+              <option value="gal">US Gallons (gal)</option>
+              <option value="tbsp">Tablespoons (tbsp)</option>
+              <option value="tsp">Teaspoons (tsp)</option>
             </select>
           </div>
           <div style="display:flex; justify-content:center; align-items:center;">
@@ -302,12 +303,13 @@
             <label for="liveToolToUnit" style="display:block; font-size:0.85rem; font-weight:700; margin-bottom:0.4rem; color:var(--text-muted);">To Unit</label>
             <select id="liveToolToUnit" style="width:100%; padding:0.75rem 1rem; border:1px solid var(--card-border); border-radius:var(--radius-md); background:var(--bg-surface); color:var(--text-main); font-size:1rem; font-weight:600; box-sizing:border-box;">
               <option value="ml" selected>Milliliters (mL)</option>
-              <option value="l" >Liters (L)</option>
-              <option value="cup" >US Cups (cup)</option>
-              <option value="gal" >US Gallons (gal)</option>
-              <option value="floz" >Fluid Ounces (fl oz)</option>
-              <option value="tbsp" >Tablespoons (tbsp)</option>
-              <option value="tsp" >Teaspoons (tsp)</option>
+              <option value="l">Liters (L)</option>
+              <option value="cup_us">US Cups (cup)</option>
+              <option value="cup_metric">Metric Cups (250 mL)</option>
+              <option value="floz">Fluid Ounces (fl oz)</option>
+              <option value="gal">US Gallons (gal)</option>
+              <option value="tbsp">Tablespoons (tbsp)</option>
+              <option value="tsp">Teaspoons (tsp)</option>
             </select>
           </div>
         </div>
@@ -316,7 +318,7 @@
           <div>
             <div style="font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted);">Converted Result</div>
             <div id="liveToolResultVal" style="font-size:1.8rem; font-weight:800; color:var(--primary-600); margin-top:0.2rem;">709.76 ml</div>
-            <div id="liveToolFormulaText" style="font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem;">3 cup = 709.7647 ml</div>
+            <div id="liveToolFormulaText" style="font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem;">1 cup_us = 236.588236 ml</div>
           </div>
           
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
@@ -519,10 +521,11 @@
 <section id="oc-p0-related-conversions" class="oc2-card" style="margin-top:1.75rem;padding:1.35rem;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;">
       <h2 style="font-size:1.2rem;font-weight:800;color:#0f172a;margin:0 0 0.85rem 0;">Related Conversions &amp; Guides</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.6rem;margin-bottom:1rem;">
-        <a href="/blog/1-cup-milk-in-milliliters" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">1 Cup Milk in Milliliters: Exact Fluid Volume Guide</a>
         <a href="/blog/1-gallon-in-litres" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">1 Gallon in Litres: Liquid Volume Calculation &amp; Guide</a>
         <a href="/blog/1-tsp-is-ml" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">How Many mL in a Teaspoon? (1 tsp is mL)</a>
+        <a href="/blog/16-ounces-to-milliliters" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">16 oz to mL: How Many Milliliters Are in 16 Fluid Ounces? (473.18 mL)</a>
         <a href="/blog/500-ml-to-cups" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">500 mL to Cups: How Many Cups is 500 mL?</a>
+        <a href="/blog/1-3-cup-to-grams" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">1/3 Cup to Grams: Exact Kitchen &amp; Baking Conversion Guide</a>
         <a href="/blog/1-4-cup-is-ml" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">1/4 Cup in mL: 59.15 mL (US) or 62.5 mL (Metric)</a>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">

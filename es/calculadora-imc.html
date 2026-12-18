@@ -23,64 +23,7 @@
   <link rel="stylesheet" href="/assets/calculators-style.css">
 
   <!-- Schema.org SoftwareApplication & FAQPage JSON-LD -->
-  <script type="application/ld+json">
-  {
-  "dateModified": "2026-12-18",
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Calculadora de IMC: Índice de Masa Corporal y Peso Sano",
-        "operatingSystem": "All",
-        "applicationCategory": "WebApplication",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "GBP"
-        },
-        "description": "Calcula tu Índice de Masa Corporal (IMC) al instante con opciones métricas e imperiales. Consulta tablas de peso saludable de la OMS y fórmulas."
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Cómo se calcula el IMC?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Fórmula métrica: Peso (kg) dividido por la estatura al cuadrado (metros). Por ejemplo: 70 kg ÷ (1,75 m × 1,75 m) = 22,86."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Cuáles son las categorías oficiales de peso de la OMS?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Bajo peso (< 18,5), Peso normal (18,5 - 24,9), Sobrepeso (25,0 - 29,9) y Obesidad (≥ 30,0)."
-            }
-          }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://www.omniconverter.co.uk/es/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Salud y Peso Corporal",
-            "item": "https://www.omniconverter.co.uk/es/calculadora-imc"
-          }
-        ]
-      }
-    ]
-  }
-  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Calculadora de IMC: Índice de Masa Corporal y Peso Sano","operatingSystem":"All","applicationCategory":"WebApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"description":"Calcula tu Índice de Masa Corporal (IMC) al instante con opciones métricas e imperiales. Consulta tablas de peso saludable de la OMS y fórmulas.","dateModified":"2026-12-18"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se calcula el IMC?","acceptedAnswer":{"@type":"Answer","text":"Fórmula métrica: Peso (kg) dividido por la estatura al cuadrado (metros). Por ejemplo: 70 kg ÷ (1,75 m × 1,75 m) = 22,86."}},{"@type":"Question","name":"¿Cuáles son las categorías oficiales de peso de la OMS?","acceptedAnswer":{"@type":"Answer","text":"Bajo peso (< 18,5), Peso normal (18,5 - 24,9), Sobrepeso (25,0 - 29,9) y Obesidad (≥ 30,0)."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.omniconverter.co.uk/es/"},{"@type":"ListItem","position":2,"name":"Salud y Peso Corporal","item":"https://www.omniconverter.co.uk/es/calculadora-imc"}]}]}</script>
   <link rel="stylesheet" href="/assets/omni-platform.css">
   <style id="oc-batch3-branding-nav-css">
     .oc-brand-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; display: block; flex-shrink: 0; }
@@ -224,13 +167,13 @@
         <button id="bmi-calc-btn" class="oc-calc-btn-primary">Calcular IMC</button>
       </div>
       <div class="oc-result-card">
-        <div class="oc-result-title">Your Body Mass Index (BMI)</div>
+        <div class="oc-result-title">Tu Índice de Masa Corporal (IMC)</div>
         <div class="flex items-center gap-3">
           <span id="bmi-val" class="oc-result-val text-blue-600">23.1</span>
-          <span id="bmi-badge" class="px-2.5 py-1 text-xs font-semibold rounded bg-green-100 text-green-800">Normal weight</span>
+          <span id="bmi-badge" class="px-2.5 py-1 text-xs font-semibold rounded bg-green-100 text-green-800">Peso normal</span>
         </div>
         <div class="text-sm text-slate-600 mt-3 border-t pt-2">
-          Healthy weight range for your height: <strong id="bmi-healthy">59.9 kg – 80.7 kg (9 st 6 lb to 12 st 10 lb)</strong>
+          Rango de peso saludable para tu estatura: <strong id="bmi-healthy">59.9 kg – 80.7 kg (9 st 6 lb to 12 st 10 lb)</strong>
         </div>
       </div>
     
@@ -253,9 +196,9 @@
     <article class="prose max-w-none bg-white p-6 sm:p-8 rounded-xl border border-slate-200 mt-8">
       <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Guía del Índice de Masa Corporal (IMC): Categorías OMS y Limitaciones</h2>
       
-    <p>This calculator provides accurate, verified mathematical calculations designed for everyday planning and professional estimation. Using clean client-side computing, your numbers are processed privately in your browser without external network requests.</p>
-    <h3 class="text-base font-semibold mt-4">Mathematical Methodology & Standards</h3>
-    <p>Our algorithms follow recognized statutory and academic guidelines to ensure complete precision. Formulas are verified against independent test vectors, maintaining consistent rounding standards.</p>
+    <p>El Índice de Masa Corporal (IMC) relaciona el peso corporal con la estatura al cuadrado mediante la fórmula estándar de la Organización Mundial de la Salud: <code>IMC = peso (kg) / estatura² (m²)</code>. Con unidades imperiales estadounidenses se calcula como <code>IMC = (peso en libras / estatura en pulgadas²) × 703</code>. Para adultos mayores de 20 años, la OMS clasifica valores inferiores a 18,5 como bajo peso, de 18,5 a 24,9 como peso normal, de 25,0 a 29,9 como sobrepeso y desde 30,0 como obesidad.</p>
+    <h3 class="text-base font-semibold mt-4">Interpretación Clínica y Limitaciones del IMC</h3>
+    <p>Aunque el IMC ofrece un cribado rápido a nivel poblacional, no distingue directamente entre masa muscular magra y tejido adiposo. Deportistas con gran masa muscular pueden obtener valores superiores a 25 sin exceso de grasa corporal, mientras que adultos sedentarios pueden tener un IMC normal con grasa visceral elevada. Por ello conviene complementar el IMC con el perímetro abdominal y la relación cintura-altura.</p>
   
 
       <!-- Frequently Asked Questions -->
@@ -287,14 +230,14 @@
   
 <!-- A2Z:SIBLINGS:START -->
 <section class="oc2-card" style="margin-top:1.75rem;padding:1.35rem;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;">
-      <h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;margin:0 0 0.85rem 0;">Más Calculadoras y Herramientas Gratuitas</h2>
+      <h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;margin:0 0 0.85rem 0;">Herramientas Relacionadas de Esta Categoría</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0.6rem;">
         <a href="/es/calculadora-glucosa-sangre" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Calculadora de Glucosa en Sangre y Conversor HbA1c</a>
-        <a href="/es/calculadora-hipoteca" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Calculadora de Hipoteca: Cuota Mensual y Amortización</a>
-        <a href="/es/calculadora-hormigon" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Calculadora de Hormigón</a>
-        <a href="/es/calculadora-impuestos-ventas" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Calculadora de Impuestos sobre Ventas</a>
-        <a href="/es/calculadora-inflacion" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Calculadora de Inflación</a>
-        <a href="/es/calculadora-ingreso-anual" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Calculadora de Ingreso Anual</a>
+        <a href="/es/calculadora-relacion-cintura-altura" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Calculadora de Relación Cintura-Altura (ICA / WHtR)</a>
+        <a href="/es/calculadora-edad" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Calculadora de Edad: Edad Cronológica Exacta y Fechas</a>
+        <a href="/es/calculadora-bmr" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Calculadora de TMB (BMR)</a>
+        <a href="/es/calculadora-porcentaje-grasa-corporal" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Calculadora de Porcentaje de Grasa Corporal</a>
+        <a href="/es/calculadora-deficit-calorico" style="display:block;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.87rem;font-weight:600;color:#1e293b;text-decoration:none;">Calculadora de Déficit Calórico</a>
       </div>
     </section>
 <!-- A2Z:SIBLINGS:END -->
