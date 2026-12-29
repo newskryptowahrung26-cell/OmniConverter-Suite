@@ -1,5 +1,20 @@
-// Dados sincronizados do blog em Português (Total: 110 artigos)
+// Dados sincronizados do blog em Português (Total: 121 artigos)
 const BLOG_POSTS = [
+  {
+    "id": "50-kg-para-lbs",
+    "slug": "/pt/blog/50-kg-para-lbs",
+    "title": "50 kg is libras: Exatamente 110.23 lbs | Guia de Peso",
+    "date": "2026-12-29",
+    "publicationDate": "2026-12-29T00:00:00Z",
+    "category": "Peso & Massa",
+    "categoryKey": "Weight & Mass",
+    "author": "Equipe Editorial OmniConverter",
+    "readTime": "4 min de leitura",
+    "icon": "⚖️",
+    "image": "/assets/blog/pt/50-kg-para-lbs.png",
+    "summary": "Converta 50 kg is libras: 50 quilos equivalem exactamente a 110.23 lbs. Fórmula matemática passo a passo, tabela rápida e calculadora interactiva.",
+    "order": 0
+  },
   {
     "id": "2300-usd-para-gbp",
     "slug": "/pt/blog/2300-usd-para-gbp",
@@ -13,7 +28,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/2300-usd-para-gbp.png",
     "summary": "Converta 2300 USD para GBP com fórmulas de conversão exatas, tabelas de referência práticas, taxas bancárias e calculadora interativa de câmbio online g...",
-    "order": 0
+    "order": 1
   },
   {
     "id": "400-libras-em-stone",
@@ -28,7 +43,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/400-libras-em-stone.png",
     "summary": "Converta 400 libras em stone com fórmulas de conversão exatas, tabelas de referência práticas, taxas bancárias e calculadora interativa de câmbio online...",
-    "order": 1
+    "order": 2
   },
   {
     "id": "23-kg-para-lbs",
@@ -43,7 +58,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/23-kg-para-lbs.png",
     "summary": "Converta 23 kg para libras: 23 quilos equivalem exactamente a 50.71 lbs. Fórmula matemática passo a passo, tabela rápida e calculadora interactiva.",
-    "order": 2
+    "order": 3
   },
   {
     "id": "20-dolares-usd-para-aud",
@@ -58,7 +73,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/20-dolares-usd-para-aud.png",
     "summary": "Converta 20 dollars USD para AUD com fórmulas de conversão exatas, tabelas de referência práticas, taxas bancárias e calculadora interativa de câmbio on...",
-    "order": 3
+    "order": 4
   },
   {
     "id": "72-libras-para-kg",
@@ -73,7 +88,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/72-libras-para-kg.png",
     "summary": "Converta 72 libras em kg: 72 libras equivalem exactamente a 32.66 kg. Fórmula matemática passo a passo, tabela rápida e calculadora interactiva.",
-    "order": 4
+    "order": 5
   },
   {
     "id": "2-metros-em-polegadas",
@@ -88,7 +103,7 @@ const BLOG_POSTS = [
     "icon": "📊",
     "image": "/assets/blog/pt/2-metros-em-polegadas.png",
     "summary": "Converta 2 meters para inches com fórmulas de conversão exatas, tabelas de referência práticas, taxas bancárias e calculadora interativa de câmbio onlin...",
-    "order": 5
+    "order": 6
   },
   {
     "id": "3500-usd-para-gbp",
@@ -103,7 +118,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/3500-usd-para-gbp.png",
     "summary": "Converta 3500 USD para GBP com fórmulas de conversão exatas, tabelas de referência práticas, taxas bancárias e calculadora interativa de câmbio online g...",
-    "order": 6
+    "order": 7
   },
   {
     "id": "102-kg-para-libras",
@@ -118,7 +133,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/102-kg-para-libras.png",
     "summary": "Converta 102 kg para libras: 102 quilos equivalem exactamente a 224.87 lbs. Fórmula matemática passo a passo, tabela rápida e calculadora interactiva.",
-    "order": 7
+    "order": 8
   },
   {
     "id": "20-kg-para-libras",
@@ -133,7 +148,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/20-kg-para-libras.png",
     "summary": "Converta 20kg para libras: 20 quilos equivalem exactamente a 44.09 lbs. Fórmula matemática passo a passo, tabela rápida e calculadora interactiva.",
-    "order": 8
+    "order": 9
   },
   {
     "id": "1000-usd-para-aud",
@@ -148,7 +163,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/1000-usd-para-aud.png",
     "summary": "Converta 1000 USD para AUD com fórmulas de conversão exatas, tabelas de referência práticas, taxas bancárias e calculadora interativa de câmbio online g...",
-    "order": 9
+    "order": 10
   },
   {
     "id": "67kg-em-stone",
@@ -163,7 +178,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/67kg-em-stone.png",
     "summary": "Converta 67kg em stone com fórmulas de conversão exatas, tabelas de referência práticas, taxas bancárias e calculadora interativa de câmbio online gratu...",
-    "order": 10
+    "order": 11
   },
   {
     "id": "83kg-em-stone",
@@ -178,7 +193,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/83kg-em-stone.png",
     "summary": "Converta 83kg em stone com fórmulas de conversão exatas, tabelas de referência práticas, taxas bancárias e calculadora interativa de câmbio online gratu...",
-    "order": 11
+    "order": 12
   },
   {
     "id": "95-dolares-em-libras-esterlinas",
@@ -193,7 +208,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/95-dolares-em-libras-esterlinas.png",
     "summary": "Converta 95 dollars em english libras com fórmulas de conversão exatas, tabelas de referência práticas, taxas bancárias e calculadora interativa de câmb...",
-    "order": 12
+    "order": 13
   },
   {
     "id": "77-kg-para-lbs",
@@ -208,7 +223,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/77-kg-para-lbs.png",
     "summary": "Converta 77 kg para libras: 77 quilos equivalem exactamente a 169.76 lbs. Fórmula matemática passo a passo, tabela rápida e calculadora interactiva.",
-    "order": 13
+    "order": 14
   },
   {
     "id": "98-kg-em-libras",
@@ -223,7 +238,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/98-kg-em-libras.png",
     "summary": "Saiba quanto vale 98 kg em libras (216,05 lb). Confira a fórmula de cálculo passo a passo, tabela de equivalência e use o conversor interativo.",
-    "order": 14
+    "order": 15
   },
   {
     "id": "140-kg-para-libras",
@@ -238,7 +253,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/140-kg-para-libras.png",
     "summary": "Obtenha números confiáveis para 140 kg em Libras em um só lugar. Inclui cálculo passo a passo, equivalências frequentes e consulta rápida online.",
-    "order": 15
+    "order": 16
   },
   {
     "id": "50-metros-para-pes",
@@ -253,7 +268,7 @@ const BLOG_POSTS = [
     "icon": "📏",
     "image": "/assets/blog/pt/50-metros-para-pes.png",
     "summary": "Planejando um orçamento com 50 Metros para Pés? Confira cifras exatas, exemplos de gastos cotidianos e uma folha de referência limpa no seu.",
-    "order": 16
+    "order": 17
   },
   {
     "id": "215-libras-em-stone",
@@ -268,7 +283,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/215-libras-em-stone.png",
     "summary": "Planejando um orçamento com 215 Libras em Stone? Confira cifras exatas, exemplos de gastos cotidianos e uma folha de referência limpa no seu.",
-    "order": 17
+    "order": 18
   },
   {
     "id": "10-usd-para-aud",
@@ -283,12 +298,12 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/10-usd-para-aud.png",
     "summary": "Confira 10 USD para AUD com clareza total. Compare taxas cambiais atuais e valores mais usados. Passos simples e tabela prática sempre grátis.",
-    "order": 18
+    "order": 19
   },
   {
     "id": "128-kg-para-libras",
     "slug": "/pt/blog/128-kg-para-libras",
-    "title": "128 kg em Libras — Taxa de Câmbio, Tabela e Guia | Guia",
+    "title": "128 kg em Libras, Taxa de Câmbio, Tabela e Guia | Guia",
     "date": "2026-11-16",
     "publicationDate": "2026-11-16T00:00:00Z",
     "category": "Peso & Massa",
@@ -298,7 +313,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/128-kg-para-libras.png",
     "summary": "Tudo o que importa sobre 128 kg em Libras. Siga a fórmula exata e a tabela de consulta rápida. Referência prática para resultados rápidos hoje.",
-    "order": 19
+    "order": 20
   },
   {
     "id": "700-usd-para-aud",
@@ -313,7 +328,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/700-usd-para-aud.png",
     "summary": "Obtenha números confiáveis para 700 USD para AUD em um só lugar. Inclui cálculo passo a passo, equivalências frequentes e consulta rápida online.",
-    "order": 20
+    "order": 21
   },
   {
     "id": "1-libra-para-lira-turca",
@@ -327,8 +342,8 @@ const BLOG_POSTS = [
     "readTime": "4 min de leitura",
     "icon": "💱",
     "image": "/assets/blog/pt/1-libra-para-lira-turca.png",
-    "summary": "Entenda 1 Libra para Lira Turca sem complicação. Compare taxas cambiais atuais e valores mais usados. Guia direto feito para o uso diário no.",
-    "order": 21
+    "summary": "Entenda 1 Libra para Lira Turca sem complicação. Compare taxas cambiais atuais e valores mais usados.",
+    "order": 22
   },
   {
     "id": "100-metros-para-jardas",
@@ -343,7 +358,7 @@ const BLOG_POSTS = [
     "icon": "📊",
     "image": "/assets/blog/pt/100-metros-para-jardas.png",
     "summary": "Tudo o que importa sobre 100 Metros para Jardas. Siga a fórmula exata e a tabela de consulta rápida. Referência prática para resultados rápidos.",
-    "order": 22
+    "order": 23
   },
   {
     "id": "3-lbs-para-kg",
@@ -358,12 +373,12 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/3-lbs-para-kg.png",
     "summary": "Detalhe 3 lbs em kg com clareza e contexto real. Feito para viajantes, compradores e estudantes que buscam respostas exatas em poucos segundos.",
-    "order": 23
+    "order": 24
   },
   {
     "id": "69-kg-para-lbs",
     "slug": "/pt/blog/69-kg-para-lbs",
-    "title": "69 kg para lbs — Taxa de Câmbio, Tabela",
+    "title": "69 kg para lbs, Taxa de Câmbio, Tabela",
     "date": "2026-11-11",
     "publicationDate": "2026-11-11T00:00:00Z",
     "category": "Peso & Massa",
@@ -373,7 +388,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/69-kg-para-lbs.png",
     "summary": "Transforme 69 kg para lbs em dados claros e úteis na hora. Consulte a relação exata, faixas comuns e referências práticas no celular ou desktop.",
-    "order": 24
+    "order": 25
   },
   {
     "id": "1000-metros-para-pes",
@@ -388,7 +403,7 @@ const BLOG_POSTS = [
     "icon": "📏",
     "image": "/assets/blog/pt/1000-metros-para-pes.png",
     "summary": "Confira 1000 Metros para Pés com clareza total. Siga a fórmula exata e a tabela de consulta rápida. Passos simples e tabela. Claro e rápido.",
-    "order": 25
+    "order": 26
   },
   {
     "id": "250-libras-para-kg",
@@ -403,7 +418,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/250-libras-para-kg.png",
     "summary": "Quanto vale 250 lbs em kg exatamente? Explore contas transparentes, valores habituais e dicas úteis pensadas para facilitar a sua rotina diária.",
-    "order": 26
+    "order": 27
   },
   {
     "id": "380f-para-c",
@@ -418,12 +433,12 @@ const BLOG_POSTS = [
     "icon": "📊",
     "image": "/assets/blog/pt/380f-para-c.png",
     "summary": "Planejando um orçamento com 380F para C? Confira cifras exatas, exemplos de gastos cotidianos e uma folha de referência limpa no seu navegador.",
-    "order": 27
+    "order": 28
   },
   {
     "id": "170-libras-para-kg",
     "slug": "/pt/blog/170-libras-para-kg",
-    "title": "170 lbs em kg — Fórmula Exata, Tabela e",
+    "title": "170 lbs em kg, Fórmula Exata, Tabela e",
     "date": "2026-11-07",
     "publicationDate": "2026-11-07T00:00:00Z",
     "category": "Peso & Massa",
@@ -433,7 +448,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/170-libras-para-kg.png",
     "summary": "Detalhe 170 lbs em kg com clareza e contexto real. Feito para viajantes, compradores e estudantes que buscam respostas exatas em poucos segundos.",
-    "order": 28
+    "order": 29
   },
   {
     "id": "245-kg-para-libras",
@@ -448,12 +463,12 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/245-kg-para-libras.png",
     "summary": "Obtenha números confiáveis para 245 kg para Libras em um só lugar. Inclui cálculo passo a passo, equivalências frequentes e consulta rápida.",
-    "order": 29
+    "order": 30
   },
   {
     "id": "1400-usd-para-gbp",
     "slug": "/pt/blog/1400-usd-para-gbp",
-    "title": "1400 USD para GBP — Taxa de Câmbio, Tabela e | Guia Web",
+    "title": "1400 USD para GBP, Taxa de Câmbio, Tabela e | Guia Web",
     "date": "2026-11-05",
     "publicationDate": "2026-11-05T00:00:00Z",
     "category": "Moedas & Câmbio",
@@ -463,7 +478,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/1400-usd-para-gbp.png",
     "summary": "Veja como funciona 1400 USD para GBP na prática. Compare taxas cambiais atuais e valores mais usados. Exemplos úteis e tabela clara sem cadastro.",
-    "order": 30
+    "order": 31
   },
   {
     "id": "69kg-em-stone",
@@ -478,7 +493,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/69kg-em-stone.png",
     "summary": "Planejando um orçamento com 69kg em Stone? Confira cifras exatas, exemplos de gastos cotidianos e uma folha de referência limpa no seu navegador.",
-    "order": 31
+    "order": 32
   },
   {
     "id": "1-onca-em-gramas",
@@ -493,7 +508,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/1-onca-em-gramas.png",
     "summary": "Confira 1 Onça em Gramas com clareza total. Siga a fórmula exata e a tabela de consulta rápida. Passos simples e tabela prática sempre grátis.",
-    "order": 32
+    "order": 33
   },
   {
     "id": "4-usd-para-aud",
@@ -508,7 +523,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/4-usd-para-aud.png",
     "summary": "Quanto vale 4 USD para AUD exatamente? Explore contas transparentes, valores habituais e dicas úteis pensadas para facilitar a sua rotina diária.",
-    "order": 33
+    "order": 34
   },
   {
     "id": "260-libras-em-stone",
@@ -522,13 +537,13 @@ const BLOG_POSTS = [
     "readTime": "4 min de leitura",
     "icon": "⚖️",
     "image": "/assets/blog/pt/260-libras-em-stone.png",
-    "summary": "Economize tempo ao conferir 260 Libras em Stone. Veja equivalentes verificados, linhas comparativas e notas práticas sem precisar criar conta ou.",
-    "order": 34
+    "summary": "Economize tempo ao conferir 260 Libras em Stone.",
+    "order": 35
   },
   {
     "id": "67-f-para-c",
     "slug": "/pt/blog/67-f-para-c",
-    "title": "67 F em C — Taxa de Câmbio, Tabela e Guia Prático | Uso",
+    "title": "67 F em C, Taxa de Câmbio, Tabela e Guia Prático | Uso",
     "date": "2026-10-31",
     "publicationDate": "2026-10-31T00:00:00Z",
     "category": "Guias de Conversão",
@@ -538,7 +553,7 @@ const BLOG_POSTS = [
     "icon": "📊",
     "image": "/assets/blog/pt/67-f-para-c.png",
     "summary": "Economize tempo ao conferir 67 F em C. Veja equivalentes verificados, linhas comparativas e notas práticas sem precisar criar conta ou login.",
-    "order": 35
+    "order": 36
   },
   {
     "id": "81-kg-em-stone",
@@ -553,7 +568,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/81-kg-em-stone.png",
     "summary": "Transforme 81 kg em Stone em dados claros e úteis na hora. Consulte a relação exata, faixas comuns e referências práticas no celular ou desktop.",
-    "order": 36
+    "order": 37
   },
   {
     "id": "1500-libras-para-dolares-australianos",
@@ -568,7 +583,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/1500-libras-para-dolares-australianos.png",
     "summary": "Entenda 1500 Libras para AUD sem complicação. Siga a fórmula exata e a tabela de consulta rápida. Guia direto feito para o uso. Grátis online.",
-    "order": 37
+    "order": 38
   },
   {
     "id": "85-kg-para-libras",
@@ -583,7 +598,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/85-kg-para-libras.png",
     "summary": "Transforme 85 kg em Libras em dados claros e úteis na hora. Consulte a relação exata, faixas comuns e referências práticas no celular ou desktop.",
-    "order": 38
+    "order": 39
   },
   {
     "id": "199-dolares-em-libras",
@@ -598,7 +613,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/199-dolares-em-libras.png",
     "summary": "Planejando um orçamento com 199 Dólares em Libras? Confira cifras exatas, exemplos de gastos cotidianos e uma folha de referência limpa no seu.",
-    "order": 39
+    "order": 40
   },
   {
     "id": "10-eur-para-aud",
@@ -613,7 +628,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/10-eur-para-aud.png",
     "summary": "Entenda 10 EUR para AUD sem complicação. Compare taxas cambiais atuais e valores mais usados. Guia direto feito para o uso diário no navegador.",
-    "order": 40
+    "order": 41
   },
   {
     "id": "2000-libras-em-dinheiro-americano",
@@ -628,7 +643,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/2000-libras-em-dinheiro-americano.png",
     "summary": "Veja como funciona 2000 Libras em Dinheiro Americano na prática. Siga a fórmula exata e a tabela de consulta rápida. Exemplos úteis e tabela.",
-    "order": 41
+    "order": 42
   },
   {
     "id": "22kg-em-stone",
@@ -643,7 +658,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/22kg-em-stone.png",
     "summary": "Veja como funciona 22 kg em Stone na prática. Siga a fórmula exata e a tabela de consulta rápida. Exemplos úteis e tabela clara sem cadastro.",
-    "order": 42
+    "order": 43
   },
   {
     "id": "200-usd-para-aud",
@@ -657,8 +672,8 @@ const BLOG_POSTS = [
     "readTime": "4 min de leitura",
     "icon": "💱",
     "image": "/assets/blog/pt/200-usd-para-aud.png",
-    "summary": "Economize tempo ao conferir 200 USD para AUD. Veja equivalentes verificados, linhas comparativas e notas práticas sem precisar criar conta ou.",
-    "order": 43
+    "summary": "Economize tempo ao conferir 200 USD para AUD.",
+    "order": 44
   },
   {
     "id": "210-kg-em-libras",
@@ -673,7 +688,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/210-kg-em-libras.png",
     "summary": "Obtenha números confiáveis para 210 kg em Libras em um só lugar. Inclui cálculo passo a passo, equivalências frequentes e consulta rápida online.",
-    "order": 44
+    "order": 45
   },
   {
     "id": "300-metros-em-pes",
@@ -688,7 +703,7 @@ const BLOG_POSTS = [
     "icon": "📏",
     "image": "/assets/blog/pt/300-metros-em-pes.png",
     "summary": "Quanto vale 300 Metros em Pés exatamente? Explore contas transparentes, valores habituais e dicas úteis pensadas para facilitar a sua rotina.",
-    "order": 45
+    "order": 46
   },
   {
     "id": "1000-usd-para-gbp",
@@ -703,7 +718,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/1000-usd-para-gbp.png?v=2",
     "summary": "Precisa de 1000 USD para GBP? Compare taxas cambiais atuais e valores mais usados. Confira dados claros e passos diretos no seu navegador. Claro.",
-    "order": 46
+    "order": 47
   },
   {
     "id": "200-gbp-para-aud",
@@ -718,7 +733,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/200-gbp-para-aud.png?v=2",
     "summary": "Quanto vale 200 GBP para AUD exatamente? Explore contas transparentes, valores habituais e dicas úteis pensadas para facilitar a sua rotina.",
-    "order": 47
+    "order": 48
   },
   {
     "id": "14-usd-para-aud",
@@ -733,7 +748,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/14-usd-para-aud.png?v=2",
     "summary": "Transforme 14 USD para AUD em dados claros e úteis na hora. Consulte a relação exata, faixas comuns e referências práticas no celular ou desktop.",
-    "order": 48
+    "order": 49
   },
   {
     "id": "100-usd-em-dolar-australiano",
@@ -748,7 +763,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/100-usd-em-dolar-australiano.png?v=2",
     "summary": "Consulte 100 USD em Dólar Australiano: Conversor Exato em poucos segundos. Compare taxas cambiais atuais e valores mais usados. Grátis online.",
-    "order": 49
+    "order": 50
   },
   {
     "id": "20-gbp-para-aud",
@@ -763,7 +778,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/20-gbp-para-aud.png?v=2",
     "summary": "Tudo o que importa sobre 20 GBP para AUD. Compare taxas cambiais atuais e valores mais usados. Referência prática para resultados rápidos hoje.",
-    "order": 50
+    "order": 51
   },
   {
     "id": "1-aud-para-vnd",
@@ -778,7 +793,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/1-aud-para-vnd.png?v=2",
     "summary": "Confira 1 AUD para VND (Dólar Australiano para Dong Vietnamita) com clareza total. Compare taxas cambiais atuais e valores mais usados. Passos.",
-    "order": 51
+    "order": 52
   },
   {
     "id": "67-usd-para-gbp",
@@ -793,12 +808,12 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/67-usd-para-gbp.png?v=2",
     "summary": "Transforme 67 USD para GBP em dados claros e úteis na hora. Consulte a relação exata, faixas comuns e referências práticas no celular ou desktop.",
-    "order": 52
+    "order": 53
   },
   {
     "id": "converter-formulario-pdf",
     "slug": "/pt/blog/converter-formulario-pdf",
-    "title": "Converter Formulário PDF Referência Hoje | Guia Prático",
+    "title": "Como Converter Formulário PDF: Guia Prático",
     "date": "2026-10-15",
     "publicationDate": "2026-10-15T00:00:00Z",
     "category": "Arquivos & Ferramentas",
@@ -808,7 +823,7 @@ const BLOG_POSTS = [
     "icon": "📁",
     "image": "/assets/blog/pt/converter-formulario-pdf.png?v=2",
     "summary": "Entenda Converter Formulário PDF sem complicação. Mantenha seus arquivos locais com passos claros de formato. Guia direto feito. Grátis online.",
-    "order": 53
+    "order": 54
   },
   {
     "id": "converter-tipo-de-arquivo-para-pdf",
@@ -823,7 +838,7 @@ const BLOG_POSTS = [
     "icon": "📁",
     "image": "/assets/blog/pt/converter-tipo-de-arquivo-para-pdf.png?v=2",
     "summary": "Precisa de Converter Tipo de Arquivo para PDF? Siga a fórmula exata e a tabela de consulta rápida. Confira dados claros e passos diretos no seu.",
-    "order": 54
+    "order": 55
   },
   {
     "id": "150-usd-para-aud",
@@ -838,7 +853,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/150-usd-para-aud.png?v=2",
     "summary": "Consulte 150 USD para AUD em poucos segundos. Compare taxas cambiais atuais e valores mais usados. Cálculo transparente e valores comuns na hora.",
-    "order": 55
+    "order": 56
   },
   {
     "id": "5-libras-para-kg",
@@ -853,7 +868,52 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/5-libras-para-kg.png?v=2",
     "summary": "Economize tempo ao conferir 5 lbs em kg. Veja equivalentes verificados, linhas comparativas e notas práticas sem precisar criar conta ou login.",
-    "order": 56
+    "order": 57
+  },
+  {
+    "id": "700-pounds-para-aud",
+    "slug": "/pt/blog/700-pounds-para-aud",
+    "title": "700 Libras (£700) para AUD: Converta para Dólar Australiano",
+    "date": "2026-10-13",
+    "publicationDate": "2026-10-13T00:00:00Z",
+    "category": "Moedas & Câmbio",
+    "categoryKey": "Currency & Forex",
+    "author": "Equipe Editorial OmniConverter",
+    "readTime": "4 min de leitura",
+    "icon": "💱",
+    "image": "/logo.png",
+    "summary": "Veja quanto valem 700 libras esterlinas (£700) em dólares australianos (AUD) com simulador de câmbio e orientações de remessa.",
+    "order": 58
+  },
+  {
+    "id": "220-pounds-in-stone",
+    "slug": "/pt/blog/220-pounds-in-stone",
+    "title": "220 Libras em Stones: Exatamente 15 st 10 lb",
+    "date": "2026-10-12",
+    "publicationDate": "2026-10-12T00:00:00Z",
+    "category": "Peso & Massa",
+    "categoryKey": "Weight & Mass",
+    "author": "Equipe Editorial OmniConverter",
+    "readTime": "4 min de leitura",
+    "icon": "⚖️",
+    "image": "/logo.png",
+    "summary": "220 libras equivalem exatamente a 15 stones e 10 libras (15,7143 stones ou 99,79 kg). Fórmula exata e conversor rápido.",
+    "order": 59
+  },
+  {
+    "id": "104-kg-pounds",
+    "slug": "/pt/blog/104-kg-pounds",
+    "title": "104 kg em Libras: Converta 229,28 lb Agora",
+    "date": "2026-10-11",
+    "publicationDate": "2026-10-11T00:00:00Z",
+    "category": "Peso & Massa",
+    "categoryKey": "Weight & Mass",
+    "author": "Equipe Editorial OmniConverter",
+    "readTime": "4 min de leitura",
+    "icon": "⚖️",
+    "image": "/logo.png",
+    "summary": "104 quilogramas equivalem exatamente a 229,28 libras (16 st 5,28 lb). Fórmula exata, tabela de referência e conversor rápido.",
+    "order": 60
   },
   {
     "id": "70kg-em-stone",
@@ -868,7 +928,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/70kg-em-stone.png?v=2",
     "summary": "Veja como funciona 70 kg em Stones: Tabela, Fórmula e Como Converter na prática. Siga a fórmula exata e a tabela de consulta rápida. Exemplos.",
-    "order": 57
+    "order": 61
   },
   {
     "id": "2000-usd-para-aud",
@@ -883,12 +943,12 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/2000-usd-para-aud.png?v=2",
     "summary": "Tudo o que importa sobre 2000 Dólares USD para Dólares Australianos (AUD). Compare taxas cambiais atuais e valores mais usados. Grátis online.",
-    "order": 58
+    "order": 62
   },
   {
     "id": "4-metros-para-pes",
     "slug": "/pt/blog/4-metros-para-pes",
-    "title": "4 Metros para Pés — Taxa de Câmbio, Tabela e | Guia Web",
+    "title": "4 Metros para Pés, Taxa de Câmbio, Tabela e | Guia Web",
     "date": "2026-10-08",
     "publicationDate": "2026-10-08T00:00:00Z",
     "category": "Comprimento e Distância",
@@ -898,7 +958,7 @@ const BLOG_POSTS = [
     "icon": "📏",
     "image": "/assets/blog/pt/4-metros-para-pes.png?v=2",
     "summary": "Quanto vale 4 Metros para Pés exatamente? Explore contas transparentes, valores habituais e dicas úteis pensadas para facilitar a sua rotina.",
-    "order": 59
+    "order": 63
   },
   {
     "id": "2000-usd-para-gbp",
@@ -912,8 +972,8 @@ const BLOG_POSTS = [
     "readTime": "4 min de leitura",
     "icon": "💱",
     "image": "/assets/blog/pt/2000-usd-para-gbp.png?v=2",
-    "summary": "Consulte 2000 USD para GBP (Dólar para Libra) em poucos segundos. Compare taxas cambiais atuais e valores mais usados. Cálculo transparente e.",
-    "order": 60
+    "summary": "Consulte 2000 USD para GBP (Dólar para Libra) em poucos segundos. Compare taxas cambiais atuais e valores mais usados.",
+    "order": 64
   },
   {
     "id": "1500-usd-para-gbp",
@@ -928,7 +988,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/1500-usd-para-gbp.png?v=2",
     "summary": "Precisa de 1500 USD para GBP: Converter $1.500 Dólares Americanos em Libras Esterlinas? Compare taxas cambiais atuais e valores mais usados.",
-    "order": 61
+    "order": 65
   },
   {
     "id": "95-usd-para-gbp",
@@ -943,7 +1003,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/95-usd-para-gbp.png?v=2",
     "summary": "Precisa de 95 USD para GBP: Converter $95 Dólares Americanos em Libras Esterlinas (£)? Compare taxas cambiais atuais e valores. Grátis online.",
-    "order": 62
+    "order": 66
   },
   {
     "id": "1500-usd-para-aud",
@@ -958,12 +1018,87 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/1500-usd-para-aud.png?v=2",
     "summary": "Obtenha números confiáveis para 1500 Dólares USD para AUD em um só lugar. Inclui cálculo passo a passo, equivalências frequentes e consulta.",
-    "order": 63
+    "order": 67
+  },
+  {
+    "id": "1-bigha-in-square-feet",
+    "slug": "/pt/blog/1-bigha-in-square-feet",
+    "title": "1 Bigha em Pés Quadrados (Guia por Estado na Índia)",
+    "date": "2026-10-05",
+    "publicationDate": "2026-10-05T00:05:00Z",
+    "category": "Unidades Indianas e Terras",
+    "categoryKey": "Indian Units & Land",
+    "author": "Equipe Editorial OmniConverter",
+    "readTime": "4 min de leitura",
+    "icon": "🇮🇳",
+    "image": "/logo.png",
+    "summary": "Saiba quantos pés quadrados tem 1 Bigha em cada estado da Índia (UP, Bihar, Bengala, Punjab, Rajastão) com fórmulas exatas e tabela completa.",
+    "order": 68
+  },
+  {
+    "id": "1-crore-in-millions",
+    "slug": "/pt/blog/1-crore-in-millions",
+    "title": "1 Crore em Milhões e Bilhões: Guia de Numeração Indiana",
+    "date": "2026-10-05",
+    "publicationDate": "2026-10-05T00:04:00Z",
+    "category": "Unidades Indianas e Terras",
+    "categoryKey": "Indian Units & Land",
+    "author": "Equipe Editorial OmniConverter",
+    "readTime": "4 min de leitura",
+    "icon": "🇮🇳",
+    "image": "/logo.png",
+    "summary": "Converta 1 Crore para milhões e bilhões com exatidão. Inclui conversor interativo ao vivo e tabela completa de Lakh, Crore e Arab.",
+    "order": 69
+  },
+  {
+    "id": "1-gaj-in-square-feet",
+    "slug": "/pt/blog/1-gaj-in-square-feet",
+    "title": "1 Gaj em Pés Quadrados e Jardas Quadradas: Guia Rápido",
+    "date": "2026-10-05",
+    "publicationDate": "2026-10-05T00:03:00Z",
+    "category": "Unidades Indianas e Terras",
+    "categoryKey": "Indian Units & Land",
+    "author": "Equipe Editorial OmniConverter",
+    "readTime": "4 min de leitura",
+    "icon": "🇮🇳",
+    "image": "/logo.png",
+    "summary": "1 Gaj equivale exatamente a 9 pés quadrados (1 jarda quadrada ou 0,8361 m²). Veja a fórmula exata, tabela de conversão e calculadora rápida.",
+    "order": 70
+  },
+  {
+    "id": "1-guntha-in-sq-ft",
+    "slug": "/pt/blog/1-guntha-in-sq-ft",
+    "title": "1 Guntha em Pés Quadrados (Guia de Medição de Terras)",
+    "date": "2026-10-05",
+    "publicationDate": "2026-10-05T00:02:00Z",
+    "category": "Unidades Indianas e Terras",
+    "categoryKey": "Indian Units & Land",
+    "author": "Equipe Editorial OmniConverter",
+    "readTime": "4 min de leitura",
+    "icon": "🇮🇳",
+    "image": "/logo.png",
+    "summary": "1 Guntha equivale exatamente a 1.089 pés quadrados (101,17 m² ou 1/40 de acre). Veja a fórmula exata, tabela e calculadora rápida.",
+    "order": 71
+  },
+  {
+    "id": "1-tola-in-grams",
+    "slug": "/pt/blog/1-tola-in-grams",
+    "title": "1 Tola em Gramas: Guia de Ouro e Joias",
+    "date": "2026-10-05",
+    "publicationDate": "2026-10-05T00:01:00Z",
+    "category": "Unidades Indianas e Terras",
+    "categoryKey": "Indian Units & Land",
+    "author": "Equipe Editorial OmniConverter",
+    "readTime": "4 min de leitura",
+    "icon": "🇮🇳",
+    "image": "/logo.png",
+    "summary": "1 Tola moderno equivale exatamente a 10,0 gramas e 1 Tola tradicional a 11,6638 gramas. Guia de ouro, tabela e conversor rápido.",
+    "order": 72
   },
   {
     "id": "65-kg-para-libras",
     "slug": "/pt/blog/65-kg-para-libras",
-    "title": "65 Quilos para Libras Referência Hoje | Conversão Fácil",
+    "title": "65 Quilos para Libras: Conversão Exata e Tabela",
     "date": "2026-10-04",
     "publicationDate": "2026-10-04T00:00:00Z",
     "category": "Peso & Massa",
@@ -973,7 +1108,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/65-kg-para-libras.png?v=2",
     "summary": "Quanto vale 65 Quilos para Libras exatamente? Explore contas transparentes, valores habituais e dicas úteis pensadas para facilitar a sua rotina.",
-    "order": 64
+    "order": 73
   },
   {
     "id": "165-libras-para-kg",
@@ -988,7 +1123,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/165-libras-para-kg.png?v=2",
     "summary": "Economize tempo ao conferir 165 Libras para Quilos. Veja equivalentes verificados, linhas comparativas e notas práticas sem precisar criar conta.",
-    "order": 65
+    "order": 74
   },
   {
     "id": "14-stone-em-libras",
@@ -1003,12 +1138,12 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/14-stone-em-libras.png?v=2",
     "summary": "Economize tempo ao conferir 14 Stone em Libras (lbs). Veja equivalentes verificados, linhas comparativas e notas práticas sem precisar criar.",
-    "order": 66
+    "order": 75
   },
   {
     "id": "15-metros-para-pes",
     "slug": "/pt/blog/15-metros-para-pes",
-    "title": "15 Metros para Pés Referência Hoje | Referência Prática",
+    "title": "15 Metros para Pés: Conversão Exata e Fórmula",
     "date": "2026-10-01",
     "publicationDate": "2026-10-01T00:00:00Z",
     "category": "Comprimento e Distância",
@@ -1018,7 +1153,7 @@ const BLOG_POSTS = [
     "icon": "📏",
     "image": "/assets/blog/pt/15-metros-para-pes.png?v=2",
     "summary": "Planejando um orçamento com 15 Metros para Pés? Confira cifras exatas, exemplos de gastos cotidianos e uma folha de referência limpa no seu.",
-    "order": 67
+    "order": 76
   },
   {
     "id": "16-oncas-para-mililitros",
@@ -1033,7 +1168,7 @@ const BLOG_POSTS = [
     "icon": "🧪",
     "image": "/assets/blog/pt/16-oncas-para-mililitros.png?v=2",
     "summary": "Veja como funciona 16 Onças Fluidas para Mililitros na prática. Siga a fórmula exata e a tabela de consulta rápida. Exemplos úteis e tabela.",
-    "order": 68
+    "order": 77
   },
   {
     "id": "180-libras-em-stone",
@@ -1047,8 +1182,8 @@ const BLOG_POSTS = [
     "readTime": "4 min de leitura",
     "icon": "⚖️",
     "image": "/assets/blog/pt/180-libras-em-stone.png?v=2",
-    "summary": "Transforme 180 Libras em Stone em dados claros e úteis na hora. Consulte a relação exata, faixas comuns e referências práticas no celular ou.",
-    "order": 69
+    "summary": "Transforme 180 Libras em Stone em dados claros e úteis na hora.",
+    "order": 78
   },
   {
     "id": "converter-lakh-para-usd",
@@ -1063,7 +1198,7 @@ const BLOG_POSTS = [
     "icon": "🇮🇳",
     "image": "/assets/blog/pt/converter-lakh-para-usd.png?v=2",
     "summary": "Planejando um orçamento com Converter Lakh para USD? Confira cifras exatas, exemplos de gastos cotidianos e uma folha de referência limpa no seu.",
-    "order": 70
+    "order": 79
   },
   {
     "id": "5-usd-para-aud",
@@ -1078,7 +1213,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/5-usd-para-aud.png?v=2",
     "summary": "Detalhe 5 Dólares USD para AUD com clareza e contexto real. Feito para viajantes, compradores e estudantes que buscam respostas exatas em poucos.",
-    "order": 71
+    "order": 80
   },
   {
     "id": "3-xicaras-em-ml",
@@ -1093,7 +1228,7 @@ const BLOG_POSTS = [
     "icon": "🍳",
     "image": "/assets/blog/pt/3-xicaras-em-ml.png?v=2",
     "summary": "Precisa de 3 Xícaras em Mililitros? Siga a fórmula exata e a tabela de consulta rápida. Confira dados claros e passos diretos no seu navegador.",
-    "order": 72
+    "order": 81
   },
   {
     "id": "moeda-jpy-para-inr",
@@ -1108,7 +1243,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/moeda-jpy-para-inr.png?v=2",
     "summary": "Entenda Iene Japonês para Rúpia Indiana (JPY para INR) sem complicação. Compare taxas cambiais atuais e valores mais usados. Guia direto feito.",
-    "order": 73
+    "order": 82
   },
   {
     "id": "moeda-lira-turca",
@@ -1123,7 +1258,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/moeda-lira-turca.png?v=2",
     "summary": "Confira Moeda Lira Turca (TRY) com clareza total. Compare taxas cambiais atuais e valores mais usados. Passos simples e tabela prática sempre.",
-    "order": 74
+    "order": 83
   },
   {
     "id": "convertor-ou-converter",
@@ -1138,7 +1273,7 @@ const BLOG_POSTS = [
     "icon": "📊",
     "image": "/assets/blog/pt/convertor-ou-converter.png?v=2",
     "summary": "Veja como funciona Convertor ou Converter? Grafia Correta na prática. Mantenha seus arquivos locais com passos claros de formato. Exemplos úteis.",
-    "order": 75
+    "order": 84
   },
   {
     "id": "12-graus-celsius-para-fahrenheit",
@@ -1153,7 +1288,7 @@ const BLOG_POSTS = [
     "icon": "🌡️",
     "image": "/assets/blog/pt/12-graus-celsius-para-fahrenheit.png?v=2",
     "summary": "Veja como funciona 12 Graus Celsius para Fahrenheit na prática. Confira a fórmula térmica e referências do dia a dia. Exemplos úteis e tabela.",
-    "order": 76
+    "order": 85
   },
   {
     "id": "170-libras-em-stone",
@@ -1167,8 +1302,8 @@ const BLOG_POSTS = [
     "readTime": "4 min de leitura",
     "icon": "⚖️",
     "image": "/assets/blog/pt/170-libras-em-stone.png?v=2",
-    "summary": "Economize tempo ao conferir 170 Libras em Stone. Veja equivalentes verificados, linhas comparativas e notas práticas sem precisar criar conta ou.",
-    "order": 77
+    "summary": "Economize tempo ao conferir 170 Libras em Stone.",
+    "order": 86
   },
   {
     "id": "20-libras-em-dolares-australianos",
@@ -1183,7 +1318,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/20-libras-em-dolares-australianos.png?v=2",
     "summary": "Consulte 20 Libras Esterlinas em Dólares Australianos (AUD) em poucos segundos. Siga a fórmula exata e a tabela de consulta rápida. Cálculo.",
-    "order": 78
+    "order": 87
   },
   {
     "id": "199-usd-em-aud",
@@ -1198,7 +1333,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/199-usd-em-aud.png?v=2",
     "summary": "Veja como funciona 199 Dólares USD em AUD na prática. Compare taxas cambiais atuais e valores mais usados. Exemplos úteis e tabela clara sem.",
-    "order": 79
+    "order": 88
   },
   {
     "id": "2000-dolares-em-libras",
@@ -1212,8 +1347,8 @@ const BLOG_POSTS = [
     "readTime": "4 min de leitura",
     "icon": "💱",
     "image": "/assets/blog/pt/2000-dolares-em-libras.png?v=2",
-    "summary": "Precisa de 2000 Dólares em Libras Esterlinas (GBP)? Siga a fórmula exata e a tabela de consulta rápida. Confira dados claros e passos diretos no.",
-    "order": 80
+    "summary": "Precisa de 2000 Dólares em Libras Esterlinas (GBP)? Siga a fórmula exata e a tabela de consulta rápida.",
+    "order": 89
   },
   {
     "id": "80-quilos-para-libras",
@@ -1228,7 +1363,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/80-quilos-para-libras.png?v=2",
     "summary": "Economize tempo ao conferir 80 Quilos para Libras. Veja equivalentes verificados, linhas comparativas e notas práticas sem precisar criar conta.",
-    "order": 81
+    "order": 90
   },
   {
     "id": "taxa-de-cambio-mastercard",
@@ -1243,7 +1378,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/taxa-de-cambio-mastercard.png?v=2",
     "summary": "Veja como funciona Taxas de Câmbio e Tarifas Mastercard na prática. Compare taxas cambiais atuais e valores mais usados. Exemplos úteis e tabela.",
-    "order": 82
+    "order": 91
   },
   {
     "id": "10-bilhoes-de-won-para-gbp",
@@ -1258,7 +1393,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/10-bilhoes-de-won-para-gbp.png?v=2",
     "summary": "Tudo o que importa sobre 10 Bilhões de Won para Libras (GBP). Compare taxas cambiais atuais e valores mais usados. Referência. Grátis online.",
-    "order": 83
+    "order": 92
   },
   {
     "id": "32-usd-para-gbp",
@@ -1273,7 +1408,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/32-usd-para-gbp.png?v=2",
     "summary": "Consulte 32 Dólares USD para Libras (GBP) em poucos segundos. Compare taxas cambiais atuais e valores mais usados. Cálculo. Pronto para usar.",
-    "order": 84
+    "order": 93
   },
   {
     "id": "calculadora-de-semanas",
@@ -1288,7 +1423,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/calculadora-de-semanas.png?v=2",
     "summary": "Tudo o que importa sobre Calculadora de Semanas e Dias. Siga a fórmula exata e a tabela de consulta rápida. Referência prática para resultados.",
-    "order": 85
+    "order": 94
   },
   {
     "id": "guia-moeda-indonesia",
@@ -1302,8 +1437,8 @@ const BLOG_POSTS = [
     "readTime": "4 min de leitura",
     "icon": "💱",
     "image": "/assets/blog/pt/guia-moeda-indonesia.png?v=2",
-    "summary": "Tudo o que importa sobre Guia da Moeda da Indonésia (Rúpia IDR). Compare taxas cambiais atuais e valores mais usados. Referência prática para.",
-    "order": 86
+    "summary": "Tudo o que importa sobre Guia da Moeda da Indonésia (Rúpia IDR). Compare taxas cambiais atuais e valores mais usados.",
+    "order": 95
   },
   {
     "id": "13-stone-em-libras",
@@ -1318,7 +1453,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/13-stone-em-libras.png?v=2",
     "summary": "Consulte 13 Stone em Libras (lbs) em poucos segundos. Siga a fórmula exata e a tabela de consulta rápida. Cálculo transparente e valores comuns.",
-    "order": 87
+    "order": 96
   },
   {
     "id": "71-libras-para-kg",
@@ -1333,12 +1468,12 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/71-libras-para-kg.png?v=2",
     "summary": "Quanto vale 71 Libras para Quilos exatamente? Explore contas transparentes, valores habituais e dicas úteis pensadas para facilitar a sua rotina.",
-    "order": 88
+    "order": 97
   },
   {
     "id": "modificador-de-arquivos",
     "slug": "/pt/blog/modificador-de-arquivos",
-    "title": "Modificador de Formato de Arquivos Passo | Guia Prático",
+    "title": "Modificador de Formato de Arquivos: Guia e Conversão",
     "date": "2026-09-19",
     "publicationDate": "2026-09-19T00:00:00Z",
     "category": "Arquivos & Ferramentas",
@@ -1347,8 +1482,8 @@ const BLOG_POSTS = [
     "readTime": "4 min de leitura",
     "icon": "📁",
     "image": "/assets/blog/pt/modificador-de-arquivos.png?v=2",
-    "summary": "Obtenha números confiáveis para Modificador de Formato de Arquivos em um só lugar. Inclui cálculo passo a passo, equivalências frequentes e.",
-    "order": 89
+    "summary": "Obtenha números confiáveis para Modificador de Formato de Arquivos em um só lugar.",
+    "order": 98
   },
   {
     "id": "rupia-para-aud",
@@ -1363,7 +1498,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/rupia-para-aud.png?v=2",
     "summary": "Quanto vale Rúpia Indonésia para AUD exatamente? Explore contas transparentes, valores habituais e dicas úteis pensadas para facilitar a sua.",
-    "order": 90
+    "order": 99
   },
   {
     "id": "300-dolares-em-gbp",
@@ -1378,7 +1513,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/300-dolares-em-gbp.png?v=2",
     "summary": "Veja como funciona 300 Dólares em Libras (GBP) na prática. Compare taxas cambiais atuais e valores mais usados. Exemplos úteis e tabela clara.",
-    "order": 91
+    "order": 100
   },
   {
     "id": "baixar-aplicativo-conversor",
@@ -1393,7 +1528,7 @@ const BLOG_POSTS = [
     "icon": "📊",
     "image": "/assets/blog/pt/baixar-aplicativo-conversor.png?v=2",
     "summary": "Veja como funciona Baixar Aplicativo de Conversão na prática. Mantenha seus arquivos locais com passos claros de formato. Exemplos. Sem cadastro.",
-    "order": 92
+    "order": 101
   },
   {
     "id": "won-sul-coreano-para-aud",
@@ -1408,7 +1543,7 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/won-sul-coreano-para-aud.png?v=2",
     "summary": "Economize tempo ao conferir Won Sul-Coreano para Dólares Australianos (AUD). Veja equivalentes verificados, linhas comparativas e notas práticas.",
-    "order": 93
+    "order": 102
   },
   {
     "id": "1-bilhao-de-won-para-gbp",
@@ -1423,12 +1558,12 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/1-bilhao-de-won-para-gbp.png?v=2",
     "summary": "Veja como funciona 1 Bilhão de Won para Libras (GBP) na prática. Compare taxas cambiais atuais e valores mais usados. Exemplos úteis e tabela.",
-    "order": 94
+    "order": 103
   },
   {
     "id": "como-mudar-formato-de-arquivo",
     "slug": "/pt/blog/como-mudar-formato-de-arquivo",
-    "title": "Como Mudar o Formato de um Arquivo Passo | Guia Prático",
+    "title": "Como Mudar o Formato de um Arquivo com Segurança",
     "date": "2026-09-17",
     "publicationDate": "2026-09-17T00:00:00Z",
     "category": "Arquivos & Ferramentas",
@@ -1438,7 +1573,7 @@ const BLOG_POSTS = [
     "icon": "📁",
     "image": "/assets/blog/pt/como-mudar-formato-de-arquivo.png?v=2",
     "summary": "Consulte Como Mudar o Formato de um Arquivo em poucos segundos. Mantenha seus arquivos locais com passos claros de formato. Cálculo transparente.",
-    "order": 95
+    "order": 104
   },
   {
     "id": "1-colher-de-cha-em-ml",
@@ -1453,12 +1588,12 @@ const BLOG_POSTS = [
     "icon": "🍳",
     "image": "/assets/blog/pt/1-colher-de-cha-em-ml.png?v=2",
     "summary": "Tudo o que importa sobre 1 Colher de Chá em Mililitros. Siga a fórmula exata e a tabela de consulta rápida. Referência prática para resultados.",
-    "order": 96
+    "order": 105
   },
   {
     "id": "1-galao-em-litros",
     "slug": "/pt/blog/1-galao-em-litros",
-    "title": "1 Galão em Litros — Taxa de Câmbio, Tabela e | Guia Web",
+    "title": "1 Galão em Litros, Taxa de Câmbio, Tabela e | Guia Web",
     "date": "2026-09-16",
     "publicationDate": "2026-09-16T00:00:00Z",
     "category": "Volume & Geometria",
@@ -1468,12 +1603,12 @@ const BLOG_POSTS = [
     "icon": "🧪",
     "image": "/assets/blog/pt/1-galao-em-litros.png?v=2",
     "summary": "Consulte 1 Galão em Litros em poucos segundos. Siga a fórmula exata e a tabela de consulta rápida. Cálculo transparente e valores comuns na hora.",
-    "order": 97
+    "order": 106
   },
   {
     "id": "1-stone-em-kg",
     "slug": "/pt/blog/1-stone-em-kg",
-    "title": "1 Stone em Quilos — Taxa de Câmbio, Tabela e | Guia Web",
+    "title": "1 Stone em Quilos: Conversão Exata e Tabela",
     "date": "2026-09-16",
     "publicationDate": "2026-09-16T00:00:00Z",
     "category": "Peso & Massa",
@@ -1483,7 +1618,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/1-stone-em-kg.png?v=2",
     "summary": "Precisa de 1 Stone em Quilos? Siga a fórmula exata e a tabela de consulta rápida. Confira dados claros e passos diretos no seu navegador. Grátis.",
-    "order": 98
+    "order": 107
   },
   {
     "id": "10-celsius-para-fahrenheit",
@@ -1498,7 +1633,7 @@ const BLOG_POSTS = [
     "icon": "🌡️",
     "image": "/assets/blog/pt/10-celsius-para-fahrenheit.png?v=2",
     "summary": "Consulte 10 Graus Celsius para Fahrenheit em poucos segundos. Confira a fórmula térmica e referências do dia a dia. Cálculo. Claro e rápido.",
-    "order": 99
+    "order": 108
   },
   {
     "id": "100-kg-para-libras",
@@ -1513,7 +1648,7 @@ const BLOG_POSTS = [
     "icon": "⚖️",
     "image": "/assets/blog/pt/100-kg-para-libras.png?v=2",
     "summary": "Veja como funciona 100 Quilos para Libras (lbs) na prática. Siga a fórmula exata e a tabela de consulta rápida. Exemplos úteis e tabela clara.",
-    "order": 100
+    "order": 109
   },
   {
     "id": "50-fahrenheit-para-celsius",
@@ -1527,8 +1662,8 @@ const BLOG_POSTS = [
     "readTime": "4 min de leitura",
     "icon": "🌡️",
     "image": "/assets/blog/pt/50-fahrenheit-para-celsius.png?v=2",
-    "summary": "Transforme 50 Graus Fahrenheit para Celsius em dados claros e úteis na hora. Consulte a relação exata, faixas comuns e referências práticas no.",
-    "order": 101
+    "summary": "Transforme 50 Graus Fahrenheit para Celsius em dados claros e úteis na hora.",
+    "order": 110
   },
   {
     "id": "500-ml-para-xicaras",
@@ -1543,12 +1678,12 @@ const BLOG_POSTS = [
     "icon": "🍳",
     "image": "/assets/blog/pt/500-ml-para-xicaras.png?v=2",
     "summary": "Confira 500 Mililitros para Xícaras com clareza total. Siga a fórmula exata e a tabela de consulta rápida. Passos simples e tabela. Sem cadastro.",
-    "order": 102
+    "order": 111
   },
   {
     "id": "60-mph-para-kmh",
     "slug": "/pt/blog/60-mph-para-kmh",
-    "title": "60 MPH para KM/H — Taxa de Câmbio, Tabela e Guia | Guia",
+    "title": "60 MPH para KM/H: Conversão de Velocidade e Fórmula",
     "date": "2026-09-16",
     "publicationDate": "2026-09-16T00:00:00Z",
     "category": "Tecnologia & Dados",
@@ -1558,7 +1693,7 @@ const BLOG_POSTS = [
     "icon": "⚡",
     "image": "/assets/blog/pt/60-mph-para-kmh.png?v=2",
     "summary": "Obtenha números confiáveis para 60 MPH para KM/H em um só lugar. Inclui cálculo passo a passo, equivalências frequentes e consulta rápida online.",
-    "order": 103
+    "order": 112
   },
   {
     "id": "1-3-xicara-em-gramas",
@@ -1573,7 +1708,7 @@ const BLOG_POSTS = [
     "icon": "🍳",
     "image": "/assets/blog/pt/1-3-xicara-em-gramas.png?v=2",
     "summary": "Consulte 1/3 de Xícara em Gramas em poucos segundos. Siga a fórmula exata e a tabela de consulta rápida. Cálculo transparente e valores comuns.",
-    "order": 104
+    "order": 113
   },
   {
     "id": "1-4-xicara-em-ml",
@@ -1587,8 +1722,8 @@ const BLOG_POSTS = [
     "readTime": "4 min de leitura",
     "icon": "🍳",
     "image": "/assets/blog/pt/1-4-xicara-em-ml.png?v=2",
-    "summary": "Entenda 1/4 de Xícara em Mililitros sem complicação. Siga a fórmula exata e a tabela de consulta rápida. Guia direto feito para o uso diário no.",
-    "order": 105
+    "summary": "Entenda 1/4 de Xícara em Mililitros sem complicação. Siga a fórmula exata e a tabela de consulta rápida.",
+    "order": 114
   },
   {
     "id": "1-bar-para-psi",
@@ -1602,8 +1737,8 @@ const BLOG_POSTS = [
     "readTime": "4 min de leitura",
     "icon": "🧪",
     "image": "/assets/blog/pt/1-bar-para-psi.png?v=2",
-    "summary": "Precisa de 1 Bar para PSI (Conversão de Pressão)? Siga a fórmula exata e a tabela de consulta rápida. Confira dados claros e passos diretos no.",
-    "order": 106
+    "summary": "Precisa de 1 Bar para PSI (Conversão de Pressão)? Siga a fórmula exata e a tabela de consulta rápida.",
+    "order": 115
   },
   {
     "id": "1-xicara-de-leite-em-ml",
@@ -1618,7 +1753,7 @@ const BLOG_POSTS = [
     "icon": "🍳",
     "image": "/assets/blog/pt/1-xicara-de-leite-em-ml.png?v=2",
     "summary": "Veja como funciona 1 Xícara de Leite em Mililitros na prática. Siga a fórmula exata e a tabela de consulta rápida. Exemplos úteis e tabela clara.",
-    "order": 107
+    "order": 116
   },
   {
     "id": "100-fahrenheit-para-celsius",
@@ -1633,7 +1768,7 @@ const BLOG_POSTS = [
     "icon": "🌡️",
     "image": "/assets/blog/pt/100-fahrenheit-para-celsius.png?v=2",
     "summary": "Precisa de 100 Graus Fahrenheit para Celsius? Confira a fórmula térmica e referências do dia a dia. Confira dados claros e passos diretos no seu.",
-    "order": 108
+    "order": 117
   },
   {
     "id": "100-usd-para-aud",
@@ -1648,7 +1783,37 @@ const BLOG_POSTS = [
     "icon": "💱",
     "image": "/assets/blog/pt/100-usd-para-aud.png?v=2",
     "summary": "Quanto vale 100 Dólares USD para AUD exatamente? Explore contas transparentes, valores habituais e dicas úteis pensadas para facilitar a sua.",
-    "order": 109
+    "order": 118
+  },
+  {
+    "id": "22-kg-in-stone",
+    "slug": "/pt/blog/22-kg-in-stone",
+    "title": "22 kg em Stones: Converta 3 st 6,5 lb Agora",
+    "date": "2026-09-01",
+    "publicationDate": "2026-09-01T00:00:00Z",
+    "category": "Peso & Massa",
+    "categoryKey": "Weight & Mass",
+    "author": "Equipe Editorial OmniConverter",
+    "readTime": "4 min de leitura",
+    "icon": "⚖️",
+    "image": "/logo.png",
+    "summary": "22 quilogramas equivalem a 3 stones e 6,50 libras (3,46 stones ou 48,50 libras). Fórmula exata, tabela e conversor rápido.",
+    "order": 119
+  },
+  {
+    "id": "700-gbp-para-aud",
+    "slug": "/pt/blog/700-gbp-para-aud",
+    "title": "700 GBP para AUD: Converta £700 Libras Esterlinas para Dólar",
+    "date": "2026-09-01",
+    "publicationDate": "2026-09-01T00:00:00Z",
+    "category": "Moedas & Câmbio",
+    "categoryKey": "Currency & Forex",
+    "author": "Equipe Editorial OmniConverter",
+    "readTime": "4 min de leitura",
+    "icon": "💱",
+    "image": "/logo.png",
+    "summary": "Calcule quanto valem 700 libras esterlinas (GBP) em dólares australianos (AUD) com simulador de câmbio e dicas para economizar em taxas.",
+    "order": 120
   }
 ];
 
