@@ -4349,46 +4349,47 @@ Return ONLY valid JSON matching this exact structure:
   ${JSON.stringify(langSchemas, null, 2)}
   </script>
 </head>
-<body>
+<body class="oc-fullwidth-pilot oc-bg-body oc2-gl-rel-cards">
   <a href="#main-content" class="skip-link">${cfg.lang === 'es' ? 'Saltar al contenido principal' : cfg.lang === 'de' ? 'Zum Hauptinhalt springen' : 'Ir para o conteúdo principal'}</a>
-  <header>
-    <div class="header-container">
-      <a href="/${cfg.lang}/" class="logo" aria-label="OmniConverter Home">
-        <img src="/logo.png" alt="OmniConverter Logo" style="width:32px;height:32px;border-radius:6px;object-fit:cover;" width="1024" height="1024">
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/${cfg.lang}/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
         <span>OmniConverter</span>
       </a>
-      <button type="button" class="mobile-menu-btn" onclick="const n=this.nextElementSibling||document.querySelector('.nav-tabs');if(n)n.classList.toggle('is-open');" aria-label="Toggle navigation menu">
-        <span>Menu</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-      <nav class="nav-tabs" aria-label="Converter category navigation">
-        <a href="/${cfg.lang}/" class="tab-btn">${cfg.homeText}</a>
-        <a href="/indian-units" class="tab-btn">${cfg.indianText}</a>
-        <a href="/${cfg.lang}/time-zone" class="tab-btn">Time Zone</a>
-        <a href="/${cfg.lang}/currency" class="tab-btn">Currency</a>
-        <a href="/${cfg.lang}/length" class="tab-btn">Length</a>
-        <a href="/${cfg.lang}/temperature" class="tab-btn">Temperature</a>
-        <a href="/${cfg.lang}/weight-mass" class="tab-btn">Weight</a>
-        <a href="/${cfg.lang}/volume-capacity" class="tab-btn">Volume</a>
-        <a href="/${cfg.lang}/time-duration" class="tab-btn">Time</a>
-        <a href="/${cfg.lang}/area" class="tab-btn">Area</a>
-        <a href="/${cfg.lang}/speed" class="tab-btn">Speed</a>
-        <a href="/${cfg.lang}/pressure" class="tab-btn">Pressure</a>
-        <a href="/${cfg.lang}/file-media" class="tab-btn">Files</a>
-        <a href="/${cfg.lang}/blog" class="tab-btn active">Blog</a>
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/${cfg.lang}/${cfg.lang === 'es' ? 'calculadoras-financieras' : cfg.lang === 'de' ? 'finanzrechner' : 'calculadoras-financeiras'}" class="oc-nav-item">${cfg.lang === 'es' ? 'Finanzas' : cfg.lang === 'de' ? 'Finanzen' : 'Finanças'}</a>
+        <a href="/${cfg.lang}/${cfg.lang === 'es' ? 'calculadoras-salud' : cfg.lang === 'de' ? 'gesundheitsrechner' : 'calculadoras-saude'}" class="oc-nav-item">${cfg.lang === 'es' ? 'Salud' : cfg.lang === 'de' ? 'Gesundheit' : 'Saúde'}</a>
+        <a href="/${cfg.lang}/currency" class="oc-nav-item">${cfg.lang === 'es' ? 'Divisas' : cfg.lang === 'de' ? 'Währung' : 'Moedas'}</a>
+        <a href="/${cfg.lang}/length" class="oc-nav-item">${cfg.lang === 'es' ? 'Longitud' : cfg.lang === 'de' ? 'Länge' : 'Comprimento'}</a>
+        <a href="/${cfg.lang}/weight-mass" class="oc-nav-item">${cfg.lang === 'es' ? 'Peso' : cfg.lang === 'de' ? 'Gewicht' : 'Peso'}</a>
+        <a href="/${cfg.lang}/blog" class="oc-nav-item active">Blog</a>
       </nav>
-      <div class="lang-switcher" aria-label="Language Selector">
-        <a href="/blog/${selectedTarget.slug}" title="English">EN</a>
-        <span class="lang-sep">|</span>
-        ${cfg.lang === 'es' ? '<span class="active" title="Español">ES</span>' : `<a href="/es/blog/${esArticle.slug}" title="Español">ES</a>`}
-        <span class="lang-sep">|</span>
-        ${cfg.lang === 'de' ? '<span class="active" title="Deutsch">DE</span>' : `<a href="/de/blog/${deArticle.slug}" title="Deutsch">DE</a>`}
-        <span class="lang-sep">|</span>
-        ${cfg.lang === 'pt' ? '<span class="active" title="Português">PT</span>' : `<a href="/pt/blog/${ptArticle.slug}" title="Português">PT</a>`}
+      <div class="oc-header-actions">
+        <div class="lang-switcher" aria-label="Language Selector">
+          <a href="/blog/${selectedTarget.slug}" title="English">EN</a>
+          <span class="lang-sep">|</span>
+          ${cfg.lang === 'es' ? '<span class="active" title="Español">ES</span>' : `<a href="/es/blog/${esArticle.slug}" title="Español">ES</a>`}
+          <span class="lang-sep">|</span>
+          ${cfg.lang === 'de' ? '<span class="active" title="Deutsch">DE</span>' : `<a href="/de/blog/${deArticle.slug}" title="Deutsch">DE</a>`}
+          <span class="lang-sep">|</span>
+          ${cfg.lang === 'pt' ? '<span class="active" title="Português">PT</span>' : `<a href="/pt/blog/${ptArticle.slug}" title="Português">PT</a>`}
+        </div>
+        <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav" onclick="const d=document.getElementById('ocMobileNav');if(d){const o=d.classList.toggle('is-open');d.hidden=!o;this.setAttribute('aria-expanded',String(o));}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
       </div>
     </div>
+    <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/${cfg.lang}/" class="oc-mobile-nav-link">${cfg.homeText}</a>
+        <a href="/${cfg.lang}/currency" class="oc-mobile-nav-link">${cfg.lang === 'es' ? 'Divisas' : cfg.lang === 'de' ? 'Währung' : 'Moedas'}</a>
+        <a href="/${cfg.lang}/weight-mass" class="oc-mobile-nav-link">${cfg.lang === 'es' ? 'Peso' : cfg.lang === 'de' ? 'Gewicht' : 'Peso'}</a>
+        <a href="/${cfg.lang}/blog" class="oc-mobile-nav-link">${cfg.blogText}</a>
+      </div>
+    </nav>
   </header>
-  <main class="main-container" id="main-content">
+  <main id="main-content" class="main-container oc-fw-main">
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
       <a href="/${cfg.lang}/">${cfg.homeText}</a>
       <span class="breadcrumb-separator">&rsaquo;</span>
@@ -4417,13 +4418,50 @@ Return ONLY valid JSON matching this exact structure:
     </article>
     ${crossLinksHtmlLocalized}
   </main>
-  <footer class="footer">
-    <div class="footer-container">
-      <p>${cfg.footerRights}</p>
+  <footer class="oc-footer">
+    <div class="oc-footer-inner">
+      <div class="oc-footer-grid">
+        <div>
+          <a href="/${cfg.lang}/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">${cfg.lang === 'es' ? 'Herramientas y cálculos precisos, gratuitos y privados en línea.' : cfg.lang === 'de' ? 'Präzise, kostenlose und datenschutzfreundliche Online-Rechner.' : 'Ferramentas e cálculos precisos, gratuitos e privados online.'}</p>
+        </div>
+        <div>
+          <div class="oc-footer-heading">${cfg.lang === 'es' ? 'Calculadoras' : cfg.lang === 'de' ? 'Rechner' : 'Calculadoras'}</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/${cfg.lang}/${cfg.lang === 'es' ? 'calculadoras-financieras' : cfg.lang === 'de' ? 'finanzrechner' : 'calculadoras-financeiras'}">${cfg.lang === 'es' ? 'Finanzas' : cfg.lang === 'de' ? 'Finanzen' : 'Finanças'}</a></li>
+            <li><a href="/${cfg.lang}/${cfg.lang === 'es' ? 'calculadoras-salud' : cfg.lang === 'de' ? 'gesundheitsrechner' : 'calculadoras-saude'}">${cfg.lang === 'es' ? 'Salud' : cfg.lang === 'de' ? 'Gesundheit' : 'Saúde'}</a></li>
+            <li><a href="/${cfg.lang}/blog">${cfg.blogText}</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">${cfg.lang === 'es' ? 'Conversores' : cfg.lang === 'de' ? 'Umrechner' : 'Conversores'}</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/${cfg.lang}/temperature">${cfg.lang === 'es' ? 'Temperatura' : cfg.lang === 'de' ? 'Temperatur' : 'Temperatura'}</a></li>
+            <li><a href="/${cfg.lang}/currency">${cfg.lang === 'es' ? 'Divisas' : cfg.lang === 'de' ? 'Währung' : 'Moedas'}</a></li>
+            <li><a href="/${cfg.lang}/length">${cfg.lang === 'es' ? 'Longitud' : cfg.lang === 'de' ? 'Länge' : 'Comprimento'}</a></li>
+            <li><a href="/${cfg.lang}/weight-mass">${cfg.lang === 'es' ? 'Peso y Masa' : cfg.lang === 'de' ? 'Gewicht &amp; Masse' : 'Peso e Massa'}</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="oc-footer-heading">${cfg.lang === 'es' ? 'Legal y Confianza' : cfg.lang === 'de' ? 'Rechtliches' : 'Confiança e Legal'}</div>
+          <ul class="oc-footer-nav-list">
+            <li><a href="/${cfg.lang}/about">${cfg.lang === 'es' ? 'Nosotros' : cfg.lang === 'de' ? 'Über uns' : 'Sobre'}</a></li>
+            <li><a href="/${cfg.lang}/contact">${cfg.lang === 'es' ? 'Contacto' : cfg.lang === 'de' ? 'Kontakt' : 'Contato'}</a></li>
+            <li><a href="/${cfg.lang}/privacy-policy">${cfg.lang === 'es' ? 'Privacidad' : cfg.lang === 'de' ? 'Datenschutz' : 'Privacidade'}</a></li>
+            <li><a href="/${cfg.lang}/terms">${cfg.lang === 'es' ? 'Términos' : cfg.lang === 'de' ? 'AGB' : 'Termos'}</a></li>
+            <li><a href="/${cfg.lang}/sitemap">${cfg.lang === 'es' ? 'Mapa del Sitio' : cfg.lang === 'de' ? 'Sitemap' : 'Mapa do Site'}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="oc-footer-bottom">
+        <span>${cfg.footerRights}</span>
+      </div>
     </div>
   </footer>
   ${widgetScript}
   <script src="/pwa-installer.js" defer></script>
+  <script src="/assets/omni-search.js" defer></script>
+  <script src="/assets/omni-article-lightbox.js" defer></script>
 </body>
 </html>`;
 
