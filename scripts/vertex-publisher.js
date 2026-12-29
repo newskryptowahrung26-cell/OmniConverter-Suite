@@ -3972,7 +3972,10 @@ Return ONLY valid JSON matching this exact structure:
   <link rel="alternate" type="application/rss+xml" title="OmniConverter Blog RSS Feed" href="https://www.omniconverter.co.uk/feed.xml">
   <meta name="article:published_time" content="${today}">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <link rel="stylesheet" href="/assets/omni-insights.css">
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
 
   <!-- OpenGraph & Social Cards -->
   <meta property="og:type" content="article">
@@ -4281,7 +4284,10 @@ Return ONLY valid JSON matching this exact structure:
   <link rel="alternate" type="application/rss+xml" title="OmniConverter Blog RSS Feed" href="https://www.omniconverter.co.uk/feed.xml">
   <meta name="article:published_time" content="${today}">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/omni-platform.css">
+  <link rel="stylesheet" href="/assets/omni-insights.css">
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-fullwidth.css">
 
   <!-- OpenGraph & Social Cards -->
   <meta property="og:type" content="article">
