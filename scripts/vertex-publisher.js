@@ -4042,7 +4042,7 @@ Return ONLY valid JSON matching this exact structure:
       <span class="breadcrumb-separator">&rsaquo;</span>
       <span class="breadcrumb-current" aria-current="page">${title}</span>
     </nav>
-    <article class="content-section" style="margin-top:0.75rem;">
+    <article class="content-section oc2-card" style="margin-top:0.75rem;">
       <span class="formula-badge">${title}</span>
       <h1 style="font-size:2.1rem;font-weight:800;margin:0.75rem 0 1rem 0;">${title}</h1>
 
@@ -4354,7 +4354,7 @@ Return ONLY valid JSON matching this exact structure:
       <span class="breadcrumb-separator">&rsaquo;</span>
       <span class="breadcrumb-current" aria-current="page">${cfg.data.title}</span>
     </nav>
-    <article class="content-section" style="margin-top:0.75rem;">
+    <article class="content-section oc2-card" style="margin-top:0.75rem;">
       <span class="formula-badge">${cfg.badgePrefix} ${cfg.data.title}</span>
       <h1 style="font-size:2.1rem;font-weight:800;margin:0.75rem 0 1rem 0;">${cfg.data.title}</h1>
 
