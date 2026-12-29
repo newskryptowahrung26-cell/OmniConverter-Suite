@@ -2607,28 +2607,6 @@ function parseKeywordPlanCsv(csvText) {
   const lines = csvText.split(/\r?\n/).filter(l => l.trim().length > 0);
   if (lines.length === 0) return [];
 
-  const headerLine = lines[0];
-  const isMultiColumn = headerLine.includes(',') && (
-    headerLine.toLowerCase().includes('canonical') || 
-    headerLine.toLowerCase().includes('content_type') || 
-    headerLine.toLowerCase().includes('role')
-  );
-
-  if (!isMultiColumn) {
-    return lines
-      .map(l => l.replace(/^"|"$/g, '').trim())
-      .filter(l => l.length > 0 && l.toLowerCase() !== 'keyword')
-      .map(kw => ({
-        rawKw: kw,
-        slug: slugify(kw),
-        category: null,
-        priority: 'P2',
-        toolLink: null,
-        snippetStrategy: null,
-        lsiKeywords: []
-      }));
-  }
-
   function parseLine(line) {
     const row = [];
     let cur = '';
@@ -2653,32 +2631,117 @@ function parseKeywordPlanCsv(csvText) {
     return row;
   }
 
+  const headerLine = lines[0];
+  const headerCols = parseLine(headerLine).map(h => h.toLowerCase().trim());
+  const isMultiColumn = headerCols.length > 1;
+
+  if (!isMultiColumn) {
+    return lines
+      .map(l => l.replace(/^"|"$/g, '').trim())
+      .filter(l => l.length > 0 && l.toLowerCase() !== 'keyword')
+      .map(kw => ({
+        rawKw: kw,
+        slug: slugify(kw).slice(0, 80).replace(/-+$/g, ''),
+        category: null,
+        priority: 'P2',
+        toolLink: null,
+        snippetStrategy: null,
+        lsiKeywords: []
+      }));
+  }
+
+  const isLegacyRoleFormat =
+    headerLine.toLowerCase().includes('canonical') ||
+    headerLine.toLowerCase().includes('content_type') ||
+    headerLine.toLowerCase().includes('role');
+
   const rows = lines.slice(1).map(parseLine);
   const clusters = new Map();
 
+  if (isLegacyRoleFormat) {
+    for (const r of rows) {
+      if (r.length < 5) continue;
+      const [kw, category, cluster, contentType, targetSlug, role, action, intent, priority, toolLink, snippetStrategy] = r;
+      if (!kw) continue;
+      const cleanSlug = ((targetSlug || '').replace(/^\/blog\//, '').replace(/\.html$/, '').trim() || slugify(kw))
+        .slice(0, 80).replace(/-+$/g, '');
+      if (!cleanSlug) continue;
+
+      if (!clusters.has(cleanSlug)) {
+        clusters.set(cleanSlug, {
+          rawKw: kw,
+          slug: cleanSlug,
+          category: category || null,
+          cluster: cluster || null,
+          priority: priority || 'P2',
+          toolLink: toolLink ? toolLink.replace('https://www.omniconverter.co.uk', '') : null,
+          snippetStrategy: snippetStrategy || null,
+          lsiKeywords: []
+        });
+      }
+
+      if ((contentType && contentType.includes('LSI')) || (role && role.includes('LSI'))) {
+        clusters.get(cleanSlug).lsiKeywords.push(kw);
+      } else if ((contentType && contentType.includes('High-Priority')) || (role && role.includes('Primary'))) {
+        clusters.get(cleanSlug).rawKw = kw;
+      }
+    }
+    return Array.from(clusters.values());
+  }
+
+  // Modern Google Sheet / Master CSV format (header-name indexed)
+  const findCol = (...names) => headerCols.findIndex(h => names.some(n => h === n || h.includes(n)));
+  const idxStatus = findCol('publish status', 'status');
+  const idxKw = findCol('main primary keyword', 'primary keyword', 'keyword');
+  const idxVol = findCol('primary search volume', 'search volume', 'volume');
+  const idxSecondary = findCol('secondary keywords');
+  const idxSemantic = findCol('semantic keywords');
+  const idxLsi = findCol('lsi keywords');
+  const idxCluster = findCol('keyword cluster', 'keyword group', 'cluster');
+  const idxSlug = findCol('recommended blog slug', 'blog slug', 'target slug', 'slug');
+  const idxTool = findCol('internal link tool slug', 'tool slug', 'tool link');
+  const idxPriority = findCol('seo priority', 'priority');
+  const idxSnippet = findCol('rank #1 snippet strategy', 'snippet strategy');
+
   for (const r of rows) {
-    if (r.length < 5) continue;
-    const [kw, category, cluster, contentType, targetSlug, role, action, intent, priority, toolLink, snippetStrategy] = r;
-    const cleanSlug = (targetSlug || '').replace(/^\/blog\//, '').replace(/\.html$/, '').trim() || slugify(kw);
+    const status = idxStatus >= 0 ? (r[idxStatus] || '').toLowerCase().trim() : '';
+    if (status === 'live' || status === 'published') continue;
+
+    const kw = idxKw >= 0 ? (r[idxKw] || '').trim() : '';
+    if (!kw || kw.toLowerCase() === 'main primary keyword') continue;
+
+    const rawSlug = idxSlug >= 0 ? (r[idxSlug] || '').trim() : '';
+    const cleanSlug = (rawSlug.replace(/^https?:\/\/[^/]+/i, '').replace(/^\/?blog\//, '').replace(/\.html$/, '').trim() || slugify(kw))
+      .slice(0, 80).replace(/-+$/g, '');
     if (!cleanSlug) continue;
+
+    const lsiSet = new Set();
+    for (const cIdx of [idxSecondary, idxSemantic, idxLsi]) {
+      if (cIdx >= 0 && r[cIdx]) {
+        for (const part of r[cIdx].split(/[,;|]/)) {
+          const p = part.trim();
+          if (p && p.toLowerCase() !== kw.toLowerCase()) lsiSet.add(p);
+        }
+      }
+    }
+
+    const rawTool = idxTool >= 0 ? (r[idxTool] || '').trim() : '';
+    const toolLink = rawTool
+      ? (rawTool.startsWith('/') ? rawTool : `/${rawTool.replace(/^https?:\/\/[^/]+\/?/i, '')}`)
+      : null;
 
     if (!clusters.has(cleanSlug)) {
       clusters.set(cleanSlug, {
         rawKw: kw,
         slug: cleanSlug,
-        category: category || null,
-        cluster: cluster || null,
-        priority: priority || 'P2',
-        toolLink: toolLink ? toolLink.replace('https://www.omniconverter.co.uk', '') : null,
-        snippetStrategy: snippetStrategy || null,
-        lsiKeywords: []
+        category: null,
+        cluster: idxCluster >= 0 ? (r[idxCluster] || null) : null,
+        volume: idxVol >= 0 ? (r[idxVol] || 0) : 0,
+        priority: idxPriority >= 0 ? (r[idxPriority] || 'P2') : 'P2',
+        toolLink,
+        snippetStrategy: idxSnippet >= 0 ? (r[idxSnippet] || null) : null,
+        lsiKeywords: Array.from(lsiSet)
       });
-    }
-
-    if ((contentType && contentType.includes('LSI')) || (role && role.includes('LSI'))) {
-      clusters.get(cleanSlug).lsiKeywords.push(kw);
-    } else if ((contentType && contentType.includes('High-Priority')) || (role && role.includes('Primary'))) {
-      clusters.get(cleanSlug).rawKw = kw;
     }
   }
 
