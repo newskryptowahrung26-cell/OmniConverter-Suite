@@ -273,6 +273,37 @@ function updateHubDirectory(hubFile, posts, lang) {
   }
 
   html = html.replace(/blog-data\.js(\?v=[^"']+)?/g, `blog-data.js?v=${Date.now()}`);
+
+  if (lang === 'en' && html.includes('const ALL_ARTICLES = [')) {
+    const allArticlesJson = posts.map(p => ({
+      href: p.slug,
+      title: p.title,
+      desc: p.summary,
+      date: p.date,
+      cat: p.categoryKey || p.category,
+      img: p.image
+    }));
+    html = html.replace(/const ALL_ARTICLES = \[[\s\S]*?\];/, `const ALL_ARTICLES = ${JSON.stringify(allArticlesJson)};`);
+    const top4 = posts.slice(0, 4).map(p => p.slug);
+    html = html.replace(/const FEATURED_HREFS = new Set\(\[[\s\S]*?\]\);/, `const FEATURED_HREFS = new Set(${JSON.stringify(top4)});`);
+    html = html.replace(/(<span>All Topics<\/span>\s*<span[^>]*>)\d+(<\/span>)/i, `$1${posts.length}$2`);
+    if (posts[0]) {
+      const lead = posts[0];
+      html = html.replace(
+        /<a href="[^"]+" class="ins-lead-media">\s*<img src="[^"]+" alt="[^"]+"([^>]*)>/,
+        `<a href="${lead.slug}" class="ins-lead-media">\n            <img src="${lead.image}" alt="${lead.title.replace(/"/g, '&quot;')}"$1>`
+      );
+      html = html.replace(
+        /<h3 class="ins-lead-title"><a href="[^"]+">[^<]*<\/a><\/h3>/,
+        `<h3 class="ins-lead-title"><a href="${lead.slug}">${lead.title}</a></h3>`
+      );
+      html = html.replace(
+        /(<div class="ins-card-meta"><span>)[^<]+(<\/span><a href=")[^"]+(" class="ins-read-link">)/,
+        `$1${lead.date}$2${lead.slug}$3`
+      );
+    }
+  }
+
   fs.writeFileSync(hubFile, html, 'utf8');
   console.log(`[OK] Updated static directory in ${hubFile} (${posts.length} guides).`);
 }
