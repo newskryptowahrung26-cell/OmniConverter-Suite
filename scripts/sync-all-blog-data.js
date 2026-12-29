@@ -274,7 +274,7 @@ function updateHubDirectory(hubFile, posts, lang) {
 
   html = html.replace(/blog-data\.js(\?v=[^"']+)?/g, `blog-data.js?v=${Date.now()}`);
 
-  if (lang === 'en' && html.includes('const ALL_ARTICLES = [')) {
+  if (html.includes('const ALL_ARTICLES = [')) {
     const allArticlesJson = posts.map(p => ({
       href: p.slug,
       title: p.title,
@@ -286,7 +286,7 @@ function updateHubDirectory(hubFile, posts, lang) {
     html = html.replace(/const ALL_ARTICLES = \[[\s\S]*?\];/, `const ALL_ARTICLES = ${JSON.stringify(allArticlesJson)};`);
     const top4 = posts.slice(0, 4).map(p => p.slug);
     html = html.replace(/const FEATURED_HREFS = new Set\(\[[\s\S]*?\]\);/, `const FEATURED_HREFS = new Set(${JSON.stringify(top4)});`);
-    html = html.replace(/(<span>All Topics<\/span>\s*<span[^>]*>)\d+(<\/span>)/i, `$1${posts.length}$2`);
+    html = html.replace(/(<span>(?:All Topics|Todos los temas|Alle Themen|Todos os temas)<\/span>\s*<span[^>]*>)\d+(<\/span>)/i, `$1${posts.length}$2`);
     if (posts[0]) {
       const lead = posts[0];
       html = html.replace(
