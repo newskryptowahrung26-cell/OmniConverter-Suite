@@ -272,6 +272,7 @@ function updateHubDirectory(hubFile, posts, lang) {
     }
   }
 
+  html = html.replace(/blog-data\.js(\?v=[^"']+)?/g, `blog-data.js?v=${Date.now()}`);
   fs.writeFileSync(hubFile, html, 'utf8');
   console.log(`[OK] Updated static directory in ${hubFile} (${posts.length} guides).`);
 }
