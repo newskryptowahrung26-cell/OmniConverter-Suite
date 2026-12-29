@@ -3973,9 +3973,9 @@ Return ONLY valid JSON matching this exact structure:
   <meta name="article:published_time" content="${today}">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/omni-platform.css">
-  <link rel="stylesheet" href="/assets/omni-insights.css">
-  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
   <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-article-lightbox.css">
 
   <!-- OpenGraph & Social Cards -->
   <meta property="og:type" content="article">
@@ -3993,7 +3993,7 @@ Return ONLY valid JSON matching this exact structure:
   ${JSON.stringify(jsonLdSchemas, null, 2)}
   </script>
 </head>
-<body class="oc-insights-article oc-bg-body oc-fullwidth-pilot">
+<body class="oc-fullwidth-pilot oc-bg-body oc2-gl-rel-cards">
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <header class="oc-header">
     <div class="oc-header-inner">
@@ -4287,9 +4287,9 @@ Return ONLY valid JSON matching this exact structure:
   <meta name="article:published_time" content="${today}">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/omni-platform.css">
-  <link rel="stylesheet" href="/assets/omni-insights.css">
-  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
   <link rel="stylesheet" href="/assets/omni-fullwidth.css">
+  <link rel="stylesheet" href="/assets/omni-bmi-master.css">
+  <link rel="stylesheet" href="/assets/omni-article-lightbox.css">
 
   <!-- OpenGraph & Social Cards -->
   <meta property="og:type" content="article">
