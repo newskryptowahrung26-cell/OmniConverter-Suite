@@ -4002,6 +4002,7 @@ Return ONLY valid JSON matching this exact structure:
         <span>OmniConverter</span>
       </a>
       <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/scientific-calculator" class="oc-nav-item">Scientific</a>
         <a href="/finance-calculators" class="oc-nav-item">Finance</a>
         <a href="/health-calculators" class="oc-nav-item">Health</a>
         <a href="/math-calculators" class="oc-nav-item">Math</a>
@@ -4010,6 +4011,14 @@ Return ONLY valid JSON matching this exact structure:
         <a href="/blog" class="oc-nav-item active">Blog</a>
       </nav>
       <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
         ${hasAllTranslations ? `<div class="lang-switcher" aria-label="Language Selector">
           <span class="active" title="English">EN</span>
           <span class="lang-sep">|</span>
@@ -4366,6 +4375,14 @@ Return ONLY valid JSON matching this exact structure:
         <a href="/${cfg.lang}/blog" class="oc-nav-item active">Blog</a>
       </nav>
       <div class="oc-header-actions">
+        <button type="button" class="oc-search-btn-trigger oc-search-trigger" aria-label="Search tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search tools...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
         <div class="lang-switcher" aria-label="Language Selector">
           <a href="/blog/${selectedTarget.slug}" title="English">EN</a>
           <span class="lang-sep">|</span>
