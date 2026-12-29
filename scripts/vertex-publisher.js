@@ -3993,46 +3993,48 @@ Return ONLY valid JSON matching this exact structure:
   ${JSON.stringify(jsonLdSchemas, null, 2)}
   </script>
 </head>
-<body>
+<body class="oc-insights-article oc-bg-body oc-fullwidth-pilot">
   <a href="#main-content" class="skip-link">Skip to main content</a>
-  <header>
-    <div class="header-container">
-      <a href="/" class="logo" aria-label="OmniConverter Home">
-        <img src="/logo.png" alt="OmniConverter Logo" style="width:32px;height:32px;border-radius:6px;object-fit:cover;" width="1024" height="1024">
+  <header class="oc-header">
+    <div class="oc-header-inner">
+      <a href="/" class="oc-brand" aria-label="OmniConverter Home">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
         <span>OmniConverter</span>
       </a>
-      <button type="button" class="mobile-menu-btn" onclick="const n=this.nextElementSibling||document.querySelector('.nav-tabs');if(n)n.classList.toggle('is-open');" aria-label="Toggle navigation menu">
-        <span>Menu</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-      <nav class="nav-tabs" aria-label="Converter category navigation">
-        <a href="/" class="tab-btn">Home</a>
-        <a href="/indian-units" class="tab-btn">Indian Units</a>
-        <a href="/time-zone" class="tab-btn">Time Zone</a>
-        <a href="/currency" class="tab-btn">Currency</a>
-        <a href="/length" class="tab-btn">Length</a>
-        <a href="/temperature" class="tab-btn">Temperature</a>
-        <a href="/weight-mass" class="tab-btn">Weight</a>
-        <a href="/volume-capacity" class="tab-btn">Volume</a>
-        <a href="/time-duration" class="tab-btn">Time</a>
-        <a href="/area" class="tab-btn">Area</a>
-        <a href="/speed" class="tab-btn">Speed</a>
-        <a href="/pressure" class="tab-btn">Pressure</a>
-        <a href="/file-media" class="tab-btn">Files</a>
-        <a href="/blog" class="tab-btn active">Blog</a>
+      <nav class="oc-nav-desktop" aria-label="Main Navigation">
+        <a href="/finance-calculators" class="oc-nav-item">Finance</a>
+        <a href="/health-calculators" class="oc-nav-item">Health</a>
+        <a href="/math-calculators" class="oc-nav-item">Math</a>
+        <a href="/construction-calculators" class="oc-nav-item">Construction</a>
+        <a href="/unit-converters" class="oc-nav-item">Converters</a>
+        <a href="/blog" class="oc-nav-item active">Blog</a>
       </nav>
-      ${hasAllTranslations ? `<div class="lang-switcher" aria-label="Language Selector">
-        <span class="active" title="English">EN</span>
-        <span class="lang-sep">|</span>
-        <a href="/es/blog/${esArticle.slug}" title="Español">ES</a>
-        <span class="lang-sep">|</span>
-        <a href="/de/blog/${deArticle.slug}" title="Deutsch">DE</a>
-        <span class="lang-sep">|</span>
-        <a href="/pt/blog/${ptArticle.slug}" title="Português">PT</a>
-      </div>` : ''}
+      <div class="oc-header-actions">
+        ${hasAllTranslations ? `<div class="lang-switcher" aria-label="Language Selector">
+          <span class="active" title="English">EN</span>
+          <span class="lang-sep">|</span>
+          <a href="/es/blog/${esArticle.slug}" title="Español">ES</a>
+          <span class="lang-sep">|</span>
+          <a href="/de/blog/${deArticle.slug}" title="Deutsch">DE</a>
+          <span class="lang-sep">|</span>
+          <a href="/pt/blog/${ptArticle.slug}" title="Português">PT</a>
+        </div>` : ''}
+        <button type="button" class="oc-mobile-menu-btn" id="ocMobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ocMobileNav" onclick="const d=document.getElementById('ocMobileNav');if(d){const o=d.classList.toggle('is-open');d.hidden=!o;this.setAttribute('aria-expanded',String(o));}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
     </div>
+    <nav id="ocMobileNav" class="oc-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="oc-mobile-nav-list">
+        <a href="/" class="oc-mobile-nav-link">Home</a>
+        <a href="/finance-calculators" class="oc-mobile-nav-link">Finance</a>
+        <a href="/health-calculators" class="oc-mobile-nav-link">Health</a>
+        <a href="/unit-converters" class="oc-mobile-nav-link">Converters</a>
+        <a href="/blog" class="oc-mobile-nav-link">Insights &amp; Blog</a>
+      </div>
+    </nav>
   </header>
-  <main class="main-container" id="main-content">
+  <main id="main-content" class="main-container oc-fw-main">
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
       <a href="/">Home</a>
       <span class="breadcrumb-separator">&rsaquo;</span>
