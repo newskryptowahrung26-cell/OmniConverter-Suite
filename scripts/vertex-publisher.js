@@ -4059,7 +4059,7 @@ Return ONLY valid JSON matching this exact structure:
   </script>
 </div>
 
-      <img src="${enHeroSrc}" alt="Conversion chart and visual reference guide for ${title}" style="width:100%;max-height:360px;object-fit:cover;border-radius:var(--radius-xl);margin:0.5rem 0 1.5rem 0;border:1px solid var(--card-border);" loading="eager" width="1200" height="630">
+      <img data-oc2-lightbox="true" tabindex="0" class="oc2-article-img-uncropped" src="${enHeroSrc}" alt="Conversion chart and visual reference guide for ${title}" style="width:100%;height:auto;object-fit:contain;border-radius:var(--radius-xl);margin:0.5rem 0 1.5rem 0;border:1px solid var(--card-border);" loading="eager" width="1200" height="630">
       ${articleBodyHtml}
     </article>
     ${crossLinksHtmlEn}
@@ -4413,7 +4413,7 @@ Return ONLY valid JSON matching this exact structure:
        (adsbygoogle = window.adsbygoogle || []).push({});
   </script>
 </div>
-      <img src="${locHeroSrc}" alt="Conversion chart and visual reference guide for ${cfg.data.title}" style="width:100%;max-height:360px;object-fit:cover;border-radius:var(--radius-xl);margin:0.5rem 0 1.5rem 0;border:1px solid var(--card-border);" loading="eager" width="1200" height="630">
+      <img data-oc2-lightbox="true" tabindex="0" class="oc2-article-img-uncropped" src="${locHeroSrc}" alt="Conversion chart and visual reference guide for ${cfg.data.title}" style="width:100%;height:auto;object-fit:contain;border-radius:var(--radius-xl);margin:0.5rem 0 1.5rem 0;border:1px solid var(--card-border);" loading="eager" width="1200" height="630">
       ${localizedBody}
     </article>
     ${crossLinksHtmlLocalized}
