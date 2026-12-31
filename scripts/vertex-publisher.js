@@ -3997,7 +3997,7 @@ Return ONLY valid JSON matching this exact structure:
   <header class="oc-header">
     <div class="oc-header-inner">
       <a href="/" class="oc-brand" aria-label="OmniConverter Home">
-        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="1024" height="1024">
         <span>OmniConverter</span>
       </a>
       <nav class="oc-nav-desktop" aria-label="Main Navigation">
@@ -4067,7 +4067,7 @@ Return ONLY valid JSON matching this exact structure:
     <div class="oc-footer-inner">
       <div class="oc-footer-grid">
         <div>
-          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <a href="/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="1024" height="1024"><div class="oc-footer-brand-title">OmniConverter</div></a>
           <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">Accurate, free, high-precision tools and calculations online. Every formula is mathematically certified and privacy-first.</p>
         </div>
         <div>
@@ -4352,7 +4352,7 @@ Return ONLY valid JSON matching this exact structure:
   <header class="oc-header">
     <div class="oc-header-inner">
       <a href="/${cfg.lang}/" class="oc-brand" aria-label="OmniConverter Home">
-        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="32" height="32">
+        <img src="/logo.png" alt="OmniConverter logo" class="oc-brand-logo" width="1024" height="1024">
         <span>OmniConverter</span>
       </a>
       <nav class="oc-nav-desktop" aria-label="Main Navigation">
@@ -4419,7 +4419,7 @@ Return ONLY valid JSON matching this exact structure:
     <div class="oc-footer-inner">
       <div class="oc-footer-grid">
         <div>
-          <a href="/${cfg.lang}/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="30" height="30"><div class="oc-footer-brand-title">OmniConverter</div></a>
+          <a href="/${cfg.lang}/" class="oc-footer-brand-link"><img src="/logo.png" alt="OmniConverter logo" class="oc-footer-logo" width="1024" height="1024"><div class="oc-footer-brand-title">OmniConverter</div></a>
           <p style="line-height:1.6; color:var(--vip-text-muted); max-width:320px;">${cfg.lang === 'es' ? 'Herramientas y cálculos precisos, gratuitos y privados en línea.' : cfg.lang === 'de' ? 'Präzise, kostenlose und datenschutzfreundliche Online-Rechner.' : 'Ferramentas e cálculos precisos, gratuitos e privados online.'}</p>
         </div>
         <div>
