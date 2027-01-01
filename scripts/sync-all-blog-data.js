@@ -288,19 +288,39 @@ function updateHubDirectory(hubFile, posts, lang) {
     html = html.replace(/const FEATURED_HREFS = new Set\(\[[\s\S]*?\]\);/, `const FEATURED_HREFS = new Set(${JSON.stringify(top4)});`);
     html = html.replace(/(<span>(?:All Topics|Todos los temas|Alle Themen|Todos os temas)<\/span>\s*<span[^>]*>)\d+(<\/span>)/i, `$1${posts.length}$2`);
     if (posts[0]) {
+      const esc = (str) => String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const latestLabel = lang === 'es' ? 'Reciente' : lang === 'de' ? 'Neu' : lang === 'pt' ? 'Recente' : 'Latest';
+      const readLabel = lang === 'es' ? 'Leer guía &rarr;' : lang === 'de' ? 'Ratgeber lesen &rarr;' : lang === 'pt' ? 'Ler guia &rarr;' : 'Read Guide &rarr;';
       const lead = posts[0];
-      html = html.replace(
-        /<a href="[^"]+" class="ins-lead-media">\s*<img src="[^"]+" alt="[^"]+"([^>]*)>/,
-        `<a href="${lead.slug}" class="ins-lead-media">\n            <img src="${lead.image}" alt="${lead.title.replace(/"/g, '&quot;')}"$1>`
-      );
-      html = html.replace(
-        /<h3 class="ins-lead-title"><a href="[^"]+">[^<]*<\/a><\/h3>/,
-        `<h3 class="ins-lead-title"><a href="${lead.slug}">${lead.title}</a></h3>`
-      );
-      html = html.replace(
-        /(<div class="ins-card-meta"><span>)[^<]+(<\/span><a href=")[^"]+(" class="ins-read-link">)/,
-        `$1${lead.date}$2${lead.slug}$3`
-      );
+      const sideCards = posts.slice(1, 4).map(p => `          <article class="ins-side-card">
+            <a href="${p.slug}" class="ins-side-thumb">
+              <img src="${p.image}" alt="${esc(p.title)}" width="400" height="250" loading="lazy">
+            </a>
+            <div>
+              <span class="ins-card-tag">${latestLabel}</span>
+              <h3 class="ins-side-title"><a href="${p.slug}">${p.title}</a></h3>
+              <span class="ins-side-date">${p.date}</span>
+            </div>
+          </article>`).join('\n');
+
+      const featuredGridHtml = `<div class="ins-featured-grid">
+        <article class="ins-lead-card">
+          <a href="${lead.slug}" class="ins-lead-media">
+            <img src="${lead.image}" alt="${esc(lead.title)}" width="1200" height="630" loading="eager">
+          </a>
+          <div class="ins-lead-body">
+            <span class="ins-card-tag">${latestLabel} · ${lead.date}</span>
+            <h3 class="ins-lead-title"><a href="${lead.slug}">${lead.title}</a></h3>
+            <p class="ins-lead-excerpt">${lead.summary}</p>
+            <div class="ins-card-meta"><span>${lead.date}</span><a href="${lead.slug}" class="ins-read-link">${readLabel}</a></div>
+          </div>
+        </article>
+        <div class="ins-featured-stack">
+${sideCards}
+        </div>
+      </div>`;
+
+      html = html.replace(/<div class="ins-featured-grid">[\s\S]*?<\/div>\s*<\/div>\s*<\/section>/i, `${featuredGridHtml}\n    </section>`);
     }
   }
 
